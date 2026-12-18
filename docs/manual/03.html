@@ -1,0 +1,36 @@
+<h1 id=a3>3. La misión</h1>
+<h2>La misión en un minuto</h2>
+<p>El CanSat baja en paracaídas a unos 9 m/s. Mide temperatura, presión y humedad y las envía por radio una vez por segundo. Esa es la <b>misión primaria</b>, obligatoria e igual para todos (las bases piden temperatura y presión).
+<p>En la parte de abajo lleva un <b>propulsor iónico</b>: un hilo muy fino a unos −6 a −8 kV (miles de voltios, negativos) y un anillo de aluminio unido a masa, que es el cero de tensión del circuito. El hilo carga moléculas de aire, estas viajan hacia el anillo y empujan el aire. Durante la caída se enciende y se apaga cada 2 segundos y se miden su corriente y su tensión. Esa es la <b>misión secundaria</b>.
+<table><tr><td class=k><b>Pregunta.</b> ¿Cómo cambia el rendimiento de un propulsor iónico cuando el aire es menos denso?<br><b>Hipótesis.</b> El empuje por cada amperio, T/I, baja en la misma proporción que la densidad del aire. Si la densidad baja un 9 %, T/I baja un 9 %.</table>
+<h2>De dónde sale la hipótesis</h2>
+<p>Un ion (molécula con carga eléctrica) avanza chocando con moléculas neutras. En cada choque les da parte de su impulso. El modelo más sencillo dice que el empuje <i>T</i> es:
+<p class=f><i>T</i> = <i>I</i> · <i>d</i> / <i>μ</i>
+<p><i>I</i> es la corriente, <i>d</i> la separación entre hilo y anillo, y <i>μ</i> (mu) la movilidad, que dice con qué facilidad se mueven los iones. En aire menos denso hay menos choques y <i>μ</i> aumenta: <i>μ</i> es inversamente proporcional a la densidad <i>ρ</i> (ro). Entonces <i>T</i>/<i>I</i> = <i>d</i>/<i>μ</i> es proporcional a <i>ρ</i>.
+<h2>Qué se mide y dónde</h2>
+<table><thead><tr><th style="width:78pt"> <th style="width:195pt">En vuelo<th style="width:195pt">En tierra</thead>
+<tr><td>Se mide<td>Corriente y tensión del propulsor, presión, temperatura y humedad<td>Empuje, corriente, tensión, presión, temperatura y humedad
+<tr><td>No se mide<td><b>El empuje.</b> Es unas 1.700 veces menor que el peso (calc. con 1,8 mN y 310 g) y queda oculto por los movimientos de la caída<td>El efecto de la caída real
+<tr><td>Responde a<td>Cómo cambian corriente y tensión con la densidad. Si el propulsor funciona cayendo. Si molesta a la radio<td>Si T/I baja como la densidad. <b>Aquí se comprueba la hipótesis</b>
+<tr><td>Cuándo<td>El día del lanzamiento<td>Febrero de 2027, en la campana de vacío</table>
+<p>En vuelo se puede <i>estimar</i> el empuje con la corriente medida y la relación T/I obtenida en tierra. Hay que llamarlo siempre <b>empuje estimado</b>. Usarlo como prueba de la hipótesis sería un razonamiento circular, porque ya la da por buena.
+<h2>Por qué hay que medir tres cosas más</h2>
+<ul><li><b>Tensión.</b> Si la tensión baja un 1 %, la corriente baja un 3-5 % (est.). Sin medirla, confundiríamos un fallo del generador con un efecto del aire.<li><b>Humedad y temperatura.</b> Hacen falta para calcular la densidad, y la humedad cambia los iones que se forman.<li><b>El propulsor apagado.</b> La diferencia entre encendido y apagado elimina errores que cambian despacio.</ul>
+<h2>Cuánto cambia el aire según la altura</h2>
+<p>Cambio de densidad con salida a unos 650 m sobre el nivel del mar, parecida a la de Madrid (calc. con la atmósfera estándar). Los ciclos salen de restar lo que se tarda en detectar la caída y los últimos 30 m, o 15 m en el perfil bajo.
+<table><thead><tr><th style="width:68pt">Suelta<th style="width:90pt">La densidad baja<th style="width:90pt">Caída a 9 m/s<th style="width:110pt">Ciclos normales (4 s)<th style="width:110pt">Ciclos cortos (1 s)</thead>
+<tr><td>100 m<td>1,0 %<td>11 s<td>1<td>7
+<tr><td>120 m<td>1,2 %<td>13 s<td>1-2<td>9
+<tr><td>500 m<td>4,8 %<td>56 s<td>12<td>51
+<tr><td>1.000 m<td>9,4 %<td>111 s<td>26<td>107</table>
+<p>Los ciclos son aproximados: dependen de la velocidad real. Al nivel del mar, los porcentajes de densidad serían 4,7 % y 9,3 %.
+<h2>Si la suelta es baja: 100-120 m</h2>
+<p>Con un dron, la densidad cambia solo un 1 %. Eso movería la corriente un 2-3 % (est.), lo mismo que una pequeña variación de tensión o de humedad. <b>En ese vuelo no se puede comprobar la hipótesis.</b> Decirlo con claridad suma puntos: demuestra que entendéis el límite del experimento. El plan es:
+<ol><li>Elegir el <b>perfil bajo</b> por USB: ciclos de 0,5 s encendido y 0,5 s apagado.<li>Cambiar el objetivo del vuelo: demostrar que funciona cayendo, medir cuánto se repiten los ciclos y comprobar que no estropea la radio ni los sensores.<li>Responder a la hipótesis con la campana de vacío, que no depende del lanzamiento.</ol>
+<p>Se usa el perfil bajo por debajo de unos 250 m. La altura real es una pregunta pendiente (P12).
+<h2>Qué sería un buen resultado</h2>
+<table><thead><tr><th style="width:170pt">Nivel<th style="width:298pt">Qué se puede afirmar</thead>
+<tr><td>Mínimo<td>Misión primaria completa: datos recibidos, gráficas de altitud y temperatura, y CanSat recuperado
+<tr><td>Demostración tecnológica<td>El propulsor funcionó en la caída, con seguridad y sin perder más tramas de radio
+<tr><td>Resultado parcial<td>La corriente cambió con la densidad, con la tensión controlada
+<tr><td>Resultado completo<td>En tierra, T/I frente a densidad comparado con la teoría, con su incertidumbre. Vale tanto si confirma la hipótesis como si no</table>

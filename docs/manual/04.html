@@ -1,0 +1,100 @@
+<h1 id=a4>4. La física desde cero</h1>
+<p>Cada tema tiene la idea, la fórmula y un ejemplo resuelto. Los resultados son cálculos, no medidas.
+<h2>Unidades y prefijos</h2>
+<table><thead><tr><th style="width:130pt">Magnitud<th style="width:120pt">Unidad<th style="width:218pt">Equivalencia útil</thead>
+<tr><td>Presión (p)<td>pascal, Pa<td>1 hPa = 100 Pa = 1 mbar
+<tr><td>Temperatura (T)<td>kelvin, K<td>T(K) = t(°C) + 273,15
+<tr><td>Fuerza<td>newton, N<td>El peso de 1 g es 0,0098 N = 9,8 mN
+<tr><td>Tensión (V)<td>voltio, V<td>1 kV = 1.000 V
+<tr><td>Corriente (I)<td>amperio, A<td>1 µA = 10<sup>−6</sup> A
+<tr><td>Resistencia (R)<td>ohmio, Ω<td>1 GΩ = 10<sup>9</sup> Ω; 1 MΩ = 10<sup>6</sup> Ω; 1 kΩ = 1.000 Ω
+<tr><td>Potencia (P)<td>vatio, W<td>1 W = 1 J por segundo
+<tr><td>Capacidad (C)<td>faradio, F<td>1 µF = 10<sup>−6</sup> F; 1 nF = 10<sup>−9</sup> F</table>
+<p><b>Regla de oro:</b> antes de meter un número en una fórmula, pásalo a la unidad base (Pa, K, V, A, Ω, m, kg, s). Cuidado con las letras repetidas: en este tema T es temperatura o empuje según la fórmula, y siempre lo indicamos.
+<h2>Presión y altitud</h2>
+<p><b>Idea.</b> La presión es el peso del aire que tenemos encima, repartido por cada metro cuadrado. Al subir queda menos aire encima y la presión baja: cerca del nivel del mar, 1 hPa cada 8,3 m; a 650 m de altitud, 1 hPa cada 8,9 m (calc.).
+<p><b>Fórmula</b> de la atmósfera estándar:
+<p class=f><i>h</i> = (<i>T</i><sub>0</sub> / 0,0065) · [1 − (<i>p</i> / <i>p</i><sub>0</sub>)<sup>0,1903</sup>]
+<p><i>h</i> es la altura sobre la salida en metros, <i>p</i><sub>0</sub> y <i>T</i><sub>0</sub> la presión y la temperatura (en kelvin) en la salida, y 0,0065 K/m lo que se enfría el aire al subir. Con <i>T</i><sub>0</sub> = 288,15 K (15 °C), el primer factor vale 44.330 m, que es el número que veréis en muchos libros.
+<p><b>Ejemplo.</b> <i>p</i><sub>0</sub> = 1.013,25 hPa, <i>p</i> = 954,6 hPa, 15 °C. El cociente es 0,9421; elevado a 0,1903 da 0,9887. Entonces <i>h</i> = 44.330 · (1 − 0,9887) ≈ <b>500 m</b>.
+<p><b>Por qué se mide p₀ justo antes de volar.</b> El tiempo atmosférico mueve la presión varios hPa en unas horas. Con 3 hPa de error, la altitud sale mal en unos 25 m. El programa actualiza despacio esa referencia mientras espera en la rampa.
+<h2>Velocidad de caída a partir de la altitud</h2>
+<p>La velocidad es lo que cambia la altura dividido entre el tiempo: <i>v</i> = Δ<i>h</i> / Δ<i>t</i>. Si pasa de 430 m a 412 m en 2 s, <i>v</i> = −18 / 2 = <b>−9 m/s</b>. El signo menos indica que baja.
+<p>Restar dos medidas seguidas amplifica el ruido. Si la altura tiene un error de 0,2 m y se mide cada 0,04 s, el error de la velocidad sería de unos 7 m/s. Por eso el programa usa un filtro: predice la siguiente altura, la compara con la medida y corrige solo una parte de la diferencia.
+<h2>Densidad del aire</h2>
+<p><b>Idea.</b> La densidad dice cuánta masa de aire hay en cada metro cúbico. Sube con la presión y baja con la temperatura.
+<p class=f><i>ρ</i> = <i>p</i> / (287 · <i>T</i>)
+<p>Con <i>p</i> en pascales, <i>T</i> en kelvin y <i>ρ</i> en kg/m³. El 287 es la constante del aire seco, en J/(kg·K).
+<p><b>Ejemplo 1.</b> 101.325 Pa y 15 °C: <i>ρ</i> = 101.325 / (287 · 288,15) = <b>1,225 kg/m³</b>.
+<p><b>Ejemplo 2.</b> 94.000 Pa y 25 °C: <i>ρ</i> = 94.000 / (287 · 298,15) = <b>1,10 kg/m³</b>. Un día de calor en Madrid ya tiene un 10 % menos de densidad que el aire estándar a nivel del mar.
+<p><b>Humedad.</b> El vapor de agua pesa menos que el aire seco, así que el aire húmedo es menos denso. A 940 hPa y 20 °C, pasar del 0 al 60 % de humedad baja la densidad un 0,6 % (calc.). Es poco, pero en un vuelo de 100 m el cambio total es del 1 %. El programa hace esta corrección.
+<p><b>Sensibilidad.</b> Un error de 1 °C cambia la densidad un 0,35 %. Uno de 1 hPa, un 0,1 %. Aquí la temperatura es más delicada que la presión.
+<h2>Velocidad límite y paracaídas</h2>
+<p><b>Idea.</b> Al caer, el aire frena con una fuerza que crece con el cuadrado de la velocidad. Cuando esa fuerza iguala al peso, la fuerza total es cero y la velocidad deja de aumentar: es la <b>velocidad límite</b>.
+<p class=f><i>v</i> = √(2 · <i>m</i> · <i>g</i> / (<i>ρ</i> · <i>C</i><sub>d</sub> · <i>A</i>))<br><i>A</i> = 2 · <i>m</i> · <i>g</i> / (<i>ρ</i> · <i>C</i><sub>d</sub> · <i>v</i>²)
+<p><i>m</i> es la masa, <i>g</i> = 9,81 m/s², <i>A</i> el área de la tela y <i>C</i><sub>d</sub> un número sin unidades que depende de la forma. Para un círculo plano tomamos 0,8 (est.). Lo corregirá la prueba de caída.
+<p><b>Ejemplo.</b> <i>m</i> = 0,35 kg, <i>v</i> = 9 m/s, <i>ρ</i> = 1,2 kg/m³:
+<p class=f><i>A</i> = 2 · 0,35 · 9,81 / (1,2 · 0,8 · 81) = 0,0883 m²<br>diámetro = 2 · √(<i>A</i> / π) = 0,335 m ≈ <b>34 cm</b>
+<table><thead><tr><th style="width:100pt">Masa<th style="width:122pt">Diámetro para 8 m/s<th style="width:122pt">Diámetro para 9 m/s<th style="width:124pt">Diámetro para 12 m/s</thead>
+<tr><td>300 g<td>35 cm<td>31 cm<td>23 cm
+<tr><td>310 g<td>36 cm<td>32 cm<td>24 cm
+<tr><td>350 g<td>38 cm<td>34 cm<td>25 cm</table>
+<p>Son diámetros del círculo con el área efectiva, calculados con <i>ρ</i> = 1,2 kg/m³. Si la abertura central quita tela, hay que compensarlo. Un paracaídas hecho para 350 g baja un CanSat de 310 g a 8,5 m/s, que sigue dentro de 8-12 m/s. En altura, con menos densidad, cae un poco más deprisa: con <i>ρ</i> = 1,0 pasaría de 8,5 a 9,3 m/s.
+<p><b>La apertura.</b> En caída libre se llega a 9 m/s en 0,9 s y 4 m. El tirón al abrirse es mucho mayor que el peso, que es de solo 3 N. De ahí los 50 N de las bases.
+<p><b>Masa colgada para 50 N:</b> <i>m</i> = <i>F</i> / <i>g</i> = 50 / 9,81 = <b>5,1 kg</b>.
+<h2>Ley de Ohm y potencia</h2>
+<p><b>Idea.</b> La tensión empuja las cargas, la corriente es cuánta carga pasa por segundo y la resistencia se opone.
+<p class=f><i>V</i> = <i>I</i> · <i>R</i>       <i>P</i> = <i>V</i> · <i>I</i>
+<p><b>Ejemplo 1, medir la corriente.</b> Por la resistencia de 1 kΩ pasan 50 µA: <i>V</i> = 50·10<sup>−6</sup> · 1.000 = <b>0,050 V</b>. Medimos esa tensión y deducimos la corriente.
+<p><b>Ejemplo 2, potencia del propulsor.</b> 7.000 V y 30 µA: <i>P</i> = 7.000 · 30·10<sup>−6</sup> = <b>0,21 W</b>. Mucha tensión con muy poca corriente es poca potencia.
+<p><b>Ejemplo 3, autonomía.</b> La batería guarda 3 Ah (3 amperios durante una hora). Con 0,21 A: 3 / 0,21 = 14,3 h. Contando solo el 90 % útil, <b>unas 13 h</b> (est.).
+<p><b>Ejemplo 4, un elevador no regala energía.</b> Para dar 12 V y 0,1 A (1,2 W) con un 85 % de rendimiento desde una batería de 3,7 V, hay que sacar 1,2 / (3,7 · 0,85) = <b>0,38 A</b>. Sube la tensión y, a cambio, pide más corriente. El 0,1 A es un valor de ejemplo: el consumo del ionizador está pendiente de medir.
+<h2>Divisor de tensión</h2>
+<p><b>Idea.</b> Dos resistencias en serie comparten la misma corriente y se reparten la tensión en proporción a su valor. Así, una tensión enorme se convierte en una pequeña que sí se puede medir.
+<p class=f><i>V</i><sub>medida</sub> = <i>V</i> · <i>R</i><sub>baja</sub> / (<i>R</i><sub>alta</sub> + <i>R</i><sub>baja</sub>)
+<p><b>Ejemplo.</b> 8.000 V, <i>R</i><sub>alta</sub> = 2 GΩ (dos de 1 GΩ) y <i>R</i><sub>baja</sub> = 100 kΩ. La corriente es 8.000 / 2.000.100.000 = 4 µA. En la resistencia pequeña quedan <b>0,40 V</b>.
+<p><b>Por qué dos de 1 GΩ.</b> Cada una soporta la mitad, unos 4 kV. Una sola tendría 8 kV entre sus patas y podría saltar una chispa por fuera.
+<p><b>Por qué no sirve un polímetro normal.</b> No está hecho para esa tensión y es peligroso. Además, su resistencia interna, normalmente de unos 10 MΩ, dejaría pasar una corriente enorme para el ionizador y la tensión se hundiría: el aparato cambiaría lo que mide.
+<h2>Condensadores</h2>
+<p><b>Idea.</b> Guardan carga eléctrica. Junto a un módulo, dan un empujón de corriente cuando la radio lo necesita. En la alta tensión son un peligro, porque siguen cargados después de apagar.
+<p class=f><i>Q</i> = <i>C</i> · <i>V</i>       Δ<i>V</i> = <i>I</i> · <i>t</i> / <i>C</i>       <i>τ</i> = <i>R</i> · <i>C</i>
+<p><b>Ejemplo 1.</b> Un condensador de 100 µF da 0,1 A durante 1 ms. Su tensión baja Δ<i>V</i> = 0,1 · 0,001 / 0,0001 = <b>1 V</b>. Es demasiado para 3,3 V, así que el regulador debe ayudar o el condensador debe ser mayor.
+<p><b>Ejemplo 2, por qué se esperan 30 s.</b> <i>τ</i> (tau) es el tiempo en que la tensión baja al 37 %. Si el ionizador tuviese 1 nF (suposición), se descargaría por los 2 GΩ del divisor con <i>τ</i> = 2·10<sup>9</sup> · 10<sup>−9</sup> = 2 s. Para pasar de 8.000 V a 50 V hacen falta 5 veces <i>τ</i>, unos 10 s. Los 30 s dejan margen. La capacidad real es desconocida: por eso, <b>además de esperar, se toca con la varilla de descarga</b>.
+<h2>Campo eléctrico y efecto corona</h2>
+<p><b>Campo.</b> Es la fuerza que sentiría cada culombio de carga. Entre dos placas planas vale <i>E</i> = <i>V</i> / <i>d</i>. El aire seco aguanta unos 3 kV por milímetro; después salta una chispa.
+<p><b>Corona.</b> Alrededor de una punta o de un hilo fino el campo es mucho mayor que lejos de él. Puede superar el límite solo en una capa muy delgada: el aire se ioniza ahí, con un brillo violeta débil y un siseo, sin que la chispa llegue al otro lado. Eso es el efecto corona. Si la zona ionizada alcanza el anillo, salta la chispa.
+<p><b>Ley de Peek.</b> Es una fórmula experimental que da el campo en la superficie de un hilo limpio cuando empieza la corona:
+<p class=f><i>E</i><sub>0</sub> = 30 · <i>δ</i> · (1 + 0,301 / √(<i>δ</i> · <i>r</i>))  kV/cm
+<p><i>r</i> es el radio del hilo en centímetros y <i>δ</i> (delta) la densidad del aire dividida entre la del aire normal. Es la versión para hilos. Con <i>r</i> = 0,0025 cm y <i>δ</i> = 1, <i>E</i><sub>0</sub> = 211 kV/cm. La tesis de Masuyama usa la variante para cilindros coaxiales, con 31 y 0,308, que da un 5 % más. Si se aproxima el anillo a un cilindro de 4 mm de grosor colocado a 12 mm, la corona empieza a estas tensiones (est.):
+<table><thead><tr><th style="width:128pt">Hilo<th style="width:113pt">Separación 8 mm<th style="width:113pt">Separación 12 mm<th style="width:114pt">Separación 18 mm</thead>
+<tr><td><b>0,05 mm</b> (elegido)<td>4,0 kV<td><b>4,3 kV</b><td>4,7 kV
+<tr><td>0,1 mm<td>5,4 kV<td>6,0 kV<td>6,5 kV</table>
+<p>Con un ionizador de 6-8 kV, el hilo de 0,1 mm casi no arrancaría. Por eso se eligió el de 0,05 mm. El hilo real tiene polvo y es un hexágono, así que el valor verdadero se medirá.
+<p><b>Corriente.</b> Desde que empieza la corona crece deprisa con la tensión, según la ley de Townsend:
+<p class=f><i>I</i> = <i>k</i> · <i>μ</i> · <i>V</i> · (<i>V</i> − <i>V</i><sub>0</sub>)
+<p><i>V</i><sub>0</sub> es la tensión de inicio y <i>k</i> depende de la geometría. Para nuestra geometría la estimación da unos 15 µA a 6 kV, 29 µA a 7 kV y 45 µA a 8 kV. La especificación prevé 10-50 µA (est.).
+<p><b>Dos efectos que se confunden.</b> A 7 kV, estas fórmulas dicen que un 1 % menos de tensión baja la corriente un 3,7 %, y que un 1 % menos de densidad la <b>sube</b> un 2 %, porque los iones se mueven mejor y la corona empieza antes (est.). Atención: en vuelo la corriente debería ser <i>mayor</i> arriba. Lo que baja con la altura es T/I.
+<h2>Movilidad iónica</h2>
+<p><b>Idea.</b> Un ion empujado por un campo no acelera sin fin, porque choca miles de millones de veces por segundo. Alcanza una velocidad media proporcional al campo:
+<p class=f><i>v</i><sub>ion</sub> = <i>μ</i> · <i>E</i>       <i>μ</i> = <i>μ</i><sub>0</sub> · <i>ρ</i><sub>0</sub> / <i>ρ</i>
+<p>En aire normal, <i>μ</i> ≈ 2·10<sup>−4</sup> m²/(V·s). Depende del tipo de ion y, sobre todo, de la humedad: la tesis de Masuyama cita 2,16·10<sup>−4</sup> en aire seco y 1,60·10<sup>−4</sup> en aire saturado, un 26 % menos. Por eso hay que anotar la humedad en cada medida y mantenerla lo más constante posible en la campana. No hace falta conocer <i>μ</i> con exactitud si comparamos medidas hechas con el mismo aparato y la misma humedad.
+<p><b>Ejemplo.</b> 7.000 V en 12 mm dan un campo medio de 583.000 V/m. Los iones irían a 2·10<sup>−4</sup> · 583.000 = <b>117 m/s</b> y cruzarían en 0,1 ms (est.).
+<p><b>Por qué el viento importa.</b> El CanSat cae a 9 m/s. Si ese aire entrase entero en el propulsor, se sumaría o se restaría a los iones: 9 / 117 = 8 %. Es casi lo mismo que el efecto de bajar 1.000 m. De ahí el conducto y la prueba del ventilador (P5).
+<h2>Empuje electrohidrodinámico</h2>
+<p><b>Idea.</b> La fuerza eléctrica empuja a los iones y ellos, con sus choques, empujan el aire. Por la tercera ley de Newton, el aire empuja al propulsor en sentido contrario. La carga que hay en vuelo en cada momento es <i>Q</i> = <i>I</i> · <i>t</i>, con <i>t</i> = <i>d</i> / (<i>μ</i>·<i>E</i>). La fuerza es <i>Q</i> · <i>E</i>, y al sustituir queda:
+<p class=f><i>T</i> = <i>I</i> · <i>d</i> / <i>μ</i>
+<p><b>Ejemplo.</b> <i>I</i> = 30 µA, <i>d</i> = 0,012 m, <i>μ</i> = 2·10<sup>−4</sup>: <i>T</i> = 30·10<sup>−6</sup> · 0,012 / 2·10<sup>−4</sup> = 0,0018 N = <b>1,8 mN</b>. La balanza vería 0,18 g.
+<table><thead><tr><th style="width:117pt">Corriente<th style="width:117pt">10 µA<th style="width:117pt">20 µA<th style="width:117pt">50 µA</thead>
+<tr><td>Empuje (est.)<td>0,6 mN<td>1,2 mN<td>3,0 mN
+<tr><td>Lectura en la balanza<td>0,06 g<td>0,12 g<td>0,31 g</table>
+<p><b>Límites del modelo.</b> Supone que todo va en línea recta, que no hay pérdidas y que el aire exterior está quieto. El empuje real suele ser menor: el aire roza con el anillo y con el conducto. El modelo sirve para predecir la <i>forma</i> de la relación; el valor se mide.
+<h2>Ruido, promedios y señal</h2>
+<p><b>Ruido</b> es lo que cambia al azar de una medida a otra. <b>Deriva</b> es lo que cambia despacio, como un sensor que se calienta. <b>Señal</b> es lo que buscamos.
+<ul><li><b>Promediar</b> reduce el ruido. Con <i>N</i> medidas independientes, el error de la media es <i>s</i> / √<i>N</i>. Con 4 veces más datos, la mitad de error.<li><b>Encender y apagar</b> elimina la deriva, porque se resta lo que ya había sin propulsor.<li><b>Nada de esto</b> quita un error sistemático, como una resistencia mal medida. Para eso se calibra.</ul>
+<p><b>Ejemplo.</b> Cada ciclo normal deja 1,7 s útiles, porque se descartan los primeros 0,3 s. A 50 medidas por segundo son 85 datos. Si cada uno tiene un ruido de 0,5 µA, la media tiene 0,5 / √85 = <b>0,05 µA</b>. Con el perfil corto solo quedan 10 datos por fase y el error sería de 0,16 µA.
+<h2>Incertidumbre</h2>
+<p>Una medida sin su incertidumbre está incompleta. Se escribe (valor ± incertidumbre) unidad, con una o dos cifras en la incertidumbre y las mismas decimales en el valor.
+<p><b>Ejemplo con datos inventados para practicar.</b> Diferencia entre encendido y apagado en 8 ciclos, en µA: 22,9; 22,5; 23,1; 22,7; 23,3; 22,5; 22,9; 23,1.
+<ol><li>Media: 22,88 µA.<li>Desviación típica (cuánto se separan los datos de la media): <i>s</i> = 0,29 µA.<li>Incertidumbre de la media: 0,29 / √8 = 0,10 µA.<li>Resultado: <b>(22,9 ± 0,1) µA</b>, contando solo el azar.</ol>
+<p><b>Combinar errores.</b> Si un resultado es un producto o un cociente de magnitudes independientes, se combinan los porcentajes: √(a² + b² + …). Con un 3 % en la corriente, un 4 % en la separación y un 10 % en la movilidad, el empuje teórico tiene √(9 + 16 + 100) = <b>11 %</b>. El error mayor manda: mejorar los pequeños no ayuda.
+<p><b>Comparar.</b> Si dos resultados se separan menos que su incertidumbre combinada, los datos son compatibles. Eso no demuestra que sean iguales.

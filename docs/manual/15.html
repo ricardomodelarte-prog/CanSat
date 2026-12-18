@@ -1,0 +1,27 @@
+<h1 id=a15>15. Qué queda pendiente</h1>
+<h2>Pruebas y consultas P1 a P12</h2>
+<table><thead><tr><th style="width:30pt">ID<th style="width:150pt">Qué falta<th style="width:200pt">Cómo se resuelve<th style="width:88pt">Límite</thead>
+<tr><td>P1<td>Permiso para volar con alta tensión<td>Consulta por escrito del mentor. Plan B: volar sin tapón<td><b>15-01-2027</b>
+<tr><td>P2<td>Tensión real y estabilidad del ionizador<td>Ensayo 1, a 9, 10, 11 y 12 V. Sirve si llega a 6 kV con carga y varía menos del 2 %<td>20-01-2027
+<tr><td>P3<td>Separación definitiva del hilo<td>Ensayo 2, con un 25 % de margen<td>31-01-2027
+<tr><td>P4<td>Polaridad y masa del ionizador<td>Comprobar si el negativo de entrada es también el retorno de alta tensión<td>20-01-2027
+<tr><td>P5<td>Influencia del viento y del conducto<td>Ensayo 5, con un ventilador a 9 m/s<td>28-02-2027
+<tr><td>P6<td>Empuje frente a densidad<td>Ensayo 4, en la campana. Antes, confirmar que existe y que cabe todo. Revisar el intervalo de presiones<td>28-02-2027
+<tr><td>P7<td>Interferencias<td>Ensayo 5, propulsor encendido frente a apagado<td>28-02-2027
+<tr><td>P8<td>Que todo quepa en la lata<td>Montaje virtual en Onshape con las medidas reales<td>31-01-2027
+<tr><td>P9<td>Autonomía y masa reales<td>Ensayo 9 y pesar cada parte<td>28-02-2027
+<tr><td>P10<td>Frecuencia asignada<td>La comunica la organización. Preguntar también la banda<td>Antes del vuelo
+<tr><td>P11<td>Límite legal en 433 MHz<td>Consultar la nota UN-30 del CNAF. La versión que hemos encontrado (Orden TDF/732/2026, BOE del 17-07-2026) da 10 mW de potencia radiada aparente con un 10 % de ocupación. Debe confirmarlo el equipo<td>31-01-2027
+<tr><td>P12<td>Medio y altura del vuelo autonómico, y velocidad de bajada si es un dron<td>Preguntar junto con P1. Por debajo de unos 250 m, perfil bajo<td><b>15-01-2027</b></table>
+<h2>Lo que depende de los esquemas y del programa</h2>
+<p>Este manual se actualizará cuando estén terminados. Hasta entonces, mandan los archivos del proyecto.
+<table><thead><tr><th style="width:180pt">Pendiente<th style="width:288pt">Afecta a</thead>
+<tr><td>Esquemas definitivos en KiCad y su revisión eléctrica<td>Pines, valores de resistencias y fusibles, apartados 5 y 7
+<tr><td>Tabla de pines (<code>docs/tabla-de-pines.md</code>). Ya existe, pero sale del borrador del esquema<td>Soldadura y averías
+<tr><td>Precios reales de la lista de materiales (hoy el 61 % son estimados)<td>Presupuesto y compras
+<tr><td>Programa de vuelo y receptor de tierra<td>Órdenes por USB, avisos al aterrizar y operación
+<tr><td>Prueba real de los programas del portátil (escritos, sin probar con el receptor)<td>Gráficas en directo, botón de apagado y análisis
+<tr><td>Órdenes de compilación con <code>arduino-cli</code><td>Apartado 6
+<tr><td>Guía de montaje y pruebas del proyecto<td>Apartado 7 y calibración de corriente y tensión</table>
+<h2>Decisiones que debe tomar el equipo</h2>
+<ul><li>Intervalo de presiones de la campana: el de la especificación empieza en 1.013 hPa, que en Madrid no se alcanza.<li>Qué hacer si la separación pasa de unos 14 mm: con 40 mm de zona de propulsor quizá no queden 20 mm libres.<li>Método del ensayo de 20 g.<li>Suplentes de cada papel.<li>Fecha interna de cierre del CDR, cuando se sepa la oficial.</ul>

@@ -1,0 +1,29 @@
+<h1 id=a12>12. Averías frecuentes</h1>
+<p>Antes de cambiar nada, anotad el síntoma exacto y la última cosa que se cambió. La mitad de las averías están en el último cambio.
+<table><thead><tr><th style="width:140pt">Síntoma<th style="width:150pt">Causa probable<th style="width:178pt">Solución</thead>
+<tr><td>No enciende nada<td>Batería vacía o al revés, protección bloqueada, fusible o interruptor<td>Medir en cada punto, desde la batería hacia delante
+<tr><td>Se reinicia al transmitir<td>Caída de tensión por el pico de la radio<td>Condensadores junto a la radio y cables de alimentación cortos y gruesos
+<tr><td>Se reinicia al encender el propulsor<td>Ruido eléctrico o caída en la batería<td>Ferrita, apantallado unido a masa y cables de alta tensión alejados. Parar y revisar con el mentor
+<tr><td>El ordenador no ve la placa<td>Cable USB que solo carga, o falta el controlador USB<td>Otro cable. Instalar el controlador del chip USB de la placa
+<tr><td>Error al cargar el programa<td>Puerto equivocado o placa ocupada<td>Elegir el puerto bien. Mantener pulsado BOOT al empezar la carga
+<tr><td>No aparece el BME280<td>Dirección 0x77, cables o pieza equivocada<td>Programa 01. SDO a masa. Comprobar que no sea un BMP280
+<tr><td>Altitud que deriva en la rampa<td>Cambio de presión atmosférica o calor del sol<td>Normal hasta cierto punto. La referencia se corrige sola en ESPERA. Sombra para el CanSat
+<tr><td>Temperatura alta<td>Calor del ESP32 o del sol<td>Separar el sensor y ventilar su hueco
+<tr><td>microSD no monta<td>Formato, cables o resistencia de MISO<td>FAT32, programa 04 y otra tarjeta
+<tr><td>Faltan filas en la microSD<td>Escrituras lentas<td>Otra tarjeta. Anotar la marca que funciona
+<tr><td>GPS sin posición<td>Interior, poco tiempo o TX y RX sin cruzar<td>Al aire libre, esperar 5 minutos, cruzar los cables
+<tr><td>No llega ninguna trama<td>Radio desactivada, otra frecuencia o ajustes distintos<td>Interruptor de radio, <code>freq</code> en las dos placas y mismos ajustes
+<tr><td>Muchas tramas perdidas<td>Antena mal, demasiado cerca o interferencia<td>Antena recta y del largo correcto. Más de 1 m entre equipos. Apuntar la Yagi
+<tr><td>Tramas «ajenas o dañadas»<td>Otro equipo en la frecuencia o ruido<td>Es normal que haya alguna. Si son muchas, avisar a la organización
+<tr><td>Corriente del propulsor siempre 0<td>Sin tapón, generador sin 12 V, cable suelto o un seguro activo<td>Mirar las banderas de la trama: dicen qué seguro bloquea
+<tr><td>Corriente de 200 µA o más, o saltos<td>Chispa: separación pequeña, punta en el hilo o suciedad<td>Apagar y descargar. Revisar con lupa, limpiar y aumentar la separación
+<tr><td>Tensión del hilo menor de lo previsto<td>Generador débil, 12 V que bajan o fugas por suciedad o humedad<td>Medir la entrada de 12 V. Limpiar con alcohol, sin tensión, y dejar secar
+<tr><td>Zumbido o siseo fuerte<td>Corona en un sitio que no es el hilo: punta, soldadura o cable<td>Apagar. Redondear y cubrir soldaduras de alta tensión. Revisar aislamientos
+<tr><td>Olor a ozono intenso<td>Mucha corona o poca ventilación<td>Apagar, ventilar y acortar las pruebas
+<tr><td>Aviso de transistor averiado<td>Hay tensión en el generador con todo apagado<td>No volar con tapón. Cambiar el transistor y repetir la prueba 08
+<tr><td>El propulsor nunca entra en ciclos en el vuelo de prueba<td>No llega a DESCENSO: altura o velocidad insuficientes<td>Normal en un dron lento. Perfil bajo y revisar P12
+<tr><td>Pasa de 350 g<td>Estimaciones bajas<td>Recortes de la especificación: varilla, soportes o celda 18500
+<tr><td>No cabe en la plantilla<td>PLA impreso algo más grande<td>Ajustar la compensación del modelo o lijar con cuidado
+<tr><td>El paracaídas no abre<td>Plegado apretado o cuerdas enredadas<td>Plegar siempre igual, con foto del método. Cuerdas encima
+<tr><td>Cae demasiado rápido<td>Cd real menor o masa mayor<td>Agrandar con la fórmula del ensayo 6
+<tr><td>Gira mucho al caer<td>Paracaídas asimétrico<td>Cuerdas iguales y giratorio que gire libre</table>

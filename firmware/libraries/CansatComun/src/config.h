@@ -71,8 +71,10 @@ constexpr uint8_t LORA_SF = 7;
 constexpr uint8_t LORA_CR = 5;          // 4/5
 constexpr uint8_t LORA_SYNC = 0x12;
 constexpr uint16_t LORA_PREAMBULO = 8;
-constexpr int8_t LORA_DBM_CANSAT = 10;  // 10 mW con una antena sin ganancia
-constexpr int8_t LORA_DBM_TIERRA = 5;   // la Yagi gana unos 5 dBd: 5 + 5 = 10 dBm
+// Limite legal en 433,05-434,79 MHz: 10 mW p.r.a. y ciclo de trabajo <= 10 %
+// (pendiente P11 de la especificacion). Se deja margen para la ganancia de la antena.
+constexpr int8_t LORA_DBM_CANSAT = 8;   // 6,3 mW a la antena de hilo
+constexpr int8_t LORA_DBM_TIERRA = 2;   // la Yagi gana unos 5-6 dB (est.): 2 + 6 = 8 dBm
 constexpr uint32_t PERIODO_RADIO_MS = 1000;
 
 // ---------------------------------------------------------------------------

@@ -1,0 +1,54 @@
+<p id=ini>CanSat: manual completo
+<p>Propulsor iónico en la atmósfera · CanSat Spain 2026-2027<br>Para el equipo de 1.º de Bachillerato y su mentor<br>Versión 1 · 18 de diciembre de 2026 · Sigue la especificación del diseño, versión 2
+<table><tr><td class=n><b>Esto es material de estudio.</b> Las bases piden que el diseño, la construcción, el programa, el análisis y los documentos sean del alumnado, y el jurado pregunta a los alumnos. Usad este manual para entender y para comprobar vuestro trabajo. <b>El CDR lo tiene que escribir el equipo</b>, con sus palabras, sus fotos y sus medidas. No copiéis párrafos de aquí: lo que no sepáis explicar sin leerlo todavía no está aprendido.</table>
+<h2>Cómo leer las cifras</h2>
+<p>Este proyecto todavía no tiene medidas propias. Por eso cada cifra importante lleva una marca:
+<table><thead><tr><th style="width:80pt">Marca<th style="width:388pt">Qué significa</thead>
+<tr><td><b>medido</b><td>Lo ha medido el equipo y está en el diario de pruebas. Hoy no hay ninguna cifra así.
+<tr><td><b>calc.</b><td>Calculado con una fórmula conocida a partir de datos conocidos.
+<tr><td><b>est.</b><td>Estimado: depende de una suposición o de lo que dice un vendedor. Puede fallar bastante.
+<tr><td><b>pendiente</b><td>Aún no existe. Se dice de qué depende. P1 a P12 son las pruebas pendientes del apartado 15.</table>
+<h2>Índice</h2>
+<table><thead><tr><th style="width:30pt">N.º<th style="width:198pt">Apartado<th style="width:240pt">Responde a</thead>
+<tr><td>1<td><a href="#a1">Cómo usar el manual</a><td>Qué leo primero
+<tr><td>2<td><a href="#a2">El concurso</a><td>Qué piden, cuándo y cómo puntúan
+<tr><td>3<td><a href="#a3">La misión</a><td>Qué queremos averiguar
+<tr><td>4<td><a href="#a4">La física desde cero</a><td>Por qué funciona, con ejemplos resueltos
+<tr><td>5<td><a href="#a5">El diseño completo</a><td>Qué lleva dentro y por qué
+<tr><td>6<td><a href="#a6">El programa</a><td>Qué decide el ordenador de a bordo
+<tr><td>7<td><a href="#a7">Montaje y pruebas por módulos</a><td>En qué orden se construye
+<tr><td>8<td><a href="#a8">Ensayos</a><td>Cómo se demuestra que cumple
+<tr><td>9<td><a href="#a9">Seguridad</a><td>Qué no se hace nunca
+<tr><td>10<td><a href="#a10">Operación</a><td>Listas para el día del vuelo
+<tr><td>11<td><a href="#a11">Análisis de datos</a><td>Del archivo a la conclusión
+<tr><td>12<td><a href="#a12">Averías frecuentes</a><td>No funciona, ¿qué miro?
+<tr><td>13<td><a href="#a13">Preguntas del jurado</a><td>Qué nos pueden preguntar
+<tr><td>14<td><a href="#a14">Organización</a><td>Quién hace qué, dinero y difusión
+<tr><td>15<td><a href="#a15">Qué queda pendiente</a><td>Qué no sabemos todavía
+<tr><td>16<td><a href="#a16">Glosario y fuentes</a><td>Qué significa esta palabra</table>
+<h1 id=a1>1. Cómo usar el manual</h1>
+<p>Nadie necesita leerlo de una vez. Todos leen los apartados 2, 3 y 9. Después, cada uno empieza por lo suyo. El reparto es el del PDR.
+<table><thead><tr><th style="width:62pt">Quién<th style="width:166pt">Papel principal<th style="width:120pt">Lee primero<th style="width:120pt">Y después</thead>
+<tr><td>Ricardo<td>Diseño mecánico en 3D e integración<td>5 (estructura, masa) y 7<td>8 (50 N, 20 g) y 10
+<tr><td>Jorge<td>Paracaídas y apoyo en el diseño 3D<td>4 (paracaídas) y 8 (caída, 50 N)<td>5 (estructura) y 10
+<tr><td>Mikel<td>Programa, adquisición y tratamiento de datos<td>6 y 11<td>5 (radio, medida) y 12
+<tr><td>Agustín<td>Física del propulsor, hipótesis y calidad de los datos<td>3, 4 y 9<td>8 (propulsor) y 11
+<tr><td>Pablo<td>Misión primaria, presupuesto y documentación<td>2 y 5 (BME280, presupuesto)<td>11 y 14
+<tr><td>Jaime<td>Difusión, patrocinio y vídeo<td>14 y 3<td>13 y 5 (antenas)
+<tr><td>Mentor<td>Orientar, acompañar y supervisar la alta tensión<td>9 y 2<td>8 y 15</table>
+<h2>Un método que funciona</h2>
+<ol><li>Lee un apartado y ciérralo.<li>Explícaselo a un compañero en dos minutos, sin mirar.<li>Haz la cuenta del ejemplo con otros números.<li>Contesta a las preguntas de ese tema del apartado 13.<li>Apunta lo que no hayas sabido responder y vuelve a esa parte.</ol>
+<p>Cada pieza debe tener dos personas que sepan explicarla: quien la hace y un suplente. El día de la defensa puede faltar alguien o puede que el jurado pregunte a otro.
+<h2>Qué documento manda</h2>
+<p>Si dos textos se contradicen, gana el primero de esta lista:
+<ol><li>Las <a href="https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf">bases oficiales</a> y lo que comunique por escrito la organización.<li>La especificación del diseño (archivo <code>docs/especificacion.md</code> del proyecto).<li>Los esquemas, el código y la lista de masas del proyecto.<li>Este manual.<li>El PDR. Sus objetivos siguen valiendo, pero algunas cifras cambiaron después.</ol>
+<h3>Qué ha cambiado desde el PDR</h3>
+<table><thead><tr><th style="width:110pt">Tema<th style="width:110pt">En el PDR<th style="width:248pt">Ahora</thead>
+<tr><td>Alta tensión<td>15-20 kV<td>6-8 kV negativos. Con más no caben las distancias de seguridad
+<tr><td>Generador<td>Módulo de 3,7 V<td>Ionizador comercial de 12 V, porque da tensión continua
+<tr><td>Qué se mide en vuelo<td>Corriente<td>Corriente y tensión
+<tr><td>Propulsor<td>Sin concretar<td>Dentro de un conducto, en la parte baja
+<tr><td>Ensayo a baja presión<td>No estaba<td>En una campana de vacío. Es la prueba principal de la hipótesis
+<tr><td>Balanza<td>0,01 g<td>0,001 g, porque el empuje previsto es de 0,1-0,2 g (est.)
+<tr><td>Placa<td>Arduino Nano o ESP32<td>ESP32</table>
+<p>Es normal y positivo que un diseño cambie. Las bases valoran explicar por qué. Contadlo en el CDR.

@@ -10,7 +10,7 @@ La batería alimenta el elevador U2 (5 V), que alimenta la placa ESP32. El regul
 |---|---|---|
 | ESP32 a 240 MHz, sin WiFi ni Bluetooth, dos núcleos trabajando | 50 mA | Hoja de datos del ESP32 (30-68 mA con la CPU activa y la radio apagada) |
 | GPS BN-220 buscando o siguiendo satélites | 30 mA | Ficha del vendedor (u-blox M8030) |
-| Radio Ra-02: escucha el 92 % del tiempo (~11 mA) y emite el 8 % a 10 dBm (~45 mA) | 15 mA | Hoja de datos del SX1278 |
+| Radio Ra-02: escucha el 92 % del tiempo (~11 mA) y emite el 8 % a 8 dBm (~40 mA) | 15 mA | Hoja de datos del SX1278 |
 | microSD escribiendo 50 filas por segundo | 15 mA de media, picos de 100 mA | Valores típicos de tarjetas SD en modo SPI |
 | BME280, ADS1115, divisores | 1 mA | Hojas de datos |
 | LED verde de estado (330 Ω, parpadeo al 50 %) | 2 mA | Cálculo |

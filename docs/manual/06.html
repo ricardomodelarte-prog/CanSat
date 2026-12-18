@@ -1,0 +1,78 @@
+<h1 id=a6>6. El programa</h1>
+<p><b>Estado a 18 de diciembre.</b> Existen la lógica común (estados, seguros, fórmulas, trama y fila de la microSD), sus pruebas en el ordenador, los ocho programas de prueba de cada módulo y los programas del portátil. El programa de vuelo y el del receptor de tierra están <b>en desarrollo</b>. Nada se ha probado aún con piezas reales.
+<h2>Qué es cada parte</h2>
+<table><thead><tr><th style="width:178pt">Archivo o carpeta<th style="width:290pt">Qué hace</thead>
+<tr><td><code>config.h</code><td>Todos los pines y constantes. Es el único sitio donde se cambian
+<tr><td><code>atmosfera.h</code><td>Altitud, densidad, velocidad filtrada y presión del suelo
+<tr><td><code>medida.h</code><td>Convierte las lecturas del ADS1115 en microamperios y voltios
+<tr><td><code>vuelo.h</code><td>Los cuatro estados del vuelo
+<tr><td><code>propulsor.h</code><td>Los seguros: cuándo se puede encender
+<tr><td><code>protocolo.h</code><td>La trama de radio y la orden de apagado
+<tr><td><code>firmware/tests_pc</code><td>Vuelos simulados y averías, sin ninguna placa
+<tr><td><code>firmware/tests</code><td>Un programa de prueba por módulo
+<tr><td><code>firmware/cansat</code>, <code>firmware/ground</code><td>Programa de vuelo y receptor de tierra. <b>Pendientes</b>
+<tr><td><code>ground-station/recepcion.py</code><td>Estación de tierra: guarda las tramas en CSV, dibuja en directo y tiene el botón de apagado
+<tr><td><code>ground-station/simulador.py</code><td>Inventa un vuelo para probar los programas. <b>Sus números son simulados</b>, nunca medidas
+<tr><td><code>ground-station/analisis.py</code><td>Analiza el archivo de la microSD después del vuelo
+<tr><td><code>ground-station/ensayo_vacio.py</code><td>Analiza el ensayo de la campana de vacío</table>
+<p>Los archivos terminados en <code>.h</code> están en <code>firmware/libraries/CansatComun/src</code>.
+<h2>Qué hace el programa sin parar</h2>
+<ol><li>50 veces por segundo mide corriente, tensión y entrada del generador.<li>25 veces por segundo mide la presión y calcula altura y velocidad.<li>Decide en qué estado está el vuelo.<li>Comprueba todos los seguros y enciende o apaga el propulsor.<li>Guarda los datos en la microSD y los asegura cada segundo.<li>Una vez por segundo envía un resumen por radio y escucha si llega la orden de apagado.</ol>
+<h2>Estados del vuelo</h2>
+<table><thead><tr><th style="width:84pt">Estado<th style="width:174pt">Se entra cuando (perfil normal)<th style="width:130pt">Perfil bajo<th style="width:80pt">Propulsor</thead>
+<tr><td><b>ESPERA</b><td>Al encender<td>Igual<td>Apagado
+<tr><td><b>ASCENSO</b><td>Más de 50 m durante 1 s<td>Más de 25 m durante 1 s<td>Apagado
+<tr><td><b>DESCENSO</b><td>Ha bajado 10 m desde el máximo y cae a más de 5 m/s durante 1 s<td>5 m y 5 m/s durante 0,5 s<td>En ciclos, si se cumplen los seguros
+<tr><td><b>ATERRIZADO</b><td>Casi quieto (menos de 0,7 m/s) durante 10 s, o 300 s de descenso<td>Igual<td>Apagado para siempre</table>
+<p><b>Por qué 5 m/s.</b> Un dron que baja despacio con el CanSat puesto no debe parecer una suelta. Hay que confirmar a qué velocidad baja (P12). Si vuelve al suelo sin soltarse, el programa regresa a ESPERA a los 30 s.
+<p><b>Por qué «durante 1 s».</b> Una racha o una lectura mala dura menos. Exigir que la condición se mantenga evita falsas alarmas.
+<h2>Los seguros del propulsor</h2>
+<p>Por defecto está apagado. Se enciende solo si se cumple <b>todo</b> a la vez:
+<table><thead><tr><th style="width:150pt">Condición<th style="width:130pt">Límite<th style="width:188pt">Si deja de cumplirse</thead>
+<tr><td>Tapón de armado<td>Puesto<td>Sin corriente, aunque el programa falle
+<tr><td>Estado<td>DESCENSO<td>Se apaga
+<tr><td>Velocidad de caída<td>Más de 3 m/s<td>Se apaga
+<tr><td>Altura<td>Más de 30 m (15 m en perfil bajo)<td>Se apaga y ya no vuelve
+<tr><td>Tiempo total<td>180 s desde el primer encendido<td>Se apaga y ya no vuelve
+<tr><td>Sensor de presión<td>Dato de hace menos de 0,5 s<td>Se apaga
+<tr><td>ADS1115<td>Responde<td>Se apaga, porque no se podría vigilar
+<tr><td>Batería<td>3,3 V o más<td>Se apaga
+<tr><td>Corriente<td>200 µA como máximo<td>Pausa de 2 s. Al quinto fallo, ya no vuelve
+<tr><td>Alta tensión<td>Entre 3 y 12 kV, pasados 0,3 s<td>Igual que la corriente
+<tr><td>Entrada del generador<td>9 V o más encendido; 2 V o menos apagado<td>Si hay tensión con todo apagado, hay un transistor averiado: ya no vuelve
+<tr><td>Orden de tierra<td>No recibida<td>Se apaga y ya no vuelve</table>
+<p>Además, un temporizador llamado <b>vigilante</b> (watchdog) reinicia la placa si el programa se bloquea. Las resistencias mantienen apagados los transistores y el propulsor no se vuelve a encender en ese vuelo. No existe ninguna orden de radio para encenderlo. El programa de vuelo no tiene modo de banco: para el taller hay programas aparte.
+<h2>La trama de radio</h2>
+<p>Una <b>trama</b> es un paquete de datos. Ocupa 40 bytes y lleva:
+<table><thead><tr><th style="width:150pt">Contenido<th style="width:318pt">Para qué</thead>
+<tr><td>Identificador del equipo: 0x4E43<td>Saber que es nuestra (R12)
+<tr><td>Tipo, estado y número de orden<td>Saber en qué fase está y cuántas se han perdido
+<tr><td>Tiempo en milisegundos<td>Colocar cada dato en las gráficas
+<tr><td>Presión, temperatura, humedad<td>Misión primaria y densidad. La presión va en pasos de 2 Pa
+<tr><td>Altura y velocidad<td>Calculadas a bordo
+<tr><td>Corriente encendido, corriente apagado y tensión<td>Medias de cada fase del ciclo
+<tr><td>Batería, posición y satélites<td>Vigilancia y búsqueda
+<tr><td>Banderas<td>Once avisos de sí o no: tapón, propulsor encendido, apagado definitivo, sensores, GPS, reinicio, perfil bajo…
+<tr><td>Código de control (CRC)<td>Número calculado a partir de los demás. Si un bit cambia por el camino, no coincide y la trama se descarta</table>
+<p>Los datos que faltan viajan con un valor especial de «sin dato». <b>Nunca se envía un cero inventado.</b> En el CSV, el hueco se lee como NaN, que significa «no es un número».
+<h2>Formato de los datos</h2>
+<p><b>CSV</b> es un archivo de texto con una fila por medida y columnas separadas. Para cada trama recibida se guardan estos 16 campos, en unidades escritas en el propio nombre:
+<p><code>secuencia, estado, banderas, tiempo_ms, presion_pa, temperatura_c, humedad_pct, altura_m, velocidad_ms, corriente_on_ua, corriente_off_ua, tension_v, bateria_v, lat_e7, lon_e7, satelites</code>
+<p><code>lat_e7</code> y <code>lon_e7</code> son grados multiplicados por diez millones: 404168000 son 40,4168°. Un 0 en las dos significa sin posición. El archivo de la microSD tiene 50 filas por segundo, separadas por comas. Su cabecera, definida en <code>registro.h</code>, es:
+<p><code>t_ms, estado, presion_pa, temperatura_c, humedad_pct, altura_m, velocidad_ms, corriente_ua, tension_v, hv_in_v, bateria_v, tapon, hv_on, hv_estable, motivos, fallos, lat_e7, lon_e7, satelites, radio_on</code>
+<p>Un hueco vacío significa «sin dato». <code>hv_on</code> dice si el propulsor estaba encendido en esa fila, y <code>motivos</code> guarda qué condiciones de seguridad faltaban.
+<h2>Estación de tierra</h2>
+<p>La antena recibe, el ESP32 de tierra comprueba y pasa la trama por USB, y el portátil la guarda, dibuja las gráficas en directo y cuenta las perdidas. Un botón envía la orden de apagado. Junto a cada trama se guarda el <b>RSSI</b>, que es la potencia recibida en dBm, y el <b>SNR</b>, cuánto destaca la señal sobre el ruido. −60 dBm es más fuerte que −100 dBm.
+<p><b>Antes del vuelo,</b> comprobad tres cosas: que el archivo crece, que el reloj del portátil está en hora y que la pantalla no se apaga sola.
+<h2>Compilar, cargar y configurar</h2>
+<p><b>Compilar</b> es traducir el código a instrucciones de la placa. <b>Cargar</b> es copiarlas por USB. Las órdenes exactas del proyecto, con <code>arduino-cli</code>, están <b>pendientes</b>. Mientras tanto, los programas de prueba se pueden abrir con el <a href="https://docs.arduino.cc/software/ide/">Arduino IDE</a>:
+<ol><li>Instalad el soporte de ESP32 de Espressif desde el gestor de placas.<li>En Preferencias, poned la carpeta <code>firmware</code> del proyecto como carpeta de programas. Así encuentra las librerías.<li>Abrid, por ejemplo, <code>firmware/tests/01_i2c</code>.<li>Elegid la placa ESP32 Dev Module y el puerto que aparece al conectar el cable.<li>Quitad el tapón de armado. Pulsad Subir.<li>Abrid el monitor serie a <b>115200</b> baudios (bits por segundo).</ol>
+<p><b>Si no aparece el puerto:</b> probad otro cable. Muchos cables USB solo cargan.
+<h3>Órdenes por USB previstas</h3>
+<table><thead><tr><th style="width:150pt">Orden<th style="width:318pt">Qué hace</thead>
+<tr><td><code>freq 433.900</code><td>Cambia la frecuencia, sin recompilar. Solo admite de 433,175 a 434,665 MHz. Hay que cambiarla <b>en las dos radios</b>
+<tr><td><code>perfil normal</code><td>Ciclos de 2 s encendido y 2 s apagado
+<tr><td><code>perfil bajo</code><td>Ciclos de 0,5 s y umbrales de altura menores</table>
+<p>Después de cada cambio, apagad, encended y comprobad que se ha guardado. Anotadlo en la lista de vuelo.
+<h2>Cómo defender un programa hecho con ayuda</h2>
+<p>El jurado valora que el alumnado haya programado y entienda el código. Si habéis usado ayuda, decidlo. Mikel y su suplente deben poder abrir <code>vuelo.h</code> y <code>propulsor.h</code>, explicar cada condición y cambiar un límite delante del jurado. Ejercicio: cambiad en una copia la altura mínima de 30 m, predecid qué prueba fallará y comprobadlo.

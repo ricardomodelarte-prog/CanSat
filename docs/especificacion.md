@@ -1,6 +1,6 @@
 # Especificación del CanSat con propulsor iónico (EHD)
 
-Estado: **visto bueno de Ricardo el 2026-12-17**, con la condición de comprobar el peso (hecho: ver «Reparto de masa») · Versión 2
+Estado: **visto bueno de Ricardo el 2026-12-17**, con la condición de comprobar el peso (hecho: ver «Reparto de masa») · Versión 3 (18-12-2026: correcciones sin cambiar lo aprobado, ver [Cambios de la versión 3](#cambios-de-la-versión-3))
 
 Este documento recoge lo que se ha decidido, por qué y qué falta por medir. El esquema y el código salen de aquí. Las cifras marcadas con **(est.)** son cálculos o datos de vendedores, no medidas nuestras.
 
@@ -18,18 +18,18 @@ Fuente: [bases CanSat Spain 2026-2027](https://esero.es/wp-content/uploads/2026/
 | Requisito | Qué piden | Cómo se cumple |
 |---|---|---|
 | R1 | Lata de 115 × 66 mm. Antenas, enganches y paracaídas plegado: hasta 45 mm más de alto, nunca por los lados | Cuerpo de 66 mm por fuera y 63,6 mm por dentro (pared de 1,2 mm). La antena va plegada con el paracaídas |
-| R2 | 300-350 g con paracaídas | 287 g más unos 13-25 g de lastre (est.); 348 g en el peor caso |
-| R3 | Sin LiPo, explosivos ni materiales inflamables o peligrosos | Batería 18650 de ion-litio con cuerpo metálico, protección y fusible. La alta tensión se consulta por escrito (P1) |
+| R2 | 300-350 g con paracaídas | 312 g (est.), probable 300-326 g; 376 g si todo saliese en su máximo: hay que pesar y recortar (ver «Reparto de masa») |
+| R3 | Sin LiPo, explosivos ni materiales inflamables o peligrosos | Batería 18650 de ion-litio con cuerpo metálico, placa de protección y fusibles rearmables. La alta tensión se consulta por escrito (P1) |
 | R4 | 4 horas encendido, batería fácil de cambiar | Consumo de 0,21 A (est.); una 18650 de 3 Ah da unas 13 h (est.) |
 | R5 | Interruptor general accesible | Interruptor deslizante en la tapa superior |
 | R7 | La unión del paracaídas aguanta 50 N | Ensayo con un peso de 5,1 kg |
-| R8 | Entre 8 y 12 m/s, vuelo de 120 s como máximo (recomendado) | 9 m/s: entre 55 s (500 m) y 111 s (1.000 m) |
+| R8 | Entre 8 y 12 m/s, vuelo de 120 s como máximo (recomendado) | 9 m/s: entre 56 s (500 m) y 111 s (1.000 m) |
 | R9 | Aguantar 20 g | Placas atornilladas, cables sujetos y barniz en los ajustes |
-| R10 | Frecuencia de radio modificable | Se cambia en una línea de `config.h` o por USB sin recompilar |
+| R10 | Frecuencia de radio modificable | Por USB, sin recompilar, dentro de 433,175-434,665 MHz. El Ra-02 solo funciona en 410-525 MHz: si la organización asignase 868 MHz habría que cambiar de módulo (ver [Radio](#radio)) |
 | R11 | Control accesible para activar o desactivar la radio | Segundo interruptor en la tapa superior |
 | R12 | Datos identificables | Cada trama lleva el identificador del equipo y un código de control |
 | R13 | Ayuda para encontrarlo (recomendado) | GPS y zumbador |
-| R14 | 500 € como máximo en lo que vuela | Unos 110-130 € (est.) |
+| R14 | 500 € como máximo en lo que vuela | 199,86 € según la [lista de materiales](../hardware/lista-de-materiales.md) (71 de 84 precios estimados). Si el hilo de nicrom solo se encuentra en bobina de 25 m, unos 309 € |
 
 ## Cambios respecto al PDR
 
@@ -48,7 +48,7 @@ Fuente: [bases CanSat Spain 2026-2027](https://esero.es/wp-content/uploads/2026/
 |---|---|---|
 | Hilo emisor | Nicrom de **0,05 mm**, en hexágono de unos 126 mm de perímetro | Con 0,1 mm el efecto corona empezaría hacia 6 kV (est.) y quizá no arrancase |
 | Colector | Anillo de 45 mm de diámetro, de tubo de aluminio de 4 mm, sin aristas | Las aristas favorecen las chispas |
-| Separación | **12 mm**, regulable de 8 a 18 mm con varillas de nailon | Se fija en P3 con un 25 % de margen frente a la chispa |
+| Separación | **12 mm**, regulable de 8 a 14 mm con varillas de nailon | Se fija en P3 con un 25 % de margen frente a la chispa. Con más de 14 mm no quedarían los 20 mm libres sobre el hilo dentro de los 40 mm de conducto: si P3 pide más, hay que alargar el conducto |
 | Posición | Hilo por dentro y anillo, a masa, en el lado de la tapa inferior | Lo que queda más cerca de los dedos no tiene tensión |
 | Espacio libre sobre el hilo | 20 mm como mínimo hasta la placa que lo separa de la electrónica | La corriente debe ir al anillo, no a la electrónica |
 | Conducto | Los 40 mm inferiores del propio cuerpo, con rejilla abajo y salidas laterales en laberinto | Un tubo abierto por los dos lados no frena el viento. Usar el cuerpo como conducto ahorra unos 12 g |
@@ -60,31 +60,33 @@ Fuente: [bases CanSat Spain 2026-2027](https://esero.es/wp-content/uploads/2026/
 - **Corriente:** resistencia de 1 kΩ entre el anillo y una referencia de 1,65 V. A 50 µA caen 50 mV. El conversor ADS1115 distingue 0,008 µA.
 - **Tensión:** dos resistencias de 1 GΩ en serie y una de 100 kΩ. A 8 kV circulan 4 µA. Al apagar, ese mismo camino descarga el módulo.
 - **Por qué hace falta la referencia de 1,65 V:** el ionizador da tensión negativa y el ADS1115 no admite entradas por debajo de 0 V.
-- **Protección:** resistencias en serie con las entradas, diodos y un supresor de picos. Una resistencia de 1 MΩ en el cable de alta tensión limita la corriente si salta una chispa.
+- **Protección:** resistencias en serie con las entradas, diodos y un supresor de picos. Tres resistencias de 330 kΩ en serie (R33-R35, 990 kΩ) en el cable de alta tensión limitan la corriente si salta una chispa.
 
 ### Ritmo de medida
 
 - 50 medidas por segundo de corriente y tensión y 25 de presión en la microSD.
 - 1 trama por segundo por radio.
-- Ciclo del propulsor: 2 s encendido y 2 s apagado. Son entre 13 y 27 ciclos por vuelo.
+- Ciclo del propulsor: 2 s encendido y 2 s apagado. Son entre 12 (500 m) y 26 (1.000 m) ciclos útiles por vuelo.
 
 ### Alimentación
 
-Una 18650 → placa de protección → fusible → interruptor general. A partir de ahí hay dos ramas:
+Una 18650 → placa de protección → fusible rearmable F1 (1,85 A) → interruptor general. A partir de ahí hay dos ramas:
 
 1. **Electrónica:** elevador fijo a 5 V → regulador de la placa ESP32 → 3,3 V para todos los módulos.
-2. **Propulsor:** tapón de armado → fusible → elevador a 12 V → dos transistores en serie → módulo ionizador.
+2. **Propulsor:** tapón de armado → fusible rearmable F2 (0,5 A) → elevador a 12 V → dos transistores en serie → módulo ionizador.
 
-**El corte se hace en el lado positivo de los 12 V**, con dos transistores IRF9540N. La masa del ionizador queda siempre unida a la del CanSat. Si el corte se hiciera hacia masa, bastaría con que el apantallado o el retorno de alta tensión tocasen la masa para saltarse los dos transistores. Con el corte en el positivo, ese mismo contacto no enciende nada y un cortocircuito de los 12 V a masa hace saltar el fusible.
+**El corte se hace en el lado positivo de los 12 V**, con dos transistores IRF9540N. La masa del ionizador queda siempre unida a la del CanSat. Si el corte se hiciera hacia masa, bastaría con que el apantallado o el retorno de alta tensión tocasen la masa para saltarse los dos transistores. Con el corte en el positivo, ese mismo contacto no enciende nada y un cortocircuito de los 12 V a masa hace saltar el fusible rearmable F2.
 
 La tensión regulada de 12 V es imprescindible. Si el módulo colgase de la batería, su tensión bajaría con la carga y taparía el efecto buscado.
 
 ### Radio
 
-- Módulo LoRa Ra-02 (SX1278), 433 MHz por defecto, 10 mW, SF7, 125 kHz.
+- Módulo LoRa Ra-02 (SX1278), 433,5 MHz por defecto, SF7, 125 kHz. Potencia: 8 dBm (6,3 mW) a la antena, para quedar por debajo de 10 mW p.r.a. aunque la antena gane algo.
 - Tramas de 40 bytes: 82 ms en el aire por segundo, un 8,2 %. El límite habitual en la banda es del 10 %.
 - La única orden que acepta el CanSat es **apagar el propulsor**. No existe ninguna orden para encenderlo.
-- Con la antena Yagi hay que bajar la potencia de tierra a 5 dBm para no pasar de 10 mW radiados.
+- Con la antena Yagi (unos 5-6 dB, est.) la potencia de tierra baja a 2 dBm, para no pasar de 10 mW p.r.a.
+- **Límite legal (P11):** la Orden ETD/625/2023 cita las notas UN-30 y UN-115 del CNAF como transposición de la decisión europea de dispositivos de corto alcance (2006/771/CE). En la banda de 433,05-434,79 MHz el límite europeo es 10 mW p.r.a. con un ciclo de trabajo de como mucho el 10 %; los 25 mW son de la banda de 868 MHz. Se diseña con el más estricto, 10 mW, hasta leer el texto vigente de la UN-30.
+- **Cambiar la frecuencia:** por USB (`freq 433.900`) dentro de 433,175-434,665 MHz, que es la banda menos medio canal. El Ra-02 no puede salir de 410-525 MHz. Si la organización asignase 868 MHz haría falta: cambiar el Ra-02 por un módulo SX1276 de 868 MHz (por ejemplo, Ra-01H o RFM95W; sus patillas no son iguales y habría que volver a cablear y a dibujar el esquema), cambiar `SX1278` por `SX1276` y los límites de frecuencia en el código, una antena de 82 mm y otra Yagi. Y en 868,0-868,6 MHz el ciclo de trabajo máximo es del 1 %: una trama cada 10 s, o usar 869,4-869,65 MHz (10 %).
 - Antena del CanSat: hilo flexible de 165 mm sujeto a una cuerda del paracaídas.
 
 ### Estados del vuelo
@@ -104,10 +106,12 @@ Los lanzamientos autonómicos pueden hacerse con dron, y entonces casi todo camb
 
 | Altura de suelta | Cambio de densidad | Tiempo de caída a 9 m/s | Ciclos útiles de 4 s | Ciclos útiles de 1 s (perfil bajo) |
 |---|---|---|---|---|
-| 100 m | 1,0 % | 11 s | 1 | 7 |
-| 120 m | 1,2 % | 13 s | 1-2 | 9 |
-| 500 m | 4,8 % | 56 s | 12 | 51 |
-| 1.000 m | 9,4 % | 111 s | 26 | 107 |
+| 100 m | 0,9-1,0 % | 11 s | 1 | 7 |
+| 120 m | 1,1-1,2 % | 13 s | 1-2 | 9 |
+| 500 m | 4,6-4,9 % | 56 s | 12 | 52 |
+| 1.000 m | 9,0-9,6 % | 111 s | 26 | 107 |
+
+El cambio de densidad se calcula con la atmósfera estándar (6,5 °C menos por cada 1.000 m) desde el suelo de Madrid. No depende de la presión del suelo (930-950 hPa), sino de su temperatura: el intervalo va de un suelo a 25 °C a uno a 5 °C. Los ciclos útiles cuentan desde que se detecta la caída (10 m bajo el máximo más 1 s; 5 m y 0,5 s en el perfil bajo) hasta 30 m sobre el suelo (15 m en el perfil bajo).
 
 Con un 1 % de densidad, la corriente cambiaría sobre un 2-3 % (est.). Eso es parecido a lo que pueden causar la humedad o una variación del 1 % en la tensión. **En un vuelo de 100 m no se podría comprobar la hipótesis.** El plan para ese caso es:
 
@@ -145,20 +149,20 @@ Detalle pieza a pieza en `hardware/masa.csv`. Se recalcula con `python tools/mas
 | Parte | Masa nominal |
 |---|---|
 | Batería, protección y fusible | 50,0 g |
-| Electrónica, placas perforadas y cables | 76,3 g |
-| Alta tensión | 49,5 g |
+| Electrónica, placas perforadas y cables | 85,3 g |
+| Alta tensión, con la caja del generador | 65,5 g |
 | Propulsor | 6,0 g |
 | Estructura de PLA y tornillería | 90,0 g |
 | Paracaídas y enganche | 15,0 g |
-| **Total** | **286,8 g** |
+| **Total** | **311,8 g** |
 
 | Caso | Masa |
 |---|---|
-| Todas las piezas en su mínimo | 241,7 g |
-| Intervalo probable | 276-301 g |
-| Todas las piezas en su máximo | 347,9 g |
+| Todas las piezas en su mínimo | 262,7 g |
+| Intervalo probable | 300-326 g |
+| Todas las piezas en su máximo | **375,9 g** |
 
-**Conclusión:** el diseño cabe en los 350 g incluso en el peor caso, aunque entonces solo sobran 2 g. Lo más probable es que haya que añadir lastre hasta unos 310 g. Casi la mitad de las masas son estimaciones, así que hay que pesar cada pieza al recibirla (P9) y apuntarla en `hardware/masa.csv`.
+**Conclusión (versión 3):** la guía de montaje necesita placas más grandes (76 cm² en vez de 48) y una caja de PLA de 3 mm para el generador. Con ellas, lo más probable es que el CanSat pese entre 300 y 326 g, dentro de los 300-350 g y sin lastre. Pero **si todas las piezas saliesen en su máximo a la vez, pasaría a 376 g**, y la condición del visto bueno (que dé el peso) ya no se cumple en ese peor caso. Hay que **pesar cada pieza al recibirla (P9)** y decidir pronto los recortes de abajo. Con la caja hecha solo donde falten 20 mm de aire (unos 7 g menos) y quitando una varilla de acero (6 g), el peor caso baja a unos 363 g; con la celda 18500, a unos 350 g.
 
 Si sobrase peso, los recortes previstos son: quitar una varilla de acero (6 g), adelgazar los soportes (4-6 g) o usar una celda 18500 (unos 13 g menos).
 
@@ -173,13 +177,35 @@ Altura: 40 mm para el propulsor y 73 mm para la electrónica. La batería (65 mm
 | P3 | Separación definitiva del hilo | Acercar hasta que salte la chispa y alejar un 25 % | 31-01-2027 |
 | P4 | Polaridad y masa del ionizador | Comprobar si el cable negativo de entrada es también el retorno de alta tensión | 20-01-2027 |
 | P5 | Influencia del viento y del conducto | Repetir la medida con un ventilador a 9 m/s, con y sin conducto | 28-02-2027 |
-| P6 | Empuje frente a densidad | Ensayo en campana de vacío entre 1.013 y 860 hPa. Antes, confirmar que el instituto la tiene y que cabe todo | 28-02-2027 |
+| P6 | Empuje frente a densidad | Ensayo en campana de vacío desde la presión del día (930-950 hPa en Madrid) hasta unos 800 hPa: un 11-13 % menos de densidad, más que en un vuelo de 1.000 m. **El intervalo exacto lo decide el equipo.** Antes, confirmar que el instituto tiene la campana y que cabe todo | 28-02-2027 |
 | P7 | Interferencias | Comparar tramas perdidas y ruido de los sensores con el propulsor encendido y apagado | 28-02-2027 |
 | P8 | Que todo quepa en la lata | Montaje virtual en Onshape con las medidas reales de los módulos | 31-01-2027 |
 | P9 | Autonomía y masa reales | 4 h encendido y pesar cada parte | 28-02-2027 |
 | P10 | Frecuencia asignada | La comunica la organización | Antes del lanzamiento |
-| P11 | Límite legal vigente en 433 MHz | Consultar la nota UN-30 del CNAF en la web del Ministerio | 31-01-2027 |
+| P11 | Límite legal vigente en 433 MHz | Leer el texto vigente de la nota UN-30 del CNAF (y la UN-115) en la web del Ministerio. Mientras tanto, 8 dBm en el CanSat y 2 dBm en tierra | 31-01-2027 |
 | P12 | Altura y medio del vuelo autonómico (dron, cohete, globo) y velocidad de bajada del dron | Preguntar junto con P1. Por debajo de unos 250 m se usa el perfil bajo | **15-01-2027** |
+
+## Cambios de la versión 3
+
+Lo aprobado en la versión 2 no cambia. Estos son detalles que salieron al escribir el código y las pruebas, y correcciones de la revisión hecha al escribir el manual (18-12-2026):
+
+1. **"Hombre muerto" además del vigilante:** si la tarea de control deja de dar señales 200 ms, un temporizador aparte apaga los dos transistores. Si estaba encendido, se bloquea para el resto del vuelo (motivo `M_VIGILANTE`).
+2. **Cambiar frecuencia o perfil por USB reinicia la placa.** Solo se acepta en ESPERA.
+3. **Fusible F2 (0,5 A):** limita el generador a unos 0,13 A a 12 V (est.). En P2 se mide también la corriente de entrada del generador ([consumo](consumo.md)).
+4. **Tensión del hilo:** sin sonda de alta tensión no se puede calibrar. Se da con la tolerancia de las resistencias, unos ±1,5 %.
+5. **Calibración del empuje:** la balanza de 0,001 g prevista aguanta 200 g, así que se pesa solo la cabeza del propulsor ([pruebas](montaje-y-pruebas.md#calibracion-del-empuje)).
+6. **Orden de apagar:** la estación de tierra la emite justo después de cada trama recibida y, si no llegan tramas, cada 1,5 s, hasta que el CanSat confirma que la ha recibido.
+7. **Versiones fijadas:** placa ESP32 4.0.0, RadioLib 8.0.0 (cambió la forma de iniciar la radio) y el resto en `tools/versiones.json`.
+8. **Ciclos y tiempos:** entre 12 y 26 ciclos útiles de 4 s (antes ponía 13 y 27); 500 m a 9 m/s son 55,6 s, redondeados a 56 s en todas partes.
+9. **Densidad en la tabla de vuelo bajo:** recalculada desde el suelo de Madrid con su intervalo de temperaturas (0,9-1,0 % a 100 m; 9,0-9,6 % a 1.000 m). En el perfil bajo, 52 ciclos a 500 m (antes 51).
+10. **Coste (R14):** 199,86 € según la lista de materiales (antes 110-130 €, est.). Incluye el cable de 22 AWG y los contactos de la 18650, que se añadieron al escribir la guía de montaje.
+11. **Texto igual que el esquema:** la resistencia del cable de alta tensión son 3 × 330 kΩ = 990 kΩ, y los fusibles son rearmables (F1 de 1,85 A y F2 de 0,5 A).
+12. **P6:** desde la presión del día en Madrid (930-950 hPa) hasta unos 800 hPa, a decidir por el equipo (antes 1.013-860 hPa, que es la presión del nivel del mar).
+13. **Separación del hilo:** regulable de 8 a 14 mm (antes 8 a 18 mm), para mantener 20 mm libres sobre el hilo dentro de los 40 mm de conducto.
+14. **R10:** la frecuencia se cambia por USB dentro de 433 MHz. Se explica qué haría falta si se asignase 868 MHz.
+15. **Potencia de radio del lado seguro:** 8 dBm en el CanSat (antes 10 dBm) y 2 dBm en tierra (antes 5 dBm), para no pasar de 10 mW p.r.a. con la ganancia de las antenas. Cambiado en `config.h`.
+16. **Hojas de datos:** la lista de materiales indica que faltan las del fabricante del BN-220 y de la 30Q.
+17. **Masa:** con las placas de la guía de montaje (76 cm²) y la caja del generador, 311,8 g nominales (antes 286,8 g) y 375,9 g en el peor caso (antes 347,9 g). El peor caso pasa de 350 g: ver «Reparto de masa».
 
 ## Decisions Log
 
@@ -203,6 +229,10 @@ Altura: 40 mm para el propulsor y 73 mm para la electrónica. La batería (65 mm
 | D16 | Corte del generador | Dos transistores en el lado positivo de los 12 V | Un contacto entre el retorno y masa no puede saltarse el seguro. Descartado: corte hacia masa | Red Team | 2026-12-17 |
 | D17 | Vuelo bajo | Perfil bajo con ciclos de 1 s, elegible por USB | Con 100-120 m solo habría 1-2 ciclos de 4 s y un 1 % de cambio de densidad | Red Team | 2026-12-17 |
 | D18 | Peso | Pared de 1,2 mm, GPS BN-220 y lastre hasta unos 310 g | Condición de Ricardo para el visto bueno: 348 g en el peor caso | Interview | 2026-12-17 |
+| D19 | Hombre muerto | Temporizador aparte que apaga los transistores si el control se para 200 ms | El vigilante de tareas tarda 1,5 s; con el propulsor encendido es demasiado | Red Team | 2026-12-18 |
+| D20 | Separación máxima | 14 mm | Mantener 20 mm libres sobre el hilo en 40 mm de conducto. Descartado: reducir el hueco libre | Red Team | 2026-12-18 |
+| D21 | Potencia de radio | 8 dBm en el CanSat y 2 dBm en tierra | Quedar por debajo de 10 mW p.r.a. (433 MHz) con margen para la ganancia de las antenas, hasta confirmar P11 | Red Team | 2026-12-18 |
+| D22 | Ensayo de vacío | De la presión del día a unos 800 hPa, pendiente de confirmar por el equipo | En Madrid el suelo está a 930-950 hPa: 1.013 hPa no se puede reproducir sin compresor | Red Team | 2026-12-18 |
 
 ## Dependency Graph & Implementation Order
 

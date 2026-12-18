@@ -11,13 +11,14 @@ Electronica;Elevador 5 V Pololu U3V16F5;0.4;0.4;1.0;Fabricante: 0,4 g
 Electronica;Elevador 12 V MT3608;2.0;3.0;4.0;Estimado
 Electronica;2 transistores IRF9540N (TO-220);3.8;4.0;4.4;Tipico TO-220: 2 g
 Electronica;Resistencias, condensadores, diodos, conectores pequenos;6.0;9.0;12.0;Estimado
-Electronica;Dos placas perforadas (48 cm2 en total);11.0;14.0;17.0;Calculo: FR4 de 1,6 mm, 0,3 g/cm2
+Electronica;Dos placas perforadas (76 cm2 en total, distribucion de la guia de montaje);20.0;23.0;26.0;Calculo: FR4 de 1,6 mm, 0,3 g/cm2, dos placas de 22 x 26 agujeros
 Electronica;Cables de baja tension;7.0;10.0;14.0;Estimado
 Electronica;Dos interruptores, tapon de armado, zumbador y LED;5.0;7.0;10.0;Estimado
 Electronica;Antena de hilo y latiguillo;2.0;3.0;4.0;Estimado
 Alta tension;Modulo ionizador 12 V;39.0;42.0;44.0;Vendedor: 39 a 44 g
 Alta tension;Cable de alta tension y resistencias;2.0;3.5;5.0;Estimado
 Alta tension;Cinta de cobre y aislante;3.0;4.0;6.0;Estimado
+Alta tension;Caja del generador, PLA de 3 mm (propuesta de la guia de montaje);12.0;16.0;19.0;Calculo: 19 g si es maciza; menos con paredes de 3 mm solo donde falten 20 mm de aire
 Propulsor;Anillo, hilo y varillas de nailon;5.0;6.0;9.0;Calculo: tubo de aluminio de 4 x 0,5 mm, 2,1 g
 Estructura;Cuerpo de PLA, pared de 1,2 mm;32.0;34.0;37.0;Calculo: 33,9 g
 Estructura;Tapas, placa separadora y laberinto;21.0;25.0;30.0;Calculo: ver tools/masa.py

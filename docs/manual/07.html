@@ -1,0 +1,67 @@
+<h1 id=a7>7. Montaje y pruebas por módulos</h1>
+<h2>Reglas del taller</h2>
+<ul><li><b>Un cambio cada vez.</b> Si cambiáis tres cosas y funciona, no sabréis por qué.<li><b>Cada módulo, solo</b>, antes de unirlo a los demás.<li>Para soldar o mover un cable, batería fuera y USB desconectado.<li>Antes de dar corriente: revisad polaridad y que no haya continuidad entre positivo y masa.<li>Cada prueba se anota el mismo día: fecha, quién, qué se hizo, resultado, foto y qué cambia.</ul>
+<h2>Orden de trabajo</h2>
+<p>Primero se prueba lo que puede obligar a cambiar el diseño.
+<table><thead><tr><th style="width:36pt">Paso<th style="width:270pt">Qué se hace<th style="width:162pt">No se sigue hasta que</thead>
+<tr><td>1<td>Comprobar, identificar y <b>pesar</b> cada pieza<td>Cada masa está en <code>masa.csv</code>
+<tr><td>2<td>Ionizador: tensión, estabilidad y polaridad (P2 y P4), con el mentor<td>Llega a 6 kV y varía menos del 2 %
+<tr><td>3<td>Módulos uno a uno, con los programas de prueba<td>Cada uno da su línea OK
+<tr><td>4<td>Separación hilo-anillo (P3), viento y empuje (P5 y P6), con el mentor<td>Separación fijada, sin chispas
+<tr><td>5<td>Montaje virtual en Onshape con medidas reales (P8)<td>Todo cabe en 115 × 66 mm
+<tr><td>6<td>Soldar la placa de alimentación y medir sus tensiones<td>5,0 V, 3,3 V y 12,0 V correctos
+<tr><td>7<td>Soldar el control, los sensores y la radio<td>Los programas de prueba vuelven a dar OK
+<tr><td>8<td>Programa de vuelo con una bombilla o un LED en lugar del generador<td>Cada seguro, por separado, impide el encendido
+<tr><td>9<td>Imprimir, montar y añadir el propulsor<td>Pesa 300-350 g y pasa la plantilla
+<tr><td>10<td>Interferencias, autonomía y demás ensayos (P7 y P9)<td>Evidencias guardadas</table>
+<h2>Soldar en placa perforada</h2>
+<ol><li>Colocad las piezas sin soldar y comparad con el esquema. Haced una foto.<li>Empezad por los zócalos: los módulos deben poder cambiarse.<li>Soldador a unos 330-350 °C con estaño sin plomo (orientativo; mirad el envase). Calentad pata y cobre a la vez unos 2 s y acercad el estaño a la unión, no a la punta.<li>Una buena soldadura es lisa y con forma de volcán. Una bola suelta o mate suele ser mala.<li>Marcad cada conexión hecha sobre una copia del esquema.<li>Con el polímetro en continuidad, comprobad cada cable y que no haya puentes entre patas vecinas.</ol>
+<h2>Pruebas de cada módulo</h2>
+<p>Los programas 01 a 08 están escritos y pendientes de probar con piezas reales. Todos apagan los transistores del propulsor nada más arrancar. Se leen en el monitor serie a 115200.
+<h3>Alimentación</h3>
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Celda cargada, protección, fusible, interruptor, elevadores y polímetro. Sin ESP32 y sin ionizador
+<tr><td class=k>Pasos<td>1. Medir la celda. 2. Conectar hasta el interruptor y medir. 3. Medir la salida de 5 V. 4. Con el tapón puesto, ajustar el elevador hasta 12,0 V. 5. Quitar el tapón y comprobar que los 12 V desaparecen
+<tr><td class=k>Esperado<td>Celda: 3,6-4,2 V. Elevadores: 5,0 V y 12,0 V. El LED rojo luce solo con el tapón
+<tr><td class=k>Si falla<td>0 V: protección bloqueada (se suele recuperar al conectar el cargador), fusible o interruptor. 12 V que no llegan: muchos MT3608 piden girar el tornillo bastantes vueltas. Algo se calienta: desconectar y buscar un cortocircuito</table>
+<h3>01, bus I2C</h3>
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">ESP32, BME280, ADS1115 y cables a 3,3 V
+<tr><td class=k>Pasos<td>Cargar <code>01_i2c</code> y abrir el monitor
+<tr><td class=k>Esperado<td>Dos direcciones, 0x76 y 0x48, y una línea OK cada 3 s
+<tr><td class=k>Si falla<td>Ninguna: SDA y SCL cruzados, o falta alimentación. Aparece 0x77: unir SDO a masa. Falta 0x48: unir ADDR a masa</table>
+<h3>02, BME280</h3>
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Lo anterior, un termómetro y los datos de una estación meteorológica cercana
+<tr><td class=k>Pasos<td>1. Cargar <code>02_bme280</code> y no moverlo 5 s. 2. Subirlo 2 m. 3. Respirar cerca. 4. Anotar 10 lecturas y compararlas con la referencia
+<tr><td class=k>Esperado<td>Temperatura de la sala. Presión real del lugar: a 650 m, unos 940 hPa. Altura: unos 2 m más, con ruido de ±1 m. La humedad sube al respirar
+<tr><td class=k>Si falla<td>Avisa de BMP280: pieza equivocada. 1 o 2 °C de más: está cerca del ESP32. La presión no coincide con la web: suelen publicarla <b>reducida al nivel del mar</b>; buscad la presión de la estación</table>
+<h3>03, ADS1115 en reposo</h3>
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Circuito de medida montado. <b>Tapón quitado y generador sin conectar</b>
+<tr><td class=k>Pasos<td>Cargar <code>03_ads1115</code> y anotar media y desviación. La desviación es vuestro ruido de base
+<tr><td class=k>Esperado<td>Corriente menor de 1 µA, tensión del hilo menor de 50 V y entrada del generador casi 0 V
+<tr><td class=k>Si falla<td>Valores que bailan: una entrada suelta. Corriente lejos de cero: referencia de 1,65 V mal. Entrada con tensión: tapón puesto o transistor averiado. Parad y avisad al mentor</table>
+<h3>04, microSD</h3>
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Lector de 3,3 V y tarjeta FAT32 de 32 GB o menos, sin nada importante dentro
+<tr><td class=k>Pasos<td>Cargar <code>04_microsd</code>. Repetir cinco veces. Después, grabar 10 minutos seguidos
+<tr><td class=k>Esperado<td>Lo escrito se lee igual y la escritura más lenta dura menos de 20 ms
+<tr><td class=k>Si falla<td>No monta: cables, formato o resistencia de MISO. Más de 20 ms: otra tarjeta, y anotar la marca</table>
+<h3>05, GPS</h3>
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">BN-220 y portátil, al aire libre
+<tr><td class=k>Pasos<td>Cargar <code>05_gps</code>, antena cerámica hacia el cielo y cronómetro en marcha
+<tr><td class=k>Esperado<td>Primero llegan datos sin posición. En unos minutos, posición y satélites. Anotad el tiempo
+<tr><td class=k>Si falla<td>Nada: TX y RX sin cruzar. Caracteres sin sentido: otra velocidad. 0 satélites: estáis bajo techo</table>
+<h3>06, radio</h3>
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Dos ESP32, dos Ra-02 y <b>dos antenas puestas antes de dar corriente</b>
+<tr><td class=k>Pasos<td>Cargar <code>06_radio_cansat</code> en una placa y <code>06_radio_tierra</code> en la otra, a más de 1 m. Mover el interruptor de radio. Escribir <code>a</code> en tierra para enviar la orden de apagado
+<tr><td class=k>Esperado<td>Una trama por segundo, 0 % o casi de pérdidas, RSSI de −30 a −70 dBm. Al abrir el interruptor, deja de emitir
+<tr><td class=k>Si falla<td>Error −2: cables SPI o alimentación. Error −5: cable DIO0. Todo bien pero no llega nada: frecuencia distinta. Muchas pérdidas a 20 cm: demasiado cerca</table>
+<h3>07, batería, tapón, interruptor y avisos</h3>
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Placa con batería. <b>Sin el generador de alta tensión</b>
+<tr><td class=k>Pasos<td>Cargar <code>07_entradas</code>. Poner y quitar el tapón y mover el interruptor
+<tr><td class=k>Esperado<td>La batería coincide con el polímetro (±0,1 V). El programa dice lo que hacéis. LED y zumbador funcionan
+<tr><td class=k>Si falla<td>El doble o la mitad: resistencias del divisor. Siempre «quitado»: conector o divisor</table>
+<h3>08, transistores, sin alta tensión</h3>
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Batería, tapón puesto, elevador a 12 V, los dos transistores y el ADS1115. <b>El ionizador, desconectado.</b> Siempre con el mentor
+<tr><td class=k>Pasos<td>Cargar <code>08_transistores</code>. El programa espera a que escribáis SIN MODULO. Después prueba las cuatro combinaciones de las dos órdenes, un segundo cada una, y mide la entrada del generador. Al final, pulsad el botón EN y comprobad que no aparece tensión al reiniciar
+<tr><td class=k>Esperado<td>Menos de 2 V en las tres combinaciones con alguna orden apagada. Unos 12 V solo con las dos. Termina con «OK: los dos transistores funcionan»
+<tr><td class=k>Si falla<td>Tensión con una sola orden: el otro transistor conduce sin orden (mal puesto o averiado). Tensión sin ninguna: transistor en corto o faltan las resistencias de puerta. No se conecta el ionizador hasta resolverlo</table>
+<h2>Montaje final</h2>
+<ol><li>Pasad las piezas impresas por la plantilla de 66 mm.<li>Montad el anillo y el hilo. Mirad con lupa que no haya puntas. Medid la separación en seis puntos.<li>Colocad la placa separadora y el ionizador con su apantallado. El borrador del esquema pide <b>20 mm de aire o 3 mm de PLA macizo</b> entre la alta tensión y cualquier otra pieza.<li>Batería, placas y varillas. Sujetad cada cable: un cable que se mueve acaba roto.<li>BME280 en su hueco ventilado y GPS mirando hacia arriba.<li>Tapa superior, con los dos interruptores y el tapón accesibles.<li>Mosquetón, paracaídas y antena.<li>Pesad. Añadid lastre fijo si no llega a 300 g y volved a pesar.<li>Agitadlo con la mano junto al oído: no debe sonar nada.</ol>

@@ -1,0 +1,1001 @@
+<html><head><meta charset=utf-8><style>body{font-family:Arial;font-size:10.5pt;line-height:1.15}h1,h2,h3{page-break-after:avoid}h1{font-size:19pt;color:#14406b;margin-top:20pt;margin-bottom:8pt}h2{font-size:14pt;color:#14406b;margin-top:16pt;margin-bottom:6pt}h3{font-size:11.5pt;color:#333333;margin-top:12pt;margin-bottom:4pt}p{margin-top:5pt;margin-bottom:5pt}li{margin-bottom:2pt}a{color:#1155cc}code,pre{font-family:Consolas;font-size:9pt}td,th{border:1px solid #b8c4d0;padding:3pt 5pt;vertical-align:top;font-size:9.5pt;text-align:left}th{background-color:#dde8f3;font-weight:bold}.n{background-color:#fff3d6;border:1px solid #e0b84c}.r{background-color:#fbe3e0;border:1px solid #d9827a}.k{background-color:#eef4fa}.d{background-color:#f1f1f1}.f{text-align:center;font-size:11.5pt}</style></head><body>
+<p id=ini>CanSat: manual completo
+<p>Propulsor iónico en la atmósfera · CanSat Spain 2026-2027<br>Para el equipo de 1.º de Bachillerato y su mentor<br>Versión 1 · 18 de diciembre de 2026 · Sigue la especificación del diseño, versión 2
+<table><tr><td class=n><b>Esto es material de estudio.</b> Las bases piden que el diseño, la construcción, el programa, el análisis y los documentos sean del alumnado, y el jurado pregunta a los alumnos. Usad este manual para entender y para comprobar vuestro trabajo. <b>El CDR lo tiene que escribir el equipo</b>, con sus palabras, sus fotos y sus medidas. No copiéis párrafos de aquí: lo que no sepáis explicar sin leerlo todavía no está aprendido.</table>
+<h2>Cómo leer las cifras</h2>
+<p>Este proyecto todavía no tiene medidas propias. Por eso cada cifra importante lleva una marca:
+<table><thead><tr><th style="width:80pt">Marca<th style="width:388pt">Qué significa</thead>
+<tr><td><b>medido</b><td>Lo ha medido el equipo y está en el diario de pruebas. Hoy no hay ninguna cifra así.
+<tr><td><b>calc.</b><td>Calculado con una fórmula conocida a partir de datos conocidos.
+<tr><td><b>est.</b><td>Estimado: depende de una suposición o de lo que dice un vendedor. Puede fallar bastante.
+<tr><td><b>pendiente</b><td>Aún no existe. Se dice de qué depende. P1 a P12 son las pruebas pendientes del apartado 15.</table>
+<h2>Índice</h2>
+<table><thead><tr><th style="width:30pt">N.º<th style="width:198pt">Apartado<th style="width:240pt">Responde a</thead>
+<tr><td>1<td><a href="#a1">Cómo usar el manual</a><td>Qué leo primero
+<tr><td>2<td><a href="#a2">El concurso</a><td>Qué piden, cuándo y cómo puntúan
+<tr><td>3<td><a href="#a3">La misión</a><td>Qué queremos averiguar
+<tr><td>4<td><a href="#a4">La física desde cero</a><td>Por qué funciona, con ejemplos resueltos
+<tr><td>5<td><a href="#a5">El diseño completo</a><td>Qué lleva dentro y por qué
+<tr><td>6<td><a href="#a6">El programa</a><td>Qué decide el ordenador de a bordo
+<tr><td>7<td><a href="#a7">Montaje y pruebas por módulos</a><td>En qué orden se construye
+<tr><td>8<td><a href="#a8">Ensayos</a><td>Cómo se demuestra que cumple
+<tr><td>9<td><a href="#a9">Seguridad</a><td>Qué no se hace nunca
+<tr><td>10<td><a href="#a10">Operación</a><td>Listas para el día del vuelo
+<tr><td>11<td><a href="#a11">Análisis de datos</a><td>Del archivo a la conclusión
+<tr><td>12<td><a href="#a12">Averías frecuentes</a><td>No funciona, ¿qué miro?
+<tr><td>13<td><a href="#a13">Preguntas del jurado</a><td>Qué nos pueden preguntar
+<tr><td>14<td><a href="#a14">Organización</a><td>Quién hace qué, dinero y difusión
+<tr><td>15<td><a href="#a15">Qué queda pendiente</a><td>Qué no sabemos todavía
+<tr><td>16<td><a href="#a16">Glosario y fuentes</a><td>Qué significa esta palabra</table>
+<h1 id=a1>1. Cómo usar el manual</h1>
+<p>Nadie necesita leerlo de una vez. Todos leen los apartados 2, 3 y 9. Después, cada uno empieza por lo suyo. El reparto es el del PDR.
+<table><thead><tr><th style="width:62pt">Quién<th style="width:166pt">Papel principal<th style="width:120pt">Lee primero<th style="width:120pt">Y después</thead>
+<tr><td>Ricardo<td>Diseño mecánico en 3D e integración<td>5 (estructura, masa) y 7<td>8 (50 N, 20 g) y 10
+<tr><td>Jorge<td>Paracaídas y apoyo en el diseño 3D<td>4 (paracaídas) y 8 (caída, 50 N)<td>5 (estructura) y 10
+<tr><td>Mikel<td>Programa, adquisición y tratamiento de datos<td>6 y 11<td>5 (radio, medida) y 12
+<tr><td>Agustín<td>Física del propulsor, hipótesis y calidad de los datos<td>3, 4 y 9<td>8 (propulsor) y 11
+<tr><td>Pablo<td>Misión primaria, presupuesto y documentación<td>2 y 5 (BME280, presupuesto)<td>11 y 14
+<tr><td>Jaime<td>Difusión, patrocinio y vídeo<td>14 y 3<td>13 y 5 (antenas)
+<tr><td>Mentor<td>Orientar, acompañar y supervisar la alta tensión<td>9 y 2<td>8 y 15</table>
+<h2>Un método que funciona</h2>
+<ol><li>Lee un apartado y ciérralo.<li>Explícaselo a un compañero en dos minutos, sin mirar.<li>Haz la cuenta del ejemplo con otros números.<li>Contesta a las preguntas de ese tema del apartado 13.<li>Apunta lo que no hayas sabido responder y vuelve a esa parte.</ol>
+<p>Cada pieza debe tener dos personas que sepan explicarla: quien la hace y un suplente. El día de la defensa puede faltar alguien o puede que el jurado pregunte a otro.
+<h2>Qué documento manda</h2>
+<p>Si dos textos se contradicen, gana el primero de esta lista:
+<ol><li>Las <a href="https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf">bases oficiales</a> y lo que comunique por escrito la organización.<li>La especificación del diseño (archivo <code>docs/especificacion.md</code> del proyecto).<li>Los esquemas, el código y la lista de masas del proyecto.<li>Este manual.<li>El PDR. Sus objetivos siguen valiendo, pero algunas cifras cambiaron después.</ol>
+<h3>Qué ha cambiado desde el PDR</h3>
+<table><thead><tr><th style="width:110pt">Tema<th style="width:110pt">En el PDR<th style="width:248pt">Ahora</thead>
+<tr><td>Alta tensión<td>15-20 kV<td>6-8 kV negativos. Con más no caben las distancias de seguridad
+<tr><td>Generador<td>Módulo de 3,7 V<td>Ionizador comercial de 12 V, porque da tensión continua
+<tr><td>Qué se mide en vuelo<td>Corriente<td>Corriente y tensión
+<tr><td>Propulsor<td>Sin concretar<td>Dentro de un conducto, en la parte baja
+<tr><td>Ensayo a baja presión<td>No estaba<td>En una campana de vacío. Es la prueba principal de la hipótesis
+<tr><td>Balanza<td>0,01 g<td>0,001 g, porque el empuje previsto es de 0,1-0,2 g (est.)
+<tr><td>Placa<td>Arduino Nano o ESP32<td>ESP32</table>
+<p>Es normal y positivo que un diseño cambie. Las bases valoran explicar por qué. Contadlo en el CDR.
+<h1 id=a2>2. El concurso</h1>
+<p>CanSat es un desafío de la Agencia Espacial Europea (ESA). En España lo coordina ESERO Spain. Hay que meter en el volumen de una lata un pequeño satélite de prueba, soltarlo desde cierta altura, recibir sus datos y explicar lo aprendido. Todo este apartado resume las <a href="https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf">bases 2026-2027</a>. Ante la duda, leed el original.
+<h2>Fases y fechas oficiales</h2>
+<table><thead><tr><th style="width:150pt">Fecha<th style="width:318pt">Qué ocurre</thead>
+<tr><td>24 sep - 30 nov 2026 (23:59)<td><b>Fase 1, Imagina.</b> Inscripción y primera idea
+<tr><td>18 de diciembre de 2026<td>Límite del <b>PDR</b>. El texto dice «antes del 18 de diciembre» y el calendario pone el 18 como fecha límite. Consta como entregado
+<tr><td>Enero - marzo de 2027<td><b>Fase 2, Construye.</b> Diseño, montaje, pruebas y CDR. Las bases no dan fechas de inicio y fin de esta fase
+<tr><td>Marzo - abril de 2027<td>Límite del <b>CDR</b> y <b>Fase 3</b>, lanzamientos autonómicos. La fecha exacta la pone cada comunidad. <b>Pendiente</b>
+<tr><td>30 de abril de 2027 (23:59)<td>Límite del <b>PLR</b>, solo para los equipos que pasan a la fase nacional
+<tr><td>12 y 13 de mayo de 2027<td><b>Fase 4.</b> Final nacional en Granada
+<tr><td>30 de junio - 2 de julio de 2027<td><b>Fase 5.</b> Cumbre de Ingeniería Espacial CanSat en ESTEC (Noordwijk, Países Bajos), para el equipo ganador</table>
+<p>La plaza para la final es de un equipo por comunidad o ciudad autónoma. Si en un territorio no hay fase propia, ESERO Spain selecciona por internet.
+<h2>Reglas de participación</h2>
+<ul><li>Equipos de 3 a 6 estudiantes de 14 a 19 años, de ESO, Bachillerato o Grado Medio. Cada alumno está en un solo equipo.<li>Al menos la mitad del equipo debe tener la nacionalidad de un Estado miembro o asociado de la ESA.<li>El adulto responsable (Team Leader) orienta, asesora y acompaña. <b>No puede hacer</b> el diseño, la construcción, el programa, el análisis ni los documentos.<li>La comunidad autónoma puede añadir condiciones y trámites propios. Hay que comprobarlo.<li>Las decisiones del jurado son definitivas.</ul>
+<h2>Los tres documentos</h2>
+<p>Los elabora el alumnado. ESERO Spain publica indicaciones de formato para cada uno: buscadlas antes de escribir.
+<h3>PDR, revisión preliminar del diseño</h3>
+<p>Describe la propuesta antes de construir. Debe incluir: composición y organización del equipo, misión primaria, objetivos e idea de la misión secundaria, características previstas, planificación, presupuesto inicial y estrategia de difusión. Puede volver con recomendaciones: hay que responder a cada una en el CDR.
+<h3>CDR, revisión crítica del diseño</h3>
+<p><b>Máximo 20 páginas.</b> Demuestra que el diseño es viable y que está avanzado. El CanSat no tiene que estar terminado. Puede llevar enlaces a vídeos breves. Contenido mínimo:
+<table><thead><tr><th style="width:24pt"> <th style="width:264pt">Lo que piden las bases<th style="width:180pt">De dónde sale vuestro material</thead>
+<tr><td>☐<td>Objetivos de las misiones primaria y secundaria<td>Apartado 3 y vuestro PDR
+<tr><td>☐<td>Diseño, componentes y sistemas principales<td>Apartado 5, esquemas y Onshape
+<tr><td>☐<td>Estación terrena y comunicaciones<td>Apartados 5 y 6
+<tr><td>☐<td>Evidencias de que se cumplen los requisitos<td>Tabla R1-R15 y fotos
+<tr><td>☐<td>Pruebas realizadas y análisis de resultados<td>Apartado 8 y diario de pruebas
+<tr><td>☐<td>Plan de operaciones durante la misión<td>Apartado 10
+<tr><td>☐<td>Presupuesto actualizado y detallado<td>Hoja de gastos
+<tr><td>☐<td>Organización y reparto de responsabilidades<td>Apartado 14
+<tr><td>☐<td>Difusión realizada<td>Registro de Jaime
+<tr><td>☐<td>Búsqueda de financiación o patrocinio, si la hubo<td>Correos y respuestas
+<tr><td>☐<td>Qué se hizo con las recomendaciones del PDR, si corresponde<td>Tabla recomendación - respuesta</table>
+<h3>PLR, informe previo al lanzamiento</h3>
+<p>Solo si pasáis a la final. Refleja el estado final. Contenido mínimo: descripción final de las dos misiones; diseño y configuración final; sistemas, componentes y software; estación terrena y comunicaciones; resultados de las pruebas; evidencias de los requisitos; procedimiento de lanzamiento, adquisición de datos y recuperación; problemas encontrados y soluciones; presupuesto final; y mejoras hechas por las recomendaciones y por lo aprendido en la fase autonómica.
+<h2>Requisitos R1 a R15</h2>
+<p>«Cómo lo cumplimos» describe el diseño. Ninguna prueba está hecha todavía, así que todas las evidencias están <b>pendientes</b>. Guardad foto, vídeo o tabla de cada una.
+<table><thead><tr><th style="width:74pt">Requisito<th style="width:138pt">Qué piden las bases<th style="width:136pt">Cómo lo cumplimos<th style="width:120pt">Cómo se demuestra</thead>
+<tr><td><b>R1</b> Dimensiones<td>115 mm de alto y 66 mm de diámetro. Antenas de radio y GPS, arriba o abajo, nunca a los lados. Antenas, enganches y paracaídas plegado sobresalen como mucho 45 mm en altura y nada por los lados<td>Cuerpo de 66 mm por fuera, 63,6 mm por dentro. Antena plegada con el paracaídas<td>Foto con calibre y paso por una plantilla de 66 mm. Medir el diámetro en varios puntos: el PLA impreso puede quedar algo más grande
+<tr><td><b>R2</b> Masa<td>300-350 g con el sistema de recuperación. Si falta masa, se añade lastre<td>287 g más 13-25 g de lastre (est.)<td>Foto en la báscula, completo
+<tr><td><b>R3</b> Materiales<td>Prohibidos explosivos, detonadores, pirotecnia y materiales inflamables o peligrosos, incluidas las LiPo. Pueden pedir la ficha de seguridad (SDS)<td>Celda 18650 de ion-litio con cuerpo metálico, protección y fusible. Alta tensión consultada por escrito (P1)<td>Fichas de la celda y respuesta de la organización
+<tr><td><b>R4</b> Alimentación<td>Autónoma, 4 horas seguidas encendido, baterías fáciles de cambiar<td>0,21 A y 3 Ah: unas 13 h (est.)<td>Registro de 4 h y vídeo del cambio de batería
+<tr><td><b>R5</b> Encendido<td>Interruptor o sistema general accesible<td>Interruptor deslizante en la tapa superior<td>Foto y demostración
+<tr><td><b>R6</b> Recuperación<td>Paracaídas o equivalente, seguro y reutilizable. Se recomiendan colores llamativos<td>Paracaídas circular con abertura central, de color vivo<td>Vídeos de varias caídas con el mismo paracaídas
+<tr><td><b>R7</b> Resistencia<td>La unión con el CanSat aguanta al menos 50 N, probado antes<td>Anclaje, cordino y mosquetón dimensionados para ello<td>Vídeo con 5,1 kg colgados
+<tr><td><b>R8</b> Velocidad<td>Recomendado: 8-12 m/s y 120 s como máximo (170 s si hay aterrizaje controlado)<td>9 m/s: 56 s desde 500 m y 111 s desde 1.000 m (calc.)<td>Vídeo y cálculo de la caída
+<tr><td><b>R9</b> Estructura<td>Soportar hasta 20 g en el lanzamiento<td>Placas atornilladas, cables sujetos y barniz en los ajustes<td>Informe del ensayo acordado con el mentor
+<tr><td><b>R10</b> Frecuencia<td>Usar la frecuencia asignada. El sistema debe permitir cambiarla<td>Se cambia por USB, sin recompilar, entre 433,175 y 434,665 MHz<td>Recepción grabada en dos frecuencias
+<tr><td><b>R11</b> Control de radio<td>Mando accesible para activar o desactivar la transmisión<td>Segundo interruptor en la tapa superior<td>Vídeo: se apaga y dejan de llegar tramas
+<tr><td><b>R12</b> Identificación<td>Distinguir sin duda vuestros datos de los de otros equipos<td>Identificador del equipo y código de control en cada trama<td>Prueba con una trama de otro identificador, que se descarta
+<tr><td><b>R13</b> Localización<td>Recomendado: GPS, zumbador o similar<td>GPS y zumbador<td>Búsqueda real en un parque
+<tr><td><b>R14</b> Presupuesto<td>500 € como máximo en lo que vuela, donaciones incluidas a precio de mercado. La estación de tierra y las herramientas no cuentan<td>Unos 195 € según la lista de materiales; el 61 % son precios estimados<td>Hoja de gastos con facturas o enlaces
+<tr><td><b>R15</b> Preparación<td>Quedar listo para volar, rápido y con seguridad, en el tiempo que dé la organización<td>Dos interruptores y tapón accesibles, y listas de comprobación<td>Ensayo cronometrado, dos veces seguidas</table>
+<p><b>Ojo con R10.</b> El módulo de radio elegido es de 433 MHz. Si la organización asignase una frecuencia de otra banda, como la de 868 MHz, no bastaría con cambiar un número: haría falta otro módulo y otra antena. Preguntad la banda en la misma consulta que la altura.
+<h2>Inspección técnica</h2>
+<p>Ningún CanSat vuela sin pasarla y sin autorización. Comprueban: dimensiones y masa, integración de las piezas, acceso al encendido, recuperación y su fijación, configuración de la radio y posibilidad de usar la frecuencia asignada, activación y desactivación de la transmisión, y estado general sin nada que comprometa la seguridad. Para lo que no se ve a simple vista (50 N, 4 h, 20 g) pueden pedir evidencias o que repitáis la prueba. Si algo falla, se puede arreglar dentro del tiempo disponible y si es seguro hacerlo.
+<h2>Día del lanzamiento</h2>
+<ol><li>Inspección y asignación de frecuencia. No se transmite hasta que la organización lo diga.<li>Preparación y entrega al personal. <b>Desde ese momento no se toca</b> sin permiso expreso.<li>Vuelo. Recibís y guardáis los datos en tierra.<li>Recuperación según las indicaciones. Nadie entra por su cuenta en la zona de lanzamiento ni sale de las áreas habilitadas.<li>Cuando lo devuelven, descargáis los datos, los analizáis y preparáis la defensa.</ol>
+<p>En la final, los cohetes suben entre 500 y 1.000 m (orientativo). En la fase autonómica, la organización elige cohete, avión, dron, globo u otro medio. <b>No sabemos todavía la altura</b> (P12).
+<p>El jurado puede preguntar durante toda la jornada, también mientras esperáis. Contestan los alumnos.
+<h2>Evaluación: cómo se reparte la nota</h2>
+<table><thead><tr><th style="width:120pt">Bloque<th style="width:44pt">Peso<th style="width:304pt">Qué valoran las bases</thead>
+<tr><td>A. Logros técnicos<td><b>35 %</b><td>Calidad técnica y objetivos alcanzados; diseño e integración; hardware, software, radio y recuperación; proceso de diseño, construcción y pruebas; resolución de problemas y mejoras. Si algo falla en vuelo, analizar las causas y proponer soluciones
+<tr><td>B. Valor científico<td><b>30 %</b><td>Sobre todo la misión secundaria: preguntas y objetivos claros, sensores y métodos adecuados, calidad de los datos, análisis, conclusiones, principios científicos, limitaciones y mejoras
+<tr><td>C. Competencias profesionales<td><b>25 %</b><td>Planificación, reparto, coordinación, tiempo y recursos; documentación y defensa; terminología y unidades; participación activa y equilibrada; pruebas de que el trabajo es del alumnado
+<tr><td>D. Difusión y financiación<td><b>10 %</b><td>Calidad y alcance de la difusión; detectar necesidades, gestionar un presupuesto y buscar recursos. Conseguir dinero no da más puntos por sí mismo: cuenta la estrategia</table>
+<h3>Qué hacer para puntuar en cada bloque</h3>
+<table><thead><tr><th style="width:30pt"> <th style="width:258pt">Hacedlo<th style="width:180pt">Evitad</thead>
+<tr><td><b>A</b><td>Una tabla de requisitos con su evidencia. Antes y después de cada mejora. Ensayar dos veces el vuelo completo. Tener un plan para cada fallo<td>Decir «funciona» sin una medida. Esconder un fallo
+<tr><td><b>B</b><td>Escribir la predicción antes de medir. Repetir al menos 10 veces. Gráficas con unidades y barras de error. Comparar con la teoría y decir qué no se puede concluir<td>Elegir solo los datos que gustan. Presentar como medido el empuje calculado en vuelo
+<tr><td><b>C</b><td>Diario de pruebas con autor y fecha. Reunión semanal con acta de tres líneas. Que hablen los seis y que cada uno explique también una parte ajena<td>Que conteste siempre el mismo o el mentor. Unidades mal escritas
+<tr><td><b>D</b><td>Plan con público, medio y fecha. Guardar alcance, fotos y respuestas, también los «no» de las empresas<td>Publicar mucho sin explicar nada. Prometer un logo sin permiso</table>
+<h3>Premios de la fase nacional</h3>
+<p>Mejor Proyecto CanSat (la mayor puntuación global; representa a España), Mejor Logro Técnico, Misión Científica más Destacada, Mejor Difusión y Patrocinio, y Equipo más Profesional. Puede haber un Premio Honorífico. Los premios específicos no se acumulan.
+<h3>Final nacional</h3>
+<p>Programa provisional. Miércoles 12 de mayo: acreditación, inspección y frecuencias. Jueves 13: lanzamientos, análisis, defensa, premios y clausura. ESERO Spain paga alojamiento y comida de hasta seis estudiantes y el Team Leader. <b>El viaje a Granada lo paga el equipo</b>: prevedlo en la búsqueda de financiación. Consultas generales: cansat@esero.es.
+<h1 id=a3>3. La misión</h1>
+<h2>La misión en un minuto</h2>
+<p>El CanSat baja en paracaídas a unos 9 m/s. Mide temperatura, presión y humedad y las envía por radio una vez por segundo. Esa es la <b>misión primaria</b>, obligatoria e igual para todos (las bases piden temperatura y presión).
+<p>En la parte de abajo lleva un <b>propulsor iónico</b>: un hilo muy fino a unos −6 a −8 kV (miles de voltios, negativos) y un anillo de aluminio unido a masa, que es el cero de tensión del circuito. El hilo carga moléculas de aire, estas viajan hacia el anillo y empujan el aire. Durante la caída se enciende y se apaga cada 2 segundos y se miden su corriente y su tensión. Esa es la <b>misión secundaria</b>.
+<table><tr><td class=k><b>Pregunta.</b> ¿Cómo cambia el rendimiento de un propulsor iónico cuando el aire es menos denso?<br><b>Hipótesis.</b> El empuje por cada amperio, T/I, baja en la misma proporción que la densidad del aire. Si la densidad baja un 9 %, T/I baja un 9 %.</table>
+<h2>De dónde sale la hipótesis</h2>
+<p>Un ion (molécula con carga eléctrica) avanza chocando con moléculas neutras. En cada choque les da parte de su impulso. El modelo más sencillo dice que el empuje <i>T</i> es:
+<p class=f><i>T</i> = <i>I</i> · <i>d</i> / <i>μ</i>
+<p><i>I</i> es la corriente, <i>d</i> la separación entre hilo y anillo, y <i>μ</i> (mu) la movilidad, que dice con qué facilidad se mueven los iones. En aire menos denso hay menos choques y <i>μ</i> aumenta: <i>μ</i> es inversamente proporcional a la densidad <i>ρ</i> (ro). Entonces <i>T</i>/<i>I</i> = <i>d</i>/<i>μ</i> es proporcional a <i>ρ</i>.
+<h2>Qué se mide y dónde</h2>
+<table><thead><tr><th style="width:78pt"> <th style="width:195pt">En vuelo<th style="width:195pt">En tierra</thead>
+<tr><td>Se mide<td>Corriente y tensión del propulsor, presión, temperatura y humedad<td>Empuje, corriente, tensión, presión, temperatura y humedad
+<tr><td>No se mide<td><b>El empuje.</b> Es unas 1.700 veces menor que el peso (calc. con 1,8 mN y 310 g) y queda oculto por los movimientos de la caída<td>El efecto de la caída real
+<tr><td>Responde a<td>Cómo cambian corriente y tensión con la densidad. Si el propulsor funciona cayendo. Si molesta a la radio<td>Si T/I baja como la densidad. <b>Aquí se comprueba la hipótesis</b>
+<tr><td>Cuándo<td>El día del lanzamiento<td>Febrero de 2027, en la campana de vacío</table>
+<p>En vuelo se puede <i>estimar</i> el empuje con la corriente medida y la relación T/I obtenida en tierra. Hay que llamarlo siempre <b>empuje estimado</b>. Usarlo como prueba de la hipótesis sería un razonamiento circular, porque ya la da por buena.
+<h2>Por qué hay que medir tres cosas más</h2>
+<ul><li><b>Tensión.</b> Si la tensión baja un 1 %, la corriente baja un 3-5 % (est.). Sin medirla, confundiríamos un fallo del generador con un efecto del aire.<li><b>Humedad y temperatura.</b> Hacen falta para calcular la densidad, y la humedad cambia los iones que se forman.<li><b>El propulsor apagado.</b> La diferencia entre encendido y apagado elimina errores que cambian despacio.</ul>
+<h2>Cuánto cambia el aire según la altura</h2>
+<p>Cambio de densidad con salida a unos 650 m sobre el nivel del mar, parecida a la de Madrid (calc. con la atmósfera estándar). Los ciclos salen de restar lo que se tarda en detectar la caída y los últimos 30 m, o 15 m en el perfil bajo.
+<table><thead><tr><th style="width:68pt">Suelta<th style="width:90pt">La densidad baja<th style="width:90pt">Caída a 9 m/s<th style="width:110pt">Ciclos normales (4 s)<th style="width:110pt">Ciclos cortos (1 s)</thead>
+<tr><td>100 m<td>1,0 %<td>11 s<td>1<td>7
+<tr><td>120 m<td>1,2 %<td>13 s<td>1-2<td>9
+<tr><td>500 m<td>4,8 %<td>56 s<td>12<td>51
+<tr><td>1.000 m<td>9,4 %<td>111 s<td>26<td>107</table>
+<p>Los ciclos son aproximados: dependen de la velocidad real. Al nivel del mar, los porcentajes de densidad serían 4,7 % y 9,3 %.
+<h2>Si la suelta es baja: 100-120 m</h2>
+<p>Con un dron, la densidad cambia solo un 1 %. Eso movería la corriente un 2-3 % (est.), lo mismo que una pequeña variación de tensión o de humedad. <b>En ese vuelo no se puede comprobar la hipótesis.</b> Decirlo con claridad suma puntos: demuestra que entendéis el límite del experimento. El plan es:
+<ol><li>Elegir el <b>perfil bajo</b> por USB: ciclos de 0,5 s encendido y 0,5 s apagado.<li>Cambiar el objetivo del vuelo: demostrar que funciona cayendo, medir cuánto se repiten los ciclos y comprobar que no estropea la radio ni los sensores.<li>Responder a la hipótesis con la campana de vacío, que no depende del lanzamiento.</ol>
+<p>Se usa el perfil bajo por debajo de unos 250 m. La altura real es una pregunta pendiente (P12).
+<h2>Qué sería un buen resultado</h2>
+<table><thead><tr><th style="width:170pt">Nivel<th style="width:298pt">Qué se puede afirmar</thead>
+<tr><td>Mínimo<td>Misión primaria completa: datos recibidos, gráficas de altitud y temperatura, y CanSat recuperado
+<tr><td>Demostración tecnológica<td>El propulsor funcionó en la caída, con seguridad y sin perder más tramas de radio
+<tr><td>Resultado parcial<td>La corriente cambió con la densidad, con la tensión controlada
+<tr><td>Resultado completo<td>En tierra, T/I frente a densidad comparado con la teoría, con su incertidumbre. Vale tanto si confirma la hipótesis como si no</table>
+<h1 id=a4>4. La física desde cero</h1>
+<p>Cada tema tiene la idea, la fórmula y un ejemplo resuelto. Los resultados son cálculos, no medidas.
+<h2>Unidades y prefijos</h2>
+<table><thead><tr><th style="width:130pt">Magnitud<th style="width:120pt">Unidad<th style="width:218pt">Equivalencia útil</thead>
+<tr><td>Presión (p)<td>pascal, Pa<td>1 hPa = 100 Pa = 1 mbar
+<tr><td>Temperatura (T)<td>kelvin, K<td>T(K) = t(°C) + 273,15
+<tr><td>Fuerza<td>newton, N<td>El peso de 1 g es 0,0098 N = 9,8 mN
+<tr><td>Tensión (V)<td>voltio, V<td>1 kV = 1.000 V
+<tr><td>Corriente (I)<td>amperio, A<td>1 µA = 10<sup>−6</sup> A
+<tr><td>Resistencia (R)<td>ohmio, Ω<td>1 GΩ = 10<sup>9</sup> Ω; 1 MΩ = 10<sup>6</sup> Ω; 1 kΩ = 1.000 Ω
+<tr><td>Potencia (P)<td>vatio, W<td>1 W = 1 J por segundo
+<tr><td>Capacidad (C)<td>faradio, F<td>1 µF = 10<sup>−6</sup> F; 1 nF = 10<sup>−9</sup> F</table>
+<p><b>Regla de oro:</b> antes de meter un número en una fórmula, pásalo a la unidad base (Pa, K, V, A, Ω, m, kg, s). Cuidado con las letras repetidas: en este tema T es temperatura o empuje según la fórmula, y siempre lo indicamos.
+<h2>Presión y altitud</h2>
+<p><b>Idea.</b> La presión es el peso del aire que tenemos encima, repartido por cada metro cuadrado. Al subir queda menos aire encima y la presión baja: cerca del nivel del mar, 1 hPa cada 8,3 m; a 650 m de altitud, 1 hPa cada 8,9 m (calc.).
+<p><b>Fórmula</b> de la atmósfera estándar:
+<p class=f><i>h</i> = (<i>T</i><sub>0</sub> / 0,0065) · [1 − (<i>p</i> / <i>p</i><sub>0</sub>)<sup>0,1903</sup>]
+<p><i>h</i> es la altura sobre la salida en metros, <i>p</i><sub>0</sub> y <i>T</i><sub>0</sub> la presión y la temperatura (en kelvin) en la salida, y 0,0065 K/m lo que se enfría el aire al subir. Con <i>T</i><sub>0</sub> = 288,15 K (15 °C), el primer factor vale 44.330 m, que es el número que veréis en muchos libros.
+<p><b>Ejemplo.</b> <i>p</i><sub>0</sub> = 1.013,25 hPa, <i>p</i> = 954,6 hPa, 15 °C. El cociente es 0,9421; elevado a 0,1903 da 0,9887. Entonces <i>h</i> = 44.330 · (1 − 0,9887) ≈ <b>500 m</b>.
+<p><b>Por qué se mide p₀ justo antes de volar.</b> El tiempo atmosférico mueve la presión varios hPa en unas horas. Con 3 hPa de error, la altitud sale mal en unos 25 m. El programa actualiza despacio esa referencia mientras espera en la rampa.
+<h2>Velocidad de caída a partir de la altitud</h2>
+<p>La velocidad es lo que cambia la altura dividido entre el tiempo: <i>v</i> = Δ<i>h</i> / Δ<i>t</i>. Si pasa de 430 m a 412 m en 2 s, <i>v</i> = −18 / 2 = <b>−9 m/s</b>. El signo menos indica que baja.
+<p>Restar dos medidas seguidas amplifica el ruido. Si la altura tiene un error de 0,2 m y se mide cada 0,04 s, el error de la velocidad sería de unos 7 m/s. Por eso el programa usa un filtro: predice la siguiente altura, la compara con la medida y corrige solo una parte de la diferencia.
+<h2>Densidad del aire</h2>
+<p><b>Idea.</b> La densidad dice cuánta masa de aire hay en cada metro cúbico. Sube con la presión y baja con la temperatura.
+<p class=f><i>ρ</i> = <i>p</i> / (287 · <i>T</i>)
+<p>Con <i>p</i> en pascales, <i>T</i> en kelvin y <i>ρ</i> en kg/m³. El 287 es la constante del aire seco, en J/(kg·K).
+<p><b>Ejemplo 1.</b> 101.325 Pa y 15 °C: <i>ρ</i> = 101.325 / (287 · 288,15) = <b>1,225 kg/m³</b>.
+<p><b>Ejemplo 2.</b> 94.000 Pa y 25 °C: <i>ρ</i> = 94.000 / (287 · 298,15) = <b>1,10 kg/m³</b>. Un día de calor en Madrid ya tiene un 10 % menos de densidad que el aire estándar a nivel del mar.
+<p><b>Humedad.</b> El vapor de agua pesa menos que el aire seco, así que el aire húmedo es menos denso. A 940 hPa y 20 °C, pasar del 0 al 60 % de humedad baja la densidad un 0,6 % (calc.). Es poco, pero en un vuelo de 100 m el cambio total es del 1 %. El programa hace esta corrección.
+<p><b>Sensibilidad.</b> Un error de 1 °C cambia la densidad un 0,35 %. Uno de 1 hPa, un 0,1 %. Aquí la temperatura es más delicada que la presión.
+<h2>Velocidad límite y paracaídas</h2>
+<p><b>Idea.</b> Al caer, el aire frena con una fuerza que crece con el cuadrado de la velocidad. Cuando esa fuerza iguala al peso, la fuerza total es cero y la velocidad deja de aumentar: es la <b>velocidad límite</b>.
+<p class=f><i>v</i> = √(2 · <i>m</i> · <i>g</i> / (<i>ρ</i> · <i>C</i><sub>d</sub> · <i>A</i>))<br><i>A</i> = 2 · <i>m</i> · <i>g</i> / (<i>ρ</i> · <i>C</i><sub>d</sub> · <i>v</i>²)
+<p><i>m</i> es la masa, <i>g</i> = 9,81 m/s², <i>A</i> el área de la tela y <i>C</i><sub>d</sub> un número sin unidades que depende de la forma. Para un círculo plano tomamos 0,8 (est.). Lo corregirá la prueba de caída.
+<p><b>Ejemplo.</b> <i>m</i> = 0,35 kg, <i>v</i> = 9 m/s, <i>ρ</i> = 1,2 kg/m³:
+<p class=f><i>A</i> = 2 · 0,35 · 9,81 / (1,2 · 0,8 · 81) = 0,0883 m²<br>diámetro = 2 · √(<i>A</i> / π) = 0,335 m ≈ <b>34 cm</b>
+<table><thead><tr><th style="width:100pt">Masa<th style="width:122pt">Diámetro para 8 m/s<th style="width:122pt">Diámetro para 9 m/s<th style="width:124pt">Diámetro para 12 m/s</thead>
+<tr><td>300 g<td>35 cm<td>31 cm<td>23 cm
+<tr><td>310 g<td>36 cm<td>32 cm<td>24 cm
+<tr><td>350 g<td>38 cm<td>34 cm<td>25 cm</table>
+<p>Son diámetros del círculo con el área efectiva, calculados con <i>ρ</i> = 1,2 kg/m³. Si la abertura central quita tela, hay que compensarlo. Un paracaídas hecho para 350 g baja un CanSat de 310 g a 8,5 m/s, que sigue dentro de 8-12 m/s. En altura, con menos densidad, cae un poco más deprisa: con <i>ρ</i> = 1,0 pasaría de 8,5 a 9,3 m/s.
+<p><b>La apertura.</b> En caída libre se llega a 9 m/s en 0,9 s y 4 m. El tirón al abrirse es mucho mayor que el peso, que es de solo 3 N. De ahí los 50 N de las bases.
+<p><b>Masa colgada para 50 N:</b> <i>m</i> = <i>F</i> / <i>g</i> = 50 / 9,81 = <b>5,1 kg</b>.
+<h2>Ley de Ohm y potencia</h2>
+<p><b>Idea.</b> La tensión empuja las cargas, la corriente es cuánta carga pasa por segundo y la resistencia se opone.
+<p class=f><i>V</i> = <i>I</i> · <i>R</i>       <i>P</i> = <i>V</i> · <i>I</i>
+<p><b>Ejemplo 1, medir la corriente.</b> Por la resistencia de 1 kΩ pasan 50 µA: <i>V</i> = 50·10<sup>−6</sup> · 1.000 = <b>0,050 V</b>. Medimos esa tensión y deducimos la corriente.
+<p><b>Ejemplo 2, potencia del propulsor.</b> 7.000 V y 30 µA: <i>P</i> = 7.000 · 30·10<sup>−6</sup> = <b>0,21 W</b>. Mucha tensión con muy poca corriente es poca potencia.
+<p><b>Ejemplo 3, autonomía.</b> La batería guarda 3 Ah (3 amperios durante una hora). Con 0,21 A: 3 / 0,21 = 14,3 h. Contando solo el 90 % útil, <b>unas 13 h</b> (est.).
+<p><b>Ejemplo 4, un elevador no regala energía.</b> Para dar 12 V y 0,1 A (1,2 W) con un 85 % de rendimiento desde una batería de 3,7 V, hay que sacar 1,2 / (3,7 · 0,85) = <b>0,38 A</b>. Sube la tensión y, a cambio, pide más corriente. El 0,1 A es un valor de ejemplo: el consumo del ionizador está pendiente de medir.
+<h2>Divisor de tensión</h2>
+<p><b>Idea.</b> Dos resistencias en serie comparten la misma corriente y se reparten la tensión en proporción a su valor. Así, una tensión enorme se convierte en una pequeña que sí se puede medir.
+<p class=f><i>V</i><sub>medida</sub> = <i>V</i> · <i>R</i><sub>baja</sub> / (<i>R</i><sub>alta</sub> + <i>R</i><sub>baja</sub>)
+<p><b>Ejemplo.</b> 8.000 V, <i>R</i><sub>alta</sub> = 2 GΩ (dos de 1 GΩ) y <i>R</i><sub>baja</sub> = 100 kΩ. La corriente es 8.000 / 2.000.100.000 = 4 µA. En la resistencia pequeña quedan <b>0,40 V</b>.
+<p><b>Por qué dos de 1 GΩ.</b> Cada una soporta la mitad, unos 4 kV. Una sola tendría 8 kV entre sus patas y podría saltar una chispa por fuera.
+<p><b>Por qué no sirve un polímetro normal.</b> No está hecho para esa tensión y es peligroso. Además, su resistencia interna, normalmente de unos 10 MΩ, dejaría pasar una corriente enorme para el ionizador y la tensión se hundiría: el aparato cambiaría lo que mide.
+<h2>Condensadores</h2>
+<p><b>Idea.</b> Guardan carga eléctrica. Junto a un módulo, dan un empujón de corriente cuando la radio lo necesita. En la alta tensión son un peligro, porque siguen cargados después de apagar.
+<p class=f><i>Q</i> = <i>C</i> · <i>V</i>       Δ<i>V</i> = <i>I</i> · <i>t</i> / <i>C</i>       <i>τ</i> = <i>R</i> · <i>C</i>
+<p><b>Ejemplo 1.</b> Un condensador de 100 µF da 0,1 A durante 1 ms. Su tensión baja Δ<i>V</i> = 0,1 · 0,001 / 0,0001 = <b>1 V</b>. Es demasiado para 3,3 V, así que el regulador debe ayudar o el condensador debe ser mayor.
+<p><b>Ejemplo 2, por qué se esperan 30 s.</b> <i>τ</i> (tau) es el tiempo en que la tensión baja al 37 %. Si el ionizador tuviese 1 nF (suposición), se descargaría por los 2 GΩ del divisor con <i>τ</i> = 2·10<sup>9</sup> · 10<sup>−9</sup> = 2 s. Para pasar de 8.000 V a 50 V hacen falta 5 veces <i>τ</i>, unos 10 s. Los 30 s dejan margen. La capacidad real es desconocida: por eso, <b>además de esperar, se toca con la varilla de descarga</b>.
+<h2>Campo eléctrico y efecto corona</h2>
+<p><b>Campo.</b> Es la fuerza que sentiría cada culombio de carga. Entre dos placas planas vale <i>E</i> = <i>V</i> / <i>d</i>. El aire seco aguanta unos 3 kV por milímetro; después salta una chispa.
+<p><b>Corona.</b> Alrededor de una punta o de un hilo fino el campo es mucho mayor que lejos de él. Puede superar el límite solo en una capa muy delgada: el aire se ioniza ahí, con un brillo violeta débil y un siseo, sin que la chispa llegue al otro lado. Eso es el efecto corona. Si la zona ionizada alcanza el anillo, salta la chispa.
+<p><b>Ley de Peek.</b> Es una fórmula experimental que da el campo en la superficie de un hilo limpio cuando empieza la corona:
+<p class=f><i>E</i><sub>0</sub> = 30 · <i>δ</i> · (1 + 0,301 / √(<i>δ</i> · <i>r</i>))  kV/cm
+<p><i>r</i> es el radio del hilo en centímetros y <i>δ</i> (delta) la densidad del aire dividida entre la del aire normal. Es la versión para hilos. Con <i>r</i> = 0,0025 cm y <i>δ</i> = 1, <i>E</i><sub>0</sub> = 211 kV/cm. La tesis de Masuyama usa la variante para cilindros coaxiales, con 31 y 0,308, que da un 5 % más. Si se aproxima el anillo a un cilindro de 4 mm de grosor colocado a 12 mm, la corona empieza a estas tensiones (est.):
+<table><thead><tr><th style="width:128pt">Hilo<th style="width:113pt">Separación 8 mm<th style="width:113pt">Separación 12 mm<th style="width:114pt">Separación 18 mm</thead>
+<tr><td><b>0,05 mm</b> (elegido)<td>4,0 kV<td><b>4,3 kV</b><td>4,7 kV
+<tr><td>0,1 mm<td>5,4 kV<td>6,0 kV<td>6,5 kV</table>
+<p>Con un ionizador de 6-8 kV, el hilo de 0,1 mm casi no arrancaría. Por eso se eligió el de 0,05 mm. El hilo real tiene polvo y es un hexágono, así que el valor verdadero se medirá.
+<p><b>Corriente.</b> Desde que empieza la corona crece deprisa con la tensión, según la ley de Townsend:
+<p class=f><i>I</i> = <i>k</i> · <i>μ</i> · <i>V</i> · (<i>V</i> − <i>V</i><sub>0</sub>)
+<p><i>V</i><sub>0</sub> es la tensión de inicio y <i>k</i> depende de la geometría. Para nuestra geometría la estimación da unos 15 µA a 6 kV, 29 µA a 7 kV y 45 µA a 8 kV. La especificación prevé 10-50 µA (est.).
+<p><b>Dos efectos que se confunden.</b> A 7 kV, estas fórmulas dicen que un 1 % menos de tensión baja la corriente un 3,7 %, y que un 1 % menos de densidad la <b>sube</b> un 2 %, porque los iones se mueven mejor y la corona empieza antes (est.). Atención: en vuelo la corriente debería ser <i>mayor</i> arriba. Lo que baja con la altura es T/I.
+<h2>Movilidad iónica</h2>
+<p><b>Idea.</b> Un ion empujado por un campo no acelera sin fin, porque choca miles de millones de veces por segundo. Alcanza una velocidad media proporcional al campo:
+<p class=f><i>v</i><sub>ion</sub> = <i>μ</i> · <i>E</i>       <i>μ</i> = <i>μ</i><sub>0</sub> · <i>ρ</i><sub>0</sub> / <i>ρ</i>
+<p>En aire normal, <i>μ</i> ≈ 2·10<sup>−4</sup> m²/(V·s). Depende del tipo de ion y, sobre todo, de la humedad: la tesis de Masuyama cita 2,16·10<sup>−4</sup> en aire seco y 1,60·10<sup>−4</sup> en aire saturado, un 26 % menos. Por eso hay que anotar la humedad en cada medida y mantenerla lo más constante posible en la campana. No hace falta conocer <i>μ</i> con exactitud si comparamos medidas hechas con el mismo aparato y la misma humedad.
+<p><b>Ejemplo.</b> 7.000 V en 12 mm dan un campo medio de 583.000 V/m. Los iones irían a 2·10<sup>−4</sup> · 583.000 = <b>117 m/s</b> y cruzarían en 0,1 ms (est.).
+<p><b>Por qué el viento importa.</b> El CanSat cae a 9 m/s. Si ese aire entrase entero en el propulsor, se sumaría o se restaría a los iones: 9 / 117 = 8 %. Es casi lo mismo que el efecto de bajar 1.000 m. De ahí el conducto y la prueba del ventilador (P5).
+<h2>Empuje electrohidrodinámico</h2>
+<p><b>Idea.</b> La fuerza eléctrica empuja a los iones y ellos, con sus choques, empujan el aire. Por la tercera ley de Newton, el aire empuja al propulsor en sentido contrario. La carga que hay en vuelo en cada momento es <i>Q</i> = <i>I</i> · <i>t</i>, con <i>t</i> = <i>d</i> / (<i>μ</i>·<i>E</i>). La fuerza es <i>Q</i> · <i>E</i>, y al sustituir queda:
+<p class=f><i>T</i> = <i>I</i> · <i>d</i> / <i>μ</i>
+<p><b>Ejemplo.</b> <i>I</i> = 30 µA, <i>d</i> = 0,012 m, <i>μ</i> = 2·10<sup>−4</sup>: <i>T</i> = 30·10<sup>−6</sup> · 0,012 / 2·10<sup>−4</sup> = 0,0018 N = <b>1,8 mN</b>. La balanza vería 0,18 g.
+<table><thead><tr><th style="width:117pt">Corriente<th style="width:117pt">10 µA<th style="width:117pt">20 µA<th style="width:117pt">50 µA</thead>
+<tr><td>Empuje (est.)<td>0,6 mN<td>1,2 mN<td>3,0 mN
+<tr><td>Lectura en la balanza<td>0,06 g<td>0,12 g<td>0,31 g</table>
+<p><b>Límites del modelo.</b> Supone que todo va en línea recta, que no hay pérdidas y que el aire exterior está quieto. El empuje real suele ser menor: el aire roza con el anillo y con el conducto. El modelo sirve para predecir la <i>forma</i> de la relación; el valor se mide.
+<h2>Ruido, promedios y señal</h2>
+<p><b>Ruido</b> es lo que cambia al azar de una medida a otra. <b>Deriva</b> es lo que cambia despacio, como un sensor que se calienta. <b>Señal</b> es lo que buscamos.
+<ul><li><b>Promediar</b> reduce el ruido. Con <i>N</i> medidas independientes, el error de la media es <i>s</i> / √<i>N</i>. Con 4 veces más datos, la mitad de error.<li><b>Encender y apagar</b> elimina la deriva, porque se resta lo que ya había sin propulsor.<li><b>Nada de esto</b> quita un error sistemático, como una resistencia mal medida. Para eso se calibra.</ul>
+<p><b>Ejemplo.</b> Cada ciclo normal deja 1,7 s útiles, porque se descartan los primeros 0,3 s. A 50 medidas por segundo son 85 datos. Si cada uno tiene un ruido de 0,5 µA, la media tiene 0,5 / √85 = <b>0,05 µA</b>. Con el perfil corto solo quedan 10 datos por fase y el error sería de 0,16 µA.
+<h2>Incertidumbre</h2>
+<p>Una medida sin su incertidumbre está incompleta. Se escribe (valor ± incertidumbre) unidad, con una o dos cifras en la incertidumbre y las mismas decimales en el valor.
+<p><b>Ejemplo con datos inventados para practicar.</b> Diferencia entre encendido y apagado en 8 ciclos, en µA: 22,9; 22,5; 23,1; 22,7; 23,3; 22,5; 22,9; 23,1.
+<ol><li>Media: 22,88 µA.<li>Desviación típica (cuánto se separan los datos de la media): <i>s</i> = 0,29 µA.<li>Incertidumbre de la media: 0,29 / √8 = 0,10 µA.<li>Resultado: <b>(22,9 ± 0,1) µA</b>, contando solo el azar.</ol>
+<p><b>Combinar errores.</b> Si un resultado es un producto o un cociente de magnitudes independientes, se combinan los porcentajes: √(a² + b² + …). Con un 3 % en la corriente, un 4 % en la separación y un 10 % en la movilidad, el empuje teórico tiene √(9 + 16 + 100) = <b>11 %</b>. El error mayor manda: mejorar los pequeños no ayuda.
+<p><b>Comparar.</b> Si dos resultados se separan menos que su incertidumbre combinada, los datos son compatibles. Eso no demuestra que sean iguales.
+<h1 id=a5>5. El diseño completo</h1>
+<p>Es el diseño aprobado en la versión 2 de la especificación. Los esquemas eléctricos se están dibujando y aún <b>no son definitivos</b>. Los valores de piezas y los pines de este apartado vienen de borradores y pueden cambiar.
+<h2>Diagrama de bloques</h2>
+<p>La energía baja de arriba abajo. A la izquierda, la rama que hace funcionar el CanSat; a la derecha, la del propulsor, que se puede cortar entera.
+<table><tr><td colspan=2 class=d style="width:468pt"><b>Batería 18650</b> → placa de protección → fusible → <b>interruptor general</b><tr><td class=k style="width:234pt"><b>Rama de la electrónica</b><br>↓ Elevador a 5 V<br>↓ Regulador de la placa ESP32: 3,3 V<br>↓ <b>ESP32</b> y módulos<td class=n style="width:234pt"><b>Rama del propulsor</b><br>↓ <b>Tapón de armado</b><br>↓ Fusible y elevador a 12 V<br>↓ <b>Transistor 1 y transistor 2</b>, en serie<tr><td class=k>Sensores: BME280 y GPS<br>Datos: microSD<br>Radio LoRa e interruptor de radio<br>Avisos: zumbador y LED<td class=r><b>Ionizador: −6 a −8 kV</b><br>↓ Resistencia de 1 MΩ<br>↓ Hilo emisor → aire → anillo a masa<br>↓ Medida: ADS1115 → ESP32<tr><td colspan=2 class=d><b>En tierra:</b> antena Yagi → radio LoRa → ESP32 → USB → portátil. Única orden que puede enviar: apagar el propulsor</table>
+<h2>Cómo va colocado</h2>
+<table><thead><tr><th style="width:110pt">De arriba abajo<th style="width:90pt">Altura<th style="width:268pt">Qué hay</thead>
+<tr><td>Fuera del cuerpo<td>Hasta 45 mm<td>Paracaídas plegado, anclaje, mosquetón y antena de hilo. Nada sobresale por los lados
+<tr><td>Tapa superior<td>2 mm<td>Interruptor general, interruptor de radio y anclaje
+<tr><td>Zona de electrónica<td>73 mm<td>Batería de pie, dos placas perforadas y módulos. El sensor BME280, en contacto con el aire exterior
+<tr><td>Placa separadora<td>2,4 mm, dentro de los 73<td>Aísla la electrónica de la alta tensión
+<tr><td>Zona del propulsor<td>40 mm, con la tapa inferior<td>20 mm libres como mínimo, hilo, 12 mm de separación, anillo y tapa con rejilla. Salidas laterales en laberinto</table>
+<p>Total: 115 mm. El reparto exacto entre tapas y zonas se confirma en el montaje virtual de Onshape (P8).
+<h2>Cerebro: ESP32</h2>
+<p><b>Qué hace.</b> Ejecuta el programa: lee sensores, guarda, transmite y decide si el propulsor puede encenderse.
+<p><b>Cómo funciona.</b> Es un <b>microcontrolador</b>: procesador, memoria y conexiones en un solo chip. Trabaja a 3,3 V y tiene dos núcleos, así que uno puede medir mientras el otro espera a la tarjeta. Cada pin numerado se llama <b>GPIO</b> y puede leer o dar una señal.
+<p><b>Por qué.</b> Tiene memoria y pines de sobra, el mismo voltaje que la radio y los sensores, y el equipo ya tiene uno. <b>Descartados:</b> Arduino Nano, con poca memoria y 5 V; y Pico, porque obligaría a mantener dos tipos de código.
+<p><b>Errores típicos.</b> Meter 5 V en un pin. Usar como salida los GPIO 34, 35, 36 o 39, que solo sirven de entrada. Alimentarlo a la vez por USB y por batería sin haber comprobado el esquema.
+<table><thead><tr><th style="width:110pt">Conexión<th style="width:218pt">Cómo funciona<th style="width:140pt">Quién la usa</thead>
+<tr><td><b>I2C</b><td>Dos cables compartidos. Cada pieza tiene una dirección, como el número de una casa<td>BME280 (0x76) y ADS1115 (0x48)
+<tr><td><b>SPI</b><td>Más rápida. Reloj, ida y vuelta, más un cable para elegir con quién se habla<td>Radio y microSD, cada una con su propio grupo de pines
+<tr><td><b>UART</b><td>Un cable para enviar y otro para recibir, entre dos aparatos<td>GPS</table>
+<h3>Pines previstos</h3>
+<p>Coinciden <code>firmware/libraries/CansatComun/src/config.h</code> y <code>docs/tabla-de-pines.md</code>. Esa tabla dice también qué patilla física es cada GPIO y todas las conexiones del esquema. El esquema todavía es un borrador, así que antes de soldar comparad siempre con la versión más reciente.
+<table><thead><tr><th style="width:140pt">Función<th style="width:164pt">GPIO<th style="width:164pt">Notas</thead>
+<tr><td>I2C<td>SDA 21, SCL 22<td>BME280 y ADS1115
+<tr><td>Radio<td>SCK 18, MISO 19, MOSI 23, NSS 5, RST 4, DIO0 34<td>Los mismos en la estación de tierra
+<tr><td>microSD<td>SCK 14, MISO 35, MOSI 13, CS 15<td>MISO necesita una resistencia externa a 3,3 V
+<tr><td>GPS<td>RX 16, TX 17<td>RX recibe del TX del GPS
+<tr><td>Transistores del propulsor<td>25 (armar) y 26 (disparo)<td>Órdenes separadas
+<tr><td>Vigilancia<td>Batería 36, tapón 39, interruptor de radio 27<td>Batería y tapón, divididos entre 2
+<tr><td>Avisos<td>Zumbador 32, LED 33<td>El zumbador va a través de un transistor
+<tr><td>No usar<td>12<td>Si recibe tensión al arrancar, la placa no arranca</table>
+<h2>Sensores y datos</h2>
+<h3>BME280: presión, temperatura y humedad</h3>
+<p><b>Qué hace.</b> Da los datos de la misión primaria y los necesarios para la densidad.
+<p><b>Cómo funciona.</b> La presión dobla una membrana diminuta y cambia su resistencia eléctrica. La humedad cambia la capacidad de un condensador. La temperatura cambia la tensión de un componente del chip. El propio sensor lo convierte en números y lo envía por I2C.
+<p><b>Por qué.</b> Un solo módulo pequeño y barato mide las tres cosas. El BMP280 se parece mucho, pero no mide humedad y no nos sirve.
+<p><b>Errores típicos.</b> Comprar un BMP280 por error. Ponerlo pegado al ESP32, que se calienta. Taparlo con barniz o dejarlo en un rincón sin aire: la temperatura llegará tarde. Dejarle sol directo.
+<h3>GPS BN-220</h3>
+<p><b>Qué hace.</b> Da la posición para recuperarlo. <b>Cómo funciona.</b> Cada satélite envía su posición y la hora. El receptor calcula la distancia por el retraso de la señal. Necesita cuatro satélites: tres para situarse y otro para corregir su reloj.
+<p><b>Por qué.</b> Pesa 5,3 g y mide 22 × 20 × 6 mm. <b>Descartado:</b> GY-NEO6MV2, de 16-22 g. El programa lee el formato estándar NMEA y admite los dos.
+<p><b>Errores típicos.</b> Probarlo dentro de clase. Esperar posición al instante: la primera vez puede tardar minutos. Cruzar mal TX y RX. Taparlo con metal. Para la altitud usamos la presión, que nota cambios más pequeños.
+<h3>Tarjeta microSD</h3>
+<p><b>Qué hace.</b> Guarda todo: 50 medidas por segundo de corriente y tensión y 25 de presión. Por radio solo va un resumen. <b>Por qué.</b> Si la radio falla, los datos siguen ahí.
+<p><b>Errores típicos.</b> Tarjeta sin formato FAT32. Apagar mientras escribe. Que salte con el golpe: hay que sujetarla. Guardar solo al final: el programa vacía los datos a la tarjeta cada segundo, así que se pierde como mucho 1 s.
+<h3>Zumbador y LED</h3>
+<p>El zumbador ayuda a encontrar el CanSat por el sonido. El LED de estado lo controla el programa. El <b>LED rojo del tapón</b> va conectado directamente a la línea de armado: avisa aunque el programa falle.
+<h2>Alimentación</h2>
+<h3>Batería 18650 de ion-litio</h3>
+<p><b>Qué hace.</b> Guarda la energía. Da 4,2 V llena y unos 3,6 V de media. La prevista es una Samsung INR18650-30Q de 3 Ah y 45,5-48 g.
+<p><b>Cómo funciona.</b> Los iones de litio pasan de un electrodo a otro dentro de la celda mientras los electrones recorren el circuito. <b>Por qué.</b> Tiene cuerpo metálico y energía de sobra. <b>Descartados:</b> LiPo, prohibida por las bases; dos baterías, 46 g más para nada; y celda con protección incorporada, demasiado larga para ir de pie.
+<p><b>Errores típicos.</b> Ponerla al revés. Soldar sobre ella. Llevarla suelta en un bolsillo con llaves. Comprar una que promete 9.900 mAh: esa capacidad no existe en este tamaño.
+<h3>Protección, fusible e interruptor general</h3>
+<p>La <b>placa de protección</b> corta si la celda se descarga demasiado, se sobrecarga o hay un cortocircuito. El <b>fusible</b> es la última defensa: corta si pasa demasiada corriente. El borrador usa fusibles rearmables, que vuelven a conducir al enfriarse: 1,85 A en la general y 0,5 A en la rama del propulsor. El <b>interruptor general</b> apaga todo y está en la tapa superior (R5).
+<h3>Elevadores y regulador</h3>
+<p><b>Cómo funciona un elevador.</b> Un interruptor electrónico carga y descarga una bobina miles de veces por segundo. La bobina devuelve esa energía con más tensión y menos corriente.
+<ul><li><b>Elevador a 5 V</b> (Pololu U3V16F5): alimenta la placa ESP32, aunque la batería baje.<li><b>Regulador de 3,3 V:</b> está en la propia placa. Baja de 5 a 3,3 V y pierde el resto como calor.<li><b>Elevador a 12 V</b> (MT3608): alimenta el ionizador. Si este colgase de la batería, su tensión bajaría con la carga y taparía el efecto del aire.</ul>
+<p><b>Errores típicos.</b> Conectar el MT3608 sin ajustarlo antes: se gira su tornillo con un polímetro en la salida, sin el ionizador, hasta 12,0 V. No fijar el tornillo después. Olvidar los condensadores junto a la radio.
+<h2>Propulsor iónico</h2>
+<h3>Tapón de armado</h3>
+<p>Conector que cierra el circuito de la rama de 12 V. <b>Sin él, el generador no recibe corriente aunque el programa falle.</b> Es el seguro principal y también el plan B: si no autorizan la alta tensión, se vuela sin tapón y no hay que rediseñar nada. <b>Descartados:</b> un sensor en el paracaídas y un interruptor deslizante, menos visibles o más fáciles de accionar sin querer.
+<h3>Dos transistores IRF9540N</h3>
+<p><b>Cómo funcionan.</b> Un <b>MOSFET</b> es un interruptor sin piezas móviles: la tensión en una patilla, la puerta, deja pasar la corriente o la corta. Van en serie, así que los dos deben conducir. Cada uno recibe su propia orden.
+<p><b>Por qué cortan el positivo.</b> Si cortasen la masa, un contacto accidental entre el retorno y masa se saltaría los dos seguros. Cortando el positivo, ese contacto no enciende nada y un cortocircuito a masa hace saltar el fusible. Una resistencia en cada puerta los mantiene apagados mientras el ESP32 arranca.
+<p><b>Errores típicos.</b> Conectar la puerta directamente al ESP32: son transistores de canal P a 12 V y necesitan un circuito que adapte los niveles (un transistor pequeño para cada uno en el borrador del esquema). Confundir patillas. Tocar la puerta sin descargar la electricidad estática.
+<h3>Ionizador de 12 V</h3>
+<p><b>Qué hace.</b> Convierte 12 V en unos −6 a −8 kV (dato de vendedor, P2). Es un <b>módulo comercial cerrado</b> de muy baja corriente: se compra, se prueba y no se abre ni se modifica. Compramos dos unidades.
+<p><b>Por qué.</b> Da tensión continua y cuesta unos 10 € (est.). <b>Descartados:</b> un módulo de 3,7 V, que da pulsos; y uno de laboratorio, de unos 420 dólares y sin existencias.
+<p><b>Qué puede salir mal.</b> Que no llegue a 6 kV con carga, que varíe más del 2 % o que su cable negativo no sea el retorno de alta tensión (P4). Por eso es lo primero que se prueba.
+<h3>Hilo, anillo y separación</h3>
+<table><thead><tr><th style="width:90pt">Pieza<th style="width:178pt">Cómo es<th style="width:200pt">Por qué</thead>
+<tr><td>Hilo emisor<td>Nicrom de 0,05 mm, en hexágono de unos 126 mm de perímetro<td>Cuanto más fino, más campo. Con 0,1 mm quizá no arrancase
+<tr><td>Anillo colector<td>45 mm de diámetro, tubo de aluminio de 4 mm, sin aristas<td>Una arista concentra el campo y atrae chispas
+<tr><td>Separación<td>12 mm, regulable de 8 a 18 mm con varillas de nailon<td>Se fija en P3 con un 25 % de margen
+<tr><td>Espacio sobre el hilo<td>20 mm como mínimo hasta la placa separadora<td>La corriente debe ir al anillo y no a la electrónica
+<tr><td>Posición<td>Hilo dentro y anillo, a masa, junto a la tapa inferior<td>Lo más cercano a los dedos no tiene alta tensión</table>
+<p><b>Errores típicos.</b> Hilo flojo o con un pico. Huellas de grasa. Rebabas en el anillo. Un cable de alta tensión pegado a la placa.
+<h3>Conducto, resistencia de 1 MΩ y apantallado</h3>
+<p>El <b>conducto</b> son los 40 mm inferiores del propio cuerpo, con rejilla y salidas en laberinto. Frena el viento de la caída. Un tubo abierto por los dos lados no lo frenaría. Se descartó dejar el propulsor al aire o ponerlo arriba. La <b>resistencia de 1 MΩ</b> limita la corriente si salta una chispa. En el esquema son tres de 330 kΩ en serie (990 kΩ), de un tipo especial que aguanta 3,5 kV cada una. El <b>apantallado</b> de cobre, unido a masa, recoge buena parte del ruido eléctrico.
+<h2>Cómo se mide el propulsor</h2>
+<table><thead><tr><th style="width:120pt">Pieza<th style="width:348pt">Qué hace y por qué</thead>
+<tr><td>Resistencia de 1 kΩ<td>Está entre el anillo y la referencia de 1,65 V. 50 µA producen 50 mV. Por eso el anillo queda a menos de 2 V de masa: a efectos de alta tensión, es masa
+<tr><td>Dos de 1 GΩ y una de 100 kΩ<td>Divisor: 8 kV se convierten en 0,4 V. Al apagar, descarga el ionizador
+<tr><td>Referencia de 1,65 V<td>El ionizador es negativo y el conversor no admite entradas por debajo de 0 V. Se mide la diferencia con 1,65 V
+<tr><td>Diodos, supresor y resistencias en serie<td>Desvían un pico y limitan la corriente que llega al conversor
+<tr><td>ADS1115<td>Conversor analógico-digital de 16 bits: convierte tensiones en números. Cada paso equivale a 0,008 µA o a 1,25 V de alta tensión (calc.). El ruido real será mayor</table>
+<p><b>Por qué un ADS1115.</b> El conversor del ESP32 es menos preciso y tiene más ruido. <b>Error típico:</b> creer que 16 bits dan 16 bits de exactitud. La exactitud depende de las resistencias, así que se calibra. <b>Otro:</b> medir solo la corriente.
+<h2>Comunicación</h2>
+<h3>Radio LoRa Ra-02</h3>
+<p><b>Cómo funciona.</b> Cada símbolo es un barrido de frecuencia, parecido a un silbido que sube. El receptor conoce ese dibujo y lo distingue aunque haya mucho ruido. A cambio, es lenta.
+<table><thead><tr><th style="width:150pt">Ajuste<th style="width:120pt">Valor<th style="width:198pt">Qué significa</thead>
+<tr><td>Frecuencia<td>433,5 MHz por defecto<td>La definitiva la asigna la organización (P10)
+<tr><td>Potencia<td>10 dBm = 10 mW<td>dBm es una escala de potencia: 10 más es 10 veces más
+<tr><td>SF7 y 125 kHz<td>Rápido y ancho normal<td>Subir SF da alcance, pero alarga cada trama
+<tr><td>Trama<td>40 bytes<td>82 ms en el aire (calc.)
+<tr><td>Ocupación<td>8,2 %<td>82 ms de cada 1.000. El límite habitual de la banda es el 10 %, por confirmar en P11</table>
+<p><b>Por qué LoRa.</b> Mucho alcance con poca potencia. <b>Errores típicos.</b> Encender la radio sin antena: puede dañarse. Distinta frecuencia o ajustes en las dos radios. Soldar la antena cerca del propulsor.
+<h3>Antenas</h3>
+<p><b>CanSat.</b> Un hilo flexible de 165 mm sujeto a una cuerda del paracaídas. Sale de un cuarto de la longitud de onda: 300 / 433,5 = 0,692 m, y entre 4 son 173 mm. Se corta algo más corto y se ajusta probando. Debe colgar recto, sin nudos ni metal al lado.
+<p><b>Tierra.</b> Yagi de 3 elementos: reflector detrás, elemento activo en el centro y director delante. Concentra la señal en una dirección, como un foco, y alguien tiene que apuntarla. Su ganancia es de unos 5 dB sobre un dipolo (est.). Se descartó una vertical: más cómoda, con menos señal.
+<p>Medidas de partida para construirla (est.; hay que ajustarla con pruebas): reflector de 346 mm, activo de 328 mm, director de 311 mm y unos 138 mm entre elementos. Todos paralelos y en la misma orientación que la antena del CanSat.
+<p><b>Legal.</b> Una Yagi concentra también lo que se transmite. Para no pasar de 10 mW radiados, la estación baja su potencia a 5 dBm al enviar la orden de apagado.
+<h2>Recuperación y estructura</h2>
+<h3>Paracaídas</h3>
+<p>Nailon ripstop: una tela con hilos de refuerzo que evitan que un roto crezca. Forma circular, color vivo y <b>abertura central</b>, que deja salir aire y reduce el balanceo. Un <b>mosquetón giratorio</b> evita que las cuerdas se retuerzan. Debe abrirse a la primera, ser reutilizable y caber plegado en 45 mm de alto.
+<p><b>Errores típicos.</b> Cuerdas de distinta longitud. Nudos sin comprobar. Plegarlo con la antena enrollada dentro. Costuras solo en el borde de la tela.
+<h3>Cuerpo</h3>
+<p>PLA impreso con pared de 1,2 mm. Dos varillas de acero M3 llevan la carga entre las tapas. El PLA es más débil entre capas, así que se imprime pensando en la dirección del tirón. El anclaje del paracaídas debe tirar de las varillas, no solo de una tapa de plástico. <b>Montaje:</b> solo placa perforada. Se descartó una placa de circuito impreso propia para gastar menos y no esperar.
+<p><b>Error típico.</b> Dejar el PLA en un coche al sol: se ablanda hacia los 55-60 °C (est.).
+<h2>Masa</h2>
+<p>Suma del archivo <code>hardware/masa.csv</code>. Casi la mitad son estimaciones: hay que pesar cada pieza al recibirla (P9).
+<table><thead><tr><th style="width:318pt">Parte<th style="width:150pt">Masa nominal (est.)</thead>
+<tr><td>Batería, protección y fusible<td>50,0 g
+<tr><td>Electrónica, placas perforadas y cables<td>76,3 g
+<tr><td>Alta tensión<td>49,5 g
+<tr><td>Propulsor<td>6,0 g
+<tr><td>Estructura de PLA y tornillería<td>90,0 g
+<tr><td>Paracaídas y enganche<td>15,0 g
+<tr><td><b>Total</b><td><b>286,8 g</b></table>
+<p>Todas las piezas en su mínimo: 241,7 g. Intervalo probable: 276-301 g. Todas en su máximo: 347,9 g. <b>Conclusión:</b> cabe en 350 g incluso en el peor caso, con solo 2 g de margen. Lo más probable es que haga falta lastre hasta unos 310 g, en el centro y bien sujeto. Si sobra peso, se quita una varilla (6 g), se adelgazan los soportes (4-6 g) o se usa una celda 18500 (unos 13 g menos).
+<h2>Presupuesto de lo que vuela</h2>
+<p>Datos de <code>hardware/lista-de-materiales.md</code>, con precios consultados el 17 y el 18 de diciembre de 2026. El límite es 500 € (R14). La especificación estimaba 110-130 €, pero esa cifra no incluía todas las piezas del esquema.
+<table><thead><tr><th style="width:320pt">Grupo (solo lo que vuela)<th style="width:148pt">Subtotal</thead>
+<tr><td>Energía<td>4,79 €
+<tr><td>Módulos de vuelo<td>67,18 €
+<tr><td>Alta tensión y propulsor<td>48,74 €
+<tr><td>Semiconductores y protección<td>7,07 €
+<tr><td>Resistencias y condensadores<td>5,43 €
+<tr><td>Montaje y cables<td>19,70 €
+<tr><td>Estructura<td>25,95 €
+<tr><td>Paracaídas<td>16,00 €
+<tr><td><b>Total</b><td><b>194,86 €</b></table>
+<p><b>Cuidado con esta cifra.</b> 118,10 € (el 61 %) son precios <b>estimados</b>, no ofertas de una tienda. Los envíos no están incluidos. Algunas piezas venían en dólares y se pasaron a euros con un cambio supuesto. El precio real se sabrá al comprar. Aun así, queda mucho margen hasta los 500 €.
+<p>No cuentan en los 500 € porque no vuelan: la estación de tierra (35,15 €), el generador de repuesto, la balanza, el cargador y las herramientas. Lo regalado o prestado que vuela sí cuenta, a precio de mercado. Por ejemplo, el ESP32 que ya tenéis está contado a 8,50 €.
+<p>Antes de comprar, leed el apartado «Qué mirar antes de comprar» de la lista de materiales. Allí se explican los errores típicos, como comprar un BMP280 en vez de un BME280 o un generador de 3,7 V que da pulsos.
+<h1 id=a6>6. El programa</h1>
+<p><b>Estado a 18 de diciembre.</b> Existen la lógica común (estados, seguros, fórmulas, trama y fila de la microSD), sus pruebas en el ordenador, los ocho programas de prueba de cada módulo y los programas del portátil. El programa de vuelo y el del receptor de tierra están <b>en desarrollo</b>. Nada se ha probado aún con piezas reales.
+<h2>Qué es cada parte</h2>
+<table><thead><tr><th style="width:178pt">Archivo o carpeta<th style="width:290pt">Qué hace</thead>
+<tr><td><code>config.h</code><td>Todos los pines y constantes. Es el único sitio donde se cambian
+<tr><td><code>atmosfera.h</code><td>Altitud, densidad, velocidad filtrada y presión del suelo
+<tr><td><code>medida.h</code><td>Convierte las lecturas del ADS1115 en microamperios y voltios
+<tr><td><code>vuelo.h</code><td>Los cuatro estados del vuelo
+<tr><td><code>propulsor.h</code><td>Los seguros: cuándo se puede encender
+<tr><td><code>protocolo.h</code><td>La trama de radio y la orden de apagado
+<tr><td><code>firmware/tests_pc</code><td>Vuelos simulados y averías, sin ninguna placa
+<tr><td><code>firmware/tests</code><td>Un programa de prueba por módulo
+<tr><td><code>firmware/cansat</code>, <code>firmware/ground</code><td>Programa de vuelo y receptor de tierra. <b>Pendientes</b>
+<tr><td><code>ground-station/recepcion.py</code><td>Estación de tierra: guarda las tramas en CSV, dibuja en directo y tiene el botón de apagado
+<tr><td><code>ground-station/simulador.py</code><td>Inventa un vuelo para probar los programas. <b>Sus números son simulados</b>, nunca medidas
+<tr><td><code>ground-station/analisis.py</code><td>Analiza el archivo de la microSD después del vuelo
+<tr><td><code>ground-station/ensayo_vacio.py</code><td>Analiza el ensayo de la campana de vacío</table>
+<p>Los archivos terminados en <code>.h</code> están en <code>firmware/libraries/CansatComun/src</code>.
+<h2>Qué hace el programa sin parar</h2>
+<ol><li>50 veces por segundo mide corriente, tensión y entrada del generador.<li>25 veces por segundo mide la presión y calcula altura y velocidad.<li>Decide en qué estado está el vuelo.<li>Comprueba todos los seguros y enciende o apaga el propulsor.<li>Guarda los datos en la microSD y los asegura cada segundo.<li>Una vez por segundo envía un resumen por radio y escucha si llega la orden de apagado.</ol>
+<h2>Estados del vuelo</h2>
+<table><thead><tr><th style="width:84pt">Estado<th style="width:174pt">Se entra cuando (perfil normal)<th style="width:130pt">Perfil bajo<th style="width:80pt">Propulsor</thead>
+<tr><td><b>ESPERA</b><td>Al encender<td>Igual<td>Apagado
+<tr><td><b>ASCENSO</b><td>Más de 50 m durante 1 s<td>Más de 25 m durante 1 s<td>Apagado
+<tr><td><b>DESCENSO</b><td>Ha bajado 10 m desde el máximo y cae a más de 5 m/s durante 1 s<td>5 m y 5 m/s durante 0,5 s<td>En ciclos, si se cumplen los seguros
+<tr><td><b>ATERRIZADO</b><td>Casi quieto (menos de 0,7 m/s) durante 10 s, o 300 s de descenso<td>Igual<td>Apagado para siempre</table>
+<p><b>Por qué 5 m/s.</b> Un dron que baja despacio con el CanSat puesto no debe parecer una suelta. Hay que confirmar a qué velocidad baja (P12). Si vuelve al suelo sin soltarse, el programa regresa a ESPERA a los 30 s.
+<p><b>Por qué «durante 1 s».</b> Una racha o una lectura mala dura menos. Exigir que la condición se mantenga evita falsas alarmas.
+<h2>Los seguros del propulsor</h2>
+<p>Por defecto está apagado. Se enciende solo si se cumple <b>todo</b> a la vez:
+<table><thead><tr><th style="width:150pt">Condición<th style="width:130pt">Límite<th style="width:188pt">Si deja de cumplirse</thead>
+<tr><td>Tapón de armado<td>Puesto<td>Sin corriente, aunque el programa falle
+<tr><td>Estado<td>DESCENSO<td>Se apaga
+<tr><td>Velocidad de caída<td>Más de 3 m/s<td>Se apaga
+<tr><td>Altura<td>Más de 30 m (15 m en perfil bajo)<td>Se apaga y ya no vuelve
+<tr><td>Tiempo total<td>180 s desde el primer encendido<td>Se apaga y ya no vuelve
+<tr><td>Sensor de presión<td>Dato de hace menos de 0,5 s<td>Se apaga
+<tr><td>ADS1115<td>Responde<td>Se apaga, porque no se podría vigilar
+<tr><td>Batería<td>3,3 V o más<td>Se apaga
+<tr><td>Corriente<td>200 µA como máximo<td>Pausa de 2 s. Al quinto fallo, ya no vuelve
+<tr><td>Alta tensión<td>Entre 3 y 12 kV, pasados 0,3 s<td>Igual que la corriente
+<tr><td>Entrada del generador<td>9 V o más encendido; 2 V o menos apagado<td>Si hay tensión con todo apagado, hay un transistor averiado: ya no vuelve
+<tr><td>Orden de tierra<td>No recibida<td>Se apaga y ya no vuelve</table>
+<p>Además, un temporizador llamado <b>vigilante</b> (watchdog) reinicia la placa si el programa se bloquea. Las resistencias mantienen apagados los transistores y el propulsor no se vuelve a encender en ese vuelo. No existe ninguna orden de radio para encenderlo. El programa de vuelo no tiene modo de banco: para el taller hay programas aparte.
+<h2>La trama de radio</h2>
+<p>Una <b>trama</b> es un paquete de datos. Ocupa 40 bytes y lleva:
+<table><thead><tr><th style="width:150pt">Contenido<th style="width:318pt">Para qué</thead>
+<tr><td>Identificador del equipo: 0x4E43<td>Saber que es nuestra (R12)
+<tr><td>Tipo, estado y número de orden<td>Saber en qué fase está y cuántas se han perdido
+<tr><td>Tiempo en milisegundos<td>Colocar cada dato en las gráficas
+<tr><td>Presión, temperatura, humedad<td>Misión primaria y densidad. La presión va en pasos de 2 Pa
+<tr><td>Altura y velocidad<td>Calculadas a bordo
+<tr><td>Corriente encendido, corriente apagado y tensión<td>Medias de cada fase del ciclo
+<tr><td>Batería, posición y satélites<td>Vigilancia y búsqueda
+<tr><td>Banderas<td>Once avisos de sí o no: tapón, propulsor encendido, apagado definitivo, sensores, GPS, reinicio, perfil bajo…
+<tr><td>Código de control (CRC)<td>Número calculado a partir de los demás. Si un bit cambia por el camino, no coincide y la trama se descarta</table>
+<p>Los datos que faltan viajan con un valor especial de «sin dato». <b>Nunca se envía un cero inventado.</b> En el CSV, el hueco se lee como NaN, que significa «no es un número».
+<h2>Formato de los datos</h2>
+<p><b>CSV</b> es un archivo de texto con una fila por medida y columnas separadas. Para cada trama recibida se guardan estos 16 campos, en unidades escritas en el propio nombre:
+<p><code>secuencia, estado, banderas, tiempo_ms, presion_pa, temperatura_c, humedad_pct, altura_m, velocidad_ms, corriente_on_ua, corriente_off_ua, tension_v, bateria_v, lat_e7, lon_e7, satelites</code>
+<p><code>lat_e7</code> y <code>lon_e7</code> son grados multiplicados por diez millones: 404168000 son 40,4168°. Un 0 en las dos significa sin posición. El archivo de la microSD tiene 50 filas por segundo, separadas por comas. Su cabecera, definida en <code>registro.h</code>, es:
+<p><code>t_ms, estado, presion_pa, temperatura_c, humedad_pct, altura_m, velocidad_ms, corriente_ua, tension_v, hv_in_v, bateria_v, tapon, hv_on, hv_estable, motivos, fallos, lat_e7, lon_e7, satelites, radio_on</code>
+<p>Un hueco vacío significa «sin dato». <code>hv_on</code> dice si el propulsor estaba encendido en esa fila, y <code>motivos</code> guarda qué condiciones de seguridad faltaban.
+<h2>Estación de tierra</h2>
+<p>La antena recibe, el ESP32 de tierra comprueba y pasa la trama por USB, y el portátil la guarda, dibuja las gráficas en directo y cuenta las perdidas. Un botón envía la orden de apagado. Junto a cada trama se guarda el <b>RSSI</b>, que es la potencia recibida en dBm, y el <b>SNR</b>, cuánto destaca la señal sobre el ruido. −60 dBm es más fuerte que −100 dBm.
+<p><b>Antes del vuelo,</b> comprobad tres cosas: que el archivo crece, que el reloj del portátil está en hora y que la pantalla no se apaga sola.
+<h2>Compilar, cargar y configurar</h2>
+<p><b>Compilar</b> es traducir el código a instrucciones de la placa. <b>Cargar</b> es copiarlas por USB. Las órdenes exactas del proyecto, con <code>arduino-cli</code>, están <b>pendientes</b>. Mientras tanto, los programas de prueba se pueden abrir con el <a href="https://docs.arduino.cc/software/ide/">Arduino IDE</a>:
+<ol><li>Instalad el soporte de ESP32 de Espressif desde el gestor de placas.<li>En Preferencias, poned la carpeta <code>firmware</code> del proyecto como carpeta de programas. Así encuentra las librerías.<li>Abrid, por ejemplo, <code>firmware/tests/01_i2c</code>.<li>Elegid la placa ESP32 Dev Module y el puerto que aparece al conectar el cable.<li>Quitad el tapón de armado. Pulsad Subir.<li>Abrid el monitor serie a <b>115200</b> baudios (bits por segundo).</ol>
+<p><b>Si no aparece el puerto:</b> probad otro cable. Muchos cables USB solo cargan.
+<h3>Órdenes por USB previstas</h3>
+<table><thead><tr><th style="width:150pt">Orden<th style="width:318pt">Qué hace</thead>
+<tr><td><code>freq 433.900</code><td>Cambia la frecuencia, sin recompilar. Solo admite de 433,175 a 434,665 MHz. Hay que cambiarla <b>en las dos radios</b>
+<tr><td><code>perfil normal</code><td>Ciclos de 2 s encendido y 2 s apagado
+<tr><td><code>perfil bajo</code><td>Ciclos de 0,5 s y umbrales de altura menores</table>
+<p>Después de cada cambio, apagad, encended y comprobad que se ha guardado. Anotadlo en la lista de vuelo.
+<h2>Cómo defender un programa hecho con ayuda</h2>
+<p>El jurado valora que el alumnado haya programado y entienda el código. Si habéis usado ayuda, decidlo. Mikel y su suplente deben poder abrir <code>vuelo.h</code> y <code>propulsor.h</code>, explicar cada condición y cambiar un límite delante del jurado. Ejercicio: cambiad en una copia la altura mínima de 30 m, predecid qué prueba fallará y comprobadlo.
+<h1 id=a7>7. Montaje y pruebas por módulos</h1>
+<h2>Reglas del taller</h2>
+<ul><li><b>Un cambio cada vez.</b> Si cambiáis tres cosas y funciona, no sabréis por qué.<li><b>Cada módulo, solo</b>, antes de unirlo a los demás.<li>Para soldar o mover un cable, batería fuera y USB desconectado.<li>Antes de dar corriente: revisad polaridad y que no haya continuidad entre positivo y masa.<li>Cada prueba se anota el mismo día: fecha, quién, qué se hizo, resultado, foto y qué cambia.</ul>
+<h2>Orden de trabajo</h2>
+<p>Primero se prueba lo que puede obligar a cambiar el diseño.
+<table><thead><tr><th style="width:36pt">Paso<th style="width:270pt">Qué se hace<th style="width:162pt">No se sigue hasta que</thead>
+<tr><td>1<td>Comprobar, identificar y <b>pesar</b> cada pieza<td>Cada masa está en <code>masa.csv</code>
+<tr><td>2<td>Ionizador: tensión, estabilidad y polaridad (P2 y P4), con el mentor<td>Llega a 6 kV y varía menos del 2 %
+<tr><td>3<td>Módulos uno a uno, con los programas de prueba<td>Cada uno da su línea OK
+<tr><td>4<td>Separación hilo-anillo (P3), viento y empuje (P5 y P6), con el mentor<td>Separación fijada, sin chispas
+<tr><td>5<td>Montaje virtual en Onshape con medidas reales (P8)<td>Todo cabe en 115 × 66 mm
+<tr><td>6<td>Soldar la placa de alimentación y medir sus tensiones<td>5,0 V, 3,3 V y 12,0 V correctos
+<tr><td>7<td>Soldar el control, los sensores y la radio<td>Los programas de prueba vuelven a dar OK
+<tr><td>8<td>Programa de vuelo con una bombilla o un LED en lugar del generador<td>Cada seguro, por separado, impide el encendido
+<tr><td>9<td>Imprimir, montar y añadir el propulsor<td>Pesa 300-350 g y pasa la plantilla
+<tr><td>10<td>Interferencias, autonomía y demás ensayos (P7 y P9)<td>Evidencias guardadas</table>
+<h2>Soldar en placa perforada</h2>
+<ol><li>Colocad las piezas sin soldar y comparad con el esquema. Haced una foto.<li>Empezad por los zócalos: los módulos deben poder cambiarse.<li>Soldador a unos 330-350 °C con estaño sin plomo (orientativo; mirad el envase). Calentad pata y cobre a la vez unos 2 s y acercad el estaño a la unión, no a la punta.<li>Una buena soldadura es lisa y con forma de volcán. Una bola suelta o mate suele ser mala.<li>Marcad cada conexión hecha sobre una copia del esquema.<li>Con el polímetro en continuidad, comprobad cada cable y que no haya puentes entre patas vecinas.</ol>
+<h2>Pruebas de cada módulo</h2>
+<p>Los programas 01 a 08 están escritos y pendientes de probar con piezas reales. Todos apagan los transistores del propulsor nada más arrancar. Se leen en el monitor serie a 115200.
+<h3>Alimentación</h3>
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Celda cargada, protección, fusible, interruptor, elevadores y polímetro. Sin ESP32 y sin ionizador
+<tr><td class=k>Pasos<td>1. Medir la celda. 2. Conectar hasta el interruptor y medir. 3. Medir la salida de 5 V. 4. Con el tapón puesto, ajustar el elevador hasta 12,0 V. 5. Quitar el tapón y comprobar que los 12 V desaparecen
+<tr><td class=k>Esperado<td>Celda: 3,6-4,2 V. Elevadores: 5,0 V y 12,0 V. El LED rojo luce solo con el tapón
+<tr><td class=k>Si falla<td>0 V: protección bloqueada (se suele recuperar al conectar el cargador), fusible o interruptor. 12 V que no llegan: muchos MT3608 piden girar el tornillo bastantes vueltas. Algo se calienta: desconectar y buscar un cortocircuito</table>
+<h3>01, bus I2C</h3>
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">ESP32, BME280, ADS1115 y cables a 3,3 V
+<tr><td class=k>Pasos<td>Cargar <code>01_i2c</code> y abrir el monitor
+<tr><td class=k>Esperado<td>Dos direcciones, 0x76 y 0x48, y una línea OK cada 3 s
+<tr><td class=k>Si falla<td>Ninguna: SDA y SCL cruzados, o falta alimentación. Aparece 0x77: unir SDO a masa. Falta 0x48: unir ADDR a masa</table>
+<h3>02, BME280</h3>
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Lo anterior, un termómetro y los datos de una estación meteorológica cercana
+<tr><td class=k>Pasos<td>1. Cargar <code>02_bme280</code> y no moverlo 5 s. 2. Subirlo 2 m. 3. Respirar cerca. 4. Anotar 10 lecturas y compararlas con la referencia
+<tr><td class=k>Esperado<td>Temperatura de la sala. Presión real del lugar: a 650 m, unos 940 hPa. Altura: unos 2 m más, con ruido de ±1 m. La humedad sube al respirar
+<tr><td class=k>Si falla<td>Avisa de BMP280: pieza equivocada. 1 o 2 °C de más: está cerca del ESP32. La presión no coincide con la web: suelen publicarla <b>reducida al nivel del mar</b>; buscad la presión de la estación</table>
+<h3>03, ADS1115 en reposo</h3>
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Circuito de medida montado. <b>Tapón quitado y generador sin conectar</b>
+<tr><td class=k>Pasos<td>Cargar <code>03_ads1115</code> y anotar media y desviación. La desviación es vuestro ruido de base
+<tr><td class=k>Esperado<td>Corriente menor de 1 µA, tensión del hilo menor de 50 V y entrada del generador casi 0 V
+<tr><td class=k>Si falla<td>Valores que bailan: una entrada suelta. Corriente lejos de cero: referencia de 1,65 V mal. Entrada con tensión: tapón puesto o transistor averiado. Parad y avisad al mentor</table>
+<h3>04, microSD</h3>
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Lector de 3,3 V y tarjeta FAT32 de 32 GB o menos, sin nada importante dentro
+<tr><td class=k>Pasos<td>Cargar <code>04_microsd</code>. Repetir cinco veces. Después, grabar 10 minutos seguidos
+<tr><td class=k>Esperado<td>Lo escrito se lee igual y la escritura más lenta dura menos de 20 ms
+<tr><td class=k>Si falla<td>No monta: cables, formato o resistencia de MISO. Más de 20 ms: otra tarjeta, y anotar la marca</table>
+<h3>05, GPS</h3>
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">BN-220 y portátil, al aire libre
+<tr><td class=k>Pasos<td>Cargar <code>05_gps</code>, antena cerámica hacia el cielo y cronómetro en marcha
+<tr><td class=k>Esperado<td>Primero llegan datos sin posición. En unos minutos, posición y satélites. Anotad el tiempo
+<tr><td class=k>Si falla<td>Nada: TX y RX sin cruzar. Caracteres sin sentido: otra velocidad. 0 satélites: estáis bajo techo</table>
+<h3>06, radio</h3>
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Dos ESP32, dos Ra-02 y <b>dos antenas puestas antes de dar corriente</b>
+<tr><td class=k>Pasos<td>Cargar <code>06_radio_cansat</code> en una placa y <code>06_radio_tierra</code> en la otra, a más de 1 m. Mover el interruptor de radio. Escribir <code>a</code> en tierra para enviar la orden de apagado
+<tr><td class=k>Esperado<td>Una trama por segundo, 0 % o casi de pérdidas, RSSI de −30 a −70 dBm. Al abrir el interruptor, deja de emitir
+<tr><td class=k>Si falla<td>Error −2: cables SPI o alimentación. Error −5: cable DIO0. Todo bien pero no llega nada: frecuencia distinta. Muchas pérdidas a 20 cm: demasiado cerca</table>
+<h3>07, batería, tapón, interruptor y avisos</h3>
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Placa con batería. <b>Sin el generador de alta tensión</b>
+<tr><td class=k>Pasos<td>Cargar <code>07_entradas</code>. Poner y quitar el tapón y mover el interruptor
+<tr><td class=k>Esperado<td>La batería coincide con el polímetro (±0,1 V). El programa dice lo que hacéis. LED y zumbador funcionan
+<tr><td class=k>Si falla<td>El doble o la mitad: resistencias del divisor. Siempre «quitado»: conector o divisor</table>
+<h3>08, transistores, sin alta tensión</h3>
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Batería, tapón puesto, elevador a 12 V, los dos transistores y el ADS1115. <b>El ionizador, desconectado.</b> Siempre con el mentor
+<tr><td class=k>Pasos<td>Cargar <code>08_transistores</code>. El programa espera a que escribáis SIN MODULO. Después prueba las cuatro combinaciones de las dos órdenes, un segundo cada una, y mide la entrada del generador. Al final, pulsad el botón EN y comprobad que no aparece tensión al reiniciar
+<tr><td class=k>Esperado<td>Menos de 2 V en las tres combinaciones con alguna orden apagada. Unos 12 V solo con las dos. Termina con «OK: los dos transistores funcionan»
+<tr><td class=k>Si falla<td>Tensión con una sola orden: el otro transistor conduce sin orden (mal puesto o averiado). Tensión sin ninguna: transistor en corto o faltan las resistencias de puerta. No se conecta el ionizador hasta resolverlo</table>
+<h2>Montaje final</h2>
+<ol><li>Pasad las piezas impresas por la plantilla de 66 mm.<li>Montad el anillo y el hilo. Mirad con lupa que no haya puntas. Medid la separación en seis puntos.<li>Colocad la placa separadora y el ionizador con su apantallado. El borrador del esquema pide <b>20 mm de aire o 3 mm de PLA macizo</b> entre la alta tensión y cualquier otra pieza.<li>Batería, placas y varillas. Sujetad cada cable: un cable que se mueve acaba roto.<li>BME280 en su hueco ventilado y GPS mirando hacia arriba.<li>Tapa superior, con los dos interruptores y el tapón accesibles.<li>Mosquetón, paracaídas y antena.<li>Pesad. Añadid lastre fijo si no llega a 300 g y volved a pesar.<li>Agitadlo con la mano junto al oído: no debe sonar nada.</ol>
+<h1 id=a8>8. Ensayos</h1>
+<p>Un ensayo sirve si otra persona puede repetirlo y llegar a lo mismo. Las tablas están vacías a propósito: se rellenan con vuestros datos. Copiadlas en el diario de pruebas.
+<h2>Cómo se escribe cada ensayo</h2>
+<ol><li><b>Pregunta</b> y requisito que comprueba.<li><b>Predicción</b> escrita antes de medir.<li><b>Material</b>, con el modelo de cada instrumento.<li><b>Montaje</b>, con foto y distancias.<li><b>Datos</b>, todos, también los raros. Si se descarta uno, se dice por qué.<li><b>Resultado</b> con incertidumbre y unidades.<li><b>Decisión:</b> ¿cumple?, ¿qué cambiamos?</ol>
+<table><tr><td class=r><b>Los cinco primeros ensayos usan alta tensión: solo con el mentor delante</b> y con el protocolo escrito y firmado del apartado 9. Para cambiar cualquier cosa del montaje: tapón fuera, 30 s, varilla de descarga y comprobar que la corriente y la tensión están a cero. Nunca se mueve el hilo ni el anillo con tensión.</table>
+<h2>1. Ionizador (P2 y P4, antes del 20 de enero)</h2>
+<p><b>Pregunta.</b> ¿Llega a 6 kV con carga y es estable? ¿Por dónde vuelve la corriente?
+<p><b>Material.</b> Ionizador cerrado, alimentación regulable, divisor de 2 GΩ ya comprobado a baja tensión, ADS1115, propulsor de pruebas y cronómetro. Con polímetro normal <b>no</b> se mide la alta tensión.
+<ol><li>Antes de dar tensión, el mentor revisa el montaje y la conexión a masa.<li>Con 9 V de entrada, registrar 5 minutos. Desconectar y descargar.<li>Repetir con 10, 11 y 12 V.<li>P4: con todo desconectado y descargado, comprobar con el polímetro si el cable negativo de entrada y el retorno están unidos. El mentor decide si hace falta otra prueba.</ol>
+<p><b>Sirve si</b> la tensión con carga es de 6 kV o más, y varía menos del 2 % en los 5 minutos. Con 7.000 V, ese 2 % son 140 V. <b>Si no sirve,</b> se prueba la segunda unidad y después otro módulo comercial de tensión continua.
+<table><thead><tr><th style="width:70pt">Entrada<th style="width:80pt">Tensión inicial<th style="width:80pt">Tensión a 5 min<th style="width:78pt">Variación %<th style="width:80pt">Corriente µA<th style="width:80pt">Notas</thead>
+<tr><td>9 V<td><td><td><td><td><tr><td>10 V<td><td><td><td><td><tr><td>11 V<td><td><td><td><td><tr><td>12 V<td><td><td><td><td></table>
+<h2>2. Separación entre hilo y anillo (P3, antes del 31 de enero)</h2>
+<p><b>Pregunta.</b> ¿A qué distancia salta la chispa y cuál usamos?
+<ol><li>Empezad con la separación máxima, 18 mm, medida en seis puntos.<li>Encended 10 s, apagad y descargad. Anotad corriente, tensión y si hay chispas.<li>Reducid 1 mm, siempre descargado, y repetid. Parad en cuanto aparezca una chispa, o al llegar a 8 mm.<li>Sumad un 25 % a la distancia de chispa: <i>d</i> = 1,25 · <i>d</i><sub>chispa</sub>. Ejemplo: 9 mm · 1,25 = 11,3 mm, así que 12 mm valen.</ol>
+<p><b>Por qué un 25 %.</b> A 1.000 m más de altura el aire aguanta cerca de un 9 % menos. El resto cubre golpes, humedad y polvo. <b>Si la separación definitiva pasa de unos 14 mm,</b> hay que revisar el espacio: en los 40 mm del propulsor quizá no queden los 20 mm libres hasta la placa separadora (calc.).
+<table><thead><tr><th style="width:90pt">Separación<th style="width:90pt">Corriente µA<th style="width:90pt">Tensión kV<th style="width:90pt">¿Chispa?<th style="width:108pt">p, T y humedad</thead>
+<tr><td>18 mm<td><td><td><td><tr><td>16 mm<td><td><td><td><tr><td>14 mm<td><td><td><td><tr><td>12 mm<td><td><td><td><tr><td>10 mm<td><td><td><td><tr><td>8 mm<td><td><td><td></table>
+<h2>3. Empuje a presión normal (antes del 20 de febrero)</h2>
+<p><b>Pregunta.</b> ¿Cuánto empuja por cada microamperio?
+<p><b>Montaje.</b> El propulsor se apoya sobre la balanza de 0,001 g con un soporte aislante. El cable de alta tensión llega por el lado, flojo y fijo a otro soporte, para que no tire. La balanza se protege con una rejilla metálica unida a masa.
+<table><tr><td class=n><b>Cuidado con el aire.</b> Si el chorro golpea el plato de la balanza, la empuja hacia abajo y anula parte del efecto. Para medir, orientad el propulsor de forma que el aire salga <b>hacia arriba</b>: el empuje irá hacia abajo y la lectura aumentará.</table>
+<ol><li>Encended la balanza 30 minutos antes y cerrad ventanas.<li>Poned la balanza a cero con el propulsor apagado.<li>Alternad 10 s encendido y 10 s apagado, 10 veces. Anotad las dos lecturas de cada ciclo.<li>Restad encendido menos apagado en cada ciclo y calculad media e incertidumbre.<li>Repetid con tres o cuatro tensiones entre 5,5 y 8 kV.<li><b>Prueba de control:</b> dad la vuelta al propulsor, lejos del plato. El cambio de lectura debe cambiar de signo. Si no cambia, estáis midiendo una atracción eléctrica o un tirón del cable.</ol>
+<p><b>Esperado.</b> De 0,06 a 0,3 g (est.). Con 30 µA, 1,8 mN o 0,18 g. Para pasar a newtons: <i>T</i> = (lectura en g / 1.000) · 9,81.
+<table><thead><tr><th style="width:50pt">Ciclo<th style="width:76pt">Encendido g<th style="width:76pt">Apagado g<th style="width:76pt">Diferencia g<th style="width:64pt">I µA<th style="width:56pt">V kV<th style="width:70pt">T/I N/A</thead>
+<tr><td>1<td><td><td><td><td><td><tr><td>2<td><td><td><td><td><td><tr><td>3<td><td><td><td><td><td><tr><td>4<td><td><td><td><td><td><tr><td>5<td><td><td><td><td><td><tr><td>6<td><td><td><td><td><td><tr><td>7<td><td><td><td><td><td><tr><td>8<td><td><td><td><td><td><tr><td>9<td><td><td><td><td><td><tr><td>10<td><td><td><td><td><td></table>
+<p>La teoría predice <i>T</i>/<i>I</i> = <i>d</i>/<i>μ</i> = 0,012 / 2·10<sup>−4</sup> = <b>60 N/A</b>. Es normal que salga menos.
+<h2>4. Campana de vacío (P6, antes del 28 de febrero)</h2>
+<p><b>Pregunta.</b> ¿Baja T/I en proporción a la densidad? <b>Es el ensayo más importante del proyecto.</b> Antes hay que confirmar que el instituto tiene campana, que caben balanza y propulsor y que existe un paso seguro para los cables.
+<table><tr><td class=n><b>El intervalo hay que revisarlo.</b> La especificación pide medir entre 1.013 y 860 hPa. Una campana solo puede <i>bajar</i> la presión. En Madrid, a unos 650 m, ya se parte de cerca de 940 hPa (calc.), así que 1.013 no se alcanza. Propuesta, pendiente de que el equipo la apruebe: empezar en la presión del día y bajar hasta unos 800 hPa. Eso cambia la densidad un 15 %, más que un vuelo de 1.000 m, que iría de unos 938 a 830 hPa.</table>
+<ol><li>Gafas para todos y campana sin grietas, apta para vacío. Con 140 hPa de diferencia, una tapa de 25 cm de diámetro soporta unos 690 N (calc.), como el peso de 70 kg.<li>Haced el ensayo 3 completo con la campana cerrada a la presión del día.<li>Bajad 20 hPa. Esperad 2 minutos a que se estabilice la temperatura. Poned la balanza a cero otra vez.<li>Diez ciclos a la misma tensión. Anotad presión, temperatura y humedad.<li>Seguid hasta 800 hPa, sin bajar más. Después repetid algunos puntos <b>subiendo</b>. Si no coinciden, algo está derivando.<li>Al acabar: apagad, descargad, igualad la presión y ventilad. Dentro se acumula ozono.</ol>
+<p>Con menos presión la chispa salta antes. Si aparece, se para. Hay que vigilar también la humedad: la bomba puede cambiarla.
+<table><thead><tr><th style="width:60pt">p hPa<th style="width:50pt">T °C<th style="width:50pt">HR %<th style="width:70pt">ρ kg/m³<th style="width:54pt">V kV<th style="width:54pt">I µA<th style="width:60pt">T mN<th style="width:70pt">T/I N/A</thead>
+<tr><td>del día<td><td><td><td><td><td><td><tr><td>920<td><td><td><td><td><td><td><tr><td>900<td><td><td><td><td><td><td><tr><td>880<td><td><td><td><td><td><td><tr><td>860<td><td><td><td><td><td><td><tr><td>840<td><td><td><td><td><td><td><tr><td>820<td><td><td><td><td><td><td><tr><td>800<td><td><td><td><td><td><td></table>
+<h2>5. Viento e interferencias (P5 y P7, antes del 28 de febrero)</h2>
+<h3>Viento</h3>
+<p><b>Pregunta.</b> ¿Cuánto cambia la corriente por caer a 9 m/s, con y sin conducto? Medid la velocidad del ventilador con un anemómetro, en el sitio exacto del propulsor. Diez ciclos en cada caso, alternando el orden. <b>Criterio propuesto:</b> con conducto, el cambio debe ser bastante menor que el efecto buscado en el vuelo. Si no lo es, hay que corregirlo o reconocerlo como límite.
+<table><thead><tr><th style="width:118pt">Caso<th style="width:88pt">Viento m/s<th style="width:88pt">I µA<th style="width:88pt">V kV<th style="width:86pt">Cambio %</thead>
+<tr><td>Sin conducto, en calma<td><td><td><td><tr><td>Sin conducto, viento<td><td><td><td><tr><td>Con conducto, en calma<td><td><td><td><tr><td>Con conducto, viento<td><td><td><td></table>
+<h3>Interferencias</h3>
+<p><b>Pregunta.</b> ¿Estropea el propulsor la radio o los sensores? Poned la estación a 20 m o más. Registrad 5 minutos con el propulsor apagado y 5 en ciclos, y repetidlo tres veces alternando. En 5 minutos se envían 300 tramas. <b>Sirve si</b> no hay reinicios, los sensores no saltan y las pérdidas no aumentan de forma clara.
+<table><thead><tr><th style="width:98pt">Serie<th style="width:74pt">Enviadas<th style="width:74pt">Perdidas %<th style="width:74pt">RSSI medio<th style="width:74pt">Ruido p (Pa)<th style="width:74pt">Reinicios</thead>
+<tr><td>Apagado 1<td><td><td><td><td><tr><td>En ciclos 1<td><td><td><td><td><tr><td>Apagado 2<td><td><td><td><td><tr><td>En ciclos 2<td><td><td><td><td><tr><td>Apagado 3<td><td><td><td><td><tr><td>En ciclos 3<td><td><td><td><td></table>
+<h2>6. Caída del paracaídas (R6 y R8, antes del 20 de febrero)</h2>
+<p><b>Pregunta.</b> ¿Cae entre 8 y 12 m/s y se abre siempre? Se usa un peso con la misma masa y forma, no el CanSat. Lugar autorizado por el centro, con el mentor y la zona de abajo cerrada.
+<ol><li>Colocad una escala vertical visible y grabad a 60 imágenes por segundo o más, de lado y desde lejos.<li>Dejad pasar los primeros metros: sin frenar, hacen falta 4 m solo para llegar a 9 m/s.<li>Medid el tiempo en los últimos 5 m: <i>v</i> = 5 / <i>t</i>. A 9 m/s son 0,56 s. Una imagen de error en cada extremo supone un 4 %.<li>Diez caídas. Anotad si abre, si gira y si se balancea.<li>Calculad el <i>C</i><sub>d</sub> real: 2·<i>m</i>·<i>g</i> / (<i>ρ</i>·<i>A</i>·<i>v</i>²). Con él, corregid el tamaño.</ol>
+<p><b>Corrección rápida.</b> Si la velocidad medida es <i>v</i>, el diámetro nuevo es el antiguo multiplicado por <i>v</i>/9. Con 32 cm y 11 m/s: 32 · 11/9 = 39 cm.
+<table><thead><tr><th style="width:60pt">Caída<th style="width:68pt">Masa g<th style="width:68pt">Tiempo s<th style="width:68pt">v m/s<th style="width:68pt">¿Abre?<th style="width:136pt">Giro y balanceo</thead>
+<tr><td>1<td><td><td><td><td><tr><td>2<td><td><td><td><td><tr><td>3<td><td><td><td><td><tr><td>4<td><td><td><td><td><tr><td>5<td><td><td><td><td><tr><td>6<td><td><td><td><td><tr><td>7<td><td><td><td><td><tr><td>8<td><td><td><td><td><tr><td>9<td><td><td><td><td><tr><td>10<td><td><td><td><td></table>
+<h2>7. Resistencia de 50 N (R7, antes del 20 de febrero)</h2>
+<p>Colgad de la unión <b>completa</b> (anclaje, cordino y mosquetón, en la estructura real sin electrónica) un peso de 5,1 kg. Pesad la carga antes. Dejad poca altura hasta el suelo, algo blando debajo y los pies lejos. Mantenedlo 1 minuto y repetid tres veces. Grabad el vídeo con la báscula y la carga visibles. <b>Cumple si</b> nada se rompe, se abre ni se deforma. Añadir una prueba con 6 kg da margen.
+<table><thead><tr><th style="width:78pt">Intento<th style="width:78pt">Masa kg<th style="width:78pt">Fuerza N<th style="width:78pt">Tiempo s<th style="width:156pt">Daños o deformación</thead>
+<tr><td>1<td><td><td><td><tr><td>2<td><td><td><td><tr><td>3<td><td><td><td></table>
+<h2>8. Aceleración de 20 g (R9, antes del 10 de marzo)</h2>
+<p><b>Qué significa.</b> 20 g es una aceleración 20 veces la de la gravedad. Un CanSat de 310 g «pesaría» 61 N, como 6,2 kg. Una pieza de 10 g tiraría como 200 g de sus soldaduras.
+<p>El método lo acuerdan el equipo y el mentor. Está <b>pendiente</b>. Opciones:
+<table><thead><tr><th style="width:120pt">Método<th style="width:208pt">Cuenta<th style="width:140pt">Límites</thead>
+<tr><td>Carga estática<td>Apoyar 6,2 kg repartidos sobre la estructura, en cada eje<td>Seguro. No prueba cables ni soldaduras
+<tr><td>Caída sobre espuma<td>Deceleración media en g = altura / distancia de frenado. 1 m y 5 cm: 20 g<td>Es un pico corto. Hay que medir con un acelerómetro. Empezad con una maqueta
+<tr><td>Centrífuga de laboratorio o universidad<td>A 0,5 m de radio, 20 g son 189 vueltas por minuto<td>La mejor. Nunca girar el CanSat a mano con una cuerda: con 350 g tiraría con 69 N</table>
+<p>Antes y después: pesar, hacer fotos, agitar y pasar todos los programas de prueba. <b>Sin alta tensión ni tapón.</b>
+<table><thead><tr><th style="width:78pt">Eje<th style="width:98pt">Método<th style="width:88pt">g alcanzados<th style="width:102pt">¿Funciona después?<th style="width:102pt">Daños</thead>
+<tr><td>Vertical<td><td><td><td><tr><td>Lateral 1<td><td><td><td><tr><td>Lateral 2<td><td><td><td></table>
+<h2>9. Autonomía y masa (R2, R4 y P9, antes del 5 de marzo)</h2>
+<p>Batería cargada, programa de vuelo y radio transmitiendo con su antena. Encendedlo 4 horas seguidas y, si podéis, 5. Anotad la tensión cada 30 minutos. <b>Cumple si</b> sigue enviando datos a las 4 h sin reinicios. Haced una segunda prueba con frío, porque la batería rinde menos. Grabad también cuánto tardáis en cambiar la celda y pesad cada parte.
+<table><thead><tr><th style="width:78pt">Hora<th style="width:98pt">Batería V<th style="width:98pt">Temperatura °C<th style="width:98pt">Tramas perdidas<th style="width:96pt">Notas</thead>
+<tr><td>0:00<td><td><td><td><tr><td>0:30<td><td><td><td><tr><td>1:00<td><td><td><td><tr><td>1:30<td><td><td><td><tr><td>2:00<td><td><td><td><tr><td>2:30<td><td><td><td><tr><td>3:00<td><td><td><td><tr><td>3:30<td><td><td><td><tr><td>4:00<td><td><td><td></table>
+<h2>10. Alcance de la radio (R10 a R12, antes del 7 de marzo)</h2>
+<p>En campo abierto, con vista directa. El CanSat, en alto y con la antena colgando como en vuelo. La Yagi, apuntando. Registrad 5 minutos en cada distancia, también con el CanSat girado. Probad dos frecuencias.
+<p><b>Esperado.</b> Sin obstáculos, el cálculo da unos −68 dBm a 1 km (est.) y el módulo, según su <a href="https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/Public%20Document%20Center/LoRa/lora/Specification/Ra-02_V1.1%20Specification-20171219.pdf">ficha</a>, distingue hasta −125 dBm con nuestros ajustes. Sobra mucho margen sobre el papel. En la práctica, el suelo, el cuerpo de una persona y una antena mal orientada quitan bastante.
+<table><thead><tr><th style="width:78pt">Distancia<th style="width:78pt">Enviadas<th style="width:78pt">Recibidas<th style="width:78pt">Pérdidas %<th style="width:78pt">RSSI dBm<th style="width:78pt">SNR dB</thead>
+<tr><td>100 m<td><td><td><td><td><tr><td>300 m<td><td><td><td><td><tr><td>500 m<td><td><td><td><td><tr><td>1.000 m<td><td><td><td><td><tr><td>Máxima<td><td><td><td><td></table>
+<h1 id=a9>9. Seguridad</h1>
+<table><tr><td class=r><b>Tres reglas sin excepciones.</b><br>1. Toda prueba de alta tensión se hace con el mentor delante. Sin él, no se conecta.<br>2. El generador es un módulo comercial cerrado. No se abre, no se modifica y no se fabrica uno.<br>3. Cualquiera puede decir «¡Para!» y se para. No hace falta dar explicaciones.</table>
+<h2>Alta tensión</h2>
+<p><b>El riesgo real.</b> El ionizador da muy poca corriente, pero 6-8 kV pueden dar una descarga dolorosa y provocar un movimiento brusco: golpear algo, tirar un soldador o caerse. Además, los condensadores y las superficies aislantes guardan carga después de apagar. Que sea poca corriente <b>no lo convierte en un juguete</b>, y la corriente real de nuestro módulo aún no está medida.
+<h3>Quién no debe acercarse</h3>
+<p>Personas con marcapasos, desfibrilador, bomba de insulina u otro dispositivo médico electrónico. No tienen que explicar el motivo: basta con decir que prefieren estar en otra tarea.
+<h3>Antes de conectar</h3>
+<table><tr><td style="width:24pt">☐<td style="width:444pt">El mentor está presente y ha revisado el montaje
+<tr><td>☐<td>Hay dos personas como mínimo. Una solo vigila y tiene a mano el corte de corriente
+<tr><td>☐<td>Lugar ventilado, seco y despejado. Nada de disolventes, sprays, alcohol, papel suelto ni baterías sin proteger
+<tr><td>☐<td>Zona señalizada. Nadie más a menos de 1 m, distancia propuesta que confirmará el mentor
+<tr><td>☐<td>Sin anillos, relojes, pulseras ni cascos con cable. Pelo recogido y manos secas
+<tr><td>☐<td>Varilla de descarga con mango aislante, conectada a masa y a mano
+<tr><td>☐<td>Masa unida antes que la alimentación. 20 mm de aire o 3 mm de PLA macizo alrededor de la alta tensión (borrador del esquema)
+<tr><td>☐<td>Teléfono de emergencias, <b>112</b>, visible</table>
+<h3>Durante la prueba</h3>
+<p>Nadie toca ni acerca nada. Ni cables, ni el soporte, ni la mesa metálica. Se avisa en voz alta: «¡Conecto!». Si hay chispas, humo, olor fuerte o una lectura rara, se corta.
+<h3>Para volver a tocar el montaje, siempre en este orden</h3>
+<ol><li>Orden de apagado en el programa.<li><b>Quitar el tapón de armado</b> o la alimentación. Quien lo quita se lo guarda.<li>Esperar 30 segundos.<li>Tocar el hilo con la varilla de descarga unida a masa y dejarla un momento.<li>Comprobar que corriente y tensión están a cero.<li>El mentor dice «¡Libre!».</ol>
+<h3>Si alguien recibe una descarga</h3>
+<p>Cortad la corriente <b>antes</b> de tocar a la persona. Si está inconsciente, no respira bien, tiene dolor en el pecho, palpitaciones, quemaduras o se ha golpeado al caer, llamad al 112. Aunque parezca que no ha pasado nada, avisad al mentor y a la familia. La prueba de ese día se ha terminado.
+<h2>Ozono</h2>
+<p>El efecto corona transforma parte del oxígeno en <b>ozono</b>, un gas que irrita ojos y pulmones. Se nota por un olor picante, como de fotocopiadora. En España, el límite para una jornada de trabajo está entre 0,05 y 0,1 partes por millón según el esfuerzo: muy poco.
+<ul><li>Pruebas cortas y con ventilación cruzada. Nada de probar dentro de un armario o una caja sin abrir.<li>Tras la campana de vacío, ventilar antes de acercar la cara.<li>Si huele, se apaga y se ventila. El olfato se acostumbra: que ya no huela no significa que no haya.<li>Si alguien tiene asma, que esté lejos de estas pruebas.</ul>
+<h2>Batería 18650</h2>
+<p>Una celda de ion-litio puede dar muchos amperios. Un cortocircuito la calienta en segundos y puede arder.
+<ul><li>Siempre con su funda y con placa de protección. Se transporta en caja de plástico, nunca suelta con llaves o monedas.<li>Comprobar la polaridad dos veces. No soldar sobre la celda: se usa portapilas o celda con lengüetas de fábrica.<li>Cargar con un cargador para 18650, sobre una superficie que no arda, con un adulto delante. Nunca por la noche ni dentro del CanSat sin vigilancia.<li>Retirar si está golpeada, hinchada, oxidada, caliente o con la funda rota. Se lleva a un punto de recogida de pilas.<li>Si se calienta o echa humo: alejarse, avisar, evacuar y llamar al 112. No respirar el humo.</ul>
+<p>Es legal en el concurso porque las bases prohíben las LiPo, que van en bolsa blanda. La nuestra tiene cuerpo metálico. Aun así, llevad su ficha de seguridad.
+<h2>Soldadura, corte e impresión 3D</h2>
+<ul><li>La punta supera los 300 °C. Soporte fijo, nunca en la mesa. Gafas, pelo recogido y extracción o ventana abierta: el humo del fundente irrita.<li>Estaño sin plomo. Lavarse las manos al acabar y no comer en el taller.<li>Quemadura: agua fresca, no helada, unos 20 minutos, sin cremas. Avisar.<li>Cortar el tubo de aluminio en un tornillo de banco, con gafas, y quitar rebabas con lima. El hilo de 0,05 mm casi no se ve y pincha: gafas y recoger los trozos con cinta.<li>La impresora 3D quema y pellizca. Esperar a que se enfríe.</ul>
+<h2>Trabajo en altura y caídas de prueba</h2>
+<ul><li>Solo en un lugar autorizado por el centro, con barandilla o ventana segura y con el mentor. Nadie se asoma ni se sube a nada.<li>Zona de caída cerrada, con una persona vigilando abajo y otra arriba. Se suelta solo después de oír «¡Libre abajo!».<li>Primero un peso blando. Un CanSat sin paracaídas desde 10 m llega a unos 14 m/s (calc., sin contar el aire).<li>Si se queda en un tejado o en un árbol, no se trepa.</ul>
+<h2>Laboratorio y campana de vacío</h2>
+<ul><li>Gafas siempre. Campana sin grietas ni golpes y con pantalla protectora si el mentor la pide.<li>Nunca meter recipientes cerrados ni baterías dañadas.<li>Se usa la bomba según su manual y no se baja de la presión acordada.<li>Igualar la presión despacio antes de abrir.</ul>
+<h2>El día del lanzamiento</h2>
+<p>El tapón de armado se transporta aparte y con una cinta visible. Se pone solo si la organización ha autorizado por escrito la alta tensión y en el momento que ella indique. Al recuperar el CanSat, <b>lo primero es quitar el tapón</b>, esperar 30 s y descargar el hilo, aunque parezca apagado o esté roto.
+<h2>Protocolo firmado</h2>
+<p>Antes de la primera prueba, el equipo y el mentor escriben en una página: quién puede conectar, quién vigila, los pasos de conexión y descarga, la distancia de seguridad y qué se hace en una emergencia. Se firma y se cuelga en el taller. Está <b>pendiente</b>. Este apartado es una base, no sustituye las normas del centro.
+<h1 id=a10>10. Operación</h1>
+<p>El día del vuelo hay prisa y nervios. Por eso se lee la lista en voz alta: uno lee, otro hace y contesta «hecho». No se marca nada de memoria.
+<h2>Papeles del día</h2>
+<table><thead><tr><th style="width:140pt">Papel<th style="width:88pt">Propuesta<th style="width:240pt">Responsabilidad</thead>
+<tr><td>Jefe de vuelo<td>Ricardo<td>Lee las listas y da el visto bueno. Integración
+<tr><td>Estación de tierra<td>Mikel<td>Frecuencia, recepción y copia de datos
+<tr><td>Antena Yagi<td>Jaime<td>Apunta al CanSat todo el descenso
+<tr><td>Paracaídas<td>Jorge<td>Plegado, anclaje y herramientas
+<tr><td>Propulsor<td>Agustín y mentor<td>Tapón, descarga y lectura en directo
+<tr><td>Documentación<td>Pablo<td>Evidencias, horas, meteorología y trato con la organización</table>
+<p>Es una propuesta basada en el reparto del PDR. Cada papel necesita un suplente: escribidlo en la lista.
+<h2>La víspera</h2>
+<table><tr><td style="width:24pt">☐<td style="width:444pt">Dos baterías cargadas y medidas (unos 4,2 V), en su caja. Cargador
+<tr><td>☐<td>microSD vacía, en FAT32 y probada. Otra de repuesto
+<tr><td>☐<td>Programa de vuelo definitivo cargado. Nada de cambios de última hora. Versión anotada
+<tr><td>☐<td>Perfil normal o bajo elegido, según la altura comunicada
+<tr><td>☐<td>Ensayo completo de 10 minutos: encender, transmitir, recibir, apagar y leer la tarjeta
+<tr><td>☐<td>Masa entre 300 y 350 g y paso por la plantilla
+<tr><td>☐<td>Portátil cargado, con espacio libre, sin actualizaciones pendientes y con la pantalla siempre encendida
+<tr><td>☐<td>Receptor, Yagi, cables USB (dos), batería externa y trípode
+<tr><td>☐<td>Caja: destornilladores, polímetro, bridas, cinta, tijeras, tornillos, cordino, paracaídas de repuesto, calibre y báscula
+<tr><td>☐<td>Tapón de armado y repuesto, guardados aparte. Varilla de descarga
+<tr><td>☐<td>Carpeta: respuesta sobre la alta tensión, fichas de seguridad, evidencias, CDR y listas
+<tr><td>☐<td>Teléfonos, ubicación, horario, agua, gorra y ropa de abrigo</table>
+<h2>Al llegar e inspección</h2>
+<table><tr><td style="width:24pt">☐<td style="width:444pt">Preguntar frecuencia, altura, medio de lanzamiento, orden de salida y cuándo se puede transmitir
+<tr><td>☐<td>Interruptor de radio en apagado hasta tener permiso
+<tr><td>☐<td>Poner la frecuencia asignada en <b>las dos</b> radios. Apagar, encender y comprobar
+<tr><td>☐<td>Recibir 60 tramas propias seguidas y ver que las ajenas se descartan
+<tr><td>☐<td>Mostrar: medidas, masa, dos interruptores, paracaídas y unión, batería accesible
+<tr><td>☐<td>Enseñar las evidencias de 50 N, 4 horas y 20 g
+<tr><td>☐<td>Confirmar por escrito si se vuela con o sin tapón</table>
+<h2>Antes de entregarlo</h2>
+<table><tr><td style="width:24pt">☐<td style="width:444pt">Batería nueva puesta, sujeta y medida
+<tr><td>☐<td>microSD dentro y sujeta
+<tr><td>☐<td>Interruptor general encendido. Anotar la hora: hay autonomía para horas, pero no infinita
+<tr><td>☐<td>Interruptor de radio encendido, con permiso
+<tr><td>☐<td>En la pantalla: estado ESPERA, batería, sensores, tarjeta y GPS correctos, altura cerca de 0 m
+<tr><td>☐<td>El archivo del portátil crece. Frecuencia y perfil anotados
+<tr><td>☐<td>Paracaídas plegado, mosquetón cerrado, cuerdas libres, antena recta y sin pillar
+<tr><td>☐<td>Foto del conjunto y anotación de presión, temperatura, humedad y viento
+<tr><td>☐<td><b>Último paso.</b> Con permiso: mentor y Agustín ponen el tapón. Luce el LED rojo y la pantalla dice TAPON. Sin permiso: se vuela sin tapón
+<tr><td>☐<td>Entrega. A partir de aquí no se toca</table>
+<h2>Durante el vuelo</h2>
+<ol><li>Jaime apunta la Yagi y la mueve despacio. Si se pierde la señal, gira la antena sobre su eje y barre alrededor de la última dirección.<li>Mikel canta en voz alta estado, altura y velocidad cada pocos segundos. Pablo apunta la hora de suelta y de aterrizaje.<li>Agustín vigila corriente y tensión. Si hay algo raro, pide la orden de apagado. <b>Solo apaga; no existe orden para encender.</b><li>No se cierra el programa al tocar suelo: la última posición del GPS es la más útil.</ol>
+<h2>Recuperación</h2>
+<table><tr><td style="width:24pt">☐<td style="width:444pt">Esperar a la organización. Nadie entra por su cuenta en la zona
+<tr><td>☐<td>Dar la última posición del GPS y escuchar el zumbador
+<tr><td>☐<td>Si lo recoge otra persona, avisar antes: «lleva un tapón con cinta y no hay que meter los dedos por abajo»
+<tr><td>☐<td>Foto antes de moverlo
+<tr><td>☐<td>Quitar el tapón, esperar 30 s y descargar el hilo, con el mentor
+<tr><td>☐<td>Esperar a que el programa cierre el archivo. El aviso exacto está pendiente del programa de vuelo
+<tr><td>☐<td>Apagar la radio y después el interruptor general
+<tr><td>☐<td>Revisar daños: batería, hilo, estructura y paracaídas. Anotar y fotografiar</table>
+<h2>Copia de los datos</h2>
+<ol><li><b>Antes de abrir ningún archivo,</b> copiad la tarjeta entera al portátil.<li>Haced una segunda copia en una memoria USB, también de lo recibido por radio.<li>Marcad los originales como solo lectura y guardad la tarjeta. Nadie trabaja sobre el original.<li>Anotad nombre, tamaño y número de filas.<li>Abrid una copia y comprobad que tiene datos de todo el vuelo.</ol>
+<h2>Si algo sale mal</h2>
+<table><thead><tr><th style="width:180pt">Situación<th style="width:288pt">Qué hacer</thead>
+<tr><td>No autorizan la alta tensión<td>Volar sin tapón. La misión primaria sigue completa y el propulsor se defiende con los ensayos en tierra
+<tr><td>No llega señal antes de entregarlo<td>Interruptor de radio, frecuencia, antena y reinicio, en ese orden. Si no se resuelve, los datos quedan en la tarjeta
+<tr><td>Se pierde la señal en vuelo<td>No tocar el programa. Barrer con la antena. La tarjeta sigue grabando
+<tr><td>El GPS no fija<td>Esperar al aire libre. Si no llega, volar igual: es una ayuda, no un requisito
+<tr><td>Se supera la masa<td>Quitar lastre. Después, lo que la especificación permite recortar
+<tr><td>Se reinicia en vuelo<td>El propulsor queda apagado para el resto del vuelo. Anotarlo y explicarlo
+<tr><td>No aparece el CanSat<td>Analizar los datos recibidos por radio. Para eso se envían</table>
+<h1 id=a11>11. Análisis de datos</h1>
+<p>El jurado valora tanto el análisis como el vuelo. Un vuelo con problemas bien analizado puntúa más que uno perfecto mal explicado.
+<h2>Del archivo a la conclusión</h2>
+<ol><li><b>Copiar y no tocar</b> el original.<li><b>Limpiar.</b> Quitar tramas repetidas, marcar las perdidas y anotar reinicios. No borrar datos raros sin explicar el motivo.<li><b>Poner un tiempo común.</b> Segundos desde la suelta.<li><b>Recalcular a partir de la presión</b>: altitud con la presión del suelo medida justo antes, densidad y velocidad.<li><b>Separar las fases</b>: espera, ascenso, descenso y suelo.<li><b>Restar encendido menos apagado</b> en cada ciclo del propulsor.<li><b>Hacer las gráficas</b> con unidades, título y barras de error.<li><b>Comparar con la predicción</b> escrita antes del vuelo.<li><b>Concluir:</b> qué se puede afirmar, con qué incertidumbre y qué no.</ol>
+<h2>Gráficas que hay que hacer</h2>
+<table><thead><tr><th style="width:150pt">Gráfica<th style="width:318pt">Qué se busca</thead>
+<tr><td>Altitud frente a tiempo<td>Pedida por las bases. Momento de la suelta, altura máxima y aterrizaje
+<tr><td>Temperatura frente a altitud<td>Pedida por las bases. En la atmósfera estándar baja 6,5 °C por kilómetro: 3 °C en 500 m. Si la curva de bajada no coincide con la de subida, el sensor tarda en reaccionar
+<tr><td>Velocidad frente a tiempo<td>¿Se estabiliza entre 8 y 12 m/s? ¿Coincide con la prueba de caída?
+<tr><td>Densidad frente a altitud<td>Comparar con la atmósfera estándar
+<tr><td>Corriente y tensión frente a tiempo<td>Los ciclos se deben ver. Comprobar si la tensión se mantiene
+<tr><td>Diferencia de corriente frente a densidad<td>El resultado del vuelo. Se espera que suba al bajar la densidad (est.)
+<tr><td>T/I frente a densidad, en tierra<td>La prueba de la hipótesis: una recta que pasa por el origen
+<tr><td>Pérdidas de radio y RSSI frente a tiempo<td>¿Coinciden las pérdidas con el propulsor encendido?</table>
+<h2>Un programa para empezar</h2>
+<p>Este código en Python lee el CSV de tierra, recalcula altura y densidad, separa el descenso y dibuja las dos gráficas obligatorias. Lo hemos probado con un vuelo inventado. Necesita las librerías pandas, numpy y matplotlib. Mikel y su suplente deben entender cada línea antes de usarlo.
+<pre>import pandas as pd, numpy as np, matplotlib.pyplot as plt
+
+d = pd.read_csv("vuelo.csv").drop_duplicates("secuencia")
+d["t"] = (d.tiempo_ms - d.tiempo_ms.iloc[0]) / 1000            # segundos
+p0 = d.presion_pa[d.estado == 0].tail(30).mean()               # suelo
+T0 = d.temperatura_c[d.estado == 0].tail(30).mean() + 273.15
+d["h"] = T0 / 0.0065 * (1 - (d.presion_pa / p0) ** 0.1903)     # altura, m
+d["rho"] = d.presion_pa / (287.05 * (d.temperatura_c + 273.15))
+d["dI"] = d.corriente_on_ua - d.corriente_off_ua               # efecto del propulsor
+
+baja = d[d.estado == 2].dropna(subset=["dI"])
+x = baja.rho / baja.rho.max()                                   # densidad relativa
+y = baja.dI / baja.dI[x.idxmax()]                               # corriente relativa
+m, b = np.polyfit(x, y, 1)
+print(f"p0 = {p0/100:.1f} hPa, altura máxima = {d.h.max():.0f} m")
+print(f"pendiente = {m:.2f}  (tramas en descenso: {len(baja)})")
+
+fig, ax = plt.subplots(1, 2, figsize=(10, 4))
+ax[0].plot(d.t, d.h); ax[0].set_xlabel("tiempo (s)"); ax[0].set_ylabel("altura (m)")
+ax[1].plot(d.temperatura_c, d.h, "."); ax[1].set_xlabel("temperatura (°C)"); ax[1].set_ylabel("altura (m)")
+fig.tight_layout(); fig.savefig("vuelo.png", dpi=150)</pre>
+<p>Los datos de la microSD, con 50 filas por segundo, permiten repetir el análisis con mucho más detalle. Su cabecera está en el apartado 6. El proyecto incluye <code>ground-station/analisis.py</code>, que busca los ciclos, resta la corriente apagada, ajusta la recta frente a la densidad y guarda gráficas y un informe. Usadlo, pero haced antes vosotros a mano un ciclo o dos: el jurado preguntará cómo se calcula cada número. El simulador del proyecto genera archivos de prueba marcados como <b>SIMULADO</b>. Nunca los mezcléis con datos reales.
+<h2>Cómo separar el efecto de la tensión</h2>
+<p>La corriente depende de la tensión y de la densidad. Si la tensión cambia en vuelo, hay que corregirla:
+<ol><li>En tierra, a densidad constante, medid la corriente a varias tensiones. Obtendréis cuánto cambia la corriente por cada 1 % de tensión. La estimación es un 3-5 %.<li>En vuelo, corregid cada medida a una tensión de referencia con ese número.<li>Si la tensión ha variado menos de un 0,2 %, la corrección es pequeña. Decidlo y seguid.</ol>
+<h2>Cómo probar la hipótesis con los datos de la campana</h2>
+<ol><li>Calculad <i>ρ</i> en cada paso con presión, temperatura y humedad.<li>Calculad T/I con su incertidumbre: la de la media de las diferencias de la balanza, combinada con la de la corriente.<li>Dividid cada valor entre el de la presión del día: (T/I)<sub>rel</sub> y <i>ρ</i><sub>rel</sub>.<li>Dibujad (T/I)<sub>rel</sub> frente a <i>ρ</i><sub>rel</sub>. La hipótesis predice una recta de pendiente 1.<li>Ajustad una recta y calculad la incertidumbre de la pendiente. Una hoja de cálculo lo hace con la función ESTIMACION.LINEAL. El programa <code>ground-station/ensayo_vacio.py</code> hace el mismo ajuste en escala logarítmica y da el exponente con su incertidumbre.<li>Si la pendiente se aleja de 1 menos de dos veces su incertidumbre, los datos son compatibles con la hipótesis.</ol>
+<p><b>Ejemplo inventado.</b> Pendiente 0,8 ± 0,15. La diferencia con 1 es 0,2, menos que 2 · 0,15 = 0,3. Es compatible, pero el resultado también sería compatible con 0,6. La conclusión honesta es: «Los datos apoyan la hipótesis, pero con un 15 % de incertidumbre no descartan otros modelos.»
+<h2>Si la hipótesis no se confirma</h2>
+<p>No es un fracaso. Las bases piden identificar las limitaciones del experimento y proponer mejoras. Una respuesta ordenada tiene cuatro partes:
+<ol><li><b>Qué se esperaba</b> y por qué: T/I proporcional a la densidad, según <i>T</i> = <i>I</i>·<i>d</i>/<i>μ</i>.<li><b>Qué se ha medido</b>, con su incertidumbre.<li><b>Causas posibles, ordenadas por cuánto pueden influir:</b><ul><li>El modelo es demasiado simple: hay rozamiento con el anillo y con el conducto, y el campo no es uniforme. Un estudio a presión reducida (Quan y otros, 2023) encontró que la fuerza deja de ser proporcional a la corriente.<li>La humedad cambió durante el ensayo y con ella la movilidad.<li>La balanza notó fuerzas eléctricas o corrientes de aire.<li>La temperatura cambió dentro de la campana.<li>El intervalo de densidades era corto para la incertidumbre conseguida.</ul><li><b>Qué haríais distinto:</b> más repeticiones, control de la humedad, otra geometría o un intervalo de presión mayor.</ol>
+<h2>Errores frecuentes de análisis</h2>
+<ul><li>Calcular la altitud con 1.013,25 hPa como presión del suelo.<li>Llamar «medido» al empuje en vuelo, que es estimado.<li>Unir con líneas puntos que tienen huecos por tramas perdidas.<li>Dar 8 decimales. Con una incertidumbre de 0,1 µA no se escriben milésimas.<li>Escribir mal las unidades: es µA, hPa y m/s, no «micros», «milibares» ni «m/seg».<li>Elegir los ciclos que salen bien. Se usan todos o se explica qué criterio se aplicó, escrito antes de mirar el resultado.</ul>
+<h1 id=a12>12. Averías frecuentes</h1>
+<p>Antes de cambiar nada, anotad el síntoma exacto y la última cosa que se cambió. La mitad de las averías están en el último cambio.
+<table><thead><tr><th style="width:140pt">Síntoma<th style="width:150pt">Causa probable<th style="width:178pt">Solución</thead>
+<tr><td>No enciende nada<td>Batería vacía o al revés, protección bloqueada, fusible o interruptor<td>Medir en cada punto, desde la batería hacia delante
+<tr><td>Se reinicia al transmitir<td>Caída de tensión por el pico de la radio<td>Condensadores junto a la radio y cables de alimentación cortos y gruesos
+<tr><td>Se reinicia al encender el propulsor<td>Ruido eléctrico o caída en la batería<td>Ferrita, apantallado unido a masa y cables de alta tensión alejados. Parar y revisar con el mentor
+<tr><td>El ordenador no ve la placa<td>Cable USB que solo carga, o falta el controlador USB<td>Otro cable. Instalar el controlador del chip USB de la placa
+<tr><td>Error al cargar el programa<td>Puerto equivocado o placa ocupada<td>Elegir el puerto bien. Mantener pulsado BOOT al empezar la carga
+<tr><td>No aparece el BME280<td>Dirección 0x77, cables o pieza equivocada<td>Programa 01. SDO a masa. Comprobar que no sea un BMP280
+<tr><td>Altitud que deriva en la rampa<td>Cambio de presión atmosférica o calor del sol<td>Normal hasta cierto punto. La referencia se corrige sola en ESPERA. Sombra para el CanSat
+<tr><td>Temperatura alta<td>Calor del ESP32 o del sol<td>Separar el sensor y ventilar su hueco
+<tr><td>microSD no monta<td>Formato, cables o resistencia de MISO<td>FAT32, programa 04 y otra tarjeta
+<tr><td>Faltan filas en la microSD<td>Escrituras lentas<td>Otra tarjeta. Anotar la marca que funciona
+<tr><td>GPS sin posición<td>Interior, poco tiempo o TX y RX sin cruzar<td>Al aire libre, esperar 5 minutos, cruzar los cables
+<tr><td>No llega ninguna trama<td>Radio desactivada, otra frecuencia o ajustes distintos<td>Interruptor de radio, <code>freq</code> en las dos placas y mismos ajustes
+<tr><td>Muchas tramas perdidas<td>Antena mal, demasiado cerca o interferencia<td>Antena recta y del largo correcto. Más de 1 m entre equipos. Apuntar la Yagi
+<tr><td>Tramas «ajenas o dañadas»<td>Otro equipo en la frecuencia o ruido<td>Es normal que haya alguna. Si son muchas, avisar a la organización
+<tr><td>Corriente del propulsor siempre 0<td>Sin tapón, generador sin 12 V, cable suelto o un seguro activo<td>Mirar las banderas de la trama: dicen qué seguro bloquea
+<tr><td>Corriente de 200 µA o más, o saltos<td>Chispa: separación pequeña, punta en el hilo o suciedad<td>Apagar y descargar. Revisar con lupa, limpiar y aumentar la separación
+<tr><td>Tensión del hilo menor de lo previsto<td>Generador débil, 12 V que bajan o fugas por suciedad o humedad<td>Medir la entrada de 12 V. Limpiar con alcohol, sin tensión, y dejar secar
+<tr><td>Zumbido o siseo fuerte<td>Corona en un sitio que no es el hilo: punta, soldadura o cable<td>Apagar. Redondear y cubrir soldaduras de alta tensión. Revisar aislamientos
+<tr><td>Olor a ozono intenso<td>Mucha corona o poca ventilación<td>Apagar, ventilar y acortar las pruebas
+<tr><td>Aviso de transistor averiado<td>Hay tensión en el generador con todo apagado<td>No volar con tapón. Cambiar el transistor y repetir la prueba 08
+<tr><td>El propulsor nunca entra en ciclos en el vuelo de prueba<td>No llega a DESCENSO: altura o velocidad insuficientes<td>Normal en un dron lento. Perfil bajo y revisar P12
+<tr><td>Pasa de 350 g<td>Estimaciones bajas<td>Recortes de la especificación: varilla, soportes o celda 18500
+<tr><td>No cabe en la plantilla<td>PLA impreso algo más grande<td>Ajustar la compensación del modelo o lijar con cuidado
+<tr><td>El paracaídas no abre<td>Plegado apretado o cuerdas enredadas<td>Plegar siempre igual, con foto del método. Cuerdas encima
+<tr><td>Cae demasiado rápido<td>Cd real menor o masa mayor<td>Agrandar con la fórmula del ensayo 6
+<tr><td>Gira mucho al caer<td>Paracaídas asimétrico<td>Cuerdas iguales y giratorio que gire libre</table>
+<h1 id=a13>13. Preguntas del jurado</h1>
+<p>Responded con vuestras palabras, en voz alta, cronometrando un minuto. Si no sabéis algo, decidlo y explicad cómo lo averiguaríais: es mejor que inventar. Una buena respuesta da un dato, el porqué y el límite.
+<h2>Misión y ciencia</h2>
+<table><thead><tr><th style="width:24pt">N.º<th style="width:150pt">Pregunta<th style="width:294pt">Respuesta razonada</thead>
+<tr><td>1<td>¿Qué queréis averiguar?<td>Si el empuje por amperio de un propulsor iónico baja en la misma proporción que la densidad del aire. Es lo que predice el modelo <i>T</i> = <i>I</i>·<i>d</i>/<i>μ</i>
+<tr><td>2<td>¿Por qué cambiaría con la densidad?<td>Porque la movilidad de los iones es inversa a la densidad: con menos moléculas, chocan menos. Si <i>μ</i> sube, <i>d</i>/<i>μ</i> baja
+<tr><td>3<td>¿Medís el empuje en vuelo?<td>No. Es unas 1.700 veces menor que el peso y los movimientos de la caída lo tapan. En vuelo medimos corriente y tensión. El empuje se mide en tierra, en la campana de vacío
+<tr><td>4<td>Entonces, ¿para qué lo encendéis en vuelo?<td>Para ver cómo cambian corriente y tensión con la densidad real, demostrar que funciona cayendo y comprobar que no estorba a la radio ni a los sensores
+<tr><td>5<td>¿Cuánto cambia la densidad en vuestro vuelo?<td>Un 1 % en 100 m, un 4,8 % en 500 m y un 9,4 % en 1.000 m, saliendo a unos 650 m (calc.)
+<tr><td>6<td>¿Y si os sueltan a 100 m?<td>Con un 1 % de cambio no se puede comprobar la hipótesis en vuelo. Usamos ciclos cortos, el vuelo sirve como demostración y la hipótesis se responde en la campana
+<tr><td>7<td>¿Por qué encender y apagar?<td>Porque al restar apagado de encendido se elimina lo que cambia despacio, como la temperatura del circuito. Promediar muchos ciclos reduce el ruido
+<tr><td>8<td>¿Por qué medís la tensión?<td>Porque un 1 % menos de tensión baja la corriente un 3-5 % (est.), más que el efecto del aire en un vuelo bajo. Sin medirla confundiríamos las dos cosas
+<tr><td>9<td>¿Qué esperáis que haga la corriente al subir?<td>Que aumente un poco: unos 2 % por cada 1 % menos de densidad (est.). Lo que debe bajar es T/I, no la corriente
+<tr><td>10<td>¿Cuánto empuja?<td>Entre 0,6 y 3 mN (est.), el peso de 0,06 a 0,3 g. Con 30 µA, unos 1,8 mN
+<tr><td>11<td>¿Cómo calculáis la altitud?<td>Con la presión y la fórmula de la atmósfera estándar, tomando como cero la presión del suelo medida justo antes del vuelo
+<tr><td>12<td>¿Por qué no con el GPS?<td>Porque la presión nota cambios de pocos metros y responde más deprisa. El GPS sirve para encontrar el CanSat
+<tr><td>13<td>¿Qué limitaciones tiene vuestro experimento?<td>El modelo es ideal; el viento de la caída cambia el movimiento de los iones; la humedad cambia la movilidad; la balanza puede notar fuerzas eléctricas; y el cambio de densidad en vuelo es pequeño
+<tr><td>14<td>¿Y si no se confirma la hipótesis?<td>Lo contaremos igual, con su incertidumbre, y explicaremos las causas posibles. Hay estudios a baja presión que también encuentran desviaciones del modelo simple
+<tr><td>15<td>¿Para qué sirve esto en el espacio?<td>Directamente para nada: en el vacío no hay aire que empujar. Es una tecnología de propulsión eléctrica para la atmósfera, la misma idea física que los motores iónicos de satélites, que aceleran iones con campos eléctricos</table>
+<h2>Diseño y técnica</h2>
+<table><thead><tr><th style="width:24pt">N.º<th style="width:150pt">Pregunta<th style="width:294pt">Respuesta razonada</thead>
+<tr><td>16<td>¿Por qué un hilo tan fino?<td>Cuanto más fino, más intenso el campo a su alrededor. Con 0,1 mm, la corona empezaría hacia 6 kV y el ionizador apenas la mantendría
+<tr><td>17<td>¿Por qué el anillo es redondeado?<td>Una arista concentra el campo y favorece las chispas. El anillo debe recoger los iones sin ionizar él
+<tr><td>18<td>¿Por qué 12 mm de separación?<td>Se decide midiendo la distancia de chispa y sumando un 25 %. Cubre el 9 % menos de rigidez del aire a 1.000 m y deja margen
+<tr><td>19<td>¿Por qué un conducto?<td>Los iones se mueven a unos 117 m/s y el aire de la caída a 9 m/s: un 8 %, como todo el efecto buscado. El conducto lo reduce. Lo comprobamos con un ventilador
+<tr><td>20<td>¿Por qué bajasteis de 15-20 kV a 6-8 kV?<td>Con más tensión no cabían las distancias de seguridad en una lata de 66 mm. Además, un módulo de 12 V da tensión continua y estable
+<tr><td>21<td>¿Por qué un elevador de 12 V y no la batería?<td>Porque la batería baja de 4,2 a 3,6 V durante el uso. El ionizador cambiaría y lo confundiríamos con el efecto del aire
+<tr><td>22<td>¿Cómo medís 8.000 V?<td>Con un divisor de 2 GΩ y 100 kΩ: quedan 0,4 V, que mide el conversor. Un polímetro normal no aguanta y además cargaría el generador
+<tr><td>23<td>¿Por qué la referencia de 1,65 V?<td>El ionizador es negativo y el conversor no admite tensiones bajo 0 V. Medimos la diferencia respecto a 1,65 V
+<tr><td>24<td>¿Por qué un ESP32?<td>Trabaja a 3,3 V como la radio y los sensores, tiene dos núcleos y memoria de sobra. El Arduino Nano tenía poca memoria y trabaja a 5 V
+<tr><td>25<td>¿Por qué LoRa?<td>Mucho alcance con 10 mW y tolera el ruido. A cambio es lenta: 82 ms por trama de 40 bytes
+<tr><td>26<td>¿Cómo distinguís vuestras tramas?<td>Llevan nuestro identificador y un código de control calculado con todos los bytes. Si no coincide, se descartan
+<tr><td>27<td>¿Cómo cambiáis de frecuencia?<td>Con una orden por USB, sin recompilar, en las dos radios. Lo probamos en dos frecuencias. Si nos dieran otra banda, haría falta otro módulo
+<tr><td>28<td>¿Qué pasa si se pierde la radio?<td>Todo queda en la microSD con 50 medidas por segundo. Por radio solo va un resumen
+<tr><td>29<td>¿Cómo calculasteis el paracaídas?<td>Igualando peso y resistencia del aire: <i>A</i> = 2<i>mg</i>/(<i>ρ</i>·<i>C</i><sub>d</sub>·<i>v</i>²). Para 350 g y 9 m/s salen 0,088 m², unos 34 cm. El <i>C</i><sub>d</sub> real sale de la prueba de caída
+<tr><td>30<td>¿Cómo demostráis los 50 N?<td>Colgando 5,1 kg de la unión completa. Está en vídeo
+<tr><td>31<td>¿Cuánto dura la batería?<td>Unas 13 h según el consumo estimado. La prueba de 4 horas lo demuestra. Si cuando os pregunten ya la habéis hecho, dad la tensión final medida
+<tr><td>32<td>¿Cuánto pesa y cuánto cuesta?<td>Dad el dato de la báscula y de la hoja de gastos. Hoy solo hay estimaciones: 287 g sin lastre y unos 195 € de lo que vuela, con muchos precios aún estimados</table>
+<h2>Seguridad</h2>
+<table><thead><tr><th style="width:24pt">N.º<th style="width:150pt">Pregunta<th style="width:294pt">Respuesta razonada</thead>
+<tr><td>33<td>¿Es peligrosa la alta tensión?<td>La corriente es muy baja, pero una descarga duele y puede causar un movimiento brusco. Por eso: generador cerrado, tapón de armado, dos transistores, descarga antes de tocar y pruebas siempre con el mentor
+<tr><td>34<td>¿Qué impide que se encienda en la mano?<td>Sin tapón no hay corriente. Con tapón, hacen falta las dos órdenes, estar cayendo a más de 3 m/s y a más de 30 m, y que todo esté bien. Las resistencias de las puertas lo mantienen apagado al arrancar
+<tr><td>35<td>¿Y si el programa se cuelga?<td>El vigilante reinicia la placa, los transistores quedan apagados y el propulsor no se vuelve a encender en ese vuelo
+<tr><td>36<td>¿Por qué cortáis el positivo y no la masa?<td>Si cortáramos la masa, un contacto accidental con masa se saltaría los dos transistores. Así, ese contacto no enciende nada
+<tr><td>37<td>¿Y el ozono?<td>Se produce poco, pero irrita. Pruebas cortas y con ventilación. El límite laboral en España es de 0,05 a 0,1 partes por millón
+<tr><td>38<td>¿Por qué una 18650 si prohíben las LiPo?<td>Las bases prohíben las LiPo, de bolsa blanda. La 18650 tiene cuerpo metálico, y la usamos con protección y fusible. Llevamos su ficha de seguridad
+<tr><td>39<td>¿Qué hacéis si la organización no permite la alta tensión?<td>Volar sin tapón. No hay que rediseñar nada y el experimento principal es en tierra</table>
+<h2>Equipo y proceso</h2>
+<table><thead><tr><th style="width:24pt">N.º<th style="width:150pt">Pregunta<th style="width:294pt">Respuesta razonada</thead>
+<tr><td>40<td>¿Qué parte hiciste tú?<td>Contestad en primera persona, con un ejemplo concreto: «Yo calculé y cosí el paracaídas; la primera versión caía a 11 m/s y la agrandé a…»
+<tr><td>41<td>¿Qué hizo vuestro mentor?<td>Orientar, revisar la seguridad y estar en las pruebas de alta tensión. Decid también qué ayudas externas habéis tenido y para qué
+<tr><td>42<td>¿Qué cambiasteis desde el PDR y por qué?<td>Tensión, generador, conducto, medida de la tensión, campana de vacío y balanza. Cada cambio tiene un motivo medido o calculado
+<tr><td>43<td>¿Cuál fue el mayor problema?<td>Uno real, con síntoma, causa, solución y qué aprendisteis. Preparad dos
+<tr><td>44<td>¿Cómo os organizáis?<td>Reparto con responsable y suplente, lista de tareas con fecha y criterio de terminado, reunión semanal y diario de pruebas
+<tr><td>45<td>¿Qué difusión habéis hecho?<td>Acciones, público, alcance y pruebas, también lo que no funcionó</table>
+<h1 id=a14>14. Organización</h1>
+<h2>Papeles</h2>
+<p>Cada área tiene un responsable, que responde de que se haga, y un suplente, que sabe explicarla. El reparto de responsables es el del PDR. Los suplentes son una propuesta.
+<table><thead><tr><th style="width:62pt">Quién<th style="width:210pt">Responde de<th style="width:68pt">Suplente<th style="width:128pt">Evidencias que guarda</thead>
+<tr><td>Ricardo<td>Diseño 3D, integración, masa y volumen<td>Jorge<td>Modelos de Onshape, fotos y pesadas
+<tr><td>Jorge<td>Paracaídas y unión, apoyo en 3D<td>Ricardo<td>Vídeos de caída y de 50 N
+<tr><td>Mikel<td>Programa, estación de tierra y datos<td>Pablo<td>Versiones, registros y CSV
+<tr><td>Agustín<td>Física del propulsor, hipótesis, ensayos y calidad de datos<td>Ricardo<td>Diario de alta tensión y tablas
+<tr><td>Pablo<td>Misión primaria, presupuesto y documentos<td>Mikel<td>Hoja de gastos y CDR
+<tr><td>Jaime<td>Difusión, patrocinio y vídeo<td>Jorge<td>Publicaciones, alcance y correos</table>
+<h2>Calendario</h2>
+<p>La lista de tareas al día está en <a href="https://docs.google.com/document/d/1zFc1v1KwPb0g9H2E07mw9IE9D5MyVGjt6WOUD4dOjPU/edit">CanSat: lista de tareas</a>. Aquí solo van los hitos.
+<table><thead><tr><th style="width:150pt">Fecha<th style="width:318pt">Hito</thead>
+<tr><td>Antes de Navidad<td>Consultas por escrito sobre la alta tensión y el lanzamiento (P1, P10, P12). Campana de vacío localizada
+<tr><td>8 de enero<td>Todo pedido. Balanza de 0,001 g disponible
+<tr><td>15 de enero<td>Respuesta de la organización, o fecha en que la darán
+<tr><td>20 de enero<td>Se sabe si el ionizador sirve (P2 y P4)
+<tr><td>31 de enero<td>Módulos probados uno a uno. Separación fijada. Encaje virtual en Onshape
+<tr><td>28 de febrero<td>CanSat completo y empuje medido en la campana
+<tr><td>Marzo<td>Autonomía, alcance, 20 g, ensayo general y CDR
+<tr><td>Marzo-abril<td>Lanzamiento autonómico, en fecha pendiente
+<tr><td>30 de abril, 23:59<td>PLR, si se pasa a la final</table>
+<h2>Compras</h2>
+<ol><li>Primero lo que puede obligar a cambiar el diseño: dos ionizadores, elevador de 12 V, ADS1115 y resistencias de alta tensión.<li>Antes de pagar, comprobad modelo exacto, tensión, medidas, plazo y devolución. Ojo con BMP280 en vez de BME280 y con radios de 868 MHz en vez de 433.<li>Comprad repuestos de lo barato y frágil: hilo, ESP32, radio y sensor.<li>Al recibir: foto, peso apuntado en <code>masa.csv</code>, precio real con enlace o factura, y prueba básica en la primera semana.</ol>
+<h2>Dinero</h2>
+<p>Hay tres cuentas distintas y no hay que mezclarlas:
+<table><thead><tr><th style="width:140pt">Cuenta<th style="width:200pt">Qué incluye<th style="width:128pt">Límite</thead>
+<tr><td>Lo que vuela (R14)<td>Todo lo que va dentro, a precio de mercado, aunque sea regalado<td>500 €
+<tr><td>Proyecto<td>Además: estación de tierra, repuestos, balanza, cargador, PLA de pruebas y herramientas<td>El que tenga el equipo
+<tr><td>Viajes<td>Desplazamiento a la fase autonómica y, si se gana, a Granada. ESERO paga alojamiento y comida en la final, no el viaje<td>Por estimar</table>
+<p>Hoja de gastos con columnas: fecha, pieza, cantidad, precio, enlace o factura, ¿vuela?, ¿donado?, persona que pagó y si se ha devuelto.
+<h2>Patrocinio y difusión</h2>
+<p>Las bases valoran la estrategia, no la cantidad conseguida. Este bloque vale el 10 % de la nota.
+<ul><li><b>Plan:</b> público, mensaje, canal y frecuencia. Por ejemplo: alumnos de ESO, el viento iónico, charla en febrero.<li><b>Patrocinio:</b> carta corta con qué es el proyecto, qué necesitáis, cuánto cuesta y qué ofrecéis: logo en el CanSat, el CDR y las redes. Guardad todas las respuestas.<li><b>Redes:</b> publicación semanal con algo aprendido y no solo fotos. Pedid permiso antes de publicar caras. Revisad que no se vean datos personales.<li><b>Charla y demostración:</b> la del viento iónico, siempre con el mentor y con el protocolo de alta tensión.<li><b>Medir:</b> seguidores, visualizaciones, asistentes, apariciones en medios y dinero o material conseguido.</ul>
+<h2>Diario y reuniones</h2>
+<p><b>Diario de pruebas</b>, compartido: fecha, autor, objetivo, montaje, datos, foto, resultado y decisión. Es la evidencia principal de que el trabajo es vuestro.
+<p><b>Reunión semanal</b> de 20 minutos: qué se hizo, qué bloquea y qué toca. Se revisa la lista de tareas y se escribe un acta de tres líneas.
+<p><b>El CDR</b> lo coordina Pablo y lo escriben todos, cada uno su parte. Una semana antes del plazo, otro compañero relee cada sección.
+<h1 id=a15>15. Qué queda pendiente</h1>
+<h2>Pruebas y consultas P1 a P12</h2>
+<table><thead><tr><th style="width:30pt">ID<th style="width:150pt">Qué falta<th style="width:200pt">Cómo se resuelve<th style="width:88pt">Límite</thead>
+<tr><td>P1<td>Permiso para volar con alta tensión<td>Consulta por escrito del mentor. Plan B: volar sin tapón<td><b>15-01-2027</b>
+<tr><td>P2<td>Tensión real y estabilidad del ionizador<td>Ensayo 1, a 9, 10, 11 y 12 V. Sirve si llega a 6 kV con carga y varía menos del 2 %<td>20-01-2027
+<tr><td>P3<td>Separación definitiva del hilo<td>Ensayo 2, con un 25 % de margen<td>31-01-2027
+<tr><td>P4<td>Polaridad y masa del ionizador<td>Comprobar si el negativo de entrada es también el retorno de alta tensión<td>20-01-2027
+<tr><td>P5<td>Influencia del viento y del conducto<td>Ensayo 5, con un ventilador a 9 m/s<td>28-02-2027
+<tr><td>P6<td>Empuje frente a densidad<td>Ensayo 4, en la campana. Antes, confirmar que existe y que cabe todo. Revisar el intervalo de presiones<td>28-02-2027
+<tr><td>P7<td>Interferencias<td>Ensayo 5, propulsor encendido frente a apagado<td>28-02-2027
+<tr><td>P8<td>Que todo quepa en la lata<td>Montaje virtual en Onshape con las medidas reales<td>31-01-2027
+<tr><td>P9<td>Autonomía y masa reales<td>Ensayo 9 y pesar cada parte<td>28-02-2027
+<tr><td>P10<td>Frecuencia asignada<td>La comunica la organización. Preguntar también la banda<td>Antes del vuelo
+<tr><td>P11<td>Límite legal en 433 MHz<td>Consultar la nota UN-30 del CNAF. La versión que hemos encontrado (Orden TDF/732/2026, BOE del 17-07-2026) da 10 mW de potencia radiada aparente con un 10 % de ocupación. Debe confirmarlo el equipo<td>31-01-2027
+<tr><td>P12<td>Medio y altura del vuelo autonómico, y velocidad de bajada si es un dron<td>Preguntar junto con P1. Por debajo de unos 250 m, perfil bajo<td><b>15-01-2027</b></table>
+<h2>Lo que depende de los esquemas y del programa</h2>
+<p>Este manual se actualizará cuando estén terminados. Hasta entonces, mandan los archivos del proyecto.
+<table><thead><tr><th style="width:180pt">Pendiente<th style="width:288pt">Afecta a</thead>
+<tr><td>Esquemas definitivos en KiCad y su revisión eléctrica<td>Pines, valores de resistencias y fusibles, apartados 5 y 7
+<tr><td>Tabla de pines (<code>docs/tabla-de-pines.md</code>). Ya existe, pero sale del borrador del esquema<td>Soldadura y averías
+<tr><td>Precios reales de la lista de materiales (hoy el 61 % son estimados)<td>Presupuesto y compras
+<tr><td>Programa de vuelo y receptor de tierra<td>Órdenes por USB, avisos al aterrizar y operación
+<tr><td>Prueba real de los programas del portátil (escritos, sin probar con el receptor)<td>Gráficas en directo, botón de apagado y análisis
+<tr><td>Órdenes de compilación con <code>arduino-cli</code><td>Apartado 6
+<tr><td>Guía de montaje y pruebas del proyecto<td>Apartado 7 y calibración de corriente y tensión</table>
+<h2>Decisiones que debe tomar el equipo</h2>
+<ul><li>Intervalo de presiones de la campana: el de la especificación empieza en 1.013 hPa, que en Madrid no se alcanza.<li>Qué hacer si la separación pasa de unos 14 mm: con 40 mm de zona de propulsor quizá no queden 20 mm libres.<li>Método del ensayo de 20 g.<li>Suplentes de cada papel.<li>Fecha interna de cierre del CDR, cuando se sepa la oficial.</ul>
+<h1 id=a16>16. Glosario y fuentes</h1>
+<h2>Glosario</h2>
+<table><thead><tr><th style="width:120pt">Término<th style="width:348pt">Significado</thead>
+<tr><td>ADS1115<td>Conversor analógico-digital de 16 bits: convierte tensiones en números
+<tr><td>Alta tensión<td>Aquí, los miles de voltios del propulsor
+<tr><td>Anillo colector<td>Electrodo a masa que recoge los iones
+<tr><td>Apantallado<td>Lámina conductora unida a masa que recoge campos eléctricos y reduce el ruido
+<tr><td>Atmósfera estándar (ISA)<td>Modelo de referencia: 1.013,25 hPa y 15 °C al nivel del mar, y 6,5 °C menos por kilómetro
+<tr><td>Baudio<td>Símbolo por segundo en una comunicación serie. Aquí equivale a bit por segundo
+<tr><td>Banderas<td>Bits de una trama que indican sí o no
+<tr><td>CDR<td>Revisión crítica del diseño, de 20 páginas como máximo
+<tr><td>Ciclo de trabajo<td>Fracción del tiempo que una radio está emitiendo
+<tr><td>Coeficiente de arrastre (C<sub>d</sub>)<td>Número que dice cuánto frena el aire una forma
+<tr><td>Compilar<td>Traducir el código a instrucciones del microcontrolador
+<tr><td>Condensador<td>Componente que guarda carga eléctrica
+<tr><td>CRC<td>Código de control calculado con los datos. Detecta si una trama llega dañada
+<tr><td>CSV<td>Archivo de texto con datos en columnas separadas por comas
+<tr><td>dBm<td>Potencia en escala logarítmica respecto a 1 mW. 0 dBm = 1 mW, 10 dBm = 10 mW
+<tr><td>Densidad (ρ)<td>Masa por unidad de volumen, en kg/m³
+<tr><td>Desviación típica<td>Cuánto se separan los datos de su media
+<tr><td>Divisor de tensión<td>Resistencias en serie que reducen una tensión de forma proporcional
+<tr><td>Efecto corona<td>Ionización del aire alrededor de un conductor fino, sin que salte una chispa completa
+<tr><td>EHD<td>Electrohidrodinámico: movimiento de un fluido causado por fuerzas eléctricas
+<tr><td>Elevador<td>Circuito que sube una tensión continua
+<tr><td>Empuje (T)<td>Fuerza que produce el propulsor, en newtons
+<tr><td>ESP32<td>Microcontrolador de dos núcleos a 3,3 V, con radio Wi-Fi y Bluetooth que no usamos
+<tr><td>Estación de tierra<td>Receptor, antena y portátil que reciben y guardan los datos
+<tr><td>Evidencia<td>Prueba guardada (foto, vídeo, tabla) de que se cumple un requisito
+<tr><td>Fondo de escala<td>Tensión máxima que mide un conversor en un ajuste
+<tr><td>Fusible rearmable<td>Componente que corta si pasa demasiada corriente y vuelve a conducir al enfriarse
+<tr><td>GPIO<td>Pin de uso general del microcontrolador
+<tr><td>hPa<td>Hectopascal: 100 Pa. La presión normal al nivel del mar es 1.013,25 hPa
+<tr><td>I2C<td>Conexión de dos cables compartidos, con una dirección para cada pieza
+<tr><td>Incertidumbre<td>Intervalo en el que razonablemente está el valor verdadero
+<tr><td>Ion<td>Átomo o molécula con carga eléctrica
+<tr><td>Ionizador<td>Módulo comercial que convierte 12 V en alta tensión negativa
+<tr><td>Lastre<td>Masa añadida para llegar a 300 g
+<tr><td>LiPo<td>Batería de polímero de litio en bolsa blanda. Prohibida en el concurso
+<tr><td>LoRa<td>Técnica de radio de largo alcance y poca velocidad, con barridos de frecuencia
+<tr><td>Masa<td>En electrónica, el punto de referencia de 0 V. En física, la cantidad de materia
+<tr><td>Microcontrolador<td>Ordenador pequeño en un chip que repite un programa
+<tr><td>MOSFET<td>Transistor que funciona como interruptor controlado por tensión
+<tr><td>Movilidad (μ)<td>Velocidad de un ion por cada V/m de campo, en m²/(V·s)
+<tr><td>NaN<td>«No es un número». Marca un dato que falta
+<tr><td>NMEA<td>Formato de texto estándar de los GPS
+<tr><td>Ozono<td>Gas de tres átomos de oxígeno. Irrita ojos y pulmones
+<tr><td>Paso (LSB)<td>El cambio más pequeño que distingue un conversor
+<tr><td>PDR<td>Revisión preliminar del diseño
+<tr><td>Perfil bajo<td>Ajustes del programa para sueltas de menos de unos 250 m
+<tr><td>PLA<td>Plástico de impresión 3D. Se ablanda con el calor
+<tr><td>PLR<td>Informe previo al lanzamiento, para la final nacional
+<tr><td>p.r.a.<td>Potencia radiada aparente: la que habría que dar a una antena dipolo para radiar lo mismo
+<tr><td>Ripstop<td>Tela con hilos de refuerzo que no deja crecer un roto
+<tr><td>RSSI<td>Potencia de la señal recibida, en dBm
+<tr><td>Ruido<td>Variación al azar de una medida
+<tr><td>SDS<td>Ficha de datos de seguridad de un material
+<tr><td>SNR<td>Relación señal/ruido, en dB
+<tr><td>SPI<td>Conexión rápida con reloj, dos líneas de datos y una de selección
+<tr><td>Tapón de armado<td>Conector que, puesto, permite alimentar el generador
+<tr><td>Team Leader<td>Adulto responsable del equipo
+<tr><td>Trama<td>Paquete de datos enviado por radio
+<tr><td>UART<td>Conexión serie con un cable para enviar y otro para recibir
+<tr><td>Velocidad límite<td>Velocidad a la que el freno del aire iguala al peso
+<tr><td>Vigilante (watchdog)<td>Temporizador que reinicia la placa si el programa se bloquea
+<tr><td>Viento iónico<td>Corriente de aire producida por los iones al chocar con moléculas neutras
+<tr><td>Yagi<td>Antena direccional con un elemento activo, un reflector y directores</table>
+<h2>Fuentes</h2>
+<h3>Concurso y proyecto</h3>
+<ul><li>ESERO Spain. <a href="https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf">Bases del desafío CanSat 2026-2027</a> y <a href="https://esero.es/desafios/cansat/">página del desafío</a>.<li>Especificación del diseño, versión 2: <code>docs/especificacion.md</code>. Código: <code>firmware/</code>. Masas: <code>hardware/masa.csv</code>.<li>Equipo. <a href="https://docs.google.com/document/d/1zFc1v1KwPb0g9H2E07mw9IE9D5MyVGjt6WOUD4dOjPU/edit">CanSat: lista de tareas</a> y <a href="https://docs.google.com/document/d/1C8ZDFClbnVQ28v1eB97M27T-HRyXP_D2JHT6byU09tw/edit">Qué hace cada componente y cómo funciona</a>.</ul>
+<h3>Física del propulsor</h3>
+<ul><li>K. Masuyama (2012). <a href="https://dspace.mit.edu/handle/1721.1/77114">Performance Characterization of Electrohydrodynamic Propulsion Devices</a>. Tesis de máster, MIT. Fórmulas <i>F</i> = <i>I</i>·<i>d</i>/<i>μ</i>, de Peek y de la corriente de corona, y movilidad de 2·10<sup>−4</sup> m²/(V·s).<li>K. Masuyama y S. Barrett (2013). On the performance of electrohydrodynamic propulsion. Proc. R. Soc. A. <a href="https://doi.org/10.1098/rspa.2012.0623">doi:10.1098/rspa.2012.0623</a>.<li>H. Xu y otros (2018). Flight of an aeroplane with solid-state propulsion. Nature 563. <a href="https://doi.org/10.1038/s41586-018-0707-9">doi:10.1038/s41586-018-0707-9</a>.<li>J. Wilson, H. Perkins y W. Thompson (2009). <a href="https://ntrs.nasa.gov/citations/20100000021">An Investigation of Ionic Wind Propulsion</a>. NASA/TM-2009-215822. Recoge que el empuje baja al bajar la densidad.<li>Quan y otros (2023). Fuerza EHD a presión reducida. Chinese Physics B 32. <a href="https://doi.org/10.1088/1674-1056/acac11">doi:10.1088/1674-1056/acac11</a>.</ul>
+<h3>Atmósfera, paracaídas y medida</h3>
+<ul><li>NASA. <a href="https://ntrs.nasa.gov/citations/20230003601">NASA/TP-2022-0000355</a>, apéndice con la atmósfera estándar.<li>NASA. <a href="https://ntrs.nasa.gov/citations/19710023919">TN D-6423</a>: coeficiente de arrastre de paracaídas planos, de 0,78 a 0,81.<li>Centro Español de Metrología. <a href="https://www.cem.es/sites/default/files/gum20digital1202010_0.pdf">Guía para la expresión de la incertidumbre de medida</a>.</ul>
+<h3>Hojas de datos</h3>
+<ul><li>Espressif. <a href="https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf">ESP32</a>, <a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html">guía de ESP32-DevKitC</a> y <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/">Arduino para ESP32</a>.<li>Bosch Sensortec. <a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf">BME280</a>: presión ±1 hPa absoluta y ±0,12 hPa relativa; temperatura ±0,5 °C; humedad ±3 %.<li>Texas Instruments. <a href="https://www.ti.com/lit/ds/symlink/ads1115.pdf">ADS1115</a>: 16 bits, hasta 860 medidas por segundo, entradas entre 0 V y la alimentación.<li>Ai-Thinker. <a href="https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/Public%20Document%20Center/LoRa/lora/Specification/Ra-02_V1.1%20Specification-20171219.pdf">Ra-02</a>: 410-525 MHz y sensibilidad de −125 dBm a 433 MHz con SF7. Semtech: <a href="https://www.semtech.com/products/wireless-rf/lora-connect/sx1278">SX1278</a>.<li>Infineon. <a href="https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf9540n-datasheet-en.pdf">IRF9540N</a>: canal P, −100 V, puerta hasta ±20 V.<li>Pololu. <a href="https://www.pololu.com/product/4941">U3V16F5</a>, elevador a 5 V de 0,4 g.<li>Aerosemi. <a href="https://www.aerosemi.com/forum.php?mod=viewthread&amp;tid=32">MT3608</a>, elevador de 2 a 24 V de entrada.<li>Samsung INR18650-30Q: <a href="https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/samsung_5F00_30q_5F00_data_5F00_sheet.pdf">ficha provisional publicada por terceros</a>. 3 Ah, 3,6 V nominales, carga a 4,2 V y corte a 2,5 V. Pedid la ficha al vendedor.<li>GPS BN-220: no hemos encontrado ficha del fabricante. Datos de <a href="https://makerselectronics.com/product/bn-220-gps-module">un distribuidor</a>: 22 × 20 × 6 mm, 5,3 g, NMEA a 9.600 baudios.</ul>
+<h3>Programas y librerías</h3>
+<ul><li><a href="https://github.com/jgromes/RadioLib">RadioLib</a>, <a href="https://github.com/adafruit/Adafruit_BME280_Library">Adafruit BME280</a>, <a href="https://github.com/mikalhart/TinyGPSPlus">TinyGPSPlus</a>, <a href="https://arduino.github.io/arduino-cli/">arduino-cli</a>, <a href="https://www.kicad.org/">KiCad</a> y <a href="https://www.onshape.com/en/education/">Onshape para educación</a>.</ul>
+<h3>Seguridad y normativa</h3>
+<ul><li>INSST. <a href="https://www.insst.es/documentacion/material-normativo/limites-de-exposicion-profesional-lep/ozono-trabajo-ligero">Límites de exposición profesional del ozono</a>: 0,05 ppm en trabajo pesado, 0,08 en moderado y 0,1 en ligero.<li>INSST. <a href="https://www.insst.es/InshtWeb/Contenidos/Documentacion/FichasTecnicas/NTP/Ficheros/301a400/ntp_400.pdf">NTP 400, Corriente eléctrica: efectos al atravesar el organismo humano</a>.<li>CPSC (EE. UU.). <a href="https://www.cpsc.gov/Newsroom/News-Releases/2021/CPSC-Issues-Consumer-Safety-Warning-Serious-Injury-or-Death-Can-Occur-if-Lithium-Ion-Battery-Cells-Are-Separated-from-Battery-Packs-and-Used-to-Power-Devices">Aviso sobre celdas 18650 sueltas</a>.<li>BOE. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2026-15661">Orden TDF/732/2026, Cuadro Nacional de Atribución de Frecuencias</a>, nota UN-30.</ul>
+<p>Manual preparado con ayuda de herramientas de inteligencia artificial y revisado frente a las bases y la especificación. Las cuentas se pueden repetir con <code>docs/manual/cuentas.py</code>.
+</body></html>

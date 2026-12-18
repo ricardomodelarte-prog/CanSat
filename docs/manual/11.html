@@ -1,0 +1,49 @@
+<h1 id=a11>11. Análisis de datos</h1>
+<p>El jurado valora tanto el análisis como el vuelo. Un vuelo con problemas bien analizado puntúa más que uno perfecto mal explicado.
+<h2>Del archivo a la conclusión</h2>
+<ol><li><b>Copiar y no tocar</b> el original.<li><b>Limpiar.</b> Quitar tramas repetidas, marcar las perdidas y anotar reinicios. No borrar datos raros sin explicar el motivo.<li><b>Poner un tiempo común.</b> Segundos desde la suelta.<li><b>Recalcular a partir de la presión</b>: altitud con la presión del suelo medida justo antes, densidad y velocidad.<li><b>Separar las fases</b>: espera, ascenso, descenso y suelo.<li><b>Restar encendido menos apagado</b> en cada ciclo del propulsor.<li><b>Hacer las gráficas</b> con unidades, título y barras de error.<li><b>Comparar con la predicción</b> escrita antes del vuelo.<li><b>Concluir:</b> qué se puede afirmar, con qué incertidumbre y qué no.</ol>
+<h2>Gráficas que hay que hacer</h2>
+<table><thead><tr><th style="width:150pt">Gráfica<th style="width:318pt">Qué se busca</thead>
+<tr><td>Altitud frente a tiempo<td>Pedida por las bases. Momento de la suelta, altura máxima y aterrizaje
+<tr><td>Temperatura frente a altitud<td>Pedida por las bases. En la atmósfera estándar baja 6,5 °C por kilómetro: 3 °C en 500 m. Si la curva de bajada no coincide con la de subida, el sensor tarda en reaccionar
+<tr><td>Velocidad frente a tiempo<td>¿Se estabiliza entre 8 y 12 m/s? ¿Coincide con la prueba de caída?
+<tr><td>Densidad frente a altitud<td>Comparar con la atmósfera estándar
+<tr><td>Corriente y tensión frente a tiempo<td>Los ciclos se deben ver. Comprobar si la tensión se mantiene
+<tr><td>Diferencia de corriente frente a densidad<td>El resultado del vuelo. Se espera que suba al bajar la densidad (est.)
+<tr><td>T/I frente a densidad, en tierra<td>La prueba de la hipótesis: una recta que pasa por el origen
+<tr><td>Pérdidas de radio y RSSI frente a tiempo<td>¿Coinciden las pérdidas con el propulsor encendido?</table>
+<h2>Un programa para empezar</h2>
+<p>Este código en Python lee el CSV de tierra, recalcula altura y densidad, separa el descenso y dibuja las dos gráficas obligatorias. Lo hemos probado con un vuelo inventado. Necesita las librerías pandas, numpy y matplotlib. Mikel y su suplente deben entender cada línea antes de usarlo.
+<pre>import pandas as pd, numpy as np, matplotlib.pyplot as plt
+
+d = pd.read_csv("vuelo.csv").drop_duplicates("secuencia")
+d["t"] = (d.tiempo_ms - d.tiempo_ms.iloc[0]) / 1000            # segundos
+p0 = d.presion_pa[d.estado == 0].tail(30).mean()               # suelo
+T0 = d.temperatura_c[d.estado == 0].tail(30).mean() + 273.15
+d["h"] = T0 / 0.0065 * (1 - (d.presion_pa / p0) ** 0.1903)     # altura, m
+d["rho"] = d.presion_pa / (287.05 * (d.temperatura_c + 273.15))
+d["dI"] = d.corriente_on_ua - d.corriente_off_ua               # efecto del propulsor
+
+baja = d[d.estado == 2].dropna(subset=["dI"])
+x = baja.rho / baja.rho.max()                                   # densidad relativa
+y = baja.dI / baja.dI[x.idxmax()]                               # corriente relativa
+m, b = np.polyfit(x, y, 1)
+print(f"p0 = {p0/100:.1f} hPa, altura máxima = {d.h.max():.0f} m")
+print(f"pendiente = {m:.2f}  (tramas en descenso: {len(baja)})")
+
+fig, ax = plt.subplots(1, 2, figsize=(10, 4))
+ax[0].plot(d.t, d.h); ax[0].set_xlabel("tiempo (s)"); ax[0].set_ylabel("altura (m)")
+ax[1].plot(d.temperatura_c, d.h, "."); ax[1].set_xlabel("temperatura (°C)"); ax[1].set_ylabel("altura (m)")
+fig.tight_layout(); fig.savefig("vuelo.png", dpi=150)</pre>
+<p>Los datos de la microSD, con 50 filas por segundo, permiten repetir el análisis con mucho más detalle. Su cabecera está en el apartado 6. El proyecto incluye <code>ground-station/analisis.py</code>, que busca los ciclos, resta la corriente apagada, ajusta la recta frente a la densidad y guarda gráficas y un informe. Usadlo, pero haced antes vosotros a mano un ciclo o dos: el jurado preguntará cómo se calcula cada número. El simulador del proyecto genera archivos de prueba marcados como <b>SIMULADO</b>. Nunca los mezcléis con datos reales.
+<h2>Cómo separar el efecto de la tensión</h2>
+<p>La corriente depende de la tensión y de la densidad. Si la tensión cambia en vuelo, hay que corregirla:
+<ol><li>En tierra, a densidad constante, medid la corriente a varias tensiones. Obtendréis cuánto cambia la corriente por cada 1 % de tensión. La estimación es un 3-5 %.<li>En vuelo, corregid cada medida a una tensión de referencia con ese número.<li>Si la tensión ha variado menos de un 0,2 %, la corrección es pequeña. Decidlo y seguid.</ol>
+<h2>Cómo probar la hipótesis con los datos de la campana</h2>
+<ol><li>Calculad <i>ρ</i> en cada paso con presión, temperatura y humedad.<li>Calculad T/I con su incertidumbre: la de la media de las diferencias de la balanza, combinada con la de la corriente.<li>Dividid cada valor entre el de la presión del día: (T/I)<sub>rel</sub> y <i>ρ</i><sub>rel</sub>.<li>Dibujad (T/I)<sub>rel</sub> frente a <i>ρ</i><sub>rel</sub>. La hipótesis predice una recta de pendiente 1.<li>Ajustad una recta y calculad la incertidumbre de la pendiente. Una hoja de cálculo lo hace con la función ESTIMACION.LINEAL. El programa <code>ground-station/ensayo_vacio.py</code> hace el mismo ajuste en escala logarítmica y da el exponente con su incertidumbre.<li>Si la pendiente se aleja de 1 menos de dos veces su incertidumbre, los datos son compatibles con la hipótesis.</ol>
+<p><b>Ejemplo inventado.</b> Pendiente 0,8 ± 0,15. La diferencia con 1 es 0,2, menos que 2 · 0,15 = 0,3. Es compatible, pero el resultado también sería compatible con 0,6. La conclusión honesta es: «Los datos apoyan la hipótesis, pero con un 15 % de incertidumbre no descartan otros modelos.»
+<h2>Si la hipótesis no se confirma</h2>
+<p>No es un fracaso. Las bases piden identificar las limitaciones del experimento y proponer mejoras. Una respuesta ordenada tiene cuatro partes:
+<ol><li><b>Qué se esperaba</b> y por qué: T/I proporcional a la densidad, según <i>T</i> = <i>I</i>·<i>d</i>/<i>μ</i>.<li><b>Qué se ha medido</b>, con su incertidumbre.<li><b>Causas posibles, ordenadas por cuánto pueden influir:</b><ul><li>El modelo es demasiado simple: hay rozamiento con el anillo y con el conducto, y el campo no es uniforme. Un estudio a presión reducida (Quan y otros, 2023) encontró que la fuerza deja de ser proporcional a la corriente.<li>La humedad cambió durante el ensayo y con ella la movilidad.<li>La balanza notó fuerzas eléctricas o corrientes de aire.<li>La temperatura cambió dentro de la campana.<li>El intervalo de densidades era corto para la incertidumbre conseguida.</ul><li><b>Qué haríais distinto:</b> más repeticiones, control de la humedad, otra geometría o un intervalo de presión mayor.</ol>
+<h2>Errores frecuentes de análisis</h2>
+<ul><li>Calcular la altitud con 1.013,25 hPa como presión del suelo.<li>Llamar «medido» al empuje en vuelo, que es estimado.<li>Unir con líneas puntos que tienen huecos por tramas perdidas.<li>Dar 8 decimales. Con una incertidumbre de 0,1 µA no se escriben milésimas.<li>Escribir mal las unidades: es µA, hPa y m/s, no «micros», «milibares» ni «m/seg».<li>Elegir los ciclos que salen bien. Se usan todos o se explica qué criterio se aplicó, escrito antes de mirar el resultado.</ul>

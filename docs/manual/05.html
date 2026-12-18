@@ -1,0 +1,136 @@
+<h1 id=a5>5. El diseño completo</h1>
+<p>Es el diseño aprobado en la versión 2 de la especificación. Los esquemas eléctricos se están dibujando y aún <b>no son definitivos</b>. Los valores de piezas y los pines de este apartado vienen de borradores y pueden cambiar.
+<h2>Diagrama de bloques</h2>
+<p>La energía baja de arriba abajo. A la izquierda, la rama que hace funcionar el CanSat; a la derecha, la del propulsor, que se puede cortar entera.
+<table><tr><td colspan=2 class=d style="width:468pt"><b>Batería 18650</b> → placa de protección → fusible → <b>interruptor general</b><tr><td class=k style="width:234pt"><b>Rama de la electrónica</b><br>↓ Elevador a 5 V<br>↓ Regulador de la placa ESP32: 3,3 V<br>↓ <b>ESP32</b> y módulos<td class=n style="width:234pt"><b>Rama del propulsor</b><br>↓ <b>Tapón de armado</b><br>↓ Fusible y elevador a 12 V<br>↓ <b>Transistor 1 y transistor 2</b>, en serie<tr><td class=k>Sensores: BME280 y GPS<br>Datos: microSD<br>Radio LoRa e interruptor de radio<br>Avisos: zumbador y LED<td class=r><b>Ionizador: −6 a −8 kV</b><br>↓ Resistencia de 1 MΩ<br>↓ Hilo emisor → aire → anillo a masa<br>↓ Medida: ADS1115 → ESP32<tr><td colspan=2 class=d><b>En tierra:</b> antena Yagi → radio LoRa → ESP32 → USB → portátil. Única orden que puede enviar: apagar el propulsor</table>
+<h2>Cómo va colocado</h2>
+<table><thead><tr><th style="width:110pt">De arriba abajo<th style="width:90pt">Altura<th style="width:268pt">Qué hay</thead>
+<tr><td>Fuera del cuerpo<td>Hasta 45 mm<td>Paracaídas plegado, anclaje, mosquetón y antena de hilo. Nada sobresale por los lados
+<tr><td>Tapa superior<td>2 mm<td>Interruptor general, interruptor de radio y anclaje
+<tr><td>Zona de electrónica<td>73 mm<td>Batería de pie, dos placas perforadas y módulos. El sensor BME280, en contacto con el aire exterior
+<tr><td>Placa separadora<td>2,4 mm, dentro de los 73<td>Aísla la electrónica de la alta tensión
+<tr><td>Zona del propulsor<td>40 mm, con la tapa inferior<td>20 mm libres como mínimo, hilo, 12 mm de separación, anillo y tapa con rejilla. Salidas laterales en laberinto</table>
+<p>Total: 115 mm. El reparto exacto entre tapas y zonas se confirma en el montaje virtual de Onshape (P8).
+<h2>Cerebro: ESP32</h2>
+<p><b>Qué hace.</b> Ejecuta el programa: lee sensores, guarda, transmite y decide si el propulsor puede encenderse.
+<p><b>Cómo funciona.</b> Es un <b>microcontrolador</b>: procesador, memoria y conexiones en un solo chip. Trabaja a 3,3 V y tiene dos núcleos, así que uno puede medir mientras el otro espera a la tarjeta. Cada pin numerado se llama <b>GPIO</b> y puede leer o dar una señal.
+<p><b>Por qué.</b> Tiene memoria y pines de sobra, el mismo voltaje que la radio y los sensores, y el equipo ya tiene uno. <b>Descartados:</b> Arduino Nano, con poca memoria y 5 V; y Pico, porque obligaría a mantener dos tipos de código.
+<p><b>Errores típicos.</b> Meter 5 V en un pin. Usar como salida los GPIO 34, 35, 36 o 39, que solo sirven de entrada. Alimentarlo a la vez por USB y por batería sin haber comprobado el esquema.
+<table><thead><tr><th style="width:110pt">Conexión<th style="width:218pt">Cómo funciona<th style="width:140pt">Quién la usa</thead>
+<tr><td><b>I2C</b><td>Dos cables compartidos. Cada pieza tiene una dirección, como el número de una casa<td>BME280 (0x76) y ADS1115 (0x48)
+<tr><td><b>SPI</b><td>Más rápida. Reloj, ida y vuelta, más un cable para elegir con quién se habla<td>Radio y microSD, cada una con su propio grupo de pines
+<tr><td><b>UART</b><td>Un cable para enviar y otro para recibir, entre dos aparatos<td>GPS</table>
+<h3>Pines previstos</h3>
+<p>Coinciden <code>firmware/libraries/CansatComun/src/config.h</code> y <code>docs/tabla-de-pines.md</code>. Esa tabla dice también qué patilla física es cada GPIO y todas las conexiones del esquema. El esquema todavía es un borrador, así que antes de soldar comparad siempre con la versión más reciente.
+<table><thead><tr><th style="width:140pt">Función<th style="width:164pt">GPIO<th style="width:164pt">Notas</thead>
+<tr><td>I2C<td>SDA 21, SCL 22<td>BME280 y ADS1115
+<tr><td>Radio<td>SCK 18, MISO 19, MOSI 23, NSS 5, RST 4, DIO0 34<td>Los mismos en la estación de tierra
+<tr><td>microSD<td>SCK 14, MISO 35, MOSI 13, CS 15<td>MISO necesita una resistencia externa a 3,3 V
+<tr><td>GPS<td>RX 16, TX 17<td>RX recibe del TX del GPS
+<tr><td>Transistores del propulsor<td>25 (armar) y 26 (disparo)<td>Órdenes separadas
+<tr><td>Vigilancia<td>Batería 36, tapón 39, interruptor de radio 27<td>Batería y tapón, divididos entre 2
+<tr><td>Avisos<td>Zumbador 32, LED 33<td>El zumbador va a través de un transistor
+<tr><td>No usar<td>12<td>Si recibe tensión al arrancar, la placa no arranca</table>
+<h2>Sensores y datos</h2>
+<h3>BME280: presión, temperatura y humedad</h3>
+<p><b>Qué hace.</b> Da los datos de la misión primaria y los necesarios para la densidad.
+<p><b>Cómo funciona.</b> La presión dobla una membrana diminuta y cambia su resistencia eléctrica. La humedad cambia la capacidad de un condensador. La temperatura cambia la tensión de un componente del chip. El propio sensor lo convierte en números y lo envía por I2C.
+<p><b>Por qué.</b> Un solo módulo pequeño y barato mide las tres cosas. El BMP280 se parece mucho, pero no mide humedad y no nos sirve.
+<p><b>Errores típicos.</b> Comprar un BMP280 por error. Ponerlo pegado al ESP32, que se calienta. Taparlo con barniz o dejarlo en un rincón sin aire: la temperatura llegará tarde. Dejarle sol directo.
+<h3>GPS BN-220</h3>
+<p><b>Qué hace.</b> Da la posición para recuperarlo. <b>Cómo funciona.</b> Cada satélite envía su posición y la hora. El receptor calcula la distancia por el retraso de la señal. Necesita cuatro satélites: tres para situarse y otro para corregir su reloj.
+<p><b>Por qué.</b> Pesa 5,3 g y mide 22 × 20 × 6 mm. <b>Descartado:</b> GY-NEO6MV2, de 16-22 g. El programa lee el formato estándar NMEA y admite los dos.
+<p><b>Errores típicos.</b> Probarlo dentro de clase. Esperar posición al instante: la primera vez puede tardar minutos. Cruzar mal TX y RX. Taparlo con metal. Para la altitud usamos la presión, que nota cambios más pequeños.
+<h3>Tarjeta microSD</h3>
+<p><b>Qué hace.</b> Guarda todo: 50 medidas por segundo de corriente y tensión y 25 de presión. Por radio solo va un resumen. <b>Por qué.</b> Si la radio falla, los datos siguen ahí.
+<p><b>Errores típicos.</b> Tarjeta sin formato FAT32. Apagar mientras escribe. Que salte con el golpe: hay que sujetarla. Guardar solo al final: el programa vacía los datos a la tarjeta cada segundo, así que se pierde como mucho 1 s.
+<h3>Zumbador y LED</h3>
+<p>El zumbador ayuda a encontrar el CanSat por el sonido. El LED de estado lo controla el programa. El <b>LED rojo del tapón</b> va conectado directamente a la línea de armado: avisa aunque el programa falle.
+<h2>Alimentación</h2>
+<h3>Batería 18650 de ion-litio</h3>
+<p><b>Qué hace.</b> Guarda la energía. Da 4,2 V llena y unos 3,6 V de media. La prevista es una Samsung INR18650-30Q de 3 Ah y 45,5-48 g.
+<p><b>Cómo funciona.</b> Los iones de litio pasan de un electrodo a otro dentro de la celda mientras los electrones recorren el circuito. <b>Por qué.</b> Tiene cuerpo metálico y energía de sobra. <b>Descartados:</b> LiPo, prohibida por las bases; dos baterías, 46 g más para nada; y celda con protección incorporada, demasiado larga para ir de pie.
+<p><b>Errores típicos.</b> Ponerla al revés. Soldar sobre ella. Llevarla suelta en un bolsillo con llaves. Comprar una que promete 9.900 mAh: esa capacidad no existe en este tamaño.
+<h3>Protección, fusible e interruptor general</h3>
+<p>La <b>placa de protección</b> corta si la celda se descarga demasiado, se sobrecarga o hay un cortocircuito. El <b>fusible</b> es la última defensa: corta si pasa demasiada corriente. El borrador usa fusibles rearmables, que vuelven a conducir al enfriarse: 1,85 A en la general y 0,5 A en la rama del propulsor. El <b>interruptor general</b> apaga todo y está en la tapa superior (R5).
+<h3>Elevadores y regulador</h3>
+<p><b>Cómo funciona un elevador.</b> Un interruptor electrónico carga y descarga una bobina miles de veces por segundo. La bobina devuelve esa energía con más tensión y menos corriente.
+<ul><li><b>Elevador a 5 V</b> (Pololu U3V16F5): alimenta la placa ESP32, aunque la batería baje.<li><b>Regulador de 3,3 V:</b> está en la propia placa. Baja de 5 a 3,3 V y pierde el resto como calor.<li><b>Elevador a 12 V</b> (MT3608): alimenta el ionizador. Si este colgase de la batería, su tensión bajaría con la carga y taparía el efecto del aire.</ul>
+<p><b>Errores típicos.</b> Conectar el MT3608 sin ajustarlo antes: se gira su tornillo con un polímetro en la salida, sin el ionizador, hasta 12,0 V. No fijar el tornillo después. Olvidar los condensadores junto a la radio.
+<h2>Propulsor iónico</h2>
+<h3>Tapón de armado</h3>
+<p>Conector que cierra el circuito de la rama de 12 V. <b>Sin él, el generador no recibe corriente aunque el programa falle.</b> Es el seguro principal y también el plan B: si no autorizan la alta tensión, se vuela sin tapón y no hay que rediseñar nada. <b>Descartados:</b> un sensor en el paracaídas y un interruptor deslizante, menos visibles o más fáciles de accionar sin querer.
+<h3>Dos transistores IRF9540N</h3>
+<p><b>Cómo funcionan.</b> Un <b>MOSFET</b> es un interruptor sin piezas móviles: la tensión en una patilla, la puerta, deja pasar la corriente o la corta. Van en serie, así que los dos deben conducir. Cada uno recibe su propia orden.
+<p><b>Por qué cortan el positivo.</b> Si cortasen la masa, un contacto accidental entre el retorno y masa se saltaría los dos seguros. Cortando el positivo, ese contacto no enciende nada y un cortocircuito a masa hace saltar el fusible. Una resistencia en cada puerta los mantiene apagados mientras el ESP32 arranca.
+<p><b>Errores típicos.</b> Conectar la puerta directamente al ESP32: son transistores de canal P a 12 V y necesitan un circuito que adapte los niveles (un transistor pequeño para cada uno en el borrador del esquema). Confundir patillas. Tocar la puerta sin descargar la electricidad estática.
+<h3>Ionizador de 12 V</h3>
+<p><b>Qué hace.</b> Convierte 12 V en unos −6 a −8 kV (dato de vendedor, P2). Es un <b>módulo comercial cerrado</b> de muy baja corriente: se compra, se prueba y no se abre ni se modifica. Compramos dos unidades.
+<p><b>Por qué.</b> Da tensión continua y cuesta unos 10 € (est.). <b>Descartados:</b> un módulo de 3,7 V, que da pulsos; y uno de laboratorio, de unos 420 dólares y sin existencias.
+<p><b>Qué puede salir mal.</b> Que no llegue a 6 kV con carga, que varíe más del 2 % o que su cable negativo no sea el retorno de alta tensión (P4). Por eso es lo primero que se prueba.
+<h3>Hilo, anillo y separación</h3>
+<table><thead><tr><th style="width:90pt">Pieza<th style="width:178pt">Cómo es<th style="width:200pt">Por qué</thead>
+<tr><td>Hilo emisor<td>Nicrom de 0,05 mm, en hexágono de unos 126 mm de perímetro<td>Cuanto más fino, más campo. Con 0,1 mm quizá no arrancase
+<tr><td>Anillo colector<td>45 mm de diámetro, tubo de aluminio de 4 mm, sin aristas<td>Una arista concentra el campo y atrae chispas
+<tr><td>Separación<td>12 mm, regulable de 8 a 18 mm con varillas de nailon<td>Se fija en P3 con un 25 % de margen
+<tr><td>Espacio sobre el hilo<td>20 mm como mínimo hasta la placa separadora<td>La corriente debe ir al anillo y no a la electrónica
+<tr><td>Posición<td>Hilo dentro y anillo, a masa, junto a la tapa inferior<td>Lo más cercano a los dedos no tiene alta tensión</table>
+<p><b>Errores típicos.</b> Hilo flojo o con un pico. Huellas de grasa. Rebabas en el anillo. Un cable de alta tensión pegado a la placa.
+<h3>Conducto, resistencia de 1 MΩ y apantallado</h3>
+<p>El <b>conducto</b> son los 40 mm inferiores del propio cuerpo, con rejilla y salidas en laberinto. Frena el viento de la caída. Un tubo abierto por los dos lados no lo frenaría. Se descartó dejar el propulsor al aire o ponerlo arriba. La <b>resistencia de 1 MΩ</b> limita la corriente si salta una chispa. En el esquema son tres de 330 kΩ en serie (990 kΩ), de un tipo especial que aguanta 3,5 kV cada una. El <b>apantallado</b> de cobre, unido a masa, recoge buena parte del ruido eléctrico.
+<h2>Cómo se mide el propulsor</h2>
+<table><thead><tr><th style="width:120pt">Pieza<th style="width:348pt">Qué hace y por qué</thead>
+<tr><td>Resistencia de 1 kΩ<td>Está entre el anillo y la referencia de 1,65 V. 50 µA producen 50 mV. Por eso el anillo queda a menos de 2 V de masa: a efectos de alta tensión, es masa
+<tr><td>Dos de 1 GΩ y una de 100 kΩ<td>Divisor: 8 kV se convierten en 0,4 V. Al apagar, descarga el ionizador
+<tr><td>Referencia de 1,65 V<td>El ionizador es negativo y el conversor no admite entradas por debajo de 0 V. Se mide la diferencia con 1,65 V
+<tr><td>Diodos, supresor y resistencias en serie<td>Desvían un pico y limitan la corriente que llega al conversor
+<tr><td>ADS1115<td>Conversor analógico-digital de 16 bits: convierte tensiones en números. Cada paso equivale a 0,008 µA o a 1,25 V de alta tensión (calc.). El ruido real será mayor</table>
+<p><b>Por qué un ADS1115.</b> El conversor del ESP32 es menos preciso y tiene más ruido. <b>Error típico:</b> creer que 16 bits dan 16 bits de exactitud. La exactitud depende de las resistencias, así que se calibra. <b>Otro:</b> medir solo la corriente.
+<h2>Comunicación</h2>
+<h3>Radio LoRa Ra-02</h3>
+<p><b>Cómo funciona.</b> Cada símbolo es un barrido de frecuencia, parecido a un silbido que sube. El receptor conoce ese dibujo y lo distingue aunque haya mucho ruido. A cambio, es lenta.
+<table><thead><tr><th style="width:150pt">Ajuste<th style="width:120pt">Valor<th style="width:198pt">Qué significa</thead>
+<tr><td>Frecuencia<td>433,5 MHz por defecto<td>La definitiva la asigna la organización (P10)
+<tr><td>Potencia<td>10 dBm = 10 mW<td>dBm es una escala de potencia: 10 más es 10 veces más
+<tr><td>SF7 y 125 kHz<td>Rápido y ancho normal<td>Subir SF da alcance, pero alarga cada trama
+<tr><td>Trama<td>40 bytes<td>82 ms en el aire (calc.)
+<tr><td>Ocupación<td>8,2 %<td>82 ms de cada 1.000. El límite habitual de la banda es el 10 %, por confirmar en P11</table>
+<p><b>Por qué LoRa.</b> Mucho alcance con poca potencia. <b>Errores típicos.</b> Encender la radio sin antena: puede dañarse. Distinta frecuencia o ajustes en las dos radios. Soldar la antena cerca del propulsor.
+<h3>Antenas</h3>
+<p><b>CanSat.</b> Un hilo flexible de 165 mm sujeto a una cuerda del paracaídas. Sale de un cuarto de la longitud de onda: 300 / 433,5 = 0,692 m, y entre 4 son 173 mm. Se corta algo más corto y se ajusta probando. Debe colgar recto, sin nudos ni metal al lado.
+<p><b>Tierra.</b> Yagi de 3 elementos: reflector detrás, elemento activo en el centro y director delante. Concentra la señal en una dirección, como un foco, y alguien tiene que apuntarla. Su ganancia es de unos 5 dB sobre un dipolo (est.). Se descartó una vertical: más cómoda, con menos señal.
+<p>Medidas de partida para construirla (est.; hay que ajustarla con pruebas): reflector de 346 mm, activo de 328 mm, director de 311 mm y unos 138 mm entre elementos. Todos paralelos y en la misma orientación que la antena del CanSat.
+<p><b>Legal.</b> Una Yagi concentra también lo que se transmite. Para no pasar de 10 mW radiados, la estación baja su potencia a 5 dBm al enviar la orden de apagado.
+<h2>Recuperación y estructura</h2>
+<h3>Paracaídas</h3>
+<p>Nailon ripstop: una tela con hilos de refuerzo que evitan que un roto crezca. Forma circular, color vivo y <b>abertura central</b>, que deja salir aire y reduce el balanceo. Un <b>mosquetón giratorio</b> evita que las cuerdas se retuerzan. Debe abrirse a la primera, ser reutilizable y caber plegado en 45 mm de alto.
+<p><b>Errores típicos.</b> Cuerdas de distinta longitud. Nudos sin comprobar. Plegarlo con la antena enrollada dentro. Costuras solo en el borde de la tela.
+<h3>Cuerpo</h3>
+<p>PLA impreso con pared de 1,2 mm. Dos varillas de acero M3 llevan la carga entre las tapas. El PLA es más débil entre capas, así que se imprime pensando en la dirección del tirón. El anclaje del paracaídas debe tirar de las varillas, no solo de una tapa de plástico. <b>Montaje:</b> solo placa perforada. Se descartó una placa de circuito impreso propia para gastar menos y no esperar.
+<p><b>Error típico.</b> Dejar el PLA en un coche al sol: se ablanda hacia los 55-60 °C (est.).
+<h2>Masa</h2>
+<p>Suma del archivo <code>hardware/masa.csv</code>. Casi la mitad son estimaciones: hay que pesar cada pieza al recibirla (P9).
+<table><thead><tr><th style="width:318pt">Parte<th style="width:150pt">Masa nominal (est.)</thead>
+<tr><td>Batería, protección y fusible<td>50,0 g
+<tr><td>Electrónica, placas perforadas y cables<td>76,3 g
+<tr><td>Alta tensión<td>49,5 g
+<tr><td>Propulsor<td>6,0 g
+<tr><td>Estructura de PLA y tornillería<td>90,0 g
+<tr><td>Paracaídas y enganche<td>15,0 g
+<tr><td><b>Total</b><td><b>286,8 g</b></table>
+<p>Todas las piezas en su mínimo: 241,7 g. Intervalo probable: 276-301 g. Todas en su máximo: 347,9 g. <b>Conclusión:</b> cabe en 350 g incluso en el peor caso, con solo 2 g de margen. Lo más probable es que haga falta lastre hasta unos 310 g, en el centro y bien sujeto. Si sobra peso, se quita una varilla (6 g), se adelgazan los soportes (4-6 g) o se usa una celda 18500 (unos 13 g menos).
+<h2>Presupuesto de lo que vuela</h2>
+<p>Datos de <code>hardware/lista-de-materiales.md</code>, con precios consultados el 17 y el 18 de diciembre de 2026. El límite es 500 € (R14). La especificación estimaba 110-130 €, pero esa cifra no incluía todas las piezas del esquema.
+<table><thead><tr><th style="width:320pt">Grupo (solo lo que vuela)<th style="width:148pt">Subtotal</thead>
+<tr><td>Energía<td>4,79 €
+<tr><td>Módulos de vuelo<td>67,18 €
+<tr><td>Alta tensión y propulsor<td>48,74 €
+<tr><td>Semiconductores y protección<td>7,07 €
+<tr><td>Resistencias y condensadores<td>5,43 €
+<tr><td>Montaje y cables<td>19,70 €
+<tr><td>Estructura<td>25,95 €
+<tr><td>Paracaídas<td>16,00 €
+<tr><td><b>Total</b><td><b>194,86 €</b></table>
+<p><b>Cuidado con esta cifra.</b> 118,10 € (el 61 %) son precios <b>estimados</b>, no ofertas de una tienda. Los envíos no están incluidos. Algunas piezas venían en dólares y se pasaron a euros con un cambio supuesto. El precio real se sabrá al comprar. Aun así, queda mucho margen hasta los 500 €.
+<p>No cuentan en los 500 € porque no vuelan: la estación de tierra (35,15 €), el generador de repuesto, la balanza, el cargador y las herramientas. Lo regalado o prestado que vuela sí cuenta, a precio de mercado. Por ejemplo, el ESP32 que ya tenéis está contado a 8,50 €.
+<p>Antes de comprar, leed el apartado «Qué mirar antes de comprar» de la lista de materiales. Allí se explican los errores típicos, como comprar un BMP280 en vez de un BME280 o un generador de 3,7 V que da pulsos.

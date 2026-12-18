@@ -181,6 +181,19 @@ def coherencia():
 
 
 # 5 -------------------------------------------------------------------------
+def anclas(md):
+    """Anclas de un .md como las calcula GitHub, mas las <a id="..."> explicitas."""
+    texto = md.read_text(encoding="utf-8", errors="replace")
+    sal = set(re.findall(r'<a (?:id|name)="([^"]+)"', texto))
+    vistas = {}
+    for t in re.findall(r"^#{1,6}\s+(.+?)\s*$", re.sub(r"```.*?```", "", texto, flags=re.S), flags=re.M):
+        a = re.sub(r"[^\w\- ]", "", t.lower().replace("`", "")).replace(" ", "-")
+        n = vistas.get(a, 0)
+        vistas[a] = n + 1
+        sal.add(a if n == 0 else f"{a}-{n}")
+    return sal
+
+
 def enlaces():
     print("\n5. Enlaces entre documentos")
     rotos = []
@@ -193,12 +206,15 @@ def enlaces():
         texto = md.read_text(encoding="utf-8", errors="replace")
         texto = re.sub(r"```.*?```", "", texto, flags=re.S)  # sin bloques de codigo
         for destino in re.findall(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)", texto):
-            if re.match(r"^[a-z]+:", destino) or destino.startswith("#"):
+            if re.match(r"^[a-z]+:", destino):
                 continue
             total += 1
-            ruta = (md.parent / destino.split("#")[0]).resolve()
+            archivo, _, ancla = destino.partition("#")
+            ruta = (md.parent / archivo).resolve() if archivo else md
             if not ruta.exists():
                 rotos.append(f"{rel} -> {destino}")
+            elif ancla and ruta.suffix == ".md" and ancla not in anclas(ruta):
+                rotos.append(f"{rel} -> {destino} (no existe esa seccion)")
     anotar("OK" if not rotos else "FALLO", "enlaces internos", "; ".join(rotos) or f"{total} enlaces")
 
 

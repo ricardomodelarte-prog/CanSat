@@ -6,16 +6,16 @@ Consulta de precios: 17 y 18 de diciembre de 2026. Datos de `hardware/lista-de-m
 
 | Concepto | Total |
 |---|---:|
-| **Lo que vuela** (cuenta para el límite oficial, R14) | **194,86 €** |
+| **Lo que vuela** (cuenta para el límite oficial, R14) | **199,86 €** |
 | Estación de tierra | 35,15 € |
-| Taller y repuestos (balanza, cargador, estaño, generador de repuesto...) | 448,29 € |
-| Total de todo | 678,30 € |
-| **Queda hasta los 500 € de lo que vuela** | **305,14 €** |
+| Taller y repuestos (balanza, cargador, estaño, generador de repuesto...) | 463,29 € |
+| Total de todo | 698,30 € |
+| **Queda hasta los 500 € de lo que vuela** | **300,14 €** |
 
-- Lo que vuela cuesta unos 195 €, muy por debajo del límite de 500 €. El ESP32 de vuelo ya lo tienen, pero está contado a su precio de mercado (8,50 €).
-- **Parte estimada:** 68 de 81 líneas llevan «precio estimado» en la nota. Dentro de lo que vuela son 118,10 € (61 %); fuera de vuelo, 84,65 €. Un precio estimado es un valor razonable puesto por no haber encontrado un precio fiable, no una oferta de una tienda.
+- Lo que vuela cuesta unos 200 €, muy por debajo del límite de 500 €. El ESP32 de vuelo ya lo tienen, pero está contado a su precio de mercado (8,50 €).
+- **Parte estimada:** 71 de 84 líneas llevan «precio estimado» en la nota. Dentro de lo que vuela son 123,10 € (62 %); fuera de vuelo, 99,65 €. (El 18-12-2026 se añadieron el cable de 22 AWG, los contactos de la 18650 y la balanza de 500 g, que pedía la guía de montaje.) Un precio estimado es un valor razonable puesto por no haber encontrado un precio fiable, no una oferta de una tienda.
 - Hay 9,85 € convertidos de dólares (Pololu y Adafruit) con 1 USD = 0,86 € (supuesto). Los envíos no están incluidos en ningún precio.
-- Peor caso del nicrom: si se compra la bobina de Advent RM (unos 117 €) en vez de una bobina pequeña (8 € estimados), lo que vuela subiría a 303,86 €, todavía por debajo de 500 €.
+- Peor caso del nicrom: si se compra la bobina de Advent RM (unos 117 €) en vez de una bobina pequeña (8 € estimados), lo que vuela subiría a 308,86 €, todavía por debajo de 500 €.
 - 48 líneas no tienen enlace (casi todas son resistencias, condensadores, cables y material de taller). No se ha puesto ningún enlace que no saliera en los resultados de búsqueda o que no se abriera.
 
 Los decimales llevan coma. Los precios son por unidad y con IVA cuando la tienda lo decía; los subtotales son cantidad por precio.
@@ -117,10 +117,12 @@ Subtotal del grupo: **5,43 €**
 | J1 | Tapón de armado. Cabecera de 2 pines con puente (jumper) | 1 | 0,50 | 0,50 | si | Por decidir (TME, RS, Farnell o Mouser) | precio estimado. Sin enlace. Debe ser fácil de quitar y de ver. |
 | — | Placas perforadas. Placa perforada de 2,54 mm, FR4 (se usan dos, 48 cm2 en total) | 1 | 3,00 | 3,00 | si | Por decidir (TME, RS, Farnell o Mouser) | precio estimado. Sin enlace. |
 | — | Cables de baja tensión. Cable de silicona de 26 AWG de varios colores | 1 | 6,00 | 6,00 | si | Por decidir (TME, RS, Farnell o Mouser) | precio estimado. Sin enlace. |
+| — | Cable de la batería. Cable de silicona de 22 AWG, rojo y negro, 1 m de cada | 1 | 3,00 | 3,00 | si | Por decidir | precio estimado. Sin enlace. Camino de la batería hasta S1, U2 y J1 (hasta 1,85 A). |
+| — | Contactos para la 18650. Par de contactos de muelle o de lámina, para el soporte impreso | 1 | 2,00 | 2,00 | si | Por decidir | precio estimado. Sin enlace. La celda no se suelda. |
 | — | Tiras de pines y conectores. Tira de 40 pines macho y hembra | 1 | 3,00 | 3,00 | si | Por decidir (TME, RS, Farnell o Mouser) | precio estimado. Sin enlace. Su masa está en el grupo de 9 g de pasivos de masa.csv. |
 | — | Tornillería M3. Tornillos y tuercas M3 de varias medidas | 1 | 6,00 | 6,00 | si | Por decidir (TME, RS, Farnell o Mouser) | precio estimado. Sin enlace. |
 
-Subtotal del grupo: **19,70 €**
+Subtotal del grupo: **24,70 €**
 
 ### Estructura
 
@@ -167,11 +169,12 @@ Subtotal del grupo: **35,15 €**
 | — | Celda 18650 de repuesto. Samsung INR18650-30Q | 1 | 3,29 | 3,29 | no | [nkon (Países Bajos)](https://www.nkon.nl/en/rechargeable/li-ion/18650-size/samsung-inr-18650-30q-3000mah.html) | Igual que BT1 (precio de resultado de búsqueda). |
 | — | Cargador de 18650. Cargador de Li-ion de 4,2 V (por ejemplo XTAR VC4) | 1 | 18,00 | 18,00 | no | [Satkit (España)](https://satkit.com/baterias-y-cargadores/pilas-y-baterias-recargables/cargador-xtar-vc4-universal-para-bateria-li-ion) | precio estimado. El resultado no traía precio. Vale otro modelo con corte a 4,2 V. |
 | — | Balanza de 0,001 g. Kern PFB 200-3 (200 g, legibilidad 0,001 g) | 1 | 390,00 | 390,00 | no | [RS España](https://es.rs-online.com/web/p/balanzas/0920138) | Precio indicativo de RS en el resultado de búsqueda, no se pudo abrir la ficha y no se sabe si incluye IVA. Es la partida más cara: ver si el instituto ya tiene una. |
+| — | Balanza para el CanSat entero. Al menos 500 g con 0,1 g | 1 | 15,00 | 15,00 | no | Por decidir | precio estimado. Sin enlace. La de 0,001 g solo aguanta 200 g. |
 | — | Varilla de descarga. Varilla metálica con mango aislante y cable a masa con pinza | 1 | 6,00 | 6,00 | no | Por decidir (TME, RS, Farnell o Mouser) | precio estimado. Sin enlace. Se hace en el taller. |
 | — | Estaño. Estaño de 0,8 mm con fundente, 100 g | 1 | 9,00 | 9,00 | no | Por decidir (TME, RS, Farnell o Mouser) | precio estimado. Sin enlace. |
 | — | Consumibles de taller. Fundente, trenza desoldadora, alcohol isopropílico, cinta Kapton, termorretráctil | 1 | 12,00 | 12,00 | no | Por decidir (TME, RS, Farnell o Mouser) | precio estimado. Sin enlace. |
 
-Subtotal del grupo: **448,29 €**
+Subtotal del grupo: **463,29 €**
 
 ## Qué mirar antes de comprar
 
@@ -183,9 +186,9 @@ Los errores típicos, de los más graves a los menos:
 4. **Resistencias VR37 de 330 kΩ.** Son de 3,5 kV; una de 0,25 W corriente no vale para la hoja de alta tensión.
 5. **Cable de alta tensión.** Aislamiento de 15 kV o más y funda encima. Un cable de silicona «normal» es de unos 500 V.
 6. **Placa de protección 1S.** Solo protección (cuatro contactos B+, B−, P+, P−), de 3 A. No la confundáis con un módulo cargador TP4056.
-7. **Celda Samsung 30Q sin protección incorporada.** La versión protegida es más larga y no cabe de pie en la lata. Nada de LiPo (R3).
+7. **Celda Samsung 30Q sin protección incorporada.** La versión protegida es más larga y no cabe de pie en la lata. Nada de LiPo (R3). **Falta la hoja de datos del fabricante (Samsung SDI):** la que circula es de terceros; pedidla a la tienda.
 8. **Módulo microSD de 3,3 V sin regulador de 5 V.** Los módulos habituales llevan regulador y adaptador de nivel pensados para 5 V; alimentados a 3,3 V funcionan mal. La Adafruit 4682 sí es de 3 V.
-9. **BN-220.** Evitad el BN-220T, el «Dual» con brújula y el GY-NEO6MV2, que pesa 16-22 g.
+9. **BN-220.** Evitad el BN-220T, el «Dual» con brújula y el GY-NEO6MV2, que pesa 16-22 g. **Falta la hoja de datos del fabricante (Beitian):** solo hay fichas de vendedores; pedidla al comprar.
 10. **Pololu U3V16F5 (artículo 4941).** Es el de 5 V fijo; hay otras versiones de otra tensión con nombre casi igual.
 11. **IRF9540N.** Es de **canal P** y de patillas (TO-220). Un IRF540N es de canal N y no sirve.
 12. **P6KE15A y P6KE18CA.** La A es unidireccional (D4) y la CA, bidireccional (D7). No las cambiéis.

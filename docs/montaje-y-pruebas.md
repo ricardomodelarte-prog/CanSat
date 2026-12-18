@@ -14,6 +14,8 @@ Esta guía va después del montaje de cada parte ([guía de montaje](guia-de-mon
 6. [Prueba del programa de vuelo en el suelo](#prueba-del-programa-de-vuelo-en-el-suelo)
 7. [El día del lanzamiento](#el-dia-del-lanzamiento)
 
+<a id="reglas-que-valen-para-todas-las-pruebas"></a>
+
 ## Reglas que valen para todas las pruebas
 
 - **Nunca cargues un programa con el tapón de armado puesto ni con el generador de alta tensión conectado.** Al cargar, la placa se reinicia y sus pines pasan por estados raros.
@@ -21,6 +23,8 @@ Esta guía va después del montaje de cada parte ([guía de montaje](guia-de-mon
 - Monitor serie a **115200 baudios**, con fin de línea "Nueva línea".
 - Prueba un módulo cada vez, en este orden. Si uno falla, no sigas con el siguiente hasta arreglarlo.
 - Antes de alimentar nada nuevo, pasa las comprobaciones con el polímetro de la [guía de montaje](guia-de-montaje.md) (sobre todo que no haya corto entre la alimentación y GND).
+
+<a id="pruebas-modulo-a-modulo"></a>
 
 ## Pruebas módulo a módulo
 
@@ -42,6 +46,8 @@ Notas:
 
 - **06, la radio:** no enciendas nunca un Ra-02 sin antena. Para estas pruebas basta un hilo de 165 mm en cada placa. La prueba de alcance de verdad se hace al aire libre con la Yagi: apunta la distancia, el RSSI y el SNR (empieza por 200 m y sube).
 - **08, los transistores:** el programa pide escribir `SIN MODULO`. Necesita el tapón puesto (para que haya 12 V antes de los transistores), por eso **el generador tiene que estar desconectado**. Si con las dos órdenes apagadas aparece tensión a la salida, un transistor está mal: no sigas sin el mentor.
+
+<a id="calibracion"></a>
 
 ## Calibración
 
@@ -78,6 +84,8 @@ Las resistencias de 1 GΩ se limpian con alcohol isopropílico y no se tocan con
 - **Entrada del generador** (R16 y R17): en `08_transistores`, compara la tensión con las dos órdenes encendidas con la del polímetro. Si difieren más de 0,3 V, revisa R16 y R17. No hay constante de calibración: solo se usa para vigilar.
 - **Presión:** no hace falta calibrarla. La altura se calcula respecto a la presión del suelo medida en la rampa, así que un error fijo del sensor se cancela.
 
+<a id="seguridad-de-alta-tension"></a>
+
 ## Seguridad de alta tensión
 
 El generador da entre 6 y 8 kV (est.). La corriente es pequeña, pero un calambre puede hacer que alguien se aparte de golpe, se caiga o tire algo, y una chispa puede encender vapores. Por eso estas reglas son **obligatorias** y no se negocian.
@@ -93,7 +101,7 @@ El generador da entre 6 y 8 kV (est.). La corriente es pequeña, pero un calambr
 
 ### Material que tiene que estar en la mesa antes de empezar
 
-- **Varilla de descarga:** una punta metálica en un mango aislante de al menos 20 cm, con un cable que termina en una pinza de cocodrilo. Entre la punta y el cable van tres resistencias de 330 kΩ VR37 en serie (las mismas que R33-R35; en total 1 MΩ), para que la descarga no haga chispa y no rompa el hilo de 0,05 mm.
+- **Varilla de descarga:** una punta metálica en un mango aislante de al menos 20 cm, con un cable que termina en una pinza de cocodrilo. Entre la punta y el cable van tres resistencias de 330 kΩ VR37 en serie (las mismas que R33-R35; en total 990 kΩ), para que la descarga no haga chispa y no rompa el hilo de 0,05 mm.
 - El tapón de armado, **fuera** de la placa.
 - Polímetro y cuaderno.
 
@@ -137,6 +145,8 @@ El generador da entre 6 y 8 kV (est.). La corriente es pequeña, pero un calambr
 
 Al terminar la sesión: tapón quitado, varilla, generador desconectado, batería desconectada y apuntado en el cuaderno qué se hizo y con qué resultado.
 
+<a id="ensayos-del-propulsor-p2-a-p7"></a>
+
 ## Ensayos del propulsor (P2 a P7)
 
 Los códigos P2-P12 son los pendientes de [la especificación](especificacion.md#pendiente-de-medir-o-consultar). Todos con `09_propulsor_banco` y el protocolo de [seguridad de alta tensión](#seguridad-de-alta-tension). Antes de cada sesión, haz `cero` y apunta el resultado.
@@ -158,10 +168,13 @@ Los códigos P2-P12 son los pendientes de [la especificación](especificacion.md
 
 ### P3. Separación definitiva del hilo
 
-1. Empieza con 18 mm. `pulso 5`.
+1. Empieza con 14 mm, el máximo que permite el conducto. `pulso 5`.
 2. Quita el tapón, descarga, acerca 1 mm el anillo y repite.
 3. Cuando salte la chispa (el programa se apaga solo y dice "chispa?"), apunta esa distancia.
 4. **La separación definitiva es esa distancia más un 25 %.** Apunta también la corriente a la separación elegida.
+5. Si con 14 mm ya salta la chispa, o la separación con el 25 % de margen pasa de 14 mm, no se puede usar este conducto: avisad, porque hay que alargarlo para mantener 20 mm libres sobre el hilo.
+
+<a id="calibracion-del-empuje"></a>
 
 ### Calibración del empuje
 
@@ -190,6 +203,8 @@ Con `cansat` (el programa de vuelo) no se puede encender el propulsor en el suel
 1. **Sensores:** con `09_propulsor_banco`, compara el ruido con el propulsor encendido y apagado: la desviación de la corriente que da el programa, y la presión y la temperatura de `estado` antes y después.
 2. **Radio:** el 09 no emite. Pon una segunda placa con `06_radio_cansat` (y su antena) pegada al propulsor, y la estación con `06_radio_tierra` a unos 2 m. Compara las tramas perdidas, el RSSI y el SNR con el propulsor encendido y apagado.
 
+<a id="prueba-del-programa-de-vuelo-en-el-suelo"></a>
+
 ## Prueba del programa de vuelo en el suelo
 
 `firmware/cansat` es el programa que vuela. En el suelo se queda en ESPERA y nunca enciende el propulsor.
@@ -211,6 +226,8 @@ Con `cansat` (el programa de vuelo) no se puede encender el propulsor en el suel
 | `freq 433.900` | Cambia la frecuencia (de 433,175 a 434,665 MHz) y reinicia |
 | `perfil normal` / `perfil bajo` | Umbrales para lanzamientos de 500 m o más / de 100-150 m, y reinicia |
 | `ayuda` | La lista |
+
+<a id="el-dia-del-lanzamiento"></a>
 
 ## El día del lanzamiento
 

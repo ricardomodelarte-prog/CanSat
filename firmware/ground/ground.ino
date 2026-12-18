@@ -41,7 +41,7 @@ static int16_t iniciar_radio() {
   c.spreadingFactor = cfg::LORA_SF;
   c.codingRate = cfg::LORA_CR;
   c.syncWord = cfg::LORA_SYNC;
-  c.power = cfg::LORA_DBM_TIERRA;  // con la Yagi (unos 5 dB) se queda en 10 mW
+  c.power = cfg::LORA_DBM_TIERRA;  // con la Yagi (unos 5-6 dB, est.) queda por debajo de 10 mW p.r.a.
   c.preambleLength = cfg::LORA_PREAMBULO;
   int16_t r = radio.begin(c);
   if (r == RADIOLIB_ERR_NONE) r = radio.setCRC(true);
