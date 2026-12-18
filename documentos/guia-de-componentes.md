@@ -128,7 +128,7 @@ El camino de la electricidad es: batería, protección, fusible e interruptor ge
 | :---- | :---- | :---- |
 | Batería 18650 | Guarda la energía. Da entre 3,0 y 4,2 V | Los iones de litio pasan de un electrodo al otro dentro de la celda mientras los electrones recorren el circuito. Tiene cuerpo metálico; las LiPo están prohibidas |
 | Placa de protección | Evita daños en la batería | Vigila la tensión y la corriente. Abre el circuito si se descarga demasiado, se sobrecarga o hay un cortocircuito |
-| Fusible | Última protección contra un exceso de corriente | Se calienta y corta el circuito cuando pasa demasiada corriente |
+| Fusible | Última protección contra un exceso de corriente | Es rearmable: si pasa demasiada corriente, se calienta, su resistencia sube mucho y deja pasar muy poca. Al enfriarse vuelve a conducir. Hay uno para todo el CanSat y otro para el generador |
 | Interruptor general | Enciende y apaga todo | Abre o cierra el paso de la corriente. Va en la tapa superior porque las bases piden que sea accesible |
 | Elevador a 5 V | Sube la tensión de la batería | Un interruptor electrónico carga y descarga una bobina muchas veces por segundo. La bobina entrega la energía a mayor tensión y con menos corriente |
 | Regulador de 3,3 V | Da una tensión estable a los módulos | Está en la placa del ESP32. Ajusta su resistencia interna para que la salida no cambie, y pierde el resto en forma de calor |
@@ -156,7 +156,7 @@ Los iones viajan hacia el anillo. Por el camino chocan con moléculas sin carga 
 
 T \= 0,000020 · 0,012 / 0,0002 \= 0,0012 N, que equivale al peso de unos 0,12 g.
 
-El CanSat pesará entre 300 y 350 g, así que **el propulsor no frenará la caída de forma apreciable**. Es un experimento de medida. En vuelo medimos corriente y tensión; el empuje se mide en tierra.
+El CanSat pesará unos 310 g, así que **el propulsor no frenará la caída de forma apreciable**. Es un experimento de medida. En vuelo medimos corriente y tensión; el empuje se mide en tierra.
 
 **La hipótesis.** Si el aire es menos denso, los iones chocan menos y μ aumenta. Por eso T / I \= d / μ debería bajar en la misma proporción que la densidad: alrededor de un 9 % entre el suelo y 1.000 m.
 
@@ -168,7 +168,7 @@ El CanSat pesará entre 300 y 350 g, así que **el propulsor no frenará la caí
 | Dos transistores MOSFET | Encienden y apagan el ionizador | Son interruptores sin piezas móviles: una tensión en la puerta deja pasar o corta la corriente. Van en serie, así que los dos deben estar encendidos. Cortan el cable positivo de 12 V, para que un contacto accidental con masa no pueda saltarse el seguro |
 | Resistencias de puerta | Mantienen el propulsor apagado al arrancar | Unen la puerta del transistor con su patilla fuente. Sin diferencia de tensión entre las dos, el transistor no conduce. Así queda cortado mientras el ESP32 no da órdenes |
 | Ionizador de 12 V | Convierte 12 V en unos −6 a −8 kV | Hace oscilar la corriente, la sube con un transformador pequeño y la multiplica con diodos y condensadores. Es un módulo comercial cerrado, de muy baja corriente |
-| Resistencia de 1 MΩ | Limita la corriente si salta una chispa | Con mucha corriente, parte de la tensión se queda en la resistencia y la chispa pierde fuerza |
+| Tres resistencias de 330 kΩ (990 kΩ) | Limita la corriente si salta una chispa | Con mucha corriente, parte de la tensión se queda en la resistencia y la chispa pierde fuerza |
 | Hilo emisor de 0,05 mm | Crea los iones | Cuanto más fino es un conductor, más intenso es el campo a su alrededor |
 | Anillo colector | Recoge los iones | Es un tubo de aluminio redondeado. Una arista concentraría el campo y favorecería las chispas |
 | Conducto | Reduce el viento de la caída sobre el propulsor | Es la parte baja del propio cuerpo. Su rejilla y sus salidas en laberinto frenan el aire exterior, que también empuja a los iones |
@@ -193,7 +193,7 @@ Los sensores tienen ruido y se desvían poco a poco. Si restamos la medida con e
 Tienen que cumplirse todas estas condiciones:
 
 > * El tapón de armado está puesto.  
-> * El CanSat ha detectado que está cayendo y está a más de 30 m de altura.  
+> * El CanSat ha detectado que está cayendo, baja a más de 3 m/s y está a más de 30 m de altura (15 m si la suelta es baja).  
 > * No han pasado más de 180 segundos desde el primer encendido.  
 > * El sensor de presión, la batería, la corriente y la tensión están dentro de los límites.  
 > * No ha llegado la orden de apagado desde tierra.
