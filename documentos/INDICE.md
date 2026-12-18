@@ -13,5 +13,4 @@ Copias locales de los documentos del proyecto CanSat 2026-2027 que están en Goo
 ## Notas
 
 - **El original de Drive es el que manda.** Estas copias son una instantánea de la fecha indicada. Si hay diferencias, vale lo que dice Drive.
-- **`privado/` contiene datos personales.** Hay que quitar esa carpeta antes de hacer público el repositorio, y también de su historial de git (por ejemplo con `git filter-repo --path documentos/privado --invert-paths`). Borrarla solo en un commit nuevo no basta, porque los archivos seguirían en los commits anteriores.
-- **Los commits `2df38bf`, `e5d312e` y `4adc41e` también tienen datos personales:** en esos commits, `docs/manual/construir.py` tiene una expresión regular con apellidos y el nombre del centro. La versión actual ya no la tiene (lee la lista de un archivo fuera del proyecto). Antes de hacer público el repositorio hay que limpiar también ese archivo del historial, por ejemplo con `git filter-repo --replace-text`, y comprobar el resultado con `git grep` en todos los commits.
+- **`privado/`** contiene el PDR completo, tal como se entregó.

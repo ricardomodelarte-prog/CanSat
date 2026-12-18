@@ -82,19 +82,18 @@ python3 --version
 
 ## Descargar el proyecto
 
-El repositorio es **privado por ahora**: hay que iniciar sesión en GitHub. Hazlo tú en tu terminal; **nunca pegues tu contraseña ni un token en un chat ni en un agente de IA**.
+El repositorio es **público**: para descargarlo no hace falta iniciar sesión en GitHub. Para subir cambios sí hace falta; hazlo tú en tu terminal (`gh auth login`) y **nunca pegues tu contraseña ni un token en un chat ni en un agente de IA**.
 
 Lo más cómodo es GitHub CLI (`gh`), de [cli.github.com](https://cli.github.com/):
 
 ```text
-gh auth login
 gh repo clone ricardomodelarte-prog/CanSat
 cd CanSat
 ```
 
 **En Windows, clónalo en una carpeta de ruta corta**, como `C:\Users\TU_NOMBRE\CanSat` o `C:\CanSat`: la ruta completa de la carpeta del proyecto no puede pasar de unos 50 caracteres. Con más, el compilador del ESP32 falla con `bits/c++config.h: No such file or directory`, porque en Windows no admite rutas de más de 259 caracteres. Activar las rutas largas de Windows no lo arregla. `tools/preparar.py` y `tools/comprobar.py` lo comprueban y avisan. En macOS y Linux no pasa.
 
-Sin `gh` también vale `git clone https://github.com/ricardomodelarte-prog/CanSat.git`; Git te pedirá iniciar sesión en el navegador. Si la carpeta `CanSat` ya existe, no la pises: clónalo en otra o borra la vieja solo si estás seguro de que no tiene cambios tuyos.
+Sin `gh` también vale `git clone https://github.com/ricardomodelarte-prog/CanSat.git`. Si la carpeta `CanSat` ya existe, no la pises: clónalo en otra o borra la vieja solo si estás seguro de que no tiene cambios tuyos.
 
 **Todos los comandos que siguen se ejecutan desde la carpeta del proyecto** (la que contiene `README.md` y `tools/`).
 

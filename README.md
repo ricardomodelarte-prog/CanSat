@@ -110,7 +110,7 @@ Quiero preparar en este ordenador el proyecto CanSat de mi equipo de 1.º de Bac
 
 1. Detecta qué sistema operativo tengo (Windows, macOS o Linux) y qué hay instalado: git, Python 3.10 o más nuevo y gh (GitHub CLI). Antes de instalar nada, enséñame qué vas a instalar, cuánto ocupa (la plataforma ESP32 ocupa unos 8 GB en disco y descarga unos 2,3 GB) y de dónde sale, y pídeme permiso. Pídeme permiso también antes de usar permisos de administrador. Usa solo fuentes oficiales (python.org, git-scm.com, cli.github.com, el gestor de paquetes oficial de mi sistema).
 
-2. Clona https://github.com/ricardomodelarte-prog/CanSat en una carpeta nueva. En Windows, la ruta de esa carpeta tiene que ser corta (50 caracteres como mucho, por ejemplo C:\Users\MI_NOMBRE\CanSat), porque si no el compilador del ESP32 falla. Mientras el repositorio sea privado, tengo que iniciar sesión yo mismo con "gh auth login" en mi terminal: indícame que lo haga, y NUNCA me pidas que te pegue contraseñas ni tokens. Si la carpeta de destino ya existe, no la borres ni la pises: pregúntame qué hacer.
+2. Clona https://github.com/ricardomodelarte-prog/CanSat en una carpeta nueva. En Windows, la ruta de esa carpeta tiene que ser corta (50 caracteres como mucho, por ejemplo C:\Users\MI_NOMBRE\CanSat), porque si no el compilador del ESP32 falla. El repositorio es público: no hace falta iniciar sesión para clonarlo. NUNCA me pidas contraseñas ni tokens. Si la carpeta de destino ya existe, no la borres ni la pises: pregúntame qué hacer.
 
 3. Lee README.md y docs/especificacion.md antes de seguir, y cuéntame en pocas frases qué es el proyecto.
 
@@ -141,7 +141,3 @@ Honestidad: no inventes resultados. Recuerda que en este proyecto nada se ha pro
 | [Lista de materiales](hardware/lista-de-materiales.md) | Piezas, precios y enlaces |
 | [Tabla de cables](hardware/tabla-de-cables.csv) | Qué cable va de dónde a dónde |
 | [Índice de documentos](documentos/INDICE.md) | Copias locales de los documentos de Drive (PDR, lista de tareas, guía de componentes) |
-
-## Antes de hacer público el repositorio
-
-`documentos/privado/` contiene datos personales. Hay que **quitar esa carpeta, también del historial de git**, antes de hacer público el repositorio. Borrarla solo en un commit nuevo no basta, porque los archivos seguirían en los commits anteriores. Una forma es `git filter-repo --path documentos/privado --invert-paths`, como explica el [índice de documentos](documentos/INDICE.md).
