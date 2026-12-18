@@ -173,6 +173,14 @@ def coherencia():
     except Exception as e:  # noqa: BLE001
         anotar("FALLO", "docs/tabla-de-pines.md", repr(e))
 
+    try:
+        import lista_de_compra
+        compra_ok = lista_de_compra.SALIDA.read_text(encoding="utf-8") == lista_de_compra.generar()
+        anotar("OK" if compra_ok else "FALLO", "hardware/lista-de-compra.md al dia",
+               "" if compra_ok else "ejecuta python tools/lista_de_compra.py")
+    except Exception as e:  # noqa: BLE001
+        anotar("FALLO", "hardware/lista-de-compra.md", repr(e))
+
     # En la lista, las piezas de la estacion de tierra llevan delante "T-"
     previstas = set(datos["cansat"]["valores"]) | {f"T-{r}" for r in datos["tierra"]["valores"]}
     en_lista = set()

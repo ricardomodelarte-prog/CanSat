@@ -2,6 +2,8 @@
 
 Consulta de precios: 17 y 18 de diciembre de 2026. Datos de `hardware/lista-de-materiales.csv`, que es la fuente de todas las cifras de este documento. Las referencias salen de los esquemas (`hardware/redes_previstas.json`); las de la estación de tierra llevan el prefijo `T-`.
 
+Para hacer los pedidos, usad la [lista de la compra](lista-de-compra.md): lo que hay que comprar, agrupado por tienda.
+
 ## Resumen
 
 | Concepto | Total |
