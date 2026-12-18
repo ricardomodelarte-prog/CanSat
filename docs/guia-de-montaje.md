@@ -11,6 +11,7 @@ Esta guía explica cómo montar el CanSat con propulsor iónico y la estación d
 2. [Preparación de las piezas](#2-preparacion-de-las-piezas)
 3. [Distribución de las placas perforadas](#3-distribucion-de-las-placas-perforadas)
 4. [Orden de soldadura](#4-orden-de-soldadura)
+- [Dibujo de cableado](#dibujo-de-cableado)
 5. [Tabla de cables](#5-tabla-de-cables)
 6. [Comprobaciones con el polímetro](#6-comprobaciones-con-el-polimetro)
 7. [Batería, protección, fusibles, interruptores y tapón](#7-bateria-proteccion-fusibles-interruptores-y-tapon)
@@ -284,13 +285,72 @@ La [tabla de posiciones](#apendice-a-posicion-de-cada-pieza-en-las-placas) dice 
 
 **Paso 4.14. El generador, lo último.** Solo con el mentor y cuando todo lo demás pasa sus pruebas. Se conectan **primero** la masa (cable W43) y **después** el cable de 12 V (W42), **con el tapón quitado** y el interruptor general apagado. **No se enciende.** Las pruebas con el generador están en [Ensayos del propulsor](montaje-y-pruebas.md#ensayos-del-propulsor-p2-a-p7).
 
+<a id="dibujo-de-cableado"></a>
+
+## Dibujo de cableado
+
+La tabla de cables (apartado 5) dice **qué** se une con **qué**; el dibujo de cableado lo enseña **de un vistazo**. Cada módulo o grupo de piezas es un rectángulo con sus patillas **en el orden real**, y cada cable es una línea que va **de una patilla a otra**, sin empalmes a mitad de camino.
+
+El dibujo no está hecho a mano: lo genera `tools/cableado.py` a partir del esquema (`hardware/redes_previstas.json`) y de la [tabla de cables](#5-tabla-de-cables). La lista de lo dibujado está en [`hardware/cableado.csv`](../hardware/cableado.csv). `tools/comprobar.py` comprueba que **cada línea dibujada es una conexión del esquema** y que **no falta ninguna conexión** entre módulos.
+
+| Dibujo | Qué tiene | Para imprimir |
+|---|---|---|
+| [Todo el CanSat](img/cableado-cansat.png) ([SVG](img/cableado-cansat.svg)) | Las dos placas, los módulos sueltos y la zona de alta tensión: 109 cables y puentes | A3 apaisado |
+| [Alimentación](img/cableado-cansat-alimentacion.png) ([SVG](img/cableado-cansat-alimentacion.svg)) | Batería, protección, fusibles, 5 V, 12 V, interruptor y tapón | A4 apaisado |
+| [Control y sensores](img/cableado-cansat-control.png) ([SVG](img/cableado-cansat-control.svg)) | ESP32, microSD, BME280, GPS, LED, zumbador e interruptor de radio | A4 apaisado |
+| [Radio](img/cableado-cansat-radio.png) ([SVG](img/cableado-cansat-radio.svg)) | ESP32, Ra-02 y antena | A4 apaisado |
+| [Alta tensión](img/cableado-cansat-alta-tension.png) ([SVG](img/cableado-cansat-alta-tension.svg)) | Corte del generador (Q1, Q2), generador, caja de alta tensión, propulsor y su medida (ADS1115) | A4 apaisado |
+| [Estación de tierra](img/cableado-tierra.png) ([SVG](img/cableado-tierra.svg)) | ESP32, Ra-02 y conector de la Yagi: 12 cables y puentes | A4 apaisado |
+
+Las cuatro hojas parciales tienen **los mismos cables y los mismos números** que el dibujo general; solo están más grandes. Cuando un cable sigue en otra hoja, acaba en una **flecha** con el texto de a dónde va (por ejemplo, «W14 mando Q1 HV_ARMAR»). Si se imprime en blanco y negro se pierden los colores: mejor imprimir en color, o usar el SVG en pantalla y ampliar.
+
+![Dibujo de cableado de todo el CanSat](img/cableado-cansat.png)
+
+### Cómo se lee
+
+- **Color de la línea = red** (no el color del cable de verdad, que está en la tabla de cables):
+
+  | Color en el dibujo | Red |
+  |---|---|
+  | negro | GND (masa) |
+  | rojo | +5 V |
+  | naranja | +3,3 V |
+  | magenta | 12 V que va al generador (`+12V_HV`, `HV_IN`, `HV_IN_F`, `HV_MEDIO`) |
+  | marrón | batería y su medida (`VBAT`, `BAT+`, `BAT-`, `BAT_PROT`, `BAT_MED`…) |
+  | **violeta** | **alta tensión** (`HV_OUT`, `HV_S1`, `HV_S2`, `HILO`, `HV_DIV1`) |
+  | otros colores (azules, verdes…) | señales: el nombre de la red va escrito sobre la línea |
+
+- **Línea gruesa** = cable suelto. Su número **Wnn** es el de la [tabla de cables](#5-tabla-de-cables). Hay dos que no estaban en la tabla y salen del esquema: **N01** (hilo de la antena AE1 a la patilla ANT de la Ra-02, apartado 8) y **N02** (salida del generador U10 a R33, en la caja de alta tensión, apartado 10).
+- **Línea fina** = puente por debajo de la placa: **Ann** en la placa A, **Bnn** en la placa B. **Mnn** = puente corto soldado en el propio módulo (en el BME280, U6, une CSB con 3,3 V y SDO con GND).
+- **Rectángulo de rayas** = grupo de piezas pequeñas que van juntas en una placa (por ejemplo «Filtro de la radio: C7 C8»). Debajo del título están las piezas que tiene. Si al lado de la red aparece una pieza entre paréntesis, como «+5V (C14)», el cable se suelda **en la patilla de esa pieza** que está en esa red.
+- **Punto gordo** = ahí se separan dos cables que van soldados **a la misma patilla**. Donde dos líneas se cruzan **sin punto, NO están unidas**.
+- Encima de cada rectángulo pone **dónde va**: «en la placa A», «en la placa B», «fuera de las placas» o «caja de alta tensión». «libre» = patilla sin conectar; «otra hoja» = esa patilla se usa, pero su cable está en otra hoja.
+- **Zona de alta tensión**: el recuadro **violeta de rayas** con el rótulo «⚠ ZONA DE ALTA TENSIÓN (−6 a −8 kV)». Lo que hay dentro se conecta **lo último**, con el interruptor general S1 apagado y el tapón quitado (apartados 4.13, 4.14 y 10).
+- **No se dibuja W47** (la malla de cobre que apantalla el generador, unida a GND en un solo punto) porque no es una patilla del esquema. Está en la tabla de cables y en el apartado 10.
+
+### Cómo se usa junto con los dibujos de las placas
+
+Los dibujos de las placas (apartado 3) dicen **dónde** va cada pieza; el de cableado dice **a qué** se une cada patilla. Se usan así:
+
+1. **Primero se sueldan las piezas** en su sitio con el [dibujo de la placa A](img/placa-A-componentes.png) o de la [placa B](img/placa-B-componentes.png) y el [Apéndice A](#apendice-a-posicion-de-cada-pieza-en-las-placas), siguiendo el orden del apartado 4.
+2. Para un **rectángulo de rayas**, se buscan sus piezas (las que pone debajo del título) en el dibujo de la placa. En ese dibujo **los puntos de color dicen a qué red va cada patilla**: todas las patillas de una misma red dentro de un grupo se unen por debajo de la placa, con estaño o con un trozo de hilo.
+3. Las **líneas finas** (Ann, Bnn) unen grupos y módulos de **la misma placa**: se hacen por la cara de soldadura. Ojo: el dibujo de la [cara de soldadura de la placa A](img/placa-A-soldadura.png) (y de la [placa B](img/placa-B-soldadura.png)) está **en espejo**.
+4. Las **líneas gruesas** (Wnn, Nnn) son los cables que salen de la placa: se cortan, pelan y sueldan como dice el [apartado 2.6](#26-cable-y-fusibles), con la sección y el color de la tabla de cables.
+5. Al acabar cada cable o puente, se marca en una copia impresa del dibujo y se comprueba con el polímetro (apartado 6).
+
+**Está bien si** cada línea del dibujo está tachada en la copia impresa y pita con el polímetro, y no pita con GND salvo las negras. **Error típico**: fiarse del color del dibujo para elegir el cable. El dibujo va por redes (rojo = 5 V); el cable de verdad, por la tabla (rojo = batería).
+
+Si cambia el esquema o la tabla de cables, se vuelven a generar con `python tools/cableado.py`.
+
 <a id="5-tabla-de-cables"></a>
 
 ## 5. Tabla de cables
 
 Sale de la [tabla de pines, red a red](tabla-de-pines.md). Cada cable une dos patillas **de la misma red**. El script `tools/dibujos.py` comprueba que las patillas de cada fila están de verdad en la red indicada. Está también en [`hardware/tabla-de-cables.csv`](../hardware/tabla-de-cables.csv) (separador `;`).
 
-**Convenio de colores**: rojo = batería, naranja = +5V, marrón = +3V3, violeta = 12 V al generador, **negro = GND (siempre)**; amarillo y verde = I2C y reloj; azul y blanco = otras señales; gris = medida. Solo el camino de la batería (W01-W07, de 22 AWG) y el cable de alta tensión no son de 26 AWG.
+Se ve dibujada en el [dibujo de cableado](#dibujo-de-cableado), con los mismos números Wnn.
+
+**Convenio de colores** (del cable de verdad; el dibujo de cableado usa otros, por redes): rojo = batería, naranja = +5V, marrón = +3V3, violeta = 12 V al generador, **negro = GND (siempre)**; amarillo y verde = I2C y reloj; azul y blanco = otras señales; gris = medida. Solo el camino de la batería (W01-W07, de 22 AWG) y el cable de alta tensión no son de 26 AWG.
 
 **Sección**: casi todo va con cable de silicona de **26 AWG (0,13 mm²)**. El camino de la batería hasta el tapón (W01-W07, hasta 1,85 A del fusible F1) va con **22 AWG (0,33 mm²)**, que está en la lista de materiales. Las **longitudes son estimadas** (distancias entre puntos más la holgura): se rehacen con las piezas reales.
 
@@ -675,6 +735,8 @@ Estos pasos **no se pueden hacer todavía**. Quedan escritos como guion; se reha
 La estación (receptor) es un ESP32 + Ra-02 + antena Yagi + portátil. Se alimenta del USB del portátil. Usa **los mismos seis pines de radio** que el CanSat, así que sirve como placa de repuesto.
 
 ![Cableado de la estación de tierra](img/tierra-cableado.png)
+
+El [dibujo de cableado de la estación de tierra](img/cableado-tierra.png) ([SVG](img/cableado-tierra.svg)) enseña los mismos cables patilla a patilla, con los colores del [dibujo de cableado](#dibujo-de-cableado) del CanSat.
 
 Esquema: [`hardware/tierra.pdf`](../hardware/tierra.pdf).
 

@@ -130,6 +130,86 @@ RED_DE = {
 }
 
 
+def dibujos_de_cableado(datos):
+    """Los cables de hardware/cableado.csv (los que se dibujan en docs/img/cableado-*.png) frente al esquema.
+    Se comprueba por separado de tools/cableado.py: solo se usan de él los rectángulos (qué piezas van juntas)."""
+    import csv
+    import cableado
+
+    texto = (RAIZ / "hardware/cableado.csv").read_text(encoding="utf-8")
+    generado = cableado.generar_lista()
+    al_dia = texto == cableado.texto_csv(generado)
+    anotar("OK" if al_dia else "FALLO", "hardware/cableado.csv al dia", "" if al_dia else "ejecuta python tools/cableado.py")
+
+    filas = list(csv.DictReader(texto.splitlines(), delimiter=";"))
+    tabla = {f["id"]: f for f in csv.DictReader((RAIZ / "hardware/tabla-de-cables.csv").open(encoding="utf-8"), delimiter=";")}
+    for dibujo in ("cansat", "tierra"):
+        redes = datos[dibujo]["redes"]
+        mal = []
+        # 1) cada cable dibujado une dos patillas de la misma red del esquema
+        padre = {p: p for p in redes}
+
+        def raiz(p):
+            while padre[p] != p:
+                padre[p] = padre[padre[p]]
+                p = padre[p]
+            return p
+
+        n = 0
+        for f in filas:
+            if f["dibujo"] != dibujo:
+                continue
+            n += 1
+            de, a, red = f["de"], f["a"], f["red"]
+            if redes.get(de) != red or redes.get(a) != red:
+                mal.append(f"{f['cable']} {de}-{a}: en el esquema son {redes.get(de)} y {redes.get(a)}, no {red}")
+                continue
+            if f["cable"].startswith("W"):
+                t = tabla.get(f["cable"])
+                pt = t and {re.match(r"[A-Z]+\d+\.\d+", t["de"] or "-"), re.match(r"[A-Z]+\d+\.\d+", t["a"] or "-")}
+                if not t or {m.group(0) for m in pt if m} != {de, a}:
+                    mal.append(f"{f['cable']} {de}-{a} no coincide con hardware/tabla-de-cables.csv")
+            padre[raiz(de)] = raiz(a)
+        anotar("OK" if not mal else "FALLO", f"cableado-{dibujo}: cada cable dibujado es una conexion del esquema",
+               "; ".join(mal) or f"{n} cables")
+
+        # 2) no falta ninguna conexion: con los cables, lo que ya une cada placa por dentro (patillas de un mismo
+        #    rectangulo de piezas pequeñas) y lo que une el propio modulo (p. ej. las dos GND del ESP32),
+        #    todas las patillas de cada red quedan unidas
+        defs = cableado.CANSAT if dibujo == "cansat" else cableado.TIERRA
+        for d in defs:
+            if d["grupo"]:
+                por_red = {}
+                for p in redes:
+                    if p.split(".")[0] in d["miembros"] and redes[p]:
+                        por_red.setdefault(redes[p], []).append(p)
+                for ps in por_red.values():
+                    for q in ps[1:]:
+                        padre[raiz(q)] = raiz(ps[0])
+            for p1, p2 in d["internas"] if not d["grupo"] else ():
+                padre[raiz(p1)] = raiz(p2)
+        trozos = {}
+        for p, red in redes.items():
+            if red:
+                trozos.setdefault(red, {}).setdefault(raiz(p), []).append(p)
+        faltan = [f"{red} ({' / '.join(min(g, key=cableado.orden_natural) for g in t.values())})"
+                  for red, t in sorted(trozos.items()) if len(t) > 1]
+        anotar("OK" if not faltan else "FALLO", f"cableado-{dibujo}: no falta ninguna conexion entre modulos",
+               "redes partidas: " + ", ".join(faltan) if faltan else f"{len(trozos)} redes completas")
+
+    # 3) los cables de la tabla que no salen en el dibujo, y que estén los dibujos
+    no_dibujados = sorted(set(tabla) - {f["cable"] for f in filas})
+    sin_patilla = [w for w in no_dibujados if not (re.match(r"[A-Z]+\d+\.\d+", tabla[w]["de"]) and re.match(r"[A-Z]+\d+\.\d+", tabla[w]["a"]))]
+    otros = [w for w in no_dibujados if w not in sin_patilla]
+    anotar("OK" if not otros else "FALLO", "tabla de cables = dibujo de cableado",
+           f"faltan {', '.join(otros)}" if otros else
+           f"{len(tabla) - len(no_dibujados)} cables W; sin dibujar por no ser patillas del esquema: {', '.join(sin_patilla) or 'ninguno'}")
+    nombres = ["cableado-cansat", "cableado-tierra"] + [f"cableado-cansat-{h}" for h in cableado.HOJAS]
+    falta_img = [f"{n}.{e}" for n in nombres for e in ("png", "svg") if not (RAIZ / "docs/img" / f"{n}.{e}").exists()]
+    anotar("OK" if not falta_img else "FALLO", "dibujos de cableado en docs/img",
+           "faltan " + ", ".join(falta_img) if falta_img else f"{len(nombres)} dibujos")
+
+
 def coherencia():
     print("\n4. Pines, esquema, tabla de pines y lista de materiales")
     import tablas
@@ -198,6 +278,11 @@ def coherencia():
         faltan.append("sobran " + ", ".join(sobran))
     anotar("OK" if not faltan else "FALLO", "lista de materiales tiene todas las piezas de los esquemas",
            ", ".join(faltan) if faltan else f"{len(previstas)} referencias")
+
+    try:
+        dibujos_de_cableado(datos)
+    except Exception as e:  # noqa: BLE001
+        anotar("FALLO", "dibujos de cableado", repr(e))
 
     c, txt = correr([sys.executable, "tools/masa.py"])
     linea = next((l for l in txt.splitlines() if "nominal" in l.lower()), txt.strip().splitlines()[-1] if txt.strip() else "")

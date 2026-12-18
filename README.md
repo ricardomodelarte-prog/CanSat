@@ -19,7 +19,7 @@ La idea del experimento: durante la caída el propulsor se enciende y se apaga c
 | Si quieres... | Empieza por |
 |---|---|
 | **Entender el proyecto** | [Especificación](docs/especificacion.md): qué se mide, qué se ha decidido y qué falta por comprobar |
-| **Montar el CanSat** | [Guía de montaje](docs/guia-de-montaje.md), con la [tabla de pines](docs/tabla-de-pines.md), la [lista de materiales](hardware/lista-de-materiales.md), la [lista de la compra](hardware/lista-de-compra.md) y la [tabla de cables](hardware/tabla-de-cables.csv). Después, [pruebas y seguridad](docs/montaje-y-pruebas.md) |
+| **Montar el CanSat** | [Guía de montaje](docs/guia-de-montaje.md), con la [tabla de pines](docs/tabla-de-pines.md), la [lista de materiales](hardware/lista-de-materiales.md), la [lista de la compra](hardware/lista-de-compra.md), la [tabla de cables](hardware/tabla-de-cables.csv) y el [dibujo de cableado](docs/guia-de-montaje.md#dibujo-de-cableado). Después, [pruebas y seguridad](docs/montaje-y-pruebas.md) |
 | **Programar** | [Instalación](docs/instalacion.md) y, más abajo, [cómo compilar y cargar](#compilar-y-cargar-en-la-placa). El programa de vuelo está en `firmware/cansat` |
 | **Modificar el circuito** | Instala KiCad 10 (ver [instalación](docs/instalacion.md#kicad-solo-si-modificas-el-circuito)), cambia los esquemas de `hardware/` y ejecuta `python tools/kicad.py` para pasar la comprobación eléctrica |
 | **Que te lo prepare un agente de IA** | [Prepararlo con un agente de IA](#prepararlo-con-un-agente-de-ia) |
@@ -141,4 +141,5 @@ Honestidad: no inventes resultados. Recuerda que en este proyecto nada se ha pro
 | [Lista de materiales](hardware/lista-de-materiales.md) | Piezas, precios y enlaces |
 | [Lista de la compra](hardware/lista-de-compra.md) | Lo que hay que comprar, por tiendas y con casillas para marcar |
 | [Tabla de cables](hardware/tabla-de-cables.csv) | Qué cable va de dónde a dónde |
+| [Dibujo de cableado](docs/guia-de-montaje.md#dibujo-de-cableado) | Cada cable dibujado de patilla a patilla, con colores por red: [todo el CanSat](docs/img/cableado-cansat.png) (A3), hojas de [alimentación](docs/img/cableado-cansat-alimentacion.png), [control y sensores](docs/img/cableado-cansat-control.png), [radio](docs/img/cableado-cansat-radio.png) y [alta tensión](docs/img/cableado-cansat-alta-tension.png) (A4), y [estación de tierra](docs/img/cableado-tierra.png). Se genera con `python tools/cableado.py` |
 | [Índice de documentos](documentos/INDICE.md) | Copias locales de los documentos de Drive (PDR, lista de tareas, guía de componentes) |
