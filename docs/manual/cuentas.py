@@ -79,3 +79,27 @@ sec("dinero");
 sec("datos SD: 300 s*50*~80B MB",); print(4*3600*5*120/1e6,"MB espera 4h a 5/s de 120 B")
 sec("campana 60 L y caudal"); print("fuerza tapa D=250 a 800 hPa desde 940:",14000*m.pi*.125**2,"N")
 sec("ozono"); print("0.1 ppm en ug/m3",.1*48/24.06*1000)
+
+# ---------------------------------------------------------------- version 3 (18-12-2026)
+sec("v3: densidad desde el suelo de Madrid, suelo a 5, 15 y 25 C (no depende de la presion del suelo)")
+def rel(h,T0): return (1-L*h/T0)**(g/(R*L)-1)
+for h in (100,120,500,1000): print(h,"m baja %",[round(100*(1-rel(h,273.15+t)),2) for t in (5,15,25)])
+sec("v3: ciclos (deteccion 10 m + 1 s; fin a 30 m | bajo: 5 m + 0,5 s; fin a 15 m)")
+for h in (100,120,500,1000): print(h,"m caida s",round(h/9,1),"normal",ciclos(h,2,2,10,1,30),"bajo",ciclos(h,.5,.5,5,.5,15))
+sec("v3: F2 0,5 A -> corriente maxima del generador a 12 V"); print(3.7*.5*.85/12,"A")
+sec("v3: Peek con separacion maxima de 14 mm")
+for d_mm in (.05,.1): print(d_mm,"mm sep 14 V0 kV",peek(d_mm/20,gap=14)[1])
+print("chispa maxima para 14 mm con 25 %:",14/1.25,"mm")
+sec("v3: radio 8 dBm"); print("mW",10**.8,"Rx a 1 km dBm",8+0+7-(32.44+20*m.log10(1)+20*m.log10(433.5)),"tierra 2 dBm + 5-6 dB:",2+5,2+6)
+print("cuarto de onda 868 MHz mm",299.792/868/4*1000, "1 % de ciclo con 82 ms: una trama cada s",toa(40)/1000/.01)
+sec("v3: campana de 930-950 a 800 hPa, temperatura constante"); print([round(100*(1-800/p),1) for p in (930,950)])
+sec("v3: masa (hardware/masa.csv)"); print("peor caso 375,9 - 7 - 6 =",375.9-13,"; -13 mas =",375.9-26)
+import csv, pathlib
+f=pathlib.Path(__file__).resolve().parents[2]/"hardware"/"lista-de-materiales.csv"
+if f.exists():
+    sec("v3: dinero (hardware/lista-de-materiales.csv)")
+    t={}; e=0
+    for x in csv.DictReader(open(f,encoding="utf-8"),delimiter=";"):
+        s=float(x["subtotal_eur"].replace(",",".") or 0); t[x["vuela"]]=t.get(x["vuela"],0)+s
+        if x["vuela"]=="si" and "estimad" in x["nota"].lower(): e+=s
+    print({k:round(v,2) for k,v in t.items()},"total",round(sum(t.values()),2),"estimado en vuelo",round(e,2),round(100*e/t["si"],1),"%")

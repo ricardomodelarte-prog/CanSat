@@ -183,7 +183,7 @@ El MT3608 viene sin ajustar: puede dar una tensión mucho mayor que 12 V. Si se 
 | **Zona de alta tensión separada** y con distancias de aislamiento | La alta tensión **no está en ninguna de las dos placas**: va en una caja aparte con paredes de 3 mm de PLA macizo (el esquema pide 20 mm de aire o 3 mm de PLA macizo hasta cualquier otra pieza) |
 | **ADS1115 y su referencia cerca** | U7 está en la parte baja de la placa B, junto a R23, R24, C19 y C20 (referencia de 1,65 V) y a las resistencias de medida |
 | **Radio lejos del elevador** | La Ra-02 (U5) está en la placa A y el MT3608 (U3) en la placa B, en lados opuestos del cuerpo, con la batería y la caja de alta tensión en medio (unos 30 mm entre placas según la planta) |
-| 48 cm² del reparto de masa | **No se cumple**: cada placa propuesta mide 22 × 26 agujeros, unos 57 × 67 mm (≈ 38 cm²), así que son ≈ 76 cm² en total. Hay unos 28 cm² de más: a 0,3 g/cm² (dato de `masa.csv`) son ≈ 8 g (est.) que se descuentan del lastre |
+| Superficie de placa del reparto de masa | Cada placa propuesta mide 22 × 26 agujeros, unos 57 × 67 mm (≈ 38 cm²), así que son ≈ 76 cm² en total (antes se suponían 48 cm²). `masa.csv` ya cuenta los 76 cm² (20-26 g, est.) y con ellos sale la masa nominal de 311,8 g: probablemente no hará falta lastre (apartado 14) |
 
 **Qué hay que comprobar**
 
@@ -624,7 +624,7 @@ Hace falta una pieza impresa que sujete el hilo en un hexágono de 21 mm de lado
 | **Ventana del USB del ESP32** | Hay que poder programar y leer sin desmontar todo | Tipo de conector (PENDIENTE DE MEDIR) y posición |
 | **Tapa o ventana del tapón J1** | **Accesible desde fuera**, fácil de ver y de quitar | Medidas del puente (jumper) y de la cabecera de 2 pines |
 | **Pasos para la antena y la cuerda** | Antena de 165 mm sujeta a una cuerda del paracaídas (especificación) | Agujeros y anclaje de la cuerda en el cuerpo (**PENDIENTE**) |
-| **Sujeción del lastre** | 13 a 25 g (est.), lejos de la alta tensión | Forma y lugar (apartado 14) |
+| **Sujeción del lastre** | Solo si el CanSat pesa menos de 300 g (con la masa nominal no hace falta); lejos de la alta tensión | Forma y lugar, si hace falta (apartado 14) |
 
 ### 11.2. Pasos de montaje: «cuando estén las piezas»
 

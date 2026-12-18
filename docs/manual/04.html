@@ -48,11 +48,12 @@
 <p><b>Ejemplo 1, medir la corriente.</b> Por la resistencia de 1 kΩ pasan 50 µA: <i>V</i> = 50·10<sup>−6</sup> · 1.000 = <b>0,050 V</b>. Medimos esa tensión y deducimos la corriente.
 <p><b>Ejemplo 2, potencia del propulsor.</b> 7.000 V y 30 µA: <i>P</i> = 7.000 · 30·10<sup>−6</sup> = <b>0,21 W</b>. Mucha tensión con muy poca corriente es poca potencia.
 <p><b>Ejemplo 3, autonomía.</b> La batería guarda 3 Ah (3 amperios durante una hora). Con 0,21 A: 3 / 0,21 = 14,3 h. Contando solo el 90 % útil, <b>unas 13 h</b> (est.).
-<p><b>Ejemplo 4, un elevador no regala energía.</b> Para dar 12 V y 0,1 A (1,2 W) con un 85 % de rendimiento desde una batería de 3,7 V, hay que sacar 1,2 / (3,7 · 0,85) = <b>0,38 A</b>. Sube la tensión y, a cambio, pide más corriente. El 0,1 A es un valor de ejemplo: el consumo del ionizador está pendiente de medir.
+<p><b>Ejemplo 4, un elevador no regala energía.</b> Para dar 12 V y 0,1 A (1,2 W) con un 85 % de rendimiento desde una batería de 3,7 V, hay que sacar 1,2 / (3,7 · 0,85) = <b>0,38 A</b>. Sube la tensión y, a cambio, pide más corriente. El 0,1 A es un valor de ejemplo: el consumo del ionizador está pendiente de medir. Con la misma cuenta al revés, el fusible rearmable F2 de 0,5 A deja al generador como mucho 3,7 · 0,5 · 0,85 / 12 = <b>0,13 A a 12 V</b> (est.). Por eso en P2 se mide su corriente de entrada.
 <h2>Divisor de tensión</h2>
 <p><b>Idea.</b> Dos resistencias en serie comparten la misma corriente y se reparten la tensión en proporción a su valor. Así, una tensión enorme se convierte en una pequeña que sí se puede medir.
 <p class=f><i>V</i><sub>medida</sub> = <i>V</i> · <i>R</i><sub>baja</sub> / (<i>R</i><sub>alta</sub> + <i>R</i><sub>baja</sub>)
 <p><b>Ejemplo.</b> 8.000 V, <i>R</i><sub>alta</sub> = 2 GΩ (dos de 1 GΩ) y <i>R</i><sub>baja</sub> = 100 kΩ. La corriente es 8.000 / 2.000.100.000 = 4 µA. En la resistencia pequeña quedan <b>0,40 V</b>.
+<p><b>Cuánto se fía uno de ese 0,40 V.</b> Sin una sonda de alta tensión no se puede calibrar el divisor. La tensión del hilo se da entonces con la tolerancia de las resistencias: un 1 % en cada una de 1 GΩ y un 0,1 % en la de 100 kΩ, unos <b>±1,5 %</b> en total según la especificación.
 <p><b>Por qué dos de 1 GΩ.</b> Cada una soporta la mitad, unos 4 kV. Una sola tendría 8 kV entre sus patas y podría saltar una chispa por fuera.
 <p><b>Por qué no sirve un polímetro normal.</b> No está hecho para esa tensión y es peligroso. Además, su resistencia interna, normalmente de unos 10 MΩ, dejaría pasar una corriente enorme para el ionizador y la tensión se hundiría: el aparato cambiaría lo que mide.
 <h2>Condensadores</h2>
@@ -66,9 +67,9 @@
 <p><b>Ley de Peek.</b> Es una fórmula experimental que da el campo en la superficie de un hilo limpio cuando empieza la corona:
 <p class=f><i>E</i><sub>0</sub> = 30 · <i>δ</i> · (1 + 0,301 / √(<i>δ</i> · <i>r</i>))  kV/cm
 <p><i>r</i> es el radio del hilo en centímetros y <i>δ</i> (delta) la densidad del aire dividida entre la del aire normal. Es la versión para hilos. Con <i>r</i> = 0,0025 cm y <i>δ</i> = 1, <i>E</i><sub>0</sub> = 211 kV/cm. La tesis de Masuyama usa la variante para cilindros coaxiales, con 31 y 0,308, que da un 5 % más. Si se aproxima el anillo a un cilindro de 4 mm de grosor colocado a 12 mm, la corona empieza a estas tensiones (est.):
-<table><thead><tr><th style="width:128pt">Hilo<th style="width:113pt">Separación 8 mm<th style="width:113pt">Separación 12 mm<th style="width:114pt">Separación 18 mm</thead>
-<tr><td><b>0,05 mm</b> (elegido)<td>4,0 kV<td><b>4,3 kV</b><td>4,7 kV
-<tr><td>0,1 mm<td>5,4 kV<td>6,0 kV<td>6,5 kV</table>
+<table><thead><tr><th style="width:128pt">Hilo<th style="width:113pt">Separación 8 mm<th style="width:113pt">Separación 12 mm<th style="width:114pt">Separación 14 mm (máxima)</thead>
+<tr><td><b>0,05 mm</b> (elegido)<td>4,0 kV<td><b>4,3 kV</b><td>4,5 kV
+<tr><td>0,1 mm<td>5,4 kV<td>6,0 kV<td>6,2 kV</table>
 <p>Con un ionizador de 6-8 kV, el hilo de 0,1 mm casi no arrancaría. Por eso se eligió el de 0,05 mm. El hilo real tiene polvo y es un hexágono, así que el valor verdadero se medirá.
 <p><b>Corriente.</b> Desde que empieza la corona crece deprisa con la tensión, según la ley de Townsend:
 <p class=f><i>I</i> = <i>k</i> · <i>μ</i> · <i>V</i> · (<i>V</i> − <i>V</i><sub>0</sub>)

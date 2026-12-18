@@ -29,7 +29,7 @@ Fuente: [bases CanSat Spain 2026-2027](https://esero.es/wp-content/uploads/2026/
 | R11 | Control accesible para activar o desactivar la radio | Segundo interruptor en la tapa superior |
 | R12 | Datos identificables | Cada trama lleva el identificador del equipo y un código de control |
 | R13 | Ayuda para encontrarlo (recomendado) | GPS y zumbador |
-| R14 | 500 € como máximo en lo que vuela | 199,86 € según la [lista de materiales](../hardware/lista-de-materiales.md) (71 de 84 precios estimados). Si el hilo de nicrom solo se encuentra en bobina de 25 m, unos 309 € |
+| R14 | 500 € como máximo en lo que vuela | 199,86 € según la [lista de materiales](../hardware/lista-de-materiales.md); de ellos, 123,10 € (62 %) son precios estimados. Si el hilo de nicrom solo se encuentra en bobina de 25 m, unos 309 € |
 
 ## Cambios respecto al PDR
 
@@ -106,12 +106,12 @@ Los lanzamientos autonómicos pueden hacerse con dron, y entonces casi todo camb
 
 | Altura de suelta | Cambio de densidad | Tiempo de caída a 9 m/s | Ciclos útiles de 4 s | Ciclos útiles de 1 s (perfil bajo) |
 |---|---|---|---|---|
-| 100 m | 0,9-1,0 % | 11 s | 1 | 7 |
-| 120 m | 1,1-1,2 % | 13 s | 1-2 | 9 |
+| 100 m | 0,9-1,0 % | 11 s | 1 | 8 |
+| 120 m | 1,1-1,2 % | 13 s | 1 | 10 |
 | 500 m | 4,6-4,9 % | 56 s | 12 | 52 |
-| 1.000 m | 9,0-9,6 % | 111 s | 26 | 107 |
+| 1.000 m | 9,0-9,6 % | 111 s | 26 | 108 |
 
-El cambio de densidad se calcula con la atmósfera estándar (6,5 °C menos por cada 1.000 m) desde el suelo de Madrid. No depende de la presión del suelo (930-950 hPa), sino de su temperatura: el intervalo va de un suelo a 25 °C a uno a 5 °C. Los ciclos útiles cuentan desde que se detecta la caída (10 m bajo el máximo más 1 s; 5 m y 0,5 s en el perfil bajo) hasta 30 m sobre el suelo (15 m en el perfil bajo).
+El cambio de densidad se calcula con la atmósfera estándar (6,5 °C menos por cada 1.000 m) desde el suelo de Madrid. No depende de la presión del suelo (930-950 hPa), sino de su temperatura: el intervalo va de un suelo a 25 °C a uno a 5 °C. Los ciclos útiles cuentan desde que se detecta la caída hasta que el propulsor se apaga cerca del suelo. Del tramo de caída se descuentan: los 10 m bajo el máximo que hacen falta para detectar la caída, más 1 s de confirmación (9 m a 9 m/s), y los 30 m finales en los que el propulsor ya va apagado. En el perfil bajo son 5 m, 0,5 s (4,5 m) y 15 m. Quedan H − 49 m (perfil normal) y H − 24,5 m (perfil bajo), que a 9 m/s se dividen en ciclos enteros de 4 s y de 1 s. Por ejemplo, a 500 m: 451 m son 50,1 s, es decir, 12 ciclos de 4 s; y 475,5 m son 52,8 s, es decir, 52 ciclos de 1 s. No se cuenta la aceleración del principio de la caída.
 
 Con un 1 % de densidad, la corriente cambiaría sobre un 2-3 % (est.). Eso es parecido a lo que pueden causar la humedad o una variación del 1 % en la tensión. **En un vuelo de 100 m no se podría comprobar la hipótesis.** El plan para ese caso es:
 
@@ -177,7 +177,7 @@ Altura: 40 mm para el propulsor y 73 mm para la electrónica. La batería (65 mm
 | P3 | Separación definitiva del hilo | Acercar hasta que salte la chispa y alejar un 25 % | 31-01-2027 |
 | P4 | Polaridad y masa del ionizador | Comprobar si el cable negativo de entrada es también el retorno de alta tensión | 20-01-2027 |
 | P5 | Influencia del viento y del conducto | Repetir la medida con un ventilador a 9 m/s, con y sin conducto | 28-02-2027 |
-| P6 | Empuje frente a densidad | Ensayo en campana de vacío desde la presión del día (930-950 hPa en Madrid) hasta unos 800 hPa: un 11-13 % menos de densidad, más que en un vuelo de 1.000 m. **El intervalo exacto lo decide el equipo.** Antes, confirmar que el instituto tiene la campana y que cabe todo | 28-02-2027 |
+| P6 | Empuje frente a densidad | Ensayo en campana de vacío desde la presión del día (930-950 hPa en Madrid) hasta unos 800 hPa: la presión baja un 14-16 %. Dentro de la campana la temperatura es la del taller y apenas cambia, así que la densidad (ρ = p / (287 · T)) baja lo mismo, un 14-16 %; si la temperatura variase ±2 °C, la densidad cambiaría un ±0,7 % más. Es más que en un vuelo de 1.000 m (9,0-9,6 %). **El intervalo exacto lo decide el equipo.** Antes, confirmar que el instituto tiene la campana y que cabe todo | 28-02-2027 |
 | P7 | Interferencias | Comparar tramas perdidas y ruido de los sensores con el propulsor encendido y apagado | 28-02-2027 |
 | P8 | Que todo quepa en la lata | Montaje virtual en Onshape con las medidas reales de los módulos | 31-01-2027 |
 | P9 | Autonomía y masa reales | 4 h encendido y pesar cada parte | 28-02-2027 |
@@ -197,10 +197,10 @@ Lo aprobado en la versión 2 no cambia. Estos son detalles que salieron al escri
 6. **Orden de apagar:** la estación de tierra la emite justo después de cada trama recibida y, si no llegan tramas, cada 1,5 s, hasta que el CanSat confirma que la ha recibido.
 7. **Versiones fijadas:** placa ESP32 4.0.0, RadioLib 8.0.0 (cambió la forma de iniciar la radio) y el resto en `tools/versiones.json`.
 8. **Ciclos y tiempos:** entre 12 y 26 ciclos útiles de 4 s (antes ponía 13 y 27); 500 m a 9 m/s son 55,6 s, redondeados a 56 s en todas partes.
-9. **Densidad en la tabla de vuelo bajo:** recalculada desde el suelo de Madrid con su intervalo de temperaturas (0,9-1,0 % a 100 m; 9,0-9,6 % a 1.000 m). En el perfil bajo, 52 ciclos a 500 m (antes 51).
-10. **Coste (R14):** 199,86 € según la lista de materiales (antes 110-130 €, est.). Incluye el cable de 22 AWG y los contactos de la 18650, que se añadieron al escribir la guía de montaje.
+9. **Densidad y ciclos en la tabla de vuelo bajo:** densidad recalculada desde el suelo de Madrid con su intervalo de temperaturas (0,9-1,0 % a 100 m; 9,0-9,6 % a 1.000 m). Ciclos de 1 s del perfil bajo: 8, 10, 52 y 108 (antes 7, 9, 51 y 107), y 1 ciclo de 4 s a 120 m (antes 1-2). Se explica qué tramos de altura se descuentan.
+10. **Coste (R14):** 199,86 € según la lista de materiales (antes 110-130 €, est.); 123,10 € de ellos (62 %) son precios estimados. Incluye el cable de 22 AWG y los contactos de la 18650, que se añadieron al escribir la guía de montaje.
 11. **Texto igual que el esquema:** la resistencia del cable de alta tensión son 3 × 330 kΩ = 990 kΩ, y los fusibles son rearmables (F1 de 1,85 A y F2 de 0,5 A).
-12. **P6:** desde la presión del día en Madrid (930-950 hPa) hasta unos 800 hPa, a decidir por el equipo (antes 1.013-860 hPa, que es la presión del nivel del mar).
+12. **P6:** desde la presión del día en Madrid (930-950 hPa) hasta unos 800 hPa, a decidir por el equipo (antes 1.013-860 hPa, que es la presión del nivel del mar). La presión y la densidad bajan un 14-16 %.
 13. **Separación del hilo:** regulable de 8 a 14 mm (antes 8 a 18 mm), para mantener 20 mm libres sobre el hilo dentro de los 40 mm de conducto.
 14. **R10:** la frecuencia se cambia por USB dentro de 433 MHz. Se explica qué haría falta si se asignase 868 MHz.
 15. **Potencia de radio del lado seguro:** 8 dBm en el CanSat (antes 10 dBm) y 2 dBm en tierra (antes 5 dBm), para no pasar de 10 mW p.r.a. con la ganancia de las antenas. Cambiado en `config.h`.

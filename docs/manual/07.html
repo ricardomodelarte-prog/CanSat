@@ -1,4 +1,5 @@
 <h1 id=a7>7. Montaje y pruebas por módulos</h1>
+<table><tr><td class=k><b>Cómo se monta, paso a paso, está en la <a href="https://docs.google.com/document/d/12dXXRpoJmgWVBdLTncR_B8_fUwuxU8_hQXnVXbVaIic/edit">guía de montaje</a></b>: herramientas, identificación de piezas, distribución de las placas, orden de soldadura, tabla de cables, comprobaciones con el polímetro, antenas, propulsor, aislamiento de la alta tensión, paracaídas, estación de tierra y pesado. Este apartado no la copia: resume el orden de trabajo y las pruebas. El original es <code>docs/guia-de-montaje.md</code>, con los dibujos en <code>docs/img</code>; el documento de Google es una copia sin los dibujos. Las pruebas detalladas y la calibración están en <code>docs/montaje-y-pruebas.md</code>.</table>
 <h2>Reglas del taller</h2>
 <ul><li><b>Un cambio cada vez.</b> Si cambiáis tres cosas y funciona, no sabréis por qué.<li><b>Cada módulo, solo</b>, antes de unirlo a los demás.<li>Para soldar o mover un cable, batería fuera y USB desconectado.<li>Antes de dar corriente: revisad polaridad y que no haya continuidad entre positivo y masa.<li>Cada prueba se anota el mismo día: fecha, quién, qué se hizo, resultado, foto y qué cambia.</ul>
 <h2>Orden de trabajo</h2>
@@ -9,20 +10,20 @@
 <tr><td>3<td>Módulos uno a uno, con los programas de prueba<td>Cada uno da su línea OK
 <tr><td>4<td>Separación hilo-anillo (P3), viento y empuje (P5 y P6), con el mentor<td>Separación fijada, sin chispas
 <tr><td>5<td>Montaje virtual en Onshape con medidas reales (P8)<td>Todo cabe en 115 × 66 mm
-<tr><td>6<td>Soldar la placa de alimentación y medir sus tensiones<td>5,0 V, 3,3 V y 12,0 V correctos
+<tr><td>6<td>Soldar por etapas, en el orden de la guía de montaje, con sus comprobaciones con el polímetro<td>Cada etapa pasa su comprobación: 5,0 V, 3,3 V y 12,0 V correctos
 <tr><td>7<td>Soldar el control, los sensores y la radio<td>Los programas de prueba vuelven a dar OK
-<tr><td>8<td>Programa de vuelo con una bombilla o un LED en lugar del generador<td>Cada seguro, por separado, impide el encendido
+<tr><td>8<td>Prueba del programa de vuelo en el suelo, con el generador desconectado (ver abajo)<td>Pitido de arranque, tramas en tierra, tapón detectado y orden de apagado confirmada
 <tr><td>9<td>Imprimir, montar y añadir el propulsor<td>Pesa 300-350 g y pasa la plantilla
 <tr><td>10<td>Interferencias, autonomía y demás ensayos (P7 y P9)<td>Evidencias guardadas</table>
 <h2>Soldar en placa perforada</h2>
 <ol><li>Colocad las piezas sin soldar y comparad con el esquema. Haced una foto.<li>Empezad por los zócalos: los módulos deben poder cambiarse.<li>Soldador a unos 330-350 °C con estaño sin plomo (orientativo; mirad el envase). Calentad pata y cobre a la vez unos 2 s y acercad el estaño a la unión, no a la punta.<li>Una buena soldadura es lisa y con forma de volcán. Una bola suelta o mate suele ser mala.<li>Marcad cada conexión hecha sobre una copia del esquema.<li>Con el polímetro en continuidad, comprobad cada cable y que no haya puentes entre patas vecinas.</ol>
 <h2>Pruebas de cada módulo</h2>
-<p>Los programas 01 a 08 están escritos y pendientes de probar con piezas reales. Todos apagan los transistores del propulsor nada más arrancar. Se leen en el monitor serie a 115200.
+<p>Los programas 01 a 09 están escritos y compilan, pero nadie los ha probado aún con piezas reales. Todos apagan los transistores del propulsor nada más arrancar. Cada uno explica al principio de su archivo qué conectar, qué se debe ver y qué mirar si falla. Se leen en el monitor serie a 115200, con fin de línea «Nueva línea». <b>Del 01 al 08, el generador va desconectado</b>: el cable de 12 V que va a él, suelto y aislado. Antes de alimentar nada nuevo, pasad las comprobaciones con el polímetro de la guía de montaje.
 <h3>Alimentación</h3>
-<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Celda cargada, protección, fusible, interruptor, elevadores y polímetro. Sin ESP32 y sin ionizador
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Celda cargada, protección, fusibles, interruptor, elevadores y polímetro. Sin ESP32 y sin ionizador
 <tr><td class=k>Pasos<td>1. Medir la celda. 2. Conectar hasta el interruptor y medir. 3. Medir la salida de 5 V. 4. Con el tapón puesto, ajustar el elevador hasta 12,0 V. 5. Quitar el tapón y comprobar que los 12 V desaparecen
 <tr><td class=k>Esperado<td>Celda: 3,6-4,2 V. Elevadores: 5,0 V y 12,0 V. El LED rojo luce solo con el tapón
-<tr><td class=k>Si falla<td>0 V: protección bloqueada (se suele recuperar al conectar el cargador), fusible o interruptor. 12 V que no llegan: muchos MT3608 piden girar el tornillo bastantes vueltas. Algo se calienta: desconectar y buscar un cortocircuito</table>
+<tr><td class=k>Si falla<td>0 V: protección bloqueada (se suele recuperar al conectar el cargador), fusible rearmable o interruptor. 12 V que no llegan: muchos MT3608 piden girar el tornillo bastantes vueltas. Algo se calienta: desconectar y buscar un cortocircuito</table>
 <h3>01, bus I2C</h3>
 <table><tr><td class=k style="width:84pt">Material<td style="width:384pt">ESP32, BME280, ADS1115 y cables a 3,3 V
 <tr><td class=k>Pasos<td>Cargar <code>01_i2c</code> y abrir el monitor
@@ -36,7 +37,7 @@
 <h3>03, ADS1115 en reposo</h3>
 <table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Circuito de medida montado. <b>Tapón quitado y generador sin conectar</b>
 <tr><td class=k>Pasos<td>Cargar <code>03_ads1115</code> y anotar media y desviación. La desviación es vuestro ruido de base
-<tr><td class=k>Esperado<td>Corriente menor de 1 µA, tensión del hilo menor de 50 V y entrada del generador casi 0 V
+<tr><td class=k>Esperado<td>Corriente menor de 1 µA, tensión del hilo menor de 50 V y entrada del generador casi 0 V. <b>Apuntad las medias: son el «cero»</b>
 <tr><td class=k>Si falla<td>Valores que bailan: una entrada suelta. Corriente lejos de cero: referencia de 1,65 V mal. Entrada con tensión: tapón puesto o transistor averiado. Parad y avisad al mentor</table>
 <h3>04, microSD</h3>
 <table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Lector de 3,3 V y tarjeta FAT32 de 32 GB o menos, sin nada importante dentro
@@ -49,19 +50,32 @@
 <tr><td class=k>Esperado<td>Primero llegan datos sin posición. En unos minutos, posición y satélites. Anotad el tiempo
 <tr><td class=k>Si falla<td>Nada: TX y RX sin cruzar. Caracteres sin sentido: otra velocidad. 0 satélites: estáis bajo techo</table>
 <h3>06, radio</h3>
-<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Dos ESP32, dos Ra-02 y <b>dos antenas puestas antes de dar corriente</b>
+<table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Dos ESP32, dos Ra-02 y <b>dos antenas puestas antes de dar corriente</b>. Para esta prueba basta un hilo de 165 mm en cada placa
 <tr><td class=k>Pasos<td>Cargar <code>06_radio_cansat</code> en una placa y <code>06_radio_tierra</code> en la otra, a más de 1 m. Mover el interruptor de radio. Escribir <code>a</code> en tierra para enviar la orden de apagado
-<tr><td class=k>Esperado<td>Una trama por segundo, 0 % o casi de pérdidas, RSSI de −30 a −70 dBm. Al abrir el interruptor, deja de emitir
-<tr><td class=k>Si falla<td>Error −2: cables SPI o alimentación. Error −5: cable DIO0. Todo bien pero no llega nada: frecuencia distinta. Muchas pérdidas a 20 cm: demasiado cerca</table>
+<tr><td class=k>Esperado<td>Una trama por segundo con menos del 20 % de pérdidas (a pocos metros, casi 0 %), RSSI de −30 a −70 dBm. Al abrir el interruptor, deja de emitir. Al escribir <code>a</code>, el CanSat dice «orden de apagar recibida»
+<tr><td class=k>Si falla<td>Error −2: cables SPI o alimentación. Error −5: cable DIO0. Todo bien pero no llega nada: frecuencia distinta. Muchas pérdidas a menos de 30 cm: demasiado cerca</table>
 <h3>07, batería, tapón, interruptor y avisos</h3>
 <table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Placa con batería. <b>Sin el generador de alta tensión</b>
 <tr><td class=k>Pasos<td>Cargar <code>07_entradas</code>. Poner y quitar el tapón y mover el interruptor
-<tr><td class=k>Esperado<td>La batería coincide con el polímetro (±0,1 V). El programa dice lo que hacéis. LED y zumbador funcionan
+<tr><td class=k>Esperado<td>La batería coincide con el polímetro (±0,05 V). El programa dice lo que hacéis. LED y zumbador funcionan
 <tr><td class=k>Si falla<td>El doble o la mitad: resistencias del divisor. Siempre «quitado»: conector o divisor</table>
 <h3>08, transistores, sin alta tensión</h3>
 <table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Batería, tapón puesto, elevador a 12 V, los dos transistores y el ADS1115. <b>El ionizador, desconectado.</b> Siempre con el mentor
 <tr><td class=k>Pasos<td>Cargar <code>08_transistores</code>. El programa espera a que escribáis SIN MODULO. Después prueba las cuatro combinaciones de las dos órdenes, un segundo cada una, y mide la entrada del generador. Al final, pulsad el botón EN y comprobad que no aparece tensión al reiniciar
 <tr><td class=k>Esperado<td>Menos de 2 V en las tres combinaciones con alguna orden apagada. Unos 12 V solo con las dos. Termina con «OK: los dos transistores funcionan»
 <tr><td class=k>Si falla<td>Tensión con una sola orden: el otro transistor conduce sin orden (mal puesto o averiado). Tensión sin ninguna: transistor en corto o faltan las resistencias de puerta. No se conecta el ionizador hasta resolverlo</table>
+<h3>09, propulsor en el banco</h3>
+<p>Es el único programa que enciende la alta tensión. Se usa para los ensayos del apartado 8, siempre con el mentor y con el protocolo del apartado 9. Pide escribir <code>MENTOR PRESENTE</code>, que lo desbloquea durante 15 minutos. <code>cero</code> mide 3 s con todo apagado; <code>pulso N</code> avisa con tres pitidos y enciende N segundos, de 1 a 300; cualquier tecla y Enter lo apaga al momento. Se apaga solo si la corriente se dispara (chispa), si la entrada pasa de 14 V, si el ADS1115 deja de responder o si el programa se cuelga. Al final de cada pulso escribe una línea <code>CAL,…</code> con las medias, para el análisis.
+<h2>Prueba del programa de vuelo en el suelo</h2>
+<p>El programa de vuelo se queda en ESPERA y nunca enciende el propulsor en el suelo. Generador desconectado y tapón quitado.
+<ol><li>Cargad <code>firmware/cansat</code>. A los 3 s debe sonar <b>un pitido</b> si responden el BME280, el ADS1115, la microSD y la radio, o <b>tres</b> si falta algo. El LED verde parpadea despacio si todo va bien.<li>En el monitor sale una línea por segundo. Probad <code>estado</code> y <code>ayuda</code>.<li>Con el receptor y <code>recepcion.py</code>, deben llegar tramas cada segundo.<li>Poned el tapón, con el generador <b>desconectado</b>: el zumbador pita cada 5 s y <code>estado</code> dice «tapon PUESTO». Quitadlo.<li>Pulsad el botón de apagado en el portátil: en la siguiente trama aparece la orden de apagado y la estación dice que el CanSat la confirma.<li>Apagad y mirad la tarjeta: hay un <code>VUELO_NNN.CSV</code> nuevo que se abre con <code>analisis.py</code>.<li>Para ver los cambios de estado sin volar: perfil bajo, que pasa a ASCENSO a 25 m, y subir el CanSat por un edificio o en un ascensor de más de 25 m, <b>siempre con el generador desconectado y sin tapón</b>. Un ascensor rápido puede bajar a más de 5 m/s y el programa lo tomaría por una caída. Al acabar, volved al perfil que toque.</ol>
+<p>Los seguros, uno por uno, se comprueban en el ordenador con <code>firmware/tests_pc</code>, que simula vuelos y averías. En la placa no se puede forzar un descenso real sin volar.
+<h2>Calibración</h2>
+<p>Los valores se escriben en <code>config.h</code> y después se vuelve a compilar y cargar el programa de vuelo. Apuntad el valor antiguo, el nuevo y cómo se midió. El detalle está en <code>docs/montaje-y-pruebas.md</code>.
+<table><thead><tr><th style="width:120pt">Qué<th style="width:348pt">Cómo</thead>
+<tr><td>Batería<td>Con el programa 07, comparad con el polímetro. Si difieren más de 0,03 V, <code>DIVISOR_BATERIA</code> = 2,0 · (polímetro / programa)
+<tr><td>Corriente del anillo<td><b>Sin alta tensión.</b> Una resistencia de 100 kΩ medida, entre el punto del anillo y masa, hace pasar unos 16 µA desde la referencia de 1,65 V. Con el programa 03, <code>CAL_CORRIENTE</code> = corriente real / corriente del programa. Si sale fuera de 0,95-1,05, algo está mal: no se tapa con la calibración
+<tr><td>Tensión del hilo<td>Solo si el instituto tiene una sonda de alta tensión, y la usa el mentor en P2. Si no, se deja en 1,000 y se da con unos ±1,5 %
+<tr><td>Presión<td>No hace falta: la altura se mide respecto a la presión del suelo, y un error fijo se cancela</table>
 <h2>Montaje final</h2>
-<ol><li>Pasad las piezas impresas por la plantilla de 66 mm.<li>Montad el anillo y el hilo. Mirad con lupa que no haya puntas. Medid la separación en seis puntos.<li>Colocad la placa separadora y el ionizador con su apantallado. El borrador del esquema pide <b>20 mm de aire o 3 mm de PLA macizo</b> entre la alta tensión y cualquier otra pieza.<li>Batería, placas y varillas. Sujetad cada cable: un cable que se mueve acaba roto.<li>BME280 en su hueco ventilado y GPS mirando hacia arriba.<li>Tapa superior, con los dos interruptores y el tapón accesibles.<li>Mosquetón, paracaídas y antena.<li>Pesad. Añadid lastre fijo si no llega a 300 g y volved a pesar.<li>Agitadlo con la mano junto al oído: no debe sonar nada.</ol>
+<ol><li>Pasad las piezas impresas por la plantilla de 66 mm.<li>Montad el anillo y el hilo. Mirad con lupa que no haya puntas. Medid la separación en seis puntos.<li>Colocad la placa separadora y el ionizador en su caja, con su apantallado. El esquema pide <b>20 mm de aire o 3 mm de PLA macizo</b> entre la alta tensión y cualquier otra pieza.<li>Batería, placas y varillas. Sujetad cada cable: un cable que se mueve acaba roto.<li>BME280 en su hueco ventilado y GPS mirando hacia arriba.<li>Tapa superior, con los dos interruptores y el tapón accesibles.<li>Mosquetón, paracaídas y antena.<li>Pesad el conjunto con el paracaídas. Si pasa de 340 g, recortad (apartado 5). Si no llega a 300 g, añadid lastre fijo hasta unos 310 g y volved a pesar.<li>Agitadlo con la mano junto al oído: no debe sonar nada.</ol>

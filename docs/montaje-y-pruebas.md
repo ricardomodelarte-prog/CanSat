@@ -180,7 +180,7 @@ Los códigos P2-P12 son los pendientes de [la especificación](especificacion.md
 
 El empuje previsto es de 1-2 mN (0,1-0,2 g, est.), así que hace falta una balanza de 0,001 g.
 
-- La balanza de la lista de materiales aguanta 200 g, y el CanSat entero pesa unos 290 g. Por eso **solo se pesa la cabeza del propulsor** (anillo, hilo y su soporte), puesta sobre un soporte aislante de al menos 10 cm, para que el chorro de aire no empuje el plato. El generador y la electrónica van fuera de la balanza, con cables finos y flexibles sujetos para que no se muevan.
+- La balanza de la lista de materiales aguanta 200 g, y el CanSat entero pesa unos 312 g (311,8 g nominales, est.). Por eso **solo se pesa la cabeza del propulsor** (anillo, hilo y su soporte), puesta sobre un soporte aislante de al menos 10 cm, para que el chorro de aire no empuje el plato. El generador y la electrónica van fuera de la balanza, con cables finos y flexibles sujetos para que no se muevan.
 - Protege la balanza de corrientes de aire (una caja de cartón abierta por arriba vale).
 - Alterna: 10 s apagado (lee), `pulso 10` (lee al final), 10 s apagado (lee)... cinco veces. El empuje es la diferencia entre la media apagado y la media encendido: en mN = gramos × 9,807. Alternar cancela la deriva de la balanza.
 - Copia cada línea `CAL` en el archivo y escribe el empuje en el hueco vacío. Con varias separaciones o tensiones de entrada distintas, `analisis.py` calcula también V0.
@@ -192,7 +192,7 @@ Repite `pulso 10` con un ventilador delante: sin conducto y con conducto, y con 
 ### P6. Empuje frente a densidad (campana de vacío)
 
 - Antes: confirmad que el instituto tiene la campana, que caben el propulsor y la electrónica, y si tiene un paso de cables (para el USB). Si no tiene paso de cables, el ensayo hay que replantearlo: avisad antes de improvisar.
-- Se baja la presión por escalones entre 1.013 y 860 hPa. En cada escalón, `pulso 10` tres veces. El BME280 de la placa da la presión dentro de la campana.
+- Se baja la presión por escalones desde la presión del día (930-950 hPa en Madrid) hasta unos 800 hPa: la densidad baja un 14-16 %. El intervalo exacto lo decide el equipo (P6 de la especificación). En cada escalón, `pulso 10` tres veces. El BME280 de la placa da la presión dentro de la campana.
 - La alta tensión a baja presión hace chispa más fácilmente: empezad con la separación de P3 y, si salta, no reduzcáis más la presión.
 - Para analizarlo: `ground-station/ensayo_vacio.py`.
 

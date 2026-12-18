@@ -2,26 +2,39 @@
 <h2>Pruebas y consultas P1 a P12</h2>
 <table><thead><tr><th style="width:30pt">ID<th style="width:150pt">Qué falta<th style="width:200pt">Cómo se resuelve<th style="width:88pt">Límite</thead>
 <tr><td>P1<td>Permiso para volar con alta tensión<td>Consulta por escrito del mentor. Plan B: volar sin tapón<td><b>15-01-2027</b>
-<tr><td>P2<td>Tensión real y estabilidad del ionizador<td>Ensayo 1, a 9, 10, 11 y 12 V. Sirve si llega a 6 kV con carga y varía menos del 2 %<td>20-01-2027
-<tr><td>P3<td>Separación definitiva del hilo<td>Ensayo 2, con un 25 % de margen<td>31-01-2027
+<tr><td>P2<td>Tensión real y estabilidad del ionizador<td>Ensayo 1, a 9, 10, 11 y 12 V. Sirve si llega a 6 kV con carga y varía menos del 2 %. Medir también su corriente de entrada: si pasa de 0,1 A, revisar F2 y el elevador<td>20-01-2027
+<tr><td>P3<td>Separación definitiva del hilo<td>Ensayo 2: chispa más un 25 %, entre 8 y 14 mm. Si sale más, alargar el conducto<td>31-01-2027
 <tr><td>P4<td>Polaridad y masa del ionizador<td>Comprobar si el negativo de entrada es también el retorno de alta tensión<td>20-01-2027
 <tr><td>P5<td>Influencia del viento y del conducto<td>Ensayo 5, con un ventilador a 9 m/s<td>28-02-2027
-<tr><td>P6<td>Empuje frente a densidad<td>Ensayo 4, en la campana. Antes, confirmar que existe y que cabe todo. Revisar el intervalo de presiones<td>28-02-2027
+<tr><td>P6<td>Empuje frente a densidad<td>Ensayo 4, en la campana, desde la presión del día (930-950 hPa en Madrid) hasta unos 800 hPa. <b>El intervalo exacto lo decide el equipo.</b> Antes, confirmar que la campana existe y que cabe todo<td>28-02-2027
 <tr><td>P7<td>Interferencias<td>Ensayo 5, propulsor encendido frente a apagado<td>28-02-2027
 <tr><td>P8<td>Que todo quepa en la lata<td>Montaje virtual en Onshape con las medidas reales<td>31-01-2027
-<tr><td>P9<td>Autonomía y masa reales<td>Ensayo 9 y pesar cada parte<td>28-02-2027
+<tr><td>P9<td>Autonomía y masa reales<td>Ensayo 9. Pesar cada pieza al recibirla y recortar si el conjunto pasa de 340 g<td>28-02-2027
 <tr><td>P10<td>Frecuencia asignada<td>La comunica la organización. Preguntar también la banda<td>Antes del vuelo
-<tr><td>P11<td>Límite legal en 433 MHz<td>Consultar la nota UN-30 del CNAF. La versión que hemos encontrado (Orden TDF/732/2026, BOE del 17-07-2026) da 10 mW de potencia radiada aparente con un 10 % de ocupación. Debe confirmarlo el equipo<td>31-01-2027
+<tr><td>P11<td>Límite legal en 433 MHz<td>Leer el texto vigente de la nota UN-30 del CNAF (y la UN-115). La versión que hemos encontrado (Orden TDF/732/2026, BOE del 17-07-2026) da 10 mW de potencia radiada aparente con un 10 % de ocupación. Mientras tanto, 8 dBm en el CanSat y 2 dBm en tierra. Debe confirmarlo el equipo<td>31-01-2027
 <tr><td>P12<td>Medio y altura del vuelo autonómico, y velocidad de bajada si es un dron<td>Preguntar junto con P1. Por debajo de unos 250 m, perfil bajo<td><b>15-01-2027</b></table>
-<h2>Lo que depende de los esquemas y del programa</h2>
-<p>Este manual se actualizará cuando estén terminados. Hasta entonces, mandan los archivos del proyecto.
-<table><thead><tr><th style="width:180pt">Pendiente<th style="width:288pt">Afecta a</thead>
-<tr><td>Esquemas definitivos en KiCad y su revisión eléctrica<td>Pines, valores de resistencias y fusibles, apartados 5 y 7
-<tr><td>Tabla de pines (<code>docs/tabla-de-pines.md</code>). Ya existe, pero sale del borrador del esquema<td>Soldadura y averías
-<tr><td>Precios reales de la lista de materiales (hoy el 61 % son estimados)<td>Presupuesto y compras
-<tr><td>Programa de vuelo y receptor de tierra<td>Órdenes por USB, avisos al aterrizar y operación
-<tr><td>Prueba real de los programas del portátil (escritos, sin probar con el receptor)<td>Gráficas en directo, botón de apagado y análisis
-<tr><td>Órdenes de compilación con <code>arduino-cli</code><td>Apartado 6
-<tr><td>Guía de montaje y pruebas del proyecto<td>Apartado 7 y calibración de corriente y tensión</table>
+<h2>Qué existe ya y qué no</h2>
+<p>Desde la primera versión de este manual se han terminado los esquemas, los programas y la guía de montaje. Que algo exista no quiere decir que esté probado:
+<table><thead><tr><th style="width:150pt">Parte<th style="width:130pt">Estado<th style="width:188pt">Qué falta</thead>
+<tr><td>Esquemas en KiCad (<code>hardware/cansat.pdf</code> y <code>tierra.pdf</code>)<td>Hechos. Sin errores en la comprobación eléctrica de KiCad<td>Montarlos y probarlos con piezas reales
+<tr><td>Tabla de pines<td>Hecha, generada del esquema<td>Comprobar los nombres impresos en vuestra placa
+<tr><td>Programa de vuelo y receptor<td>Escritos. Compilan y pasan las pruebas en el ordenador<td>Probarlos en la placa (apartado 7)
+<tr><td>Programas de prueba 01 a 09<td>Escritos y compilan<td>Usarlos con las piezas reales
+<tr><td>Programas del portátil<td>Escritos, con tests y simulador<td>Probarlos con el receptor real
+<tr><td>Guía de montaje<td>Hecha (<a href="https://docs.google.com/document/d/12dXXRpoJmgWVBdLTncR_B8_fUwuxU8_hQXnVXbVaIic/edit">enlace</a>)<td>Su apéndice B lista lo que falta: ver abajo
+<tr><td>Lista de materiales<td>Hecha: 199,86 € lo que vuela<td>Precios reales: 123,10 € (62 %) son estimados
+<tr><td>Masa<td>Calculada: 311,8 g<td>Pesar cada pieza (P9)</table>
+<h2>Lo que sigue pendiente</h2>
+<table><thead><tr><th style="width:200pt">Pendiente<th style="width:268pt">Por qué importa</thead>
+<tr><td>Todas las piezas impresas en 3D<td>Están por diseñar. La guía da la lista y los pasos «cuando estén las piezas»
+<tr><td>Medidas reales de los módulos y del ESP32 con zócalos<td>La distribución de las placas es una propuesta hecha con medidas estimadas
+<tr><td>Grosor de la placa separadora<td>El esquema pide 3 mm de PLA macizo y el cálculo de masas supone 2,4 mm
+<tr><td>Ficha del generador<td>El vendedor no da tamaño, corriente ni si la tensión es continua. Pedidla antes de comprar
+<tr><td>Hojas de datos del fabricante del GPS BN-220 (Beitian) y de la celda 30Q (Samsung SDI)<td>Solo hay fichas de vendedores o de terceros. Pedidlas al comprar
+<tr><td>Piezas que no se han encontrado<td>Tubo de aluminio de 4 mm, varilla M3 de nailon y cable de 15 kV de venta suelta. Si cambian, cambia el diseño del propulsor
+<tr><td>Unión del hilo de nicrom con el cable de alta tensión<td>Está en el apéndice B de la guía de montaje
+<tr><td>Centro de masas real<td>Decide dónde va el lastre, si hace falta
+<tr><td>Ajuste de la Yagi<td>Las medidas son de partida (est.)
+<tr><td>Protocolo de alta tensión firmado<td>Base en el apartado 9 y en <code>docs/montaje-y-pruebas.md</code></table>
 <h2>Decisiones que debe tomar el equipo</h2>
-<ul><li>Intervalo de presiones de la campana: el de la especificación empieza en 1.013 hPa, que en Madrid no se alcanza.<li>Qué hacer si la separación pasa de unos 14 mm: con 40 mm de zona de propulsor quizá no queden 20 mm libres.<li>Método del ensayo de 20 g.<li>Suplentes de cada papel.<li>Fecha interna de cierre del CDR, cuando se sepa la oficial.</ul>
+<ul><li>Intervalo de presiones de la campana. La especificación propone ir de la presión del día a unos 800 hPa.<li>Qué recortar si el peso pasa de 340 g: caja del generador, una varilla, soportes o celda 18500.<li>Grosor de la placa separadora.<li>Método del ensayo de 20 g.<li>Suplentes de cada papel.<li>Fecha interna de cierre del CDR, cuando se sepa la oficial.</ul>

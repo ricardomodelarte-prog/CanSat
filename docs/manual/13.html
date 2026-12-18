@@ -6,7 +6,7 @@
 <tr><td>2<td>¿Por qué cambiaría con la densidad?<td>Porque la movilidad de los iones es inversa a la densidad: con menos moléculas, chocan menos. Si <i>μ</i> sube, <i>d</i>/<i>μ</i> baja
 <tr><td>3<td>¿Medís el empuje en vuelo?<td>No. Es unas 1.700 veces menor que el peso y los movimientos de la caída lo tapan. En vuelo medimos corriente y tensión. El empuje se mide en tierra, en la campana de vacío
 <tr><td>4<td>Entonces, ¿para qué lo encendéis en vuelo?<td>Para ver cómo cambian corriente y tensión con la densidad real, demostrar que funciona cayendo y comprobar que no estorba a la radio ni a los sensores
-<tr><td>5<td>¿Cuánto cambia la densidad en vuestro vuelo?<td>Un 1 % en 100 m, un 4,8 % en 500 m y un 9,4 % en 1.000 m, saliendo a unos 650 m (calc.)
+<tr><td>5<td>¿Cuánto cambia la densidad en vuestro vuelo?<td>Un 0,9-1,0 % en 100 m, un 4,6-4,9 % en 500 m y un 9,0-9,6 % en 1.000 m, saliendo del suelo de Madrid (calc.; depende de la temperatura del día)
 <tr><td>6<td>¿Y si os sueltan a 100 m?<td>Con un 1 % de cambio no se puede comprobar la hipótesis en vuelo. Usamos ciclos cortos, el vuelo sirve como demostración y la hipótesis se responde en la campana
 <tr><td>7<td>¿Por qué encender y apagar?<td>Porque al restar apagado de encendido se elimina lo que cambia despacio, como la temperatura del circuito. Promediar muchos ciclos reduce el ruido
 <tr><td>8<td>¿Por qué medís la tensión?<td>Porque un 1 % menos de tensión baja la corriente un 3-5 % (est.), más que el efecto del aire en un vuelo bajo. Sin medirla confundiríamos las dos cosas
@@ -21,7 +21,7 @@
 <table><thead><tr><th style="width:24pt">N.º<th style="width:150pt">Pregunta<th style="width:294pt">Respuesta razonada</thead>
 <tr><td>16<td>¿Por qué un hilo tan fino?<td>Cuanto más fino, más intenso el campo a su alrededor. Con 0,1 mm, la corona empezaría hacia 6 kV y el ionizador apenas la mantendría
 <tr><td>17<td>¿Por qué el anillo es redondeado?<td>Una arista concentra el campo y favorece las chispas. El anillo debe recoger los iones sin ionizar él
-<tr><td>18<td>¿Por qué 12 mm de separación?<td>Se decide midiendo la distancia de chispa y sumando un 25 %. Cubre el 9 % menos de rigidez del aire a 1.000 m y deja margen
+<tr><td>18<td>¿Por qué 12 mm de separación?<td>Se decide midiendo la distancia de chispa y sumando un 25 %. Cubre el 9 % menos de rigidez del aire a 1.000 m y deja margen. Se puede regular de 8 a 14 mm: con más no quedarían 20 mm libres sobre el hilo
 <tr><td>19<td>¿Por qué un conducto?<td>Los iones se mueven a unos 117 m/s y el aire de la caída a 9 m/s: un 8 %, como todo el efecto buscado. El conducto lo reduce. Lo comprobamos con un ventilador
 <tr><td>20<td>¿Por qué bajasteis de 15-20 kV a 6-8 kV?<td>Con más tensión no cabían las distancias de seguridad en una lata de 66 mm. Además, un módulo de 12 V da tensión continua y estable
 <tr><td>21<td>¿Por qué un elevador de 12 V y no la batería?<td>Porque la batería baja de 4,2 a 3,6 V durante el uso. El ionizador cambiaría y lo confundiríamos con el efecto del aire
@@ -30,26 +30,27 @@
 <tr><td>24<td>¿Por qué un ESP32?<td>Trabaja a 3,3 V como la radio y los sensores, tiene dos núcleos y memoria de sobra. El Arduino Nano tenía poca memoria y trabaja a 5 V
 <tr><td>25<td>¿Por qué LoRa?<td>Mucho alcance con 10 mW y tolera el ruido. A cambio es lenta: 82 ms por trama de 40 bytes
 <tr><td>26<td>¿Cómo distinguís vuestras tramas?<td>Llevan nuestro identificador y un código de control calculado con todos los bytes. Si no coincide, se descartan
-<tr><td>27<td>¿Cómo cambiáis de frecuencia?<td>Con una orden por USB, sin recompilar, en las dos radios. Lo probamos en dos frecuencias. Si nos dieran otra banda, haría falta otro módulo
-<tr><td>28<td>¿Qué pasa si se pierde la radio?<td>Todo queda en la microSD con 50 medidas por segundo. Por radio solo va un resumen
-<tr><td>29<td>¿Cómo calculasteis el paracaídas?<td>Igualando peso y resistencia del aire: <i>A</i> = 2<i>mg</i>/(<i>ρ</i>·<i>C</i><sub>d</sub>·<i>v</i>²). Para 350 g y 9 m/s salen 0,088 m², unos 34 cm. El <i>C</i><sub>d</sub> real sale de la prueba de caída
-<tr><td>30<td>¿Cómo demostráis los 50 N?<td>Colgando 5,1 kg de la unión completa. Está en vídeo
-<tr><td>31<td>¿Cuánto dura la batería?<td>Unas 13 h según el consumo estimado. La prueba de 4 horas lo demuestra. Si cuando os pregunten ya la habéis hecho, dad la tensión final medida
-<tr><td>32<td>¿Cuánto pesa y cuánto cuesta?<td>Dad el dato de la báscula y de la hoja de gastos. Hoy solo hay estimaciones: 287 g sin lastre y unos 195 € de lo que vuela, con muchos precios aún estimados</table>
+<tr><td>27<td>¿Cómo cambiáis de frecuencia?<td>Con la orden <code>freq</code> por USB, sin recompilar, en las dos radios. El CanSat solo la acepta en ESPERA y se reinicia. Lo probamos en dos frecuencias. Si nos dieran 868 MHz, harían falta otro módulo, recablear, otra antena y emitir solo el 1 % del tiempo
+<tr><td>28<td>¿Con cuánta potencia emitís?<td>8 dBm en el CanSat y 2 dBm en tierra, porque la Yagi gana unos 5-6 dB. Así no pasamos de 10 mW p.r.a., el límite que hemos encontrado para 433 MHz, que aún debemos confirmar en la nota UN-30 (P11)
+<tr><td>29<td>¿Qué pasa si se pierde la radio?<td>Todo queda en la microSD con 50 medidas por segundo. Por radio solo va un resumen
+<tr><td>30<td>¿Cómo calculasteis el paracaídas?<td>Igualando peso y resistencia del aire: <i>A</i> = 2<i>mg</i>/(<i>ρ</i>·<i>C</i><sub>d</sub>·<i>v</i>²). Para 350 g y 9 m/s salen 0,088 m², unos 34 cm. El <i>C</i><sub>d</sub> real sale de la prueba de caída
+<tr><td>31<td>¿Cómo demostráis los 50 N?<td>Colgando 5,1 kg de la unión completa. Está en vídeo
+<tr><td>32<td>¿Cuánto dura la batería?<td>Unas 13 h según el consumo estimado. La prueba de 4 horas lo demuestra. Si cuando os pregunten ya la habéis hecho, dad la tensión final medida
+<tr><td>33<td>¿Cuánto pesa y cuánto cuesta?<td>Dad el dato de la báscula y de la hoja de gastos. Hoy solo hay estimaciones: unos 312 g (lo probable, 300-326 g) y 199,86 € de lo que vuela, con el 62 % de los precios aún estimados</table>
 <h2>Seguridad</h2>
 <table><thead><tr><th style="width:24pt">N.º<th style="width:150pt">Pregunta<th style="width:294pt">Respuesta razonada</thead>
-<tr><td>33<td>¿Es peligrosa la alta tensión?<td>La corriente es muy baja, pero una descarga duele y puede causar un movimiento brusco. Por eso: generador cerrado, tapón de armado, dos transistores, descarga antes de tocar y pruebas siempre con el mentor
-<tr><td>34<td>¿Qué impide que se encienda en la mano?<td>Sin tapón no hay corriente. Con tapón, hacen falta las dos órdenes, estar cayendo a más de 3 m/s y a más de 30 m, y que todo esté bien. Las resistencias de las puertas lo mantienen apagado al arrancar
-<tr><td>35<td>¿Y si el programa se cuelga?<td>El vigilante reinicia la placa, los transistores quedan apagados y el propulsor no se vuelve a encender en ese vuelo
-<tr><td>36<td>¿Por qué cortáis el positivo y no la masa?<td>Si cortáramos la masa, un contacto accidental con masa se saltaría los dos transistores. Así, ese contacto no enciende nada
-<tr><td>37<td>¿Y el ozono?<td>Se produce poco, pero irrita. Pruebas cortas y con ventilación. El límite laboral en España es de 0,05 a 0,1 partes por millón
-<tr><td>38<td>¿Por qué una 18650 si prohíben las LiPo?<td>Las bases prohíben las LiPo, de bolsa blanda. La 18650 tiene cuerpo metálico, y la usamos con protección y fusible. Llevamos su ficha de seguridad
-<tr><td>39<td>¿Qué hacéis si la organización no permite la alta tensión?<td>Volar sin tapón. No hay que rediseñar nada y el experimento principal es en tierra</table>
+<tr><td>34<td>¿Es peligrosa la alta tensión?<td>La corriente es muy baja, pero una descarga duele y puede causar un movimiento brusco. Por eso: generador cerrado, tapón de armado, dos transistores, descarga antes de tocar y pruebas siempre con el mentor
+<tr><td>35<td>¿Qué impide que se encienda en la mano?<td>Sin tapón no hay corriente. Con tapón, hacen falta las dos órdenes, estar cayendo a más de 3 m/s y a más de 30 m, y que todo esté bien. Las resistencias de las puertas lo mantienen apagado al arrancar
+<tr><td>36<td>¿Y si el programa se cuelga?<td>Si la tarea de control se para 200 ms, un temporizador aparte apaga los dos transistores. Si se bloquea más, el vigilante reinicia la placa y el propulsor ya no se vuelve a encender en ese vuelo
+<tr><td>37<td>¿Por qué cortáis el positivo y no la masa?<td>Si cortáramos la masa, un contacto accidental con masa se saltaría los dos transistores. Así, ese contacto no enciende nada
+<tr><td>38<td>¿Y el ozono?<td>Se produce poco, pero irrita. Pruebas cortas y con ventilación. El límite laboral en España es de 0,05 a 0,1 partes por millón
+<tr><td>39<td>¿Por qué una 18650 si prohíben las LiPo?<td>Las bases prohíben las LiPo, de bolsa blanda. La 18650 tiene cuerpo metálico, y la usamos con protección y fusibles rearmables. Llevamos su ficha de seguridad
+<tr><td>40<td>¿Qué hacéis si la organización no permite la alta tensión?<td>Volar sin tapón. No hay que rediseñar nada y el experimento principal es en tierra</table>
 <h2>Equipo y proceso</h2>
 <table><thead><tr><th style="width:24pt">N.º<th style="width:150pt">Pregunta<th style="width:294pt">Respuesta razonada</thead>
-<tr><td>40<td>¿Qué parte hiciste tú?<td>Contestad en primera persona, con un ejemplo concreto: «Yo calculé y cosí el paracaídas; la primera versión caía a 11 m/s y la agrandé a…»
-<tr><td>41<td>¿Qué hizo vuestro mentor?<td>Orientar, revisar la seguridad y estar en las pruebas de alta tensión. Decid también qué ayudas externas habéis tenido y para qué
-<tr><td>42<td>¿Qué cambiasteis desde el PDR y por qué?<td>Tensión, generador, conducto, medida de la tensión, campana de vacío y balanza. Cada cambio tiene un motivo medido o calculado
-<tr><td>43<td>¿Cuál fue el mayor problema?<td>Uno real, con síntoma, causa, solución y qué aprendisteis. Preparad dos
-<tr><td>44<td>¿Cómo os organizáis?<td>Reparto con responsable y suplente, lista de tareas con fecha y criterio de terminado, reunión semanal y diario de pruebas
-<tr><td>45<td>¿Qué difusión habéis hecho?<td>Acciones, público, alcance y pruebas, también lo que no funcionó</table>
+<tr><td>41<td>¿Qué parte hiciste tú?<td>Contestad en primera persona, con un ejemplo concreto: «Yo calculé y cosí el paracaídas; la primera versión caía a 11 m/s y la agrandé a…»
+<tr><td>42<td>¿Qué hizo vuestro mentor?<td>Orientar, revisar la seguridad y estar en las pruebas de alta tensión. Decid también qué ayudas externas habéis tenido y para qué
+<tr><td>43<td>¿Qué cambiasteis desde el PDR y por qué?<td>Tensión, generador, conducto, medida de la tensión, campana de vacío y balanza. Cada cambio tiene un motivo medido o calculado
+<tr><td>44<td>¿Cuál fue el mayor problema?<td>Uno real, con síntoma, causa, solución y qué aprendisteis. Preparad dos
+<tr><td>45<td>¿Cómo os organizáis?<td>Reparto con responsable y suplente, lista de tareas con fecha y criterio de terminado, reunión semanal y diario de pruebas
+<tr><td>46<td>¿Qué difusión habéis hecho?<td>Acciones, público, alcance y pruebas, también lo que no funcionó</table>

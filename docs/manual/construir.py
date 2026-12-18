@@ -1,5 +1,5 @@
 """Une los apartados del manual en manual.html y hace comprobaciones. Uso: python docs/manual/construir.py"""
-import re, sys
+import os, re, sys
 from pathlib import Path
 D = Path(__file__).parent
 CSS = ("body{font-family:Arial;font-size:10.5pt;line-height:1.15}"
@@ -19,7 +19,9 @@ html = f"<html><head><meta charset=utf-8><style>{CSS}</style></head><body>\n{cue
 (D / "manual.html").write_text(html, encoding="utf-8", newline="\n")
 txt = re.sub(r"<[^>]+>", " ", cuerpo)
 avisos = []
-for patron, msg in [("—", "raya"), (r"\bIES\b|Newton|Isaac|Cidoncha|Junquera|Lozano|Piñón|Ramos|Esteban|Cebrián|@educa|913", "dato personal"),
+privado = os.environ.get("CANSAT_PRIVADO")  # archivo FUERA del proyecto con una expresion regular de datos que no deben salir
+patron_privado = Path(privado).read_text(encoding="utf-8").strip() if privado else r"\bIES\b|@\w+\.\w+|\b\d{3} ?\d{3} ?\d{3}\b"
+for patron, msg in [("—", "raya"), (patron_privado, "dato personal"),
                     (r"\s\.\s|,,|\.\.(?!\.)", "puntuación"), (r"\b(\w+) \1\b", "palabra repetida")]:
     for m in re.finditer(patron, txt):
         avisos.append(f"{msg}: ...{txt[max(0,m.start()-40):m.end()+40]!r}")

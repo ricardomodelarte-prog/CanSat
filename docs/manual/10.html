@@ -25,7 +25,7 @@
 <h2>Al llegar e inspección</h2>
 <table><tr><td style="width:24pt">☐<td style="width:444pt">Preguntar frecuencia, altura, medio de lanzamiento, orden de salida y cuándo se puede transmitir
 <tr><td>☐<td>Interruptor de radio en apagado hasta tener permiso
-<tr><td>☐<td>Poner la frecuencia asignada en <b>las dos</b> radios. Apagar, encender y comprobar
+<tr><td>☐<td>Poner la frecuencia asignada en <b>las dos</b> radios con <code>freq</code> por USB. El CanSat solo la acepta en ESPERA y se reinicia solo. Comprobar con <code>estado</code>
 <tr><td>☐<td>Recibir 60 tramas propias seguidas y ver que las ajenas se descartan
 <tr><td>☐<td>Mostrar: medidas, masa, dos interruptores, paracaídas y unión, batería accesible
 <tr><td>☐<td>Enseñar las evidencias de 50 N, 4 horas y 20 g
@@ -35,21 +35,21 @@
 <tr><td>☐<td>microSD dentro y sujeta
 <tr><td>☐<td>Interruptor general encendido. Anotar la hora: hay autonomía para horas, pero no infinita
 <tr><td>☐<td>Interruptor de radio encendido, con permiso
-<tr><td>☐<td>En la pantalla: estado ESPERA, batería, sensores, tarjeta y GPS correctos, altura cerca de 0 m
+<tr><td>☐<td>Un pitido largo a los 3 s de encender (tres cortos: falta algo) y LED verde lento. En la pantalla: estado ESPERA, batería, sensores, tarjeta y GPS correctos, altura cerca de 0 m
 <tr><td>☐<td>El archivo del portátil crece. Frecuencia y perfil anotados
 <tr><td>☐<td>Paracaídas plegado, mosquetón cerrado, cuerdas libres, antena recta y sin pillar
 <tr><td>☐<td>Foto del conjunto y anotación de presión, temperatura, humedad y viento
-<tr><td>☐<td><b>Último paso.</b> Con permiso: mentor y Agustín ponen el tapón. Luce el LED rojo y la pantalla dice TAPON. Sin permiso: se vuela sin tapón
+<tr><td>☐<td><b>Último paso.</b> Con permiso: mentor y Agustín ponen el tapón. Luce el LED rojo y el zumbador pita cada 5 s. Sin permiso: se vuela sin tapón
 <tr><td>☐<td>Entrega. A partir de aquí no se toca</table>
 <h2>Durante el vuelo</h2>
-<ol><li>Jaime apunta la Yagi y la mueve despacio. Si se pierde la señal, gira la antena sobre su eje y barre alrededor de la última dirección.<li>Mikel canta en voz alta estado, altura y velocidad cada pocos segundos. Pablo apunta la hora de suelta y de aterrizaje.<li>Agustín vigila corriente y tensión. Si hay algo raro, pide la orden de apagado. <b>Solo apaga; no existe orden para encender.</b><li>No se cierra el programa al tocar suelo: la última posición del GPS es la más útil.</ol>
+<ol><li>Jaime apunta la Yagi y la mueve despacio. Si se pierde la señal, gira la antena sobre su eje y barre alrededor de la última dirección.<li>Mikel canta en voz alta estado, altura y velocidad cada pocos segundos. Pablo apunta la hora de suelta y de aterrizaje.<li>Agustín vigila corriente y tensión. Si hay algo raro, como un aviso de fallo de transistor o una caída extraña, pide la orden de apagado. La estación la repite hasta que el CanSat confirma. <b>Solo apaga; no existe orden para encender.</b><li>No se cierra el programa al tocar suelo: la última posición del GPS es la más útil.</ol>
 <h2>Recuperación</h2>
 <table><tr><td style="width:24pt">☐<td style="width:444pt">Esperar a la organización. Nadie entra por su cuenta en la zona
-<tr><td>☐<td>Dar la última posición del GPS y escuchar el zumbador
+<tr><td>☐<td>Dar la última posición del GPS y escuchar el zumbador: tras aterrizar, pita cada 2 s
 <tr><td>☐<td>Si lo recoge otra persona, avisar antes: «lleva un tapón con cinta y no hay que meter los dedos por abajo»
 <tr><td>☐<td>Foto antes de moverlo
 <tr><td>☐<td>Quitar el tapón, esperar 30 s y descargar el hilo, con el mentor
-<tr><td>☐<td>Esperar a que el programa cierre el archivo. El aviso exacto está pendiente del programa de vuelo
+<tr><td>☐<td>No hace falta esperar a que se cierre el archivo: el programa lo asegura en la tarjeta cada segundo. Al apagar se pierde como mucho el último segundo
 <tr><td>☐<td>Apagar la radio y después el interruptor general
 <tr><td>☐<td>Revisar daños: batería, hilo, estructura y paracaídas. Anotar y fotografiar</table>
 <h2>Copia de los datos</h2>
@@ -60,6 +60,7 @@
 <tr><td>No llega señal antes de entregarlo<td>Interruptor de radio, frecuencia, antena y reinicio, en ese orden. Si no se resuelve, los datos quedan en la tarjeta
 <tr><td>Se pierde la señal en vuelo<td>No tocar el programa. Barrer con la antena. La tarjeta sigue grabando
 <tr><td>El GPS no fija<td>Esperar al aire libre. Si no llega, volar igual: es una ayuda, no un requisito
-<tr><td>Se supera la masa<td>Quitar lastre. Después, lo que la especificación permite recortar
+<tr><td>Se supera la masa<td>Quitar el lastre, si lo lleva. Después, los recortes del apartado 5
 <tr><td>Se reinicia en vuelo<td>El propulsor queda apagado para el resto del vuelo. Anotarlo y explicarlo
+<tr><td>Fallo de transistor (zumbador sin parar)<td>Orden de apagado. Al recogerlo, lo primero es quitar el tapón. No volar más hasta repetir la prueba 08
 <tr><td>No aparece el CanSat<td>Analizar los datos recibidos por radio. Para eso se envían</table>

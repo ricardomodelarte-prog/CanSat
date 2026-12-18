@@ -1,5 +1,5 @@
 <p id=ini>CanSat: manual completo
-<p>Propulsor iónico en la atmósfera · CanSat Spain 2026-2027<br>Para el equipo de 1.º de Bachillerato y su mentor<br>Versión 1 · 18 de diciembre de 2026 · Sigue la especificación del diseño, versión 2
+<p>Propulsor iónico en la atmósfera · CanSat Spain 2026-2027<br>Para el equipo de 1.º de Bachillerato y su mentor<br>Versión 2 · 18 de diciembre de 2026 · Sigue la especificación del diseño, versión 3
 <table><tr><td class=n><b>Esto es material de estudio.</b> Las bases piden que el diseño, la construcción, el programa, el análisis y los documentos sean del alumnado, y el jurado pregunta a los alumnos. Usad este manual para entender y para comprobar vuestro trabajo. <b>El CDR lo tiene que escribir el equipo</b>, con sus palabras, sus fotos y sus medidas. No copiéis párrafos de aquí: lo que no sepáis explicar sin leerlo todavía no está aprendido.</table>
 <h2>Cómo leer las cifras</h2>
 <p>Este proyecto todavía no tiene medidas propias. Por eso cada cifra importante lleva una marca:
@@ -41,7 +41,7 @@
 <p>Cada pieza debe tener dos personas que sepan explicarla: quien la hace y un suplente. El día de la defensa puede faltar alguien o puede que el jurado pregunte a otro.
 <h2>Qué documento manda</h2>
 <p>Si dos textos se contradicen, gana el primero de esta lista:
-<ol><li>Las <a href="https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf">bases oficiales</a> y lo que comunique por escrito la organización.<li>La especificación del diseño (archivo <code>docs/especificacion.md</code> del proyecto).<li>Los esquemas, el código y la lista de masas del proyecto.<li>Este manual.<li>El PDR. Sus objetivos siguen valiendo, pero algunas cifras cambiaron después.</ol>
+<ol><li>Las <a href="https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf">bases oficiales</a> y lo que comunique por escrito la organización.<li>La especificación del diseño (archivo <code>docs/especificacion.md</code> del proyecto).<li>Los esquemas, el código, la lista de materiales, la lista de masas y la <a href="https://docs.google.com/document/d/12dXXRpoJmgWVBdLTncR_B8_fUwuxU8_hQXnVXbVaIic/edit">guía de montaje</a> del proyecto.<li>Este manual.<li>El PDR. Sus objetivos siguen valiendo, pero algunas cifras cambiaron después.</ol>
 <h3>Qué ha cambiado desde el PDR</h3>
 <table><thead><tr><th style="width:110pt">Tema<th style="width:110pt">En el PDR<th style="width:248pt">Ahora</thead>
 <tr><td>Alta tensión<td>15-20 kV<td>6-8 kV negativos. Con más no caben las distancias de seguridad
@@ -52,3 +52,6 @@
 <tr><td>Balanza<td>0,01 g<td>0,001 g, porque el empuje previsto es de 0,1-0,2 g (est.)
 <tr><td>Placa<td>Arduino Nano o ESP32<td>ESP32</table>
 <p>Es normal y positivo que un diseño cambie. Las bases valoran explicar por qué. Contadlo en el CDR.
+<h3>Qué ha cambiado en esta versión del manual</h3>
+<p>La versión 3 de la especificación corrige detalles sin cambiar lo aprobado. Este manual se ha puesto al día con ella y con lo que ya existe en el proyecto:
+<ul><li><b>Masa:</b> 311,8 g nominales (est.), con placas más grandes y una caja para el generador. Ya no se prevé lastre, pero en el peor caso se pasaría de 350 g (apartado 5).<li><b>Coste:</b> 199,86 € en lo que vuela, según la lista de materiales.<li><b>Radio:</b> 8 dBm en el CanSat y 2 dBm en tierra; la frecuencia se cambia por USB dentro de 433 MHz.<li><b>Propulsor:</b> separación regulable de 8 a 14 mm; tres resistencias de 330 kΩ y fusibles rearmables, como en el esquema.<li><b>Seguridad:</b> temporizador de hombre muerto de 200 ms y orden de apagado repetida hasta que el CanSat la confirma.<li><b>Campana de vacío:</b> desde la presión del día hasta unos 800 hPa, a decidir por el equipo.<li><b>Ya existen:</b> esquemas, programa de vuelo, receptor, programas de prueba, órdenes de compilación y guía de montaje. Nada está probado todavía con piezas reales.</ul>

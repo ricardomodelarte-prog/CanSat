@@ -6,15 +6,15 @@
 <p>Personas con marcapasos, desfibrilador, bomba de insulina u otro dispositivo médico electrónico. No tienen que explicar el motivo: basta con decir que prefieren estar en otra tarea.
 <h3>Antes de conectar</h3>
 <table><tr><td style="width:24pt">☐<td style="width:444pt">El mentor está presente y ha revisado el montaje
-<tr><td>☐<td>Hay dos personas como mínimo. Una solo vigila y tiene a mano el corte de corriente
+<tr><td>☐<td>Hay dos personas como mínimo y tres alumnos como mucho en la zona. Una solo vigila y tiene a mano el corte de corriente. Una sola persona maneja el ordenador y otra el tapón
 <tr><td>☐<td>Lugar ventilado, seco y despejado. Nada de disolventes, sprays, alcohol, papel suelto ni baterías sin proteger
 <tr><td>☐<td>Zona señalizada. Nadie más a menos de 1 m, distancia propuesta que confirmará el mentor
 <tr><td>☐<td>Sin anillos, relojes, pulseras ni cascos con cable. Pelo recogido y manos secas
-<tr><td>☐<td>Varilla de descarga con mango aislante, conectada a masa y a mano
-<tr><td>☐<td>Masa unida antes que la alimentación. 20 mm de aire o 3 mm de PLA macizo alrededor de la alta tensión (borrador del esquema)
+<tr><td>☐<td>Varilla de descarga con mango aislante de al menos 20 cm, conectada a masa y a mano. Entre la punta y el cable lleva tres resistencias de 330 kΩ en serie, como R33-R35, para que la descarga no haga chispa ni rompa el hilo
+<tr><td>☐<td>Masa unida antes que la alimentación. 20 mm de aire o 3 mm de PLA macizo alrededor de la alta tensión, como pide el esquema
 <tr><td>☐<td>Teléfono de emergencias, <b>112</b>, visible</table>
 <h3>Durante la prueba</h3>
-<p>Nadie toca ni acerca nada. Ni cables, ni el soporte, ni la mesa metálica. Se avisa en voz alta: «¡Conecto!». Si hay chispas, humo, olor fuerte o una lectura rara, se corta.
+<p>El protocolo detallado del proyecto, paso a paso con el programa 09, está en <code>docs/montaje-y-pruebas.md</code>, en «Seguridad de alta tensión». Antes de poner el tapón, con <code>cero</code>, la entrada del generador debe estar por debajo de 2 V: si no, un transistor conduce y se para. Nadie toca ni acerca nada. Ni cables, ni el soporte, ni la mesa metálica. Se avisa en voz alta: «¡Conecto!». Si hay chispas, humo, olor fuerte o una lectura rara, se corta.
 <h3>Para volver a tocar el montaje, siempre en este orden</h3>
 <ol><li>Orden de apagado en el programa.<li><b>Quitar el tapón de armado</b> o la alimentación. Quien lo quita se lo guarda.<li>Esperar 30 segundos.<li>Tocar el hilo con la varilla de descarga unida a masa y dejarla un momento.<li>Comprobar que corriente y tensión están a cero.<li>El mentor dice «¡Libre!».</ol>
 <h3>Si alguien recibe una descarga</h3>
@@ -33,6 +33,6 @@
 <h2>Laboratorio y campana de vacío</h2>
 <ul><li>Gafas siempre. Campana sin grietas ni golpes y con pantalla protectora si el mentor la pide.<li>Nunca meter recipientes cerrados ni baterías dañadas.<li>Se usa la bomba según su manual y no se baja de la presión acordada.<li>Igualar la presión despacio antes de abrir.</ul>
 <h2>El día del lanzamiento</h2>
-<p>El tapón de armado se transporta aparte y con una cinta visible. Se pone solo si la organización ha autorizado por escrito la alta tensión y en el momento que ella indique. Al recuperar el CanSat, <b>lo primero es quitar el tapón</b>, esperar 30 s y descargar el hilo, aunque parezca apagado o esté roto.
+<p>Con el programa de vuelo, el tapón puesto en ESPERA se reconoce porque el zumbador pita cada 5 s; después del aterrizaje pita cada 2 s; si suena sin parar, hay un fallo de transistor y no se toca nada antes de quitar el tapón. El tapón de armado se transporta aparte y con una cinta visible. Se pone solo si la organización ha autorizado por escrito la alta tensión y en el momento que ella indique. Al recuperar el CanSat, <b>lo primero es quitar el tapón</b>, esperar 30 s y descargar el hilo, aunque parezca apagado o esté roto.
 <h2>Protocolo firmado</h2>
-<p>Antes de la primera prueba, el equipo y el mentor escriben en una página: quién puede conectar, quién vigila, los pasos de conexión y descarga, la distancia de seguridad y qué se hace en una emergencia. Se firma y se cuelga en el taller. Está <b>pendiente</b>. Este apartado es una base, no sustituye las normas del centro.
+<p>Antes de la primera prueba, el equipo y el mentor escriben en una página: quién puede conectar, quién vigila, los pasos de conexión y descarga, la distancia de seguridad y qué se hace en una emergencia. Se firma y se cuelga en el taller. Está <b>pendiente</b>. Este apartado y el protocolo de <code>docs/montaje-y-pruebas.md</code> son una base, no sustituyen las normas del centro.

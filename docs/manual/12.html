@@ -1,11 +1,14 @@
 <h1 id=a12>12. Averías frecuentes</h1>
 <p>Antes de cambiar nada, anotad el síntoma exacto y la última cosa que se cambió. La mitad de las averías están en el último cambio.
 <table><thead><tr><th style="width:140pt">Síntoma<th style="width:150pt">Causa probable<th style="width:178pt">Solución</thead>
-<tr><td>No enciende nada<td>Batería vacía o al revés, protección bloqueada, fusible o interruptor<td>Medir en cada punto, desde la batería hacia delante
+<tr><td>No enciende nada<td>Batería vacía o al revés, protección bloqueada, fusible rearmable abierto o interruptor<td>Medir en cada punto, desde la batería hacia delante
 <tr><td>Se reinicia al transmitir<td>Caída de tensión por el pico de la radio<td>Condensadores junto a la radio y cables de alimentación cortos y gruesos
 <tr><td>Se reinicia al encender el propulsor<td>Ruido eléctrico o caída en la batería<td>Ferrita, apantallado unido a masa y cables de alta tensión alejados. Parar y revisar con el mentor
 <tr><td>El ordenador no ve la placa<td>Cable USB que solo carga, o falta el controlador USB<td>Otro cable. Instalar el controlador del chip USB de la placa
 <tr><td>Error al cargar el programa<td>Puerto equivocado o placa ocupada<td>Elegir el puerto bien. Mantener pulsado BOOT al empezar la carga
+<tr><td>Tres pitidos al arrancar<td>Falta un módulo: sensor, ADS1115, tarjeta o radio<td>Escribir <code>estado</code> por USB: dice cuál falla
+<tr><td>No acepta <code>freq</code> ni <code>perfil</code><td>No está en ESPERA o el propulsor no está apagado<td>Es a propósito. Apagar, encender y cambiarlo nada más arrancar
+<tr><td>No compila<td>Versiones distintas de las fijadas o, en Windows, carpeta del proyecto con una ruta de más de 50 caracteres<td>Ejecutar <code>tools/comprobar.py</code>, que avisa de las dos cosas, y, si lo pide, <code>tools/preparar.py</code>. Si la ruta es larga, mover el proyecto a una carpeta como <code>C:\CanSat</code>
 <tr><td>No aparece el BME280<td>Dirección 0x77, cables o pieza equivocada<td>Programa 01. SDO a masa. Comprobar que no sea un BMP280
 <tr><td>Altitud que deriva en la rampa<td>Cambio de presión atmosférica o calor del sol<td>Normal hasta cierto punto. La referencia se corrige sola en ESPERA. Sombra para el CanSat
 <tr><td>Temperatura alta<td>Calor del ESP32 o del sol<td>Separar el sensor y ventilar su hueco
@@ -22,7 +25,7 @@
 <tr><td>Olor a ozono intenso<td>Mucha corona o poca ventilación<td>Apagar, ventilar y acortar las pruebas
 <tr><td>Aviso de transistor averiado<td>Hay tensión en el generador con todo apagado<td>No volar con tapón. Cambiar el transistor y repetir la prueba 08
 <tr><td>El propulsor nunca entra en ciclos en el vuelo de prueba<td>No llega a DESCENSO: altura o velocidad insuficientes<td>Normal en un dron lento. Perfil bajo y revisar P12
-<tr><td>Pasa de 350 g<td>Estimaciones bajas<td>Recortes de la especificación: varilla, soportes o celda 18500
+<tr><td>Pasa de 340 g<td>Piezas más pesadas de lo previsto<td>Recortes de la especificación: caja del generador, varilla, soportes o celda 18500
 <tr><td>No cabe en la plantilla<td>PLA impreso algo más grande<td>Ajustar la compensación del modelo o lijar con cuidado
 <tr><td>El paracaídas no abre<td>Plegado apretado o cuerdas enredadas<td>Plegar siempre igual, con foto del método. Cuerdas encima
 <tr><td>Cae demasiado rápido<td>Cd real menor o masa mayor<td>Agrandar con la fórmula del ensayo 6
