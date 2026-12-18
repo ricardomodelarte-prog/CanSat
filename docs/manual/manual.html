@@ -150,13 +150,13 @@
 <h2>Por qué hay que medir tres cosas más</h2>
 <ul><li><b>Tensión.</b> Si la tensión baja un 1 %, la corriente baja un 3-5 % (est.). Sin medirla, confundiríamos un fallo del generador con un efecto del aire.<li><b>Humedad y temperatura.</b> Hacen falta para calcular la densidad, y la humedad cambia los iones que se forman.<li><b>El propulsor apagado.</b> La diferencia entre encendido y apagado elimina errores que cambian despacio.</ul>
 <h2>Cuánto cambia el aire según la altura</h2>
-<p>Cambio de densidad desde el suelo de Madrid (calc. con la atmósfera estándar: 6,5 °C menos por kilómetro). No depende de la presión del suelo, que en Madrid es de unos 930-950 hPa, sino de su temperatura: cada intervalo va de un día a 25 °C a uno a 5 °C. Los ciclos útiles cuentan desde que se detecta la caída (10 m bajo el máximo más 1 s; 5 m y 0,5 s en el perfil bajo) hasta 30 m sobre el suelo (15 m en el perfil bajo).
+<p>Cambio de densidad desde el suelo de Madrid (calc. con la atmósfera estándar: 6,5 °C menos por kilómetro). No depende de la presión del suelo, que en Madrid es de unos 930-950 hPa, sino de su temperatura: cada intervalo va de un día a 25 °C a uno a 5 °C. Los ciclos útiles cuentan desde que se detecta la caída hasta que el propulsor se apaga cerca del suelo. Del tramo de caída se descuentan los 10 m bajo el máximo que hacen falta para detectar la caída, 1 s de confirmación (9 m a 9 m/s) y los 30 m finales, con el propulsor apagado; en el perfil bajo, 5 m, 0,5 s (4,5 m) y 15 m. Quedan H − 49 m (perfil normal) y H − 24,5 m (perfil bajo), que a 9 m/s se reparten en ciclos enteros de 4 s y de 1 s. Por ejemplo, a 500 m: 451 m son 50,1 s, es decir, 12 ciclos de 4 s; y 475,5 m son 52,8 s, es decir, 52 ciclos de 1 s. No se cuenta la aceleración del principio de la caída.
 <table><thead><tr><th style="width:68pt">Suelta<th style="width:90pt">La densidad baja<th style="width:90pt">Caída a 9 m/s<th style="width:110pt">Ciclos normales (4 s)<th style="width:110pt">Ciclos cortos (1 s)</thead>
-<tr><td>100 m<td>0,9-1,0 %<td>11 s<td>1<td>7
-<tr><td>120 m<td>1,1-1,2 %<td>13 s<td>1-2<td>9
+<tr><td>100 m<td>0,9-1,0 %<td>11 s<td>1<td>8
+<tr><td>120 m<td>1,1-1,2 %<td>13 s<td>1<td>10
 <tr><td>500 m<td>4,6-4,9 %<td>56 s<td>12<td>52
-<tr><td>1.000 m<td>9,0-9,6 %<td>111 s<td>26<td>107</table>
-<p>Son las cifras de la especificación. Los ciclos son aproximados: dependen de la velocidad real y de cómo se cuenten el primero y el último. Con la cuenta sencilla de <code>docs/manual/cuentas.py</code>, los del perfil bajo salen 8, 10, 52 y 108.
+<tr><td>1.000 m<td>9,0-9,6 %<td>111 s<td>26<td>108</table>
+<p>Son las cifras de la especificación, y coinciden con la cuenta de <code>docs/manual/cuentas.py</code>. En el vuelo real cambiarán un poco: dependen de la velocidad de caída de verdad.
 <h2>Si la suelta es baja: 100-120 m</h2>
 <p>Con un dron, la densidad cambia solo un 1 %. Eso movería la corriente un 2-3 % (est.), lo mismo que una pequeña variación de tensión o de humedad. <b>En ese vuelo no se puede comprobar la hipótesis.</b> Decirlo con claridad suma puntos: demuestra que entendéis el límite del experimento. El plan es:
 <ol><li>Elegir el <b>perfil bajo</b> por USB: ciclos de 0,5 s encendido y 0,5 s apagado.<li>Cambiar el objetivo del vuelo: demostrar que funciona cayendo, medir cuánto se repiten los ciclos y comprobar que no estropea la radio ni los sensores.<li>Responder a la hipótesis con la campana de vacío, que no depende del lanzamiento.</ol>
