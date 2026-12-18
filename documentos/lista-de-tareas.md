@@ -131,4 +131,4 @@ La organización puede pedir evidencias de los requisitos. Guardad la foto, el v
 | No hay campana de vacío | Preguntamos a una universidad o a otro instituto |
 | El CanSat pesa más de 350 g | Aligeramos primero la estructura impresa |
 
-Fuentes: [bases oficiales de CanSat Spain 2026-2027](https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf), el PDR del equipo y la especificación del diseño (versión 2, aprobada el 17 de diciembre).
+Fuentes: [bases oficiales de CanSat Spain 2026-2027](https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf), el PDR del equipo y la especificación del diseño (versión 3, aprobada el 17 de diciembre y corregida el 18).

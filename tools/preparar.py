@@ -35,6 +35,22 @@ DESCARGAS = RAIZ / "tools/descargas"
 CLI_DIR = DESCARGAS / "arduino-cli"
 CONFIG = RAIZ / "tools/arduino-cli.yaml"
 
+# En Windows, el compilador del ESP32 (GCC) no admite rutas de mas de 259 caracteres y
+# abre sus cabeceras con rutas como .../esp-x32/2512/bin/../lib/gcc/xtensa-esp-elf/15.2.0/
+# ../../../../xtensa-esp-elf/include/c++/... La mas larga medida (18-12-2026, con -H) tiene
+# 205 caracteres mas que la carpeta del proyecto: con mas de unos 54 caracteres falla con
+# "bits/c++config.h: No such file or directory". Activar LongPathsEnabled no lo arregla.
+RUTA_MAX_WINDOWS = 50  # con margen
+
+
+def ruta_demasiado_larga():
+    """Devuelve el aviso si la carpeta del proyecto es demasiado larga para compilar en Windows."""
+    if sys.platform != "win32" or len(str(RAIZ)) <= RUTA_MAX_WINDOWS:
+        return None
+    return (f"La carpeta del proyecto tiene {len(str(RAIZ))} caracteres ({RAIZ}). En Windows el compilador "
+            f"del ESP32 falla si pasa de unos {RUTA_MAX_WINDOWS}. Clona el proyecto en una carpeta corta, "
+            "por ejemplo C:\\CanSat o C:\\Users\\TU_NOMBRE\\CanSat, y vuelve a ejecutar tools/preparar.py.")
+
 
 def python_venv():
     return RAIZ / (".venv/Scripts/python.exe" if sys.platform == "win32" else ".venv/bin/python")
@@ -121,6 +137,11 @@ def main():
     p.add_argument("--solo-python", action="store_true", help="instalar solo el entorno de Python")
     p.add_argument("--borrar-cache", action="store_true", help="al terminar, borrar los 2,3 GB de archivos descargados")
     a = p.parse_args()
+
+    aviso = ruta_demasiado_larga()
+    if aviso and not a.solo_python:
+        print("ALTO:", aviso)
+        return 1
 
     print("Se va a instalar, todo dentro de", RAIZ)
     print(f"  - .venv: paquetes de requirements.txt desde PyPI (unos 200 MB)")

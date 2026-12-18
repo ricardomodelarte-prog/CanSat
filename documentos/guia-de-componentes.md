@@ -2,7 +2,7 @@
 
 Esta guía sirve para que cualquiera del equipo pueda explicar el CanSat completo. El jurado pregunta a los alumnos y valora que entiendan lo que han construido. Al final de cada bloque hay preguntas para comprobarlo, con las respuestas en la última sección.
 
-El diseño es la versión 2, aprobada el 17 de diciembre de 2026\. Los valores marcados con "est." son estimaciones y habrá que medirlos.
+El diseño es la versión 3 de la especificación, aprobada el 17 de diciembre de 2026 y corregida el 18\. Los valores marcados con "est." son estimaciones y habrá que medirlos.
 
 ## **El CanSat en un minuto**
 
@@ -265,4 +265,4 @@ Tienen que cumplirse todas estas condiciones:
 
 ## **Fuentes**
 
-[Bases oficiales de CanSat Spain 2026-2027](https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf), el PDR del equipo, la especificación del diseño (versión 2\) y la [tesis de K. Masuyama sobre propulsión electrohidrodinámica](https://dspace.mit.edu/handle/1721.1/77114) citada en el PDR.
+[Bases oficiales de CanSat Spain 2026-2027](https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf), el PDR del equipo, la especificación del diseño (versión 3\) y la [tesis de K. Masuyama sobre propulsión electrohidrodinámica](https://dspace.mit.edu/handle/1721.1/77114) citada en el PDR.

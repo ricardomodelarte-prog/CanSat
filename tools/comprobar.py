@@ -32,6 +32,22 @@ CONFIG_CLI = RAIZ / "tools/arduino-cli.yaml"
 VENV_PY = RAIZ / (".venv/Scripts/python.exe" if sys.platform == "win32" else ".venv/bin/python")
 CLI = RAIZ / "tools/descargas/arduino-cli" / ("arduino-cli.exe" if sys.platform == "win32" else "arduino-cli")
 
+# En Windows, el compilador del ESP32 (GCC) no admite rutas de mas de 259 caracteres y
+# abre sus cabeceras con rutas como .../esp-x32/2512/bin/../lib/gcc/xtensa-esp-elf/15.2.0/
+# ../../../../xtensa-esp-elf/include/c++/... La mas larga medida (18-12-2026, con -H) tiene
+# 205 caracteres mas que la carpeta del proyecto: con mas de unos 54 caracteres falla con
+# "bits/c++config.h: No such file or directory". Activar LongPathsEnabled no lo arregla.
+RUTA_MAX_WINDOWS = 50  # con margen
+
+
+def ruta_demasiado_larga():
+    """Devuelve el aviso si la carpeta del proyecto es demasiado larga para compilar en Windows."""
+    if sys.platform != "win32" or len(str(RAIZ)) <= RUTA_MAX_WINDOWS:
+        return None
+    return (f"La carpeta del proyecto tiene {len(str(RAIZ))} caracteres ({RAIZ}). En Windows el compilador "
+            f"del ESP32 falla si pasa de unos {RUTA_MAX_WINDOWS}. Clona el proyecto en una carpeta corta, "
+            "por ejemplo C:\\CanSat o C:\\Users\\TU_NOMBRE\\CanSat, y vuelve a ejecutar tools/preparar.py.")
+
 resultados = []  # (estado, que, detalle)
 
 
@@ -221,6 +237,10 @@ def enlaces():
 # 6 -------------------------------------------------------------------------
 def compilar(rapido):
     print("\n6. Compilacion para el ESP32 (la primera vez tarda varios minutos por programa)")
+    aviso = ruta_demasiado_larga()
+    if aviso:
+        anotar("FALLO", "ruta del proyecto", aviso)
+        return
     programas = [RAIZ / "firmware/cansat", RAIZ / "firmware/ground"]
     if not rapido:
         programas += sorted(p for p in (RAIZ / "firmware/tests").iterdir() if p.is_dir())

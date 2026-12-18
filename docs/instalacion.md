@@ -92,6 +92,8 @@ gh repo clone ricardomodelarte-prog/CanSat
 cd CanSat
 ```
 
+**En Windows, clónalo en una carpeta de ruta corta**, como `C:\Users\TU_NOMBRE\CanSat` o `C:\CanSat`: la ruta completa de la carpeta del proyecto no puede pasar de unos 50 caracteres. Con más, el compilador del ESP32 falla con `bits/c++config.h: No such file or directory`, porque en Windows no admite rutas de más de 259 caracteres. Activar las rutas largas de Windows no lo arregla. `tools/preparar.py` y `tools/comprobar.py` lo comprueban y avisan. En macOS y Linux no pasa.
+
 Sin `gh` también vale `git clone https://github.com/ricardomodelarte-prog/CanSat.git`; Git te pedirá iniciar sesión en el navegador. Si la carpeta `CanSat` ya existe, no la pises: clónalo en otra o borra la vieja solo si estás seguro de que no tiene cambios tuyos.
 
 **Todos los comandos que siguen se ejecutan desde la carpeta del proyecto** (la que contiene `README.md` y `tools/`).

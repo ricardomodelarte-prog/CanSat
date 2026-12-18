@@ -98,7 +98,7 @@ Esto es lo que se ha comprobado de verdad (diciembre de 2026) y lo que no.
 
 - **Nada se ha probado en una placa real ni con el hardware montado.** No hay piezas compradas. Que compile o pase los tests no significa que funcione en la placa.
 - Los datos del propulsor (corriente, empuje, tensión) son **estimaciones**, no medidas.
-- La instalación con `tools/preparar.py` y `tools/comprobar.py` solo se ha probado de verdad en **Windows 11**. En macOS y Linux el script está pensado para funcionar, pero **no se ha probado**.
+- La instalación con `tools/preparar.py` y `tools/comprobar.py` solo se ha probado de verdad en **Windows 11**, en un clon limpio del repositorio. En Windows la carpeta del proyecto tiene que tener una ruta corta, de 50 caracteres como mucho ([instalación](docs/instalacion.md#descargar-el-proyecto)). En macOS y Linux el script está pensado para funcionar, pero **no se ha probado**.
 - Hay doce pendientes (P1 a P12) en la [especificación](docs/especificacion.md#pendiente-de-medir-o-consultar). El más urgente: **P1, el permiso de la organización para volar con alta tensión, fecha límite 15-01-2027** (con el plan B de volar sin tapón de armado).
 
 ## Prepararlo con un agente de IA
@@ -110,7 +110,7 @@ Quiero preparar en este ordenador el proyecto CanSat de mi equipo de 1.º de Bac
 
 1. Detecta qué sistema operativo tengo (Windows, macOS o Linux) y qué hay instalado: git, Python 3.10 o más nuevo y gh (GitHub CLI). Antes de instalar nada, enséñame qué vas a instalar, cuánto ocupa (la plataforma ESP32 ocupa unos 8 GB en disco y descarga unos 2,3 GB) y de dónde sale, y pídeme permiso. Pídeme permiso también antes de usar permisos de administrador. Usa solo fuentes oficiales (python.org, git-scm.com, cli.github.com, el gestor de paquetes oficial de mi sistema).
 
-2. Clona https://github.com/ricardomodelarte-prog/CanSat en una carpeta nueva. Mientras el repositorio sea privado, tengo que iniciar sesión yo mismo con "gh auth login" en mi terminal: indícame que lo haga, y NUNCA me pidas que te pegue contraseñas ni tokens. Si la carpeta de destino ya existe, no la borres ni la pises: pregúntame qué hacer.
+2. Clona https://github.com/ricardomodelarte-prog/CanSat en una carpeta nueva. En Windows, la ruta de esa carpeta tiene que ser corta (50 caracteres como mucho, por ejemplo C:\Users\MI_NOMBRE\CanSat), porque si no el compilador del ESP32 falla. Mientras el repositorio sea privado, tengo que iniciar sesión yo mismo con "gh auth login" en mi terminal: indícame que lo haga, y NUNCA me pidas que te pegue contraseñas ni tokens. Si la carpeta de destino ya existe, no la borres ni la pises: pregúntame qué hacer.
 
 3. Lee README.md y docs/especificacion.md antes de seguir, y cuéntame en pocas frases qué es el proyecto.
 
