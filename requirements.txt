@@ -1,0 +1,8 @@
+# Paquetes de Python del proyecto, con las versiones comprobadas.
+# Los instala tools/preparar.py dentro de .venv (no toca el Python del sistema).
+numpy==2.5.5
+matplotlib==3.11.2
+pyserial==3.5
+pytest==9.2.0
+# Compilador de C++ para los tests de la logica en el ordenador
+ziglang==0.17.1

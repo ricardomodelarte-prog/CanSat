@@ -1,0 +1,27 @@
+grupo;pieza;min_g;nominal_g;max_g;origen
+Energia;Celda Samsung INR18650-30Q;45.5;46.0;48.0;Hoja de datos: 48,0 g max; vendedor: 46 g
+Energia;Placa de proteccion 1S, contactos y fusible;3.0;4.0;6.0;Estimado
+Electronica;ESP32 DevKit 30 pines;8.0;9.6;10.5;Placa DevKit similar: 9,6 g
+Electronica;Radio Ra-02 con adaptador;3.0;4.0;6.0;Vendedores: 2 a 6 g
+Electronica;BME280 (GY-BME280);1.0;1.5;3.0;Estimado
+Electronica;ADS1115 (modulo);1.5;2.0;3.0;Estimado
+Electronica;Lector microSD 3,3 V y tarjeta;2.5;3.5;5.0;Estimado
+Electronica;GPS BN-220;5.0;5.3;7.0;Ficha del fabricante: 5,3 g
+Electronica;Elevador 5 V Pololu U3V16F5;0.4;0.4;1.0;Fabricante: 0,4 g
+Electronica;Elevador 12 V MT3608;2.0;3.0;4.0;Estimado
+Electronica;2 transistores IRF9540N (TO-220);3.8;4.0;4.4;Tipico TO-220: 2 g
+Electronica;Resistencias, condensadores, diodos, conectores pequenos;6.0;9.0;12.0;Estimado
+Electronica;Dos placas perforadas (48 cm2 en total);11.0;14.0;17.0;Calculo: FR4 de 1,6 mm, 0,3 g/cm2
+Electronica;Cables de baja tension;7.0;10.0;14.0;Estimado
+Electronica;Dos interruptores, tapon de armado, zumbador y LED;5.0;7.0;10.0;Estimado
+Electronica;Antena de hilo y latiguillo;2.0;3.0;4.0;Estimado
+Alta tension;Modulo ionizador 12 V;39.0;42.0;44.0;Vendedor: 39 a 44 g
+Alta tension;Cable de alta tension y resistencias;2.0;3.5;5.0;Estimado
+Alta tension;Cinta de cobre y aislante;3.0;4.0;6.0;Estimado
+Propulsor;Anillo, hilo y varillas de nailon;5.0;6.0;9.0;Calculo: tubo de aluminio de 4 x 0,5 mm, 2,1 g
+Estructura;Cuerpo de PLA, pared de 1,2 mm;32.0;34.0;37.0;Calculo: 33,9 g
+Estructura;Tapas, placa separadora y laberinto;21.0;25.0;30.0;Calculo: ver tools/masa.py
+Estructura;Soportes interiores;10.0;14.0;18.0;Estimado
+Estructura;Dos varillas M3 de acero y tuercas;10.0;13.0;16.0;Calculo: 4,8 g por varilla
+Estructura;Pegamento, barniz y bridas;2.0;4.0;7.0;Estimado
+Recuperacion;Paracaidas, cuerdas, giratorio y mosqueton;11.0;15.0;21.0;Calculo: 4,4 g de tela de 48 g/m2

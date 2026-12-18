@@ -1,0 +1,14 @@
+# Herramientas descargadas (se regeneran con tools/preparar.py)
+tools/descargas/
+.venv/
+firmware/build/
+__pycache__/
+.pytest_cache/
+*.kicad_prl
+*-backups/
+fp-info-cache
+ground-station/datos/
+# Bibliotecas de Arduino de otros autores (las instala tools/preparar.py con la version exacta)
+firmware/libraries/*
+!firmware/libraries/CansatComun/
+!firmware/libraries/CansatHardware/

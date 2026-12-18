@@ -1,0 +1,17 @@
+{
+  "comentario": "Versiones comprobadas. tools/preparar.py instala estas y tools/comprobar.py avisa si no coinciden.",
+  "python_minimo": "3.10",
+  "python_probado": "3.12.15",
+  "arduino_cli": "1.6.1",
+  "plataforma": {"esp32:esp32": "4.0.0"},
+  "indice_plataforma": "https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json",
+  "placa_fqbn": "esp32:esp32:esp32doit-devkit-v1",
+  "bibliotecas": {
+    "Adafruit BME280 Library": "2.3.0",
+    "Adafruit BusIO": "1.17.4",
+    "Adafruit Unified Sensor": "1.2.0",
+    "RadioLib": "8.0.0",
+    "TinyGPSPlus": "1.0.3"
+  },
+  "kicad_opcional": "10.0.9"
+}

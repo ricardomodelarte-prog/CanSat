@@ -1,0 +1,15 @@
+# SIMULADO: estos datos NO son medidas. Los ha generado simulador.py con un modelo. Calibracion en tierra inventada.
+# simulado=1
+# semilla=1
+# balanza=ruido de 0.02 mN supuesto
+tension_v,corriente_ua,empuje_mn,presion_pa,temperatura_c,humedad_pct
+6000,15.12,0.830,101339,20.3,40
+6000,14.78,0.798,101267,20.0,40
+6500,21.61,1.191,101306,20.0,40
+6500,20.99,1.185,101300,20.0,40
+7000,28.79,1.606,101310,20.5,40
+7000,28.86,1.608,101337,20.0,40
+7500,36.83,2.062,101307,20.2,40
+7500,36.64,2.063,101268,20.1,40
+8000,45.36,2.540,101306,20.2,40
+8000,45.08,2.515,101320,19.8,40
