@@ -934,6 +934,11 @@ CABLES = [
     ("W44", "R35.2 (caja de alta tensión)", "X1.1 (hilo)", "HILO", "(cable de alta tensión)", HVC, 90, "Atraviesa la placa separadora. Doble aislamiento."),
     ("W45", "R31.2 (caja de alta tensión)", "R32.1 (placa B)", "VDIV", "gris", S26, 100, "Aquí la tensión ya es de ~1,65 V (divisor de 20.001). La única R de alta tensión del tramo es R31."),
     ("W46", "X1.2 (anillo)", "R20.1 (placa B)", "ANILLO", "marrón", S26, 140, "El anillo está a masa a través de R20 y VBIAS; D7 protege."),
+    # dos conexiones del esquema que faltaban (W47, la malla, está en EXTRA_CABLES)
+    ("W48", "AE1.1 (antena, hilo flexible)", "U5.9 (placa A, Ra-02 ANT)", "ANT", "(el propio hilo de la antena)", "hilo flexible de la antena (AE1, lista de materiales)", 165,
+     "Es la antena misma: 165 mm exactos (especificación) desde la soldadura hasta la punta, sin cable añadido (apartado 8.1). NUNCA encender la radio sin ella."),
+    ("W49", "U10.3 (generador, salida −HV)", "R33.1 (caja de alta tensión)", "HV_OUT", "(cable de alta tensión)", HVC, 50,
+     "Dentro de la caja de alta tensión. Si el generador trae su cable de salida, se usa ese, recortado. Lejos del cable de 12 V. Se conecta con el generador, antes que W42 (paso 4.14)."),
 ]
 EXTRA_CABLES = [("W47", "malla de cobre de U10 (apantallado)", "C18.2 (placa B, GND)", "GND", "negro", S26, 130, "De la nota del esquema (hoja 4): el apantallado se une a GND en UN SOLO punto, sin tocar el cable de -HV. No sale en la tabla de pines.")]
 
@@ -957,19 +962,24 @@ def comprobar_cables():
             assert ok, f"{i}: {pin} no esta en la red {nombre}: {REDES[nombre]}"
 
 
+def todos_los_cables():
+    """Los de la tabla de pines y los extra, por orden de número (W01, W02...)."""
+    return sorted(CABLES + EXTRA_CABLES, key=lambda f: int(f[0][1:]))
+
+
 def escribir_csv():
     ruta = RAIZ / "hardware" / "tabla-de-cables.csv"
     with open(ruta, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter=";")
         w.writerow(["id", "de", "a", "red", "color", "seccion", "longitud_mm_est", "nota"])
-        for fila in CABLES + EXTRA_CABLES:
+        for fila in todos_los_cables():
             w.writerow(fila)
     return ruta
 
 
 def md_cables():
     filas = ["| N.º | De | A | Red | Color | Sección | Long. (mm, est.) | Nota |", "|---|---|---|---|---|---|---:|---|"]
-    for i, de, a, red, col, sec, lon, nota in CABLES + EXTRA_CABLES:
+    for i, de, a, red, col, sec, lon, nota in todos_los_cables():
         filas.append(f"| {i} | {de} | {a} | `{red}` | {col} | {sec} | {lon} | {nota} |")
     return "\n".join(filas)
 

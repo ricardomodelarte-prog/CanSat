@@ -283,7 +283,7 @@ La [tabla de posiciones](#apendice-a-posicion-de-cada-pieza-en-las-placas) dice 
 
 **Paso 4.13.** Monta el propulsor (apartado 9), las resistencias de la zona de alta tensión (R33-R35, R30, R31) y los cables (apartado 10) **sin conectar nada al generador**.
 
-**Paso 4.14. El generador, lo último.** Solo con el mentor y cuando todo lo demás pasa sus pruebas. Se conectan **primero** la masa (cable W43) y **después** el cable de 12 V (W42), **con el tapón quitado** y el interruptor general apagado. **No se enciende.** Las pruebas con el generador están en [Ensayos del propulsor](montaje-y-pruebas.md#ensayos-del-propulsor-p2-a-p7).
+**Paso 4.14. El generador, lo último.** Solo con el mentor y cuando todo lo demás pasa sus pruebas. Se conectan **primero** la masa (cable W43) y la salida de alta tensión a R33 (W49), y **después** el cable de 12 V (W42), **con el tapón quitado** y el interruptor general apagado. **No se enciende.** Las pruebas con el generador están en [Ensayos del propulsor](montaje-y-pruebas.md#ensayos-del-propulsor-p2-a-p7).
 
 <a id="dibujo-de-cableado"></a>
 
@@ -320,7 +320,7 @@ Las cuatro hojas parciales tienen **los mismos cables y los mismos números** qu
   | **violeta** | **alta tensión** (`HV_OUT`, `HV_S1`, `HV_S2`, `HILO`, `HV_DIV1`) |
   | otros colores (azules, verdes…) | señales: el nombre de la red va escrito sobre la línea |
 
-- **Línea gruesa** = cable suelto. Su número **Wnn** es el de la [tabla de cables](#5-tabla-de-cables). Hay dos que no estaban en la tabla y salen del esquema: **N01** (hilo de la antena AE1 a la patilla ANT de la Ra-02, apartado 8) y **N02** (salida del generador U10 a R33, en la caja de alta tensión, apartado 10).
+- **Línea gruesa** = cable suelto. Su número **Wnn** es el de la [tabla de cables](#5-tabla-de-cables).
 - **Línea fina** = puente por debajo de la placa: **Ann** en la placa A, **Bnn** en la placa B. **Mnn** = puente corto soldado en el propio módulo (en el BME280, U6, une CSB con 3,3 V y SDO con GND).
 - **Rectángulo de rayas** = grupo de piezas pequeñas que van juntas en una placa (por ejemplo «Filtro de la radio: C7 C8»). Debajo del título están las piezas que tiene. Si al lado de la red aparece una pieza entre paréntesis, como «+5V (C14)», el cable se suelda **en la patilla de esa pieza** que está en esa red.
 - **Punto gordo** = ahí se separan dos cables que van soldados **a la misma patilla**. Donde dos líneas se cruzan **sin punto, NO están unidas**.
@@ -335,7 +335,7 @@ Los dibujos de las placas (apartado 3) dicen **dónde** va cada pieza; el de cab
 1. **Primero se sueldan las piezas** en su sitio con el [dibujo de la placa A](img/placa-A-componentes.png) o de la [placa B](img/placa-B-componentes.png) y el [Apéndice A](#apendice-a-posicion-de-cada-pieza-en-las-placas), siguiendo el orden del apartado 4.
 2. Para un **rectángulo de rayas**, se buscan sus piezas (las que pone debajo del título) en el dibujo de la placa. En ese dibujo **los puntos de color dicen a qué red va cada patilla**: todas las patillas de una misma red dentro de un grupo se unen por debajo de la placa, con estaño o con un trozo de hilo.
 3. Las **líneas finas** (Ann, Bnn) unen grupos y módulos de **la misma placa**: se hacen por la cara de soldadura. Ojo: el dibujo de la [cara de soldadura de la placa A](img/placa-A-soldadura.png) (y de la [placa B](img/placa-B-soldadura.png)) está **en espejo**.
-4. Las **líneas gruesas** (Wnn, Nnn) son los cables que salen de la placa: se cortan, pelan y sueldan como dice el [apartado 2.6](#26-cable-y-fusibles), con la sección y el color de la tabla de cables.
+4. Las **líneas gruesas** (Wnn) son los cables que salen de la placa: se cortan, pelan y sueldan como dice el [apartado 2.6](#26-cable-y-fusibles), con la sección y el color de la tabla de cables.
 5. Al acabar cada cable o puente, se marca en una copia impresa del dibujo y se comprueba con el polímetro (apartado 6).
 
 **Está bien si** cada línea del dibujo está tachada en la copia impresa y pita con el polímetro, y no pita con GND salvo las negras. **Error típico**: fiarse del color del dibujo para elegir el cable. El dibujo va por redes (rojo = 5 V); el cable de verdad, por la tabla (rojo = batería).
@@ -350,9 +350,9 @@ Sale de la [tabla de pines, red a red](tabla-de-pines.md). Cada cable une dos pa
 
 Se ve dibujada en el [dibujo de cableado](#dibujo-de-cableado), con los mismos números Wnn.
 
-**Convenio de colores** (del cable de verdad; el dibujo de cableado usa otros, por redes): rojo = batería, naranja = +5V, marrón = +3V3, violeta = 12 V al generador, **negro = GND (siempre)**; amarillo y verde = I2C y reloj; azul y blanco = otras señales; gris = medida. Solo el camino de la batería (W01-W07, de 22 AWG) y el cable de alta tensión no son de 26 AWG.
+**Convenio de colores** (del cable de verdad; el dibujo de cableado usa otros, por redes): rojo = batería, naranja = +5V, marrón = +3V3, violeta = 12 V al generador, **negro = GND (siempre)**; amarillo y verde = I2C y reloj; azul y blanco = otras señales; gris = medida. Solo el camino de la batería (W01-W07, de 22 AWG), los cables de alta tensión (W44 y W49) y el hilo de la antena (W48) no son de 26 AWG.
 
-**Sección**: casi todo va con cable de silicona de **26 AWG (0,13 mm²)**. El camino de la batería hasta el tapón (W01-W07, hasta 1,85 A del fusible F1) va con **22 AWG (0,33 mm²)**, que está en la lista de materiales. Las **longitudes son estimadas** (distancias entre puntos más la holgura): se rehacen con las piezas reales.
+**Sección**: casi todo va con cable de silicona de **26 AWG (0,13 mm²)**. El camino de la batería hasta el tapón (W01-W07, hasta 1,85 A del fusible F1) va con **22 AWG (0,33 mm²)**, que está en la lista de materiales. Las **longitudes son estimadas** (distancias entre puntos más la holgura): se rehacen con las piezas reales. La excepción es W48, la antena: mide **165 mm exactos**.
 
 | N.º | De | A | Red | Color | Sección | Long. (mm, est.) | Nota |
 |---|---|---|---|---|---|---:|---|
@@ -403,6 +403,8 @@ Se ve dibujada en el [dibujo de cableado](#dibujo-de-cableado), con los mismos n
 | W45 | R31.2 (caja de alta tensión) | R32.1 (placa B) | `VDIV` | gris | 26 AWG (0,13 mm2) | 100 | Aquí la tensión ya es de ~1,65 V (divisor de 20.001). La única R de alta tensión del tramo es R31. |
 | W46 | X1.2 (anillo) | R20.1 (placa B) | `ANILLO` | marrón | 26 AWG (0,13 mm2) | 140 | El anillo está a masa a través de R20 y VBIAS; D7 protege. |
 | W47 | malla de cobre de U10 (apantallado) | C18.2 (placa B, GND) | `GND` | negro | 26 AWG (0,13 mm2) | 130 | De la nota del esquema (hoja 4): el apantallado se une a GND en UN SOLO punto, sin tocar el cable de -HV. No sale en la tabla de pines. |
+| W48 | AE1.1 (antena, hilo flexible) | U5.9 (placa A, Ra-02 ANT) | `ANT` | (el propio hilo de la antena) | hilo flexible de la antena (AE1, lista de materiales) | 165 | Es la antena misma: 165 mm exactos (especificación) desde la soldadura hasta la punta, sin cable añadido (apartado 8.1). NUNCA encender la radio sin ella. |
+| W49 | U10.3 (generador, salida −HV) | R33.1 (caja de alta tensión) | `HV_OUT` | (cable de alta tensión) | cable de al menos 15 kV + funda (ver lista de materiales) | 50 | Dentro de la caja de alta tensión. Si el generador trae su cable de salida, se usa ese, recortado. Lejos del cable de 12 V. Se conecta con el generador, antes que W42 (paso 4.14). |
 
 **Antes de dar un cable por bueno**: con el polímetro en continuidad, un extremo en cada patilla: **tiene que pitar**. Después, un extremo en el cable y el otro en GND: **no debe pitar** (salvo los cables de GND).
 
@@ -545,7 +547,7 @@ Con U7 pinchado, +3V3 puesto y **sin generador**: AIN0 (U7.7), AIN1 (U7.8) y A3 
 
 ![Antena del CanSat](img/antena-cansat.png)
 
-- Es un **hilo flexible de 165 mm** (especificación) soldado a la patilla ANT de la Ra-02 (U5, patilla 9) y sujeto a una cuerda del paracaídas.
+- Es un **hilo flexible de 165 mm** (especificación) soldado a la patilla ANT de la Ra-02 (U5, patilla 9; es el W48 de la tabla de cables) y sujeto a una cuerda del paracaídas.
 - **λ = 299.792.458 / 433,5 MHz = 691,6 mm**; un cuarto de onda son **172,9 mm**. Los 165 mm son un 95 % (los hilos reales se acortan un poco; el valor 165 mm es el de la especificación, la reducción es nuestra explicación).
 - Si la organización asigna otra frecuencia (P10), se recalcula con la misma fórmula.
 

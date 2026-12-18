@@ -197,7 +197,39 @@ def dibujos_de_cableado(datos):
         anotar("OK" if not faltan else "FALLO", f"cableado-{dibujo}: no falta ninguna conexion entre modulos",
                "redes partidas: " + ", ".join(faltan) if faltan else f"{len(trozos)} redes completas")
 
-    # 3) los cables de la tabla que no salen en el dibujo, y que estén los dibujos
+    # 3) la tabla de cables tiene todas las conexiones entre módulos: dentro de una misma placa (A, B), de la caja
+    #    de alta tensión o de un mismo módulo suelto las patillas de una red se unen sin cable; entre sitios
+    #    distintos solo con los cables de la tabla
+    redes = datos["cansat"]["redes"]
+    sitio = {}
+    for d in cableado.CANSAT:
+        for ref in d.get("miembros") or [d["ref"]]:
+            sitio[ref] = d["lugar"] if d["lugar"] in ("A", "B", "AT") else d["ref"]
+    padre = {}
+
+    def raiz(n):
+        padre.setdefault(n, n)
+        while padre[n] != n:
+            padre[n] = padre[padre[n]]
+            n = padre[n]
+        return n
+
+    for p, red in redes.items():
+        if red:
+            padre[raiz(p)] = raiz((red, sitio[p.split(".")[0]]))
+    for t in tabla.values():
+        ma, mb = re.match(r"[A-Z]+\d+\.\d+", t["de"]), re.match(r"[A-Z]+\d+\.\d+", t["a"])
+        if ma and mb:
+            padre[raiz(ma.group(0))] = raiz(mb.group(0))
+    trozos = {}
+    for p, red in redes.items():
+        if red:
+            trozos.setdefault(red, {}).setdefault(raiz(p), set()).add(sitio[p.split(".")[0]])
+    faltan = [f"{red} ({' / '.join(', '.join(sorted(s)) for s in t.values())})" for red, t in sorted(trozos.items()) if len(t) > 1]
+    anotar("OK" if not faltan else "FALLO", "tabla de cables tiene todas las conexiones entre modulos del esquema",
+           "sin cable entre: " + "; ".join(faltan) if faltan else f"{len(tabla)} cables, {len(trozos)} redes")
+
+    # 4) los cables de la tabla que no salen en el dibujo, y que estén los dibujos
     no_dibujados = sorted(set(tabla) - {f["cable"] for f in filas})
     sin_patilla = [w for w in no_dibujados if not (re.match(r"[A-Z]+\d+\.\d+", tabla[w]["de"]) and re.match(r"[A-Z]+\d+\.\d+", tabla[w]["a"]))]
     otros = [w for w in no_dibujados if w not in sin_patilla]

@@ -60,8 +60,6 @@ cansat;B35;C21.2;C22.2;VBIAS;puente;Shunt del anillo;Divisor (parte baja)
 cansat;B36;U7.10;C21.2;VBIAS;puente;U7 ADS1115;Shunt del anillo
 cansat;M01;U6.1;U6.5;+3V3;puente;U6 BME280 (presión);U6 BME280 (presión)
 cansat;M02;U6.2;U6.6;GND;puente;U6 BME280 (presión);U6 BME280 (presión)
-cansat;N01;AE1.1;U5.9;ANT;cable;AE1 Antena;U5 Radio Ra-02
-cansat;N02;U10.3;R33.1;HV_OUT;cable;U10 Generador AT;Caja de alta tensión
 cansat;W01;BT1.1;U1.1;BAT+;cable;BT1 Batería 18650;U1 Protección 1S
 cansat;W02;BT1.2;U1.2;BAT-;cable;BT1 Batería 18650;U1 Protección 1S
 cansat;W03;U1.3;F1.1;BAT_PROT;cable;U1 Protección 1S;F1 Fusible 1,85 A
@@ -108,6 +106,8 @@ cansat;W43;C18.2;U10.2;GND;cable;Salida al generador;U10 Generador AT
 cansat;W44;R35.2;X1.1;HILO;cable;Caja de alta tensión;X1 Propulsor
 cansat;W45;R31.2;R32.1;VDIV;cable;Caja de alta tensión;Divisor (parte baja)
 cansat;W46;X1.2;R20.1;ANILLO;cable;X1 Propulsor;Shunt del anillo
+cansat;W48;AE1.1;U5.9;ANT;cable;AE1 Antena;U5 Radio Ra-02
+cansat;W49;U10.3;R33.1;HV_OUT;cable;U10 Generador AT;Caja de alta tensión
 tierra;T01;U1.30;C1.1;+3V3;cable;U1 ESP32 DevKit 30 pines;Filtro de la radio
 tierra;T02;U2.1;C1.1;+3V3;cable;U2 Radio Ra-02;Filtro de la radio
 tierra;T03;U2.9;J1.1;ANT;cable;U2 Radio Ra-02;J1 Conector SMA
