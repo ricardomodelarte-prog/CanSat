@@ -259,16 +259,16 @@ En vuelo se puede *estimar* el empuje con la corriente medida y la relación T/I
 
 ## **Cuánto cambia el aire según la altura**
 
-Cambio de densidad desde el suelo de Madrid (calc. con la atmósfera estándar: 6,5 °C menos por kilómetro). No depende de la presión del suelo, que en Madrid es de unos 930-950 hPa, sino de su temperatura: cada intervalo va de un día a 25 °C a uno a 5 °C. Los ciclos útiles cuentan desde que se detecta la caída (10 m bajo el máximo más 1 s; 5 m y 0,5 s en el perfil bajo) hasta 30 m sobre el suelo (15 m en el perfil bajo).
+Cambio de densidad desde el suelo de Madrid (calc. con la atmósfera estándar: 6,5 °C menos por kilómetro). No depende de la presión del suelo, que en Madrid es de unos 930-950 hPa, sino de su temperatura: cada intervalo va de un día a 25 °C a uno a 5 °C. Los ciclos útiles cuentan desde que se detecta la caída hasta que el propulsor se apaga cerca del suelo. Del tramo de caída se descuentan los 10 m bajo el máximo que hacen falta para detectar la caída, 1 s de confirmación (9 m a 9 m/s) y los 30 m finales, con el propulsor apagado; en el perfil bajo, 5 m, 0,5 s (4,5 m) y 15 m. Quedan H − 49 m (perfil normal) y H − 24,5 m (perfil bajo), que a 9 m/s se reparten en ciclos enteros de 4 s y de 1 s. Por ejemplo, a 500 m: 451 m son 50,1 s, es decir, 12 ciclos de 4 s; y 475,5 m son 52,8 s, es decir, 52 ciclos de 1 s. No se cuenta la aceleración del principio de la caída.
 
 | Suelta | La densidad baja | Caída a 9 m/s | Ciclos normales (4 s) | Ciclos cortos (1 s) |
 | :---- | :---- | :---- | :---- | :---- |
 | 100 m | 0,9-1,0 % | 11 s | 1 | 7 |
-| 120 m | 1,1-1,2 % | 13 s | 1-2 | 9 |
+| 120 m | 1,1-1,2 % | 13 s | 1 | 9 |
 | 500 m | 4,6-4,9 % | 56 s | 12 | 52 |
-| 1.000 m | 9,0-9,6 % | 111 s | 26 | 107 |
+| 1.000 m | 9,0-9,6 % | 111 s | 26 | 108 |
 
-Son las cifras de la especificación. Los ciclos son aproximados: dependen de la velocidad real y de cómo se cuenten el primero y el último. Con la cuenta sencilla de docs/manual/cuentas.py, los del perfil bajo salen 8, 10, 52 y 108\.
+Son las cifras de la especificación, y coinciden con la cuenta de docs/manual/cuentas.py. En el vuelo real cambiarán un poco: dependen de la velocidad de caída de verdad.
 
 ## **Si la suelta es baja: 100-120 m**
 
