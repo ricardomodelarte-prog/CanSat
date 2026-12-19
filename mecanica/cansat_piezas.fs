@@ -20,10 +20,9 @@ import(path : "onshape/std/common.fs", version : "3149.0");
 //  se imprimen y se comprueban las interferencias (informe en la operación).
 // ============================================================================
 
-const LONGITUD = { (millimeter) : [-100, 1, 400] } as LengthBoundSpec;
-const ANGULO = { (degree) : [-360, 0, 360] } as AngleBoundSpec;
-const ENTERO = { (unitless) : [1, 6, 24] } as IntegerBoundSpec;
-const REAL01 = { (unitless) : [0, 0.5, 1] } as RealBoundSpec;
+// Cada parametro lleva su propio intervalo [minimo, por defecto, maximo]. La interfaz de Onshape toma
+// el valor por defecto de ese intervalo (o de "Default" en los booleanos), no del mapa DEFECTOS, que solo
+// rellena parametros que falten en operaciones antiguas. Los dos tienen que coincidir.
 
 const DEFECTOS = {
     "diamExt" : 66 * millimeter,
@@ -885,474 +884,474 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
         {
             // Diámetro exterior del cuerpo: 66  (de la especificación o la guía. R1: lata de 66 mm; nada puede pasar de 66 mm)
             annotation { "Name" : "Diametro exterior del cuerpo" }
-            isLength(definition.diamExt, LONGITUD);
+            isLength(definition.diamExt, { (millimeter) : [0, 66, 200] } as LengthBoundSpec);
             // Diámetro interior del cuerpo: 63.6  (de la especificación o la guía. Pared de 1,2 mm (guía, apartado 11.1))
             annotation { "Name" : "Diametro interior del cuerpo" }
-            isLength(definition.diamInt, LONGITUD);
+            isLength(definition.diamInt, { (millimeter) : [0, 63.6, 200] } as LengthBoundSpec);
             // Altura total de la parte impresa: 113  (de la especificación o la guía. 40 de conducto + 73 de electrónica; límite 115 mm (sin antena, enganche ni paracaídas))
             annotation { "Name" : "Altura total de la parte impresa" }
-            isLength(definition.altoTotal, LONGITUD);
+            isLength(definition.altoTotal, { (millimeter) : [0, 113, 200] } as LengthBoundSpec);
             // Altura del conducto (hasta la cara inferior del separador): 40  (de la especificación o la guía. Los 40 mm inferiores del cuerpo)
             annotation { "Name" : "Altura del conducto (hasta la cara inferior del separador)" }
-            isLength(definition.altoConducto, LONGITUD);
+            isLength(definition.altoConducto, { (millimeter) : [0, 40, 200] } as LengthBoundSpec);
             // Grosor de la tapa superior: 2  (de la especificación o la guía. masa.py: 2 mm)
             annotation { "Name" : "Grosor de la tapa superior" }
-            isLength(definition.grosorTapaSup, LONGITUD);
+            isLength(definition.grosorTapaSup, { (millimeter) : [0, 2, 200] } as LengthBoundSpec);
             // Grosor de la tapa inferior (rejilla): 2  (de la especificación o la guía. masa.py: 2 mm)
             annotation { "Name" : "Grosor de la tapa inferior (rejilla)" }
-            isLength(definition.grosorTapaInf, LONGITUD);
+            isLength(definition.grosorTapaInf, { (millimeter) : [0, 2, 200] } as LengthBoundSpec);
             // Grosor de la placa separadora: 3  (de la especificación o la guía. Esquema: 3 mm; masa.py supone 2,4 mm: contradicción (guía, apéndice B). Se toma 3 mm)
             annotation { "Name" : "Grosor de la placa separadora" }
-            isLength(definition.grosorSeparador, LONGITUD);
+            isLength(definition.grosorSeparador, { (millimeter) : [0, 3, 200] } as LengthBoundSpec);
             // Holgura de ajuste deslizante: 0.2  (de la especificación o la guía. Guía, apartado 11: 0,2 mm)
             annotation { "Name" : "Holgura de ajuste deslizante" }
-            isLength(definition.holguraDeslizante, LONGITUD);
+            isLength(definition.holguraDeslizante, { (millimeter) : [0, 0.2, 200] } as LengthBoundSpec);
             // Holgura de alojamientos de piezas: 0.3  (de la especificación o la guía. Guía, apartado 11: 0,3-0,4 mm (se comprueba con una pieza de prueba))
             annotation { "Name" : "Holgura de alojamientos de piezas" }
-            isLength(definition.holguraAlojamiento, LONGITUD);
+            isLength(definition.holguraAlojamiento, { (millimeter) : [0, 0.3, 200] } as LengthBoundSpec);
             // Diámetro de los agujeros M3: 3.2  (de la especificación o la guía. Guía, apartado 11: 3,2 mm)
             annotation { "Name" : "Diametro de los agujeros M3" }
-            isLength(definition.diamTornillo, LONGITUD);
+            isLength(definition.diamTornillo, { (millimeter) : [0, 3.2, 200] } as LengthBoundSpec);
             // Resalte de apoyo del separador: ancho: 1.5  (SUPUESTO. Anillo interior sobre el que descansa el separador)
             annotation { "Name" : "Resalte de apoyo del separador: ancho [supuesto]" }
-            isLength(definition.anchoResalteApoyo, LONGITUD);
+            isLength(definition.anchoResalteApoyo, { (millimeter) : [0, 1.5, 200] } as LengthBoundSpec);
             // Resalte de apoyo del separador: alto: 2  (SUPUESTO)
             annotation { "Name" : "Resalte de apoyo del separador: alto [supuesto]" }
-            isLength(definition.altoResalteApoyo, LONGITUD);
+            isLength(definition.altoResalteApoyo, { (millimeter) : [0, 2, 200] } as LengthBoundSpec);
             // Grosor del borde de las tapas (pestañas y aro): 2  (SUPUESTO. Donde entra el tornillo M3 radial)
             annotation { "Name" : "Grosor del borde de las tapas (pestanas y aro) [supuesto]" }
-            isLength(definition.grosorBordeTapa, LONGITUD);
+            isLength(definition.grosorBordeTapa, { (millimeter) : [0, 2, 200] } as LengthBoundSpec);
             // Altura de las pestañas de la tapa superior: 6  (SUPUESTO)
             annotation { "Name" : "Altura de las pestanas de la tapa superior [supuesto]" }
-            isLength(definition.altoBordeTapaSup, LONGITUD);
+            isLength(definition.altoBordeTapaSup, { (millimeter) : [0, 6, 200] } as LengthBoundSpec);
             // Altura del aro de la tapa inferior: 5  (SUPUESTO)
             annotation { "Name" : "Altura del aro de la tapa inferior [supuesto]" }
-            isLength(definition.altoBordeTapaInf, LONGITUD);
+            isLength(definition.altoBordeTapaInf, { (millimeter) : [0, 5, 200] } as LengthBoundSpec);
             // Ancho de las pestañas de la tapa superior: 14  (SUPUESTO)
             annotation { "Name" : "Ancho de las pestanas de la tapa superior [supuesto]" }
-            isLength(definition.anchoPestana, LONGITUD);
+            isLength(definition.anchoPestana, { (millimeter) : [0, 14, 200] } as LengthBoundSpec);
             // Tornillo radial 1: ángulo: 0  (SUPUESTO. Tres tornillos M3 radiales por pieza (tapas y separador); a 0°, 180° y 270° para esquivar las placas)
             annotation { "Name" : "Tornillo radial 1: angulo [supuesto]" }
-            isAngle(definition.angTornillo1, ANGULO);
+            isAngle(definition.angTornillo1, { (degree) : [-360, 0, 360] } as AngleBoundSpec);
             // Tornillo radial 2: ángulo: 180  (SUPUESTO)
             annotation { "Name" : "Tornillo radial 2: angulo [supuesto]" }
-            isAngle(definition.angTornillo2, ANGULO);
+            isAngle(definition.angTornillo2, { (degree) : [-360, 180, 360] } as AngleBoundSpec);
             // Tornillo radial 3: ángulo: 270  (SUPUESTO)
             annotation { "Name" : "Tornillo radial 3: angulo [supuesto]" }
-            isAngle(definition.angTornillo3, ANGULO);
+            isAngle(definition.angTornillo3, { (degree) : [-360, 270, 360] } as AngleBoundSpec);
         }
         annotation { "Group Name" : "Propulsor y conducto", "Collapsed By Default" : true }
         {
             // Diámetro del anillo (al centro del tubo): 45  (de la especificación o la guía. Especificación, apartado 9)
             annotation { "Name" : "Diametro del anillo (al centro del tubo)" }
-            isLength(definition.diamAnillo, LONGITUD);
+            isLength(definition.diamAnillo, { (millimeter) : [0, 45, 200] } as LengthBoundSpec);
             // Diámetro exterior del tubo del anillo: 4  (de la especificación o la guía. Tubo de aluminio de 4 mm)
             annotation { "Name" : "Diametro exterior del tubo del anillo" }
-            isLength(definition.diamTuboAnillo, LONGITUD);
+            isLength(definition.diamTuboAnillo, { (millimeter) : [0, 4, 200] } as LengthBoundSpec);
             // Separación hilo-anillo (8 a 14 mm): 12  (de la especificación o la guía. 12 mm inicial, regulable de 8 a 14 mm con varillas de nailon)
             annotation { "Name" : "Separacion hilo-anillo (8 a 14 mm)" }
-            isLength(definition.separacionHiloAnillo, LONGITUD);
+            isLength(definition.separacionHiloAnillo, { (millimeter) : [0, 12, 200] } as LengthBoundSpec);
             // Espacio libre sobre el hilo: 20  (de la especificación o la guía. 20 mm como mínimo hasta la placa separadora)
             annotation { "Name" : "Espacio libre sobre el hilo" }
-            isLength(definition.espacioLibreSobreHilo, LONGITUD);
+            isLength(definition.espacioLibreSobreHilo, { (millimeter) : [0, 20, 200] } as LengthBoundSpec);
             // Lado del hexágono del hilo: 21  (de la especificación o la guía. 126 mm de perímetro)
             annotation { "Name" : "Lado del hexagono del hilo" }
-            isLength(definition.ladoHexagono, LONGITUD);
+            isLength(definition.ladoHexagono, { (millimeter) : [0, 21, 200] } as LengthBoundSpec);
             // Ancho de las barras del marco del hilo: 5  (SUPUESTO. Número y forma de los soportes: PENDIENTE de decidir)
             annotation { "Name" : "Ancho de las barras del marco del hilo [supuesto]" }
-            isLength(definition.anchoMarcoHilo, LONGITUD);
+            isLength(definition.anchoMarcoHilo, { (millimeter) : [0, 5, 200] } as LengthBoundSpec);
             // Grosor del marco del hilo: 3  (SUPUESTO)
             annotation { "Name" : "Grosor del marco del hilo [supuesto]" }
-            isLength(definition.grosorMarcoHilo, LONGITUD);
+            isLength(definition.grosorMarcoHilo, { (millimeter) : [0, 3, 200] } as LengthBoundSpec);
             // Diámetro de las clavijas del hilo (6): 3  (SUPUESTO. Una clavija en cada vértice; el hilo va por fuera)
             annotation { "Name" : "Diametro de las clavijas del hilo (6) [supuesto]" }
-            isLength(definition.diamClavijaHilo, LONGITUD);
+            isLength(definition.diamClavijaHilo, { (millimeter) : [0, 3, 200] } as LengthBoundSpec);
             // Altura de las clavijas del hilo: 4  (SUPUESTO. El hilo queda a media altura de la clavija)
             annotation { "Name" : "Altura de las clavijas del hilo [supuesto]" }
-            isLength(definition.altoClavijaHilo, LONGITUD);
+            isLength(definition.altoClavijaHilo, { (millimeter) : [0, 4, 200] } as LengthBoundSpec);
             // Diámetro de las varillas de nailon: 3  (de la especificación o la guía. M3 de nailon; el agujero es diámetro + holgura deslizante)
             annotation { "Name" : "Diametro de las varillas de nailon" }
-            isLength(definition.diamVarilla, LONGITUD);
+            isLength(definition.diamVarilla, { (millimeter) : [0, 3, 200] } as LengthBoundSpec);
             // Ángulo de la primera varilla: 0  (SUPUESTO. Tres varillas a 120°)
             annotation { "Name" : "Angulo de la primera varilla [supuesto]" }
-            isAngle(definition.angVarilla0, ANGULO);
+            isAngle(definition.angVarilla0, { (degree) : [-360, 0, 360] } as AngleBoundSpec);
             // Radio al que van las varillas: 26.5  (SUPUESTO. Entre el anillo (radio 24,5) y los deflectores (28,6))
             annotation { "Name" : "Radio al que van las varillas [supuesto]" }
-            isLength(definition.radioVarillas, LONGITUD);
+            isLength(definition.radioVarillas, { (millimeter) : [0, 26.5, 200] } as LengthBoundSpec);
             // Ancho de las orejetas del marco: 8  (SUPUESTO)
             annotation { "Name" : "Ancho de las orejetas del marco [supuesto]" }
-            isLength(definition.anchoOrejeta, LONGITUD);
+            isLength(definition.anchoOrejeta, { (millimeter) : [0, 8, 200] } as LengthBoundSpec);
             // Radio exterior de las orejetas: 29.5  (SUPUESTO)
             annotation { "Name" : "Radio exterior de las orejetas [supuesto]" }
-            isLength(definition.radioExtOrejeta, LONGITUD);
+            isLength(definition.radioExtOrejeta, { (millimeter) : [0, 29.5, 200] } as LengthBoundSpec);
             // Largo de las varillas (solo referencia): 26  (SUPUESTO. Desde la tapa inferior; solo para la comprobación)
             annotation { "Name" : "Largo de las varillas (solo referencia) [supuesto]" }
-            isLength(definition.largoVarilla, LONGITUD);
+            isLength(definition.largoVarilla, { (millimeter) : [0, 26, 200] } as LengthBoundSpec);
             // Diámetro del taco de las varillas (tapa inferior): 7  (SUPUESTO)
             annotation { "Name" : "Diametro del taco de las varillas (tapa inferior) [supuesto]" }
-            isLength(definition.diamBosVarilla, LONGITUD);
+            isLength(definition.diamBosVarilla, { (millimeter) : [0, 7, 200] } as LengthBoundSpec);
             // Altura del taco de las varillas: 4  (SUPUESTO)
             annotation { "Name" : "Altura del taco de las varillas [supuesto]" }
-            isLength(definition.altoBosVarilla, LONGITUD);
+            isLength(definition.altoBosVarilla, { (millimeter) : [0, 4, 200] } as LengthBoundSpec);
             // Diámetro de los postes del anillo: 6  (SUPUESTO. Tres postes con cuna para el tubo de 4 mm + holgura)
             annotation { "Name" : "Diametro de los postes del anillo [supuesto]" }
-            isLength(definition.diamPosteAnillo, LONGITUD);
+            isLength(definition.diamPosteAnillo, { (millimeter) : [0, 6, 200] } as LengthBoundSpec);
             // Base del soporte del anillo: radio interior: 18  (SUPUESTO)
             annotation { "Name" : "Base del soporte del anillo: radio interior [supuesto]" }
-            isLength(definition.radioBaseAnilloInt, LONGITUD);
+            isLength(definition.radioBaseAnilloInt, { (millimeter) : [0, 18, 200] } as LengthBoundSpec);
             // Base del soporte del anillo: radio exterior: 22  (SUPUESTO)
             annotation { "Name" : "Base del soporte del anillo: radio exterior [supuesto]" }
-            isLength(definition.radioBaseAnilloExt, LONGITUD);
+            isLength(definition.radioBaseAnilloExt, { (millimeter) : [0, 22, 200] } as LengthBoundSpec);
             // Base del soporte del anillo: grosor: 1.2  (SUPUESTO)
             annotation { "Name" : "Base del soporte del anillo: grosor [supuesto]" }
-            isLength(definition.grosorBaseAnillo, LONGITUD);
+            isLength(definition.grosorBaseAnillo, { (millimeter) : [0, 1.2, 200] } as LengthBoundSpec);
             // Paso de la rejilla de la tapa inferior: 8  (SUPUESTO. Barra + hueco)
             annotation { "Name" : "Paso de la rejilla de la tapa inferior [supuesto]" }
-            isLength(definition.pasoRejilla, LONGITUD);
+            isLength(definition.pasoRejilla, { (millimeter) : [0, 8, 200] } as LengthBoundSpec);
             // Abertura de la rejilla (0 a 1): 0.5  (de la especificación o la guía. 50 % de abertura (masa.py))
             annotation { "Name" : "Abertura de la rejilla (0 a 1)" }
-            isReal(definition.aberturaRejilla, REAL01);
+            isReal(definition.aberturaRejilla, { (unitless) : [0, 0.5, 1] } as RealBoundSpec);
             // Radio máximo de la rejilla: 28.6  (SUPUESTO. Deja macizo el borde de la tapa)
             annotation { "Name" : "Radio maximo de la rejilla [supuesto]" }
-            isLength(definition.radioRejilla, LONGITUD);
+            isLength(definition.radioRejilla, { (millimeter) : [0, 28.6, 200] } as LengthBoundSpec);
             // Número de salidas laterales en laberinto: 6  (SUPUESTO. Altura y forma de las salidas: PENDIENTE (masa.py supone 4 g de laberinto))
             annotation { "Name" : "Numero de salidas laterales en laberinto [supuesto]" }
-            isInteger(definition.nSalidas, ENTERO);
+            isInteger(definition.nSalidas, { (unitless) : [1, 6, 24] } as IntegerBoundSpec);
             // Ángulo de la primera salida: 30  (SUPUESTO)
             annotation { "Name" : "Angulo de la primera salida [supuesto]" }
-            isAngle(definition.angSalida0, ANGULO);
+            isAngle(definition.angSalida0, { (degree) : [-360, 30, 360] } as AngleBoundSpec);
             // Ancho de cada salida: 12  (SUPUESTO)
             annotation { "Name" : "Ancho de cada salida [supuesto]" }
-            isLength(definition.anchoSalida, LONGITUD);
+            isLength(definition.anchoSalida, { (millimeter) : [0, 12, 200] } as LengthBoundSpec);
             // Alto de cada salida: 14  (SUPUESTO)
             annotation { "Name" : "Alto de cada salida [supuesto]" }
-            isLength(definition.altoSalida, LONGITUD);
+            isLength(definition.altoSalida, { (millimeter) : [0, 14, 200] } as LengthBoundSpec);
             // Altura del borde inferior de las salidas: 12  (SUPUESTO. Medida desde la cara inferior del cuerpo)
             annotation { "Name" : "Altura del borde inferior de las salidas [supuesto]" }
-            isLength(definition.zSalida, LONGITUD);
+            isLength(definition.zSalida, { (millimeter) : [0, 12, 200] } as LengthBoundSpec);
             // Margen del deflector a cada lado de la salida: 4  (SUPUESTO)
             annotation { "Name" : "Margen del deflector a cada lado de la salida [supuesto]" }
-            isLength(definition.margenDeflector, LONGITUD);
+            isLength(definition.margenDeflector, { (millimeter) : [0, 4, 200] } as LengthBoundSpec);
             // Grosor de los deflectores: 1.2  (SUPUESTO)
             annotation { "Name" : "Grosor de los deflectores [supuesto]" }
-            isLength(definition.grosorDeflector, LONGITUD);
+            isLength(definition.grosorDeflector, { (millimeter) : [0, 1.2, 200] } as LengthBoundSpec);
             // Hueco entre deflector y pared: 2  (SUPUESTO)
             annotation { "Name" : "Hueco entre deflector y pared [supuesto]" }
-            isLength(definition.huecoDeflector, LONGITUD);
+            isLength(definition.huecoDeflector, { (millimeter) : [0, 2, 200] } as LengthBoundSpec);
             // Altura del aro base del laberinto: 3  (SUPUESTO)
             annotation { "Name" : "Altura del aro base del laberinto [supuesto]" }
-            isLength(definition.altoAnilloLaberinto, LONGITUD);
+            isLength(definition.altoAnilloLaberinto, { (millimeter) : [0, 3, 200] } as LengthBoundSpec);
         }
         annotation { "Group Name" : "Placas y celda", "Collapsed By Default" : true }
         {
             // Ancho de las placas A y B: 57  (de la especificación o la guía. 22 × 26 agujeros ≈ 57 × 67 mm (guía, apartado 3))
             annotation { "Name" : "Ancho de las placas A y B" }
-            isLength(definition.anchoPlaca, LONGITUD);
+            isLength(definition.anchoPlaca, { (millimeter) : [0, 57, 200] } as LengthBoundSpec);
             // Alto de las placas A y B: 67  (de la especificación o la guía)
             annotation { "Name" : "Alto de las placas A y B" }
-            isLength(definition.altoPlaca, LONGITUD);
+            isLength(definition.altoPlaca, { (millimeter) : [0, 67, 200] } as LengthBoundSpec);
             // Grosor de las placas: 1.6  (de la especificación o la guía. FR4 de 1,6 mm)
             annotation { "Name" : "Grosor de las placas" }
-            isLength(definition.grosorPlaca, LONGITUD);
+            isLength(definition.grosorPlaca, { (millimeter) : [0, 1.6, 200] } as LengthBoundSpec);
             // Distancia entre los centros de las placas: 30  (SUPUESTO. Planta: 30 mm entre placas (placas a 15 mm del eje, suposición))
             annotation { "Name" : "Distancia entre los centros de las placas [supuesto]" }
-            isLength(definition.separacionPlacas, LONGITUD);
+            isLength(definition.separacionPlacas, { (millimeter) : [0, 30, 200] } as LengthBoundSpec);
             // Altura de las guías de las placas: 6  (SUPUESTO)
             annotation { "Name" : "Altura de las guias de las placas [supuesto]" }
-            isLength(definition.altoGuiaPlaca, LONGITUD);
+            isLength(definition.altoGuiaPlaca, { (millimeter) : [0, 6, 200] } as LengthBoundSpec);
             // Grosor de los labios de las guías: 1.6  (SUPUESTO)
             annotation { "Name" : "Grosor de los labios de las guias [supuesto]" }
-            isLength(definition.grosorGuiaPlaca, LONGITUD);
+            isLength(definition.grosorGuiaPlaca, { (millimeter) : [0, 1.6, 200] } as LengthBoundSpec);
             // Guía derecha (dos labios): x inicial: 4  (SUPUESTO)
             annotation { "Name" : "Guia derecha (dos labios): x inicial [supuesto]" }
-            isLength(definition.guiaDerX0, LONGITUD);
+            isLength(definition.guiaDerX0, { (millimeter) : [-100, 4, 100] } as LengthBoundSpec);
             // Guía derecha (dos labios): x final: 24  (SUPUESTO)
             annotation { "Name" : "Guia derecha (dos labios): x final [supuesto]" }
-            isLength(definition.guiaDerX1, LONGITUD);
+            isLength(definition.guiaDerX1, { (millimeter) : [-100, 24, 100] } as LengthBoundSpec);
             // Guía izquierda (labio exterior): x inicial: -25  (SUPUESTO. A la izquierda no hay sitio para el labio interior: está la caja de alta tensión)
             annotation { "Name" : "Guia izquierda (labio exterior): x inicial [supuesto]" }
-            isLength(definition.guiaIzqX0, LONGITUD);
+            isLength(definition.guiaIzqX0, { (millimeter) : [-100, -25, 100] } as LengthBoundSpec);
             // Guía izquierda (labio exterior): x final: -4  (SUPUESTO)
             annotation { "Name" : "Guia izquierda (labio exterior): x final [supuesto]" }
-            isLength(definition.guiaIzqX1, LONGITUD);
+            isLength(definition.guiaIzqX1, { (millimeter) : [-100, -4, 100] } as LengthBoundSpec);
             // Diámetro de la celda 18650: 18  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR: diámetro real de la celda (18,0 nominal; las hay de hasta 18,6))
             annotation { "Name" : "Diametro de la celda 18650 [PENDIENTE DE MEDIR]" }
-            isLength(definition.celdaD, LONGITUD);
+            isLength(definition.celdaD, { (millimeter) : [0, 18, 200] } as LengthBoundSpec);
             // Altura de la celda 18650: 65  (de la especificación o la guía. 18 × 65 mm sin protección)
             annotation { "Name" : "Altura de la celda 18650" }
-            isLength(definition.celdaAlto, LONGITUD);
+            isLength(definition.celdaAlto, { (millimeter) : [0, 65, 200] } as LengthBoundSpec);
             // Celda: posición x: 14.3  (SUPUESTO. Planta propuesta (a la derecha de la caja))
             annotation { "Name" : "Celda: posicion x [supuesto]" }
-            isLength(definition.celdaX, LONGITUD);
+            isLength(definition.celdaX, { (millimeter) : [-100, 14.3, 100] } as LengthBoundSpec);
             // Celda: posición y: 0  (SUPUESTO)
             annotation { "Name" : "Celda: posicion y [supuesto]" }
-            isLength(definition.celdaY, LONGITUD);
+            isLength(definition.celdaY, { (millimeter) : [-100, 0, 100] } as LengthBoundSpec);
             // Pared de los soportes: 1.2  (de la especificación o la guía. La del cuerpo)
             annotation { "Name" : "Pared de los soportes" }
-            isLength(definition.paredSoporte, LONGITUD);
+            isLength(definition.paredSoporte, { (millimeter) : [0, 1.2, 200] } as LengthBoundSpec);
             // Suelo del alojamiento de la celda: 1.5  (SUPUESTO. PENDIENTE: contactos de muelle o lámina (caben en el margen que queda arriba))
             annotation { "Name" : "Suelo del alojamiento de la celda [supuesto]" }
-            isLength(definition.sueloCelda, LONGITUD);
+            isLength(definition.sueloCelda, { (millimeter) : [0, 1.5, 200] } as LengthBoundSpec);
             // Altura de las paredes del alojamiento de la celda: 40  (SUPUESTO)
             annotation { "Name" : "Altura de las paredes del alojamiento de la celda [supuesto]" }
-            isLength(definition.altoParedCelda, LONGITUD);
+            isLength(definition.altoParedCelda, { (millimeter) : [0, 40, 200] } as LengthBoundSpec);
             // Ancho de los 3 huecos de las paredes de la celda: 12  (SUPUESTO. Para sacar la celda y pasar los cables)
             annotation { "Name" : "Ancho de los 3 huecos de las paredes de la celda [supuesto]" }
-            isLength(definition.anchoHuecoCelda, LONGITUD);
+            isLength(definition.anchoHuecoCelda, { (millimeter) : [0, 12, 200] } as LengthBoundSpec);
             // Agujero del contacto inferior de la celda: 6  (SUPUESTO)
             annotation { "Name" : "Agujero del contacto inferior de la celda [supuesto]" }
-            isLength(definition.diamAgujeroContacto, LONGITUD);
+            isLength(definition.diamAgujeroContacto, { (millimeter) : [0, 6, 200] } as LengthBoundSpec);
         }
         annotation { "Group Name" : "Alta tension", "Collapsed By Default" : true }
         {
             // Generador: largo (va de pie, en vertical): 42  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR: la ficha no se ha abierto (guía, apartado 10))
             annotation { "Name" : "Generador: largo (va de pie, en vertical) [PENDIENTE DE MEDIR]" }
-            isLength(definition.genLargo, LONGITUD);
+            isLength(definition.genLargo, { (millimeter) : [0, 42, 200] } as LengthBoundSpec);
             // Generador: ancho (eje x): 25  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR)
             annotation { "Name" : "Generador: ancho (eje x) [PENDIENTE DE MEDIR]" }
-            isLength(definition.genAncho, LONGITUD);
+            isLength(definition.genAncho, { (millimeter) : [0, 25, 200] } as LengthBoundSpec);
             // Generador: fondo (eje y): 21  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR; qué lado es el largo y por dónde salen los cables también)
             annotation { "Name" : "Generador: fondo (eje y) [PENDIENTE DE MEDIR]" }
-            isLength(definition.genAlto, LONGITUD);
+            isLength(definition.genAlto, { (millimeter) : [0, 21, 200] } as LengthBoundSpec);
             // Pared de la caja de alta tensión: 3  (de la especificación o la guía. 3 mm de PLA macizo)
             annotation { "Name" : "Pared de la caja de alta tension" }
-            isLength(definition.paredAT, LONGITUD);
+            isLength(definition.paredAT, { (millimeter) : [0, 3, 200] } as LengthBoundSpec);
             // Caja de alta tensión: posición x: -12.5  (SUPUESTO. Planta propuesta)
             annotation { "Name" : "Caja de alta tension: posicion x [supuesto]" }
-            isLength(definition.cajaX, LONGITUD);
+            isLength(definition.cajaX, { (millimeter) : [-100, -12.5, 100] } as LengthBoundSpec);
             // Caja de alta tensión: posición y: 0  (SUPUESTO)
             annotation { "Name" : "Caja de alta tension: posicion y [supuesto]" }
-            isLength(definition.cajaY, LONGITUD);
+            isLength(definition.cajaY, { (millimeter) : [-100, 0, 100] } as LengthBoundSpec);
             // Altura extra dentro de la caja (resistencias): 0  (SUPUESTO. R30, R31 y R33-R35 van dentro de la caja: si no caben, aumentar)
             annotation { "Name" : "Altura extra dentro de la caja (resistencias) [supuesto]" }
-            isLength(definition.extraCajaAlto, LONGITUD);
+            isLength(definition.extraCajaAlto, { (millimeter) : [0, 0, 200] } as LengthBoundSpec);
             // Paso del cable de alta tensión (suelo y separador): 6  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR: depende del cable (15 kV + funda))
             annotation { "Name" : "Paso del cable de alta tension (suelo y separador) [PENDIENTE DE MEDIR]" }
-            isLength(definition.pasoCableAT, LONGITUD);
+            isLength(definition.pasoCableAT, { (millimeter) : [0, 6, 200] } as LengthBoundSpec);
             // Paso del cable del anillo (separador): 5  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR)
             annotation { "Name" : "Paso del cable del anillo (separador) [PENDIENTE DE MEDIR]" }
-            isLength(definition.pasoCableAnillo, LONGITUD);
+            isLength(definition.pasoCableAnillo, { (millimeter) : [0, 5, 200] } as LengthBoundSpec);
             // Paso del cable del anillo: x: 0  (SUPUESTO)
             annotation { "Name" : "Paso del cable del anillo: x [supuesto]" }
-            isLength(definition.pasoAnilloX, LONGITUD);
+            isLength(definition.pasoAnilloX, { (millimeter) : [-100, 0, 100] } as LengthBoundSpec);
             // Paso del cable del anillo: y: -24  (SUPUESTO. Fuera de las placas, lejos del cable de alta tensión)
             annotation { "Name" : "Paso del cable del anillo: y [supuesto]" }
-            isLength(definition.pasoAnilloY, LONGITUD);
+            isLength(definition.pasoAnilloY, { (millimeter) : [-100, -24, 100] } as LengthBoundSpec);
             // Salida de cables de baja tensión de la caja: ancho: 6  (SUPUESTO. Muesca en la pared hacia la celda; dónde salen los cables: PENDIENTE)
             annotation { "Name" : "Salida de cables de baja tension de la caja: ancho [supuesto]" }
-            isLength(definition.anchoSalidaCablesCaja, LONGITUD);
+            isLength(definition.anchoSalidaCablesCaja, { (millimeter) : [0, 6, 200] } as LengthBoundSpec);
             // Salida de cables de baja tensión de la caja: alto: 4  (SUPUESTO)
             annotation { "Name" : "Salida de cables de baja tension de la caja: alto [supuesto]" }
-            isLength(definition.altoSalidaCablesCaja, LONGITUD);
+            isLength(definition.altoSalidaCablesCaja, { (millimeter) : [0, 4, 200] } as LengthBoundSpec);
             // Grosor de la tapa de la caja de alta tensión: 3  (de la especificación o la guía. 3 mm de PLA macizo)
             annotation { "Name" : "Grosor de la tapa de la caja de alta tension" }
-            isLength(definition.grosorTapaCaja, LONGITUD);
+            isLength(definition.grosorTapaCaja, { (millimeter) : [0, 3, 200] } as LengthBoundSpec);
             // Altura del encaje de la tapa de la caja: 1.5  (SUPUESTO)
             annotation { "Name" : "Altura del encaje de la tapa de la caja [supuesto]" }
-            isLength(definition.enchufeTapaCaja, LONGITUD);
+            isLength(definition.enchufeTapaCaja, { (millimeter) : [0, 1.5, 200] } as LengthBoundSpec);
         }
         annotation { "Group Name" : "Modulos y ventanas", "Collapsed By Default" : true }
         {
             // GPS BN-220: largo: 22  (de la especificación o la guía. 22 × 20 × 6 mm)
             annotation { "Name" : "GPS BN-220: largo" }
-            isLength(definition.gpsL, LONGITUD);
+            isLength(definition.gpsL, { (millimeter) : [0, 22, 200] } as LengthBoundSpec);
             // GPS BN-220: ancho: 20  (de la especificación o la guía)
             annotation { "Name" : "GPS BN-220: ancho" }
-            isLength(definition.gpsW, LONGITUD);
+            isLength(definition.gpsW, { (millimeter) : [0, 20, 200] } as LengthBoundSpec);
             // GPS BN-220: alto: 6  (de la especificación o la guía)
             annotation { "Name" : "GPS BN-220: alto" }
-            isLength(definition.gpsH, LONGITUD);
+            isLength(definition.gpsH, { (millimeter) : [0, 6, 200] } as LengthBoundSpec);
             // GPS: posición x: -15  (SUPUESTO. Arriba, bajo la tapa, con vista al cielo)
             annotation { "Name" : "GPS: posicion x [supuesto]" }
-            isLength(definition.gpsX, LONGITUD);
+            isLength(definition.gpsX, { (millimeter) : [-100, -15, 100] } as LengthBoundSpec);
             // GPS: posición y: 0  (SUPUESTO)
             annotation { "Name" : "GPS: posicion y [supuesto]" }
-            isLength(definition.gpsY, LONGITUD);
+            isLength(definition.gpsY, { (millimeter) : [-100, 0, 100] } as LengthBoundSpec);
             // GPS: labio inferior del soporte: 1.5  (SUPUESTO. Cómo sale su cable: PENDIENTE)
             annotation { "Name" : "GPS: labio inferior del soporte [supuesto]" }
-            isLength(definition.labioGPS, LONGITUD);
+            isLength(definition.labioGPS, { (millimeter) : [0, 1.5, 200] } as LengthBoundSpec);
             // BME280: largo: 15  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR (supuesto de un módulo GY-BME280 típico))
             annotation { "Name" : "BME280: largo [PENDIENTE DE MEDIR]" }
-            isLength(definition.bmeL, LONGITUD);
+            isLength(definition.bmeL, { (millimeter) : [0, 15, 200] } as LengthBoundSpec);
             // BME280: ancho: 11  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR)
             annotation { "Name" : "BME280: ancho [PENDIENTE DE MEDIR]" }
-            isLength(definition.bmeW, LONGITUD);
+            isLength(definition.bmeW, { (millimeter) : [0, 11, 200] } as LengthBoundSpec);
             // BME280: grosor: 3  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR)
             annotation { "Name" : "BME280: grosor [PENDIENTE DE MEDIR]" }
-            isLength(definition.bmeH, LONGITUD);
+            isLength(definition.bmeH, { (millimeter) : [0, 3, 200] } as LengthBoundSpec);
             // BME280: posición x: 28.3  (SUPUESTO. En el hueco de la derecha, de pie; entrada de aire por la pared)
             annotation { "Name" : "BME280: posicion x [supuesto]" }
-            isLength(definition.bmeX, LONGITUD);
+            isLength(definition.bmeX, { (millimeter) : [-100, 28.3, 100] } as LengthBoundSpec);
             // BME280: altura de la base del soporte: 43  (SUPUESTO. Sobre el separador)
             annotation { "Name" : "BME280: altura de la base del soporte [supuesto]" }
-            isLength(definition.bmeZ, LONGITUD);
+            isLength(definition.bmeZ, { (millimeter) : [0, 43, 200] } as LengthBoundSpec);
             // BME280: ángulo de los agujeros de aire: 0  (SUPUESTO)
             annotation { "Name" : "BME280: angulo de los agujeros de aire [supuesto]" }
-            isAngle(definition.bmeAngulo, ANGULO);
+            isAngle(definition.bmeAngulo, { (degree) : [-360, 0, 360] } as AngleBoundSpec);
             // BME280: diámetro de los agujeros de aire: 3  (SUPUESTO)
             annotation { "Name" : "BME280: diametro de los agujeros de aire [supuesto]" }
-            isLength(definition.bmeAireDiam, LONGITUD);
+            isLength(definition.bmeAireDiam, { (millimeter) : [0, 3, 200] } as LengthBoundSpec);
             // BME280: paso de los agujeros de aire: 5  (SUPUESTO. Rejilla de 3 filas × 2 columnas)
             annotation { "Name" : "BME280: paso de los agujeros de aire [supuesto]" }
-            isLength(definition.bmePasoAire, LONGITUD);
+            isLength(definition.bmePasoAire, { (millimeter) : [0, 5, 200] } as LengthBoundSpec);
             // Suelo de los soportes de módulos: 1  (SUPUESTO)
             annotation { "Name" : "Suelo de los soportes de modulos [supuesto]" }
-            isLength(definition.sueloSoporte, LONGITUD);
+            isLength(definition.sueloSoporte, { (millimeter) : [0, 1, 200] } as LengthBoundSpec);
             // U1 apilada sobre el soporte del BME280: True  (SUPUESTO. Si no, se usa la altura u1Z)
-            annotation { "Name" : "U1 apilada sobre el soporte del BME280 [supuesto]" }
+            annotation { "Name" : "U1 apilada sobre el soporte del BME280 [supuesto]", "Default" : true }
             definition.apilarU1SobreBME is boolean;
             // Placa de protección U1: largo: 22  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR (4 pads, pequeña))
             annotation { "Name" : "Placa de proteccion U1: largo [PENDIENTE DE MEDIR]" }
-            isLength(definition.u1L, LONGITUD);
+            isLength(definition.u1L, { (millimeter) : [0, 22, 200] } as LengthBoundSpec);
             // Placa de protección U1: ancho: 8  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR)
             annotation { "Name" : "Placa de proteccion U1: ancho [PENDIENTE DE MEDIR]" }
-            isLength(definition.u1W, LONGITUD);
+            isLength(definition.u1W, { (millimeter) : [0, 8, 200] } as LengthBoundSpec);
             // Placa de protección U1: grosor con componentes: 3  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR)
             annotation { "Name" : "Placa de proteccion U1: grosor con componentes [PENDIENTE DE MEDIR]" }
-            isLength(definition.u1H, LONGITUD);
+            isLength(definition.u1H, { (millimeter) : [0, 3, 200] } as LengthBoundSpec);
             // U1: posición x: 28.3  (SUPUESTO)
             annotation { "Name" : "U1: posicion x [supuesto]" }
-            isLength(definition.u1X, LONGITUD);
+            isLength(definition.u1X, { (millimeter) : [-100, 28.3, 100] } as LengthBoundSpec);
             // U1: altura de la base (si no se apila): 60  (SUPUESTO)
             annotation { "Name" : "U1: altura de la base (si no se apila) [supuesto]" }
-            isLength(definition.u1Z, LONGITUD);
+            isLength(definition.u1Z, { (millimeter) : [0, 60, 200] } as LengthBoundSpec);
             // Lector microSD: largo: 25  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR (Adafruit 4682; medida supuesta))
             annotation { "Name" : "Lector microSD: largo [PENDIENTE DE MEDIR]" }
-            isLength(definition.sdL, LONGITUD);
+            isLength(definition.sdL, { (millimeter) : [0, 25, 200] } as LengthBoundSpec);
             // Lector microSD: ancho: 18  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR)
             annotation { "Name" : "Lector microSD: ancho [PENDIENTE DE MEDIR]" }
-            isLength(definition.sdW, LONGITUD);
+            isLength(definition.sdW, { (millimeter) : [0, 18, 200] } as LengthBoundSpec);
             // Lector microSD: alto con la tarjeta: 4  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR)
             annotation { "Name" : "Lector microSD: alto con la tarjeta [PENDIENTE DE MEDIR]" }
-            isLength(definition.sdH, LONGITUD);
+            isLength(definition.sdH, { (millimeter) : [0, 4, 200] } as LengthBoundSpec);
             // microSD: posición x: -12.5  (SUPUESTO. Sobre la tapa de la caja de alta tensión)
             annotation { "Name" : "microSD: posicion x [supuesto]" }
-            isLength(definition.sdX, LONGITUD);
+            isLength(definition.sdX, { (millimeter) : [-100, -12.5, 100] } as LengthBoundSpec);
             // microSD: posición y: 0  (SUPUESTO)
             annotation { "Name" : "microSD: posicion y [supuesto]" }
-            isLength(definition.sdY, LONGITUD);
+            isLength(definition.sdY, { (millimeter) : [-100, 0, 100] } as LengthBoundSpec);
             // microSD: suelo del soporte: 1  (SUPUESTO)
             annotation { "Name" : "microSD: suelo del soporte [supuesto]" }
-            isLength(definition.sdSuelo, LONGITUD);
+            isLength(definition.sdSuelo, { (millimeter) : [0, 1, 200] } as LengthBoundSpec);
             // microSD: ancho de la ventana para sacar la tarjeta: 16  (SUPUESTO)
             annotation { "Name" : "microSD: ancho de la ventana para sacar la tarjeta [supuesto]" }
-            isLength(definition.sdVentanaAncho, LONGITUD);
+            isLength(definition.sdVentanaAncho, { (millimeter) : [0, 16, 200] } as LengthBoundSpec);
             // microSD: alto de la ventana para sacar la tarjeta: 8  (SUPUESTO)
             annotation { "Name" : "microSD: alto de la ventana para sacar la tarjeta [supuesto]" }
-            isLength(definition.sdVentanaAlto, LONGITUD);
+            isLength(definition.sdVentanaAlto, { (millimeter) : [0, 8, 200] } as LengthBoundSpec);
             // microSD: ángulo de la ventana: 180  (SUPUESTO. La ranura de la tarjeta mira a la pared izquierda)
             annotation { "Name" : "microSD: angulo de la ventana [supuesto]" }
-            isAngle(definition.sdAngulo, ANGULO);
+            isAngle(definition.sdAngulo, { (degree) : [-360, 180, 360] } as AngleBoundSpec);
             // Ventana USB del ESP32: ancho: 12  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR: tipo de conector y posición)
             annotation { "Name" : "Ventana USB del ESP32: ancho [PENDIENTE DE MEDIR]" }
-            isLength(definition.usbAncho, LONGITUD);
+            isLength(definition.usbAncho, { (millimeter) : [0, 12, 200] } as LengthBoundSpec);
             // Ventana USB del ESP32: alto: 7  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR)
             annotation { "Name" : "Ventana USB del ESP32: alto [PENDIENTE DE MEDIR]" }
-            isLength(definition.usbAlto, LONGITUD);
+            isLength(definition.usbAlto, { (millimeter) : [0, 7, 200] } as LengthBoundSpec);
             // Ventana USB: altura del centro: 77  (SUPUESTO. Hacia la mitad de la placa A)
             annotation { "Name" : "Ventana USB: altura del centro [supuesto]" }
-            isLength(definition.usbZ, LONGITUD);
+            isLength(definition.usbZ, { (millimeter) : [0, 77, 200] } as LengthBoundSpec);
             // Ventana USB: ángulo: 30  (SUPUESTO. Junto al extremo de la placa A)
             annotation { "Name" : "Ventana USB: angulo [supuesto]" }
-            isAngle(definition.usbAngulo, ANGULO);
+            isAngle(definition.usbAngulo, { (degree) : [-360, 30, 360] } as AngleBoundSpec);
             // Ventana del tapón J1: ancho: 12  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR: puente (jumper) y cabecera de 2 pines)
             annotation { "Name" : "Ventana del tapon J1: ancho [PENDIENTE DE MEDIR]" }
-            isLength(definition.j1Ancho, LONGITUD);
+            isLength(definition.j1Ancho, { (millimeter) : [0, 12, 200] } as LengthBoundSpec);
             // Ventana del tapón J1: alto: 8  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR)
             annotation { "Name" : "Ventana del tapon J1: alto [PENDIENTE DE MEDIR]" }
-            isLength(definition.j1Alto, LONGITUD);
+            isLength(definition.j1Alto, { (millimeter) : [0, 8, 200] } as LengthBoundSpec);
             // Ventana J1: altura del centro: 100  (SUPUESTO)
             annotation { "Name" : "Ventana J1: altura del centro [supuesto]" }
-            isLength(definition.j1Z, LONGITUD);
+            isLength(definition.j1Z, { (millimeter) : [0, 100, 200] } as LengthBoundSpec);
             // Ventana J1: ángulo: -30  (SUPUESTO. Junto a la placa B)
             annotation { "Name" : "Ventana J1: angulo [supuesto]" }
-            isAngle(definition.j1Angulo, ANGULO);
+            isAngle(definition.j1Angulo, { (degree) : [-360, -30, 360] } as AngleBoundSpec);
             // Zumbador: diámetro: 12  (de la especificación o la guía. Zumbador activo de 12 mm)
             annotation { "Name" : "Zumbador: diametro" }
-            isLength(definition.buzD, LONGITUD);
+            isLength(definition.buzD, { (millimeter) : [0, 12, 200] } as LengthBoundSpec);
             // Zumbador: alto (solo referencia): 9.5  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR)
             annotation { "Name" : "Zumbador: alto (solo referencia) [PENDIENTE DE MEDIR]" }
-            isLength(definition.buzAlto, LONGITUD);
+            isLength(definition.buzAlto, { (millimeter) : [0, 9.5, 200] } as LengthBoundSpec);
             // Zumbador: posición x: 0  (SUPUESTO. Detrás de la placa A, colgado de la tapa (a comprobar con la placa real))
             annotation { "Name" : "Zumbador: posicion x [supuesto]" }
-            isLength(definition.buzX, LONGITUD);
+            isLength(definition.buzX, { (millimeter) : [-100, 0, 100] } as LengthBoundSpec);
             // Zumbador: posición y: 23.8  (SUPUESTO)
             annotation { "Name" : "Zumbador: posicion y [supuesto]" }
-            isLength(definition.buzY, LONGITUD);
+            isLength(definition.buzY, { (millimeter) : [-100, 23.8, 100] } as LengthBoundSpec);
             // Zumbador: altura del aro: 5  (SUPUESTO)
             annotation { "Name" : "Zumbador: altura del aro [supuesto]" }
-            isLength(definition.buzAltoSoporte, LONGITUD);
+            isLength(definition.buzAltoSoporte, { (millimeter) : [0, 5, 200] } as LengthBoundSpec);
             // Zumbador: agujero del sonido: 3  (SUPUESTO)
             annotation { "Name" : "Zumbador: agujero del sonido [supuesto]" }
-            isLength(definition.buzSonido, LONGITUD);
+            isLength(definition.buzSonido, { (millimeter) : [0, 3, 200] } as LengthBoundSpec);
             // Interruptor S1: x: -13  (SUPUESTO. Agujero rectangular en la tapa)
             annotation { "Name" : "Interruptor S1: x [supuesto]" }
-            isLength(definition.s1X, LONGITUD);
+            isLength(definition.s1X, { (millimeter) : [-100, -13, 100] } as LengthBoundSpec);
             // Interruptor S1: y: -21  (SUPUESTO)
             annotation { "Name" : "Interruptor S1: y [supuesto]" }
-            isLength(definition.s1Y, LONGITUD);
+            isLength(definition.s1Y, { (millimeter) : [-100, -21, 100] } as LengthBoundSpec);
             // Interruptor S2: x: -3  (SUPUESTO)
             annotation { "Name" : "Interruptor S2: x [supuesto]" }
-            isLength(definition.s2X, LONGITUD);
+            isLength(definition.s2X, { (millimeter) : [-100, -3, 100] } as LengthBoundSpec);
             // Interruptor S2: y: -21  (SUPUESTO)
             annotation { "Name" : "Interruptor S2: y [supuesto]" }
-            isLength(definition.s2Y, LONGITUD);
+            isLength(definition.s2Y, { (millimeter) : [-100, -21, 100] } as LengthBoundSpec);
             // Interruptores: ancho del cuerpo: 9  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR (interruptor deslizante SPDT; solo se sabe que es de panel o placa))
             annotation { "Name" : "Interruptores: ancho del cuerpo [PENDIENTE DE MEDIR]" }
-            isLength(definition.swAncho, LONGITUD);
+            isLength(definition.swAncho, { (millimeter) : [0, 9, 200] } as LengthBoundSpec);
             // Interruptores: alto del cuerpo: 4  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR)
             annotation { "Name" : "Interruptores: alto del cuerpo [PENDIENTE DE MEDIR]" }
-            isLength(definition.swAlto, LONGITUD);
+            isLength(definition.swAlto, { (millimeter) : [0, 4, 200] } as LengthBoundSpec);
             // Diámetro de los LED: 5  (SUPUESTO. Se decide entre 3 y 5 mm)
             annotation { "Name" : "Diametro de los LED [supuesto]" }
-            isLength(definition.ledD, LONGITUD);
+            isLength(definition.ledD, { (millimeter) : [0, 5, 200] } as LengthBoundSpec);
             // LED: x del primero: 4  (SUPUESTO. Tres LED (D2, D3, D10) en fila)
             annotation { "Name" : "LED: x del primero [supuesto]" }
-            isLength(definition.ledX0, LONGITUD);
+            isLength(definition.ledX0, { (millimeter) : [-100, 4, 100] } as LengthBoundSpec);
             // LED: separación: 7  (SUPUESTO)
             annotation { "Name" : "LED: separacion [supuesto]" }
-            isLength(definition.ledPaso, LONGITUD);
+            isLength(definition.ledPaso, { (millimeter) : [0, 7, 200] } as LengthBoundSpec);
             // LED: y: -20  (SUPUESTO)
             annotation { "Name" : "LED: y [supuesto]" }
-            isLength(definition.ledY, LONGITUD);
+            isLength(definition.ledY, { (millimeter) : [-100, -20, 100] } as LengthBoundSpec);
             // Paso de la antena: x: -12  (SUPUESTO. Hilo de 0,5 mm² aprox.)
             annotation { "Name" : "Paso de la antena: x [supuesto]" }
-            isLength(definition.antenaX, LONGITUD);
+            isLength(definition.antenaX, { (millimeter) : [-100, -12, 100] } as LengthBoundSpec);
             // Paso de la antena: y: 22  (SUPUESTO)
             annotation { "Name" : "Paso de la antena: y [supuesto]" }
-            isLength(definition.antenaY, LONGITUD);
+            isLength(definition.antenaY, { (millimeter) : [-100, 22, 100] } as LengthBoundSpec);
             // Paso de la antena: diámetro: 3  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR (cable))
             annotation { "Name" : "Paso de la antena: diametro [PENDIENTE DE MEDIR]" }
-            isLength(definition.antenaDiam, LONGITUD);
+            isLength(definition.antenaDiam, { (millimeter) : [0, 3, 200] } as LengthBoundSpec);
             // Paso de la cuerda: x: 12  (SUPUESTO. Cuerda del paracaídas a la que se sujeta la antena)
             annotation { "Name" : "Paso de la cuerda: x [supuesto]" }
-            isLength(definition.cuerdaX, LONGITUD);
+            isLength(definition.cuerdaX, { (millimeter) : [-100, 12, 100] } as LengthBoundSpec);
             // Paso de la cuerda: y: 22  (SUPUESTO. Anclaje de la cuerda en el cuerpo: PENDIENTE)
             annotation { "Name" : "Paso de la cuerda: y [supuesto]" }
-            isLength(definition.cuerdaY, LONGITUD);
+            isLength(definition.cuerdaY, { (millimeter) : [-100, 22, 100] } as LengthBoundSpec);
             // Paso de la cuerda: diámetro: 4  (SUPUESTO. Cuerda de 1,5 a 2 mm)
             annotation { "Name" : "Paso de la cuerda: diametro [supuesto]" }
-            isLength(definition.cuerdaDiam, LONGITUD);
+            isLength(definition.cuerdaDiam, { (millimeter) : [0, 4, 200] } as LengthBoundSpec);
             // Enganche (ojal): ancho: 16  (SUPUESTO. Posición y forma del enganche: PENDIENTE; R7 (50 N) sin calcular)
             annotation { "Name" : "Enganche (ojal): ancho [supuesto]" }
-            isLength(definition.ojalAncho, LONGITUD);
+            isLength(definition.ojalAncho, { (millimeter) : [0, 16, 200] } as LengthBoundSpec);
             // Enganche (ojal): fondo: 8  (SUPUESTO)
             annotation { "Name" : "Enganche (ojal): fondo [supuesto]" }
-            isLength(definition.ojalFondo, LONGITUD);
+            isLength(definition.ojalFondo, { (millimeter) : [0, 8, 200] } as LengthBoundSpec);
             // Enganche (ojal): altura sobre la tapa: 10  (SUPUESTO. No cuenta para los 115 mm (R1))
             annotation { "Name" : "Enganche (ojal): altura sobre la tapa [supuesto]" }
-            isLength(definition.ojalAlto, LONGITUD);
+            isLength(definition.ojalAlto, { (millimeter) : [0, 10, 200] } as LengthBoundSpec);
             // Enganche (ojal): diámetro del agujero: 5.5  (SUPUESTO. Para el mosquetón)
             annotation { "Name" : "Enganche (ojal): diametro del agujero [supuesto]" }
-            isLength(definition.ojalDiam, LONGITUD);
+            isLength(definition.ojalDiam, { (millimeter) : [0, 5.5, 200] } as LengthBoundSpec);
             // Tope del contacto superior de la celda: diámetro: 10  (SUPUESTO. Bajo la tapa superior)
             annotation { "Name" : "Tope del contacto superior de la celda: diametro [supuesto]" }
-            isLength(definition.bosContactoCelda, LONGITUD);
+            isLength(definition.bosContactoCelda, { (millimeter) : [0, 10, 200] } as LengthBoundSpec);
         }
         annotation { "Group Name" : "Comprobacion", "Collapsed By Default" : true }
         {
             // Mostrar componentes de referencia y comprobar interferencias: False  (SUPUESTO. Crea cuerpos «REF …» (placas, celda, generador, módulos, anillo, varillas) que NO se imprimen)
-            annotation { "Name" : "Mostrar componentes de referencia y comprobar interferencias [supuesto]" }
+            annotation { "Name" : "Mostrar componentes de referencia y comprobar interferencias [supuesto]", "Default" : false }
             definition.mostrarReferencias is boolean;
         }
     }

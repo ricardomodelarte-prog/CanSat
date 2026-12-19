@@ -6,6 +6,7 @@ Diseño en Onshape de las piezas impresas del CanSat, hecho con una operación p
 - **Copia en el repositorio**: [`cansat_piezas.fs`](cansat_piezas.fs) (la misma lógica, con comentarios; la copia de Onshape lleva solo una cabecera corta)
 - **Versión de FeatureScript**: 3149
 - **Etiquetas sin tildes**: Onshape solo admite ASCII imprimible en las anotaciones (nombres de parámetros y de grupos). Con una tilde o una «ñ» la operación no compila («precondition analysis failed») y no aparece en las Part Studios. Los comentarios y el texto del informe sí pueden llevarlas.
+- **Valores por defecto**: la ventana de Onshape toma el valor por defecto de cada parámetro de su intervalo `[mínimo, por defecto, máximo]` (y de `"Default"` en las casillas), no del mapa `DEFECTOS`. Los dos tienen que coincidir; si no, la operación sale con 1 mm en todo y falla. Si cambias un valor por defecto, cámbialo en los dos sitios.
 
 ## Cómo se usa
 
