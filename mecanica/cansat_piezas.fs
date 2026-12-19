@@ -884,10 +884,10 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
         annotation { "Group Name" : "Cuerpo y tapas", "Collapsed By Default" : true }
         {
             // Diámetro exterior del cuerpo: 66  (de la especificación o la guía. R1: lata de 66 mm; nada puede pasar de 66 mm)
-            annotation { "Name" : "Diámetro exterior del cuerpo" }
+            annotation { "Name" : "Diametro exterior del cuerpo" }
             isLength(definition.diamExt, LONGITUD);
             // Diámetro interior del cuerpo: 63.6  (de la especificación o la guía. Pared de 1,2 mm (guía, apartado 11.1))
-            annotation { "Name" : "Diámetro interior del cuerpo" }
+            annotation { "Name" : "Diametro interior del cuerpo" }
             isLength(definition.diamInt, LONGITUD);
             // Altura total de la parte impresa: 113  (de la especificación o la guía. 40 de conducto + 73 de electrónica; límite 115 mm (sin antena, enganche ni paracaídas))
             annotation { "Name" : "Altura total de la parte impresa" }
@@ -911,7 +911,7 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "Holgura de alojamientos de piezas" }
             isLength(definition.holguraAlojamiento, LONGITUD);
             // Diámetro de los agujeros M3: 3.2  (de la especificación o la guía. Guía, apartado 11: 3,2 mm)
-            annotation { "Name" : "Diámetro de los agujeros M3" }
+            annotation { "Name" : "Diametro de los agujeros M3" }
             isLength(definition.diamTornillo, LONGITUD);
             // Resalte de apoyo del separador: ancho: 1.5  (SUPUESTO. Anillo interior sobre el que descansa el separador)
             annotation { "Name" : "Resalte de apoyo del separador: ancho [supuesto]" }
@@ -920,43 +920,43 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "Resalte de apoyo del separador: alto [supuesto]" }
             isLength(definition.altoResalteApoyo, LONGITUD);
             // Grosor del borde de las tapas (pestañas y aro): 2  (SUPUESTO. Donde entra el tornillo M3 radial)
-            annotation { "Name" : "Grosor del borde de las tapas (pestañas y aro) [supuesto]" }
+            annotation { "Name" : "Grosor del borde de las tapas (pestanas y aro) [supuesto]" }
             isLength(definition.grosorBordeTapa, LONGITUD);
             // Altura de las pestañas de la tapa superior: 6  (SUPUESTO)
-            annotation { "Name" : "Altura de las pestañas de la tapa superior [supuesto]" }
+            annotation { "Name" : "Altura de las pestanas de la tapa superior [supuesto]" }
             isLength(definition.altoBordeTapaSup, LONGITUD);
             // Altura del aro de la tapa inferior: 5  (SUPUESTO)
             annotation { "Name" : "Altura del aro de la tapa inferior [supuesto]" }
             isLength(definition.altoBordeTapaInf, LONGITUD);
             // Ancho de las pestañas de la tapa superior: 14  (SUPUESTO)
-            annotation { "Name" : "Ancho de las pestañas de la tapa superior [supuesto]" }
+            annotation { "Name" : "Ancho de las pestanas de la tapa superior [supuesto]" }
             isLength(definition.anchoPestana, LONGITUD);
             // Tornillo radial 1: ángulo: 0  (SUPUESTO. Tres tornillos M3 radiales por pieza (tapas y separador); a 0°, 180° y 270° para esquivar las placas)
-            annotation { "Name" : "Tornillo radial 1: ángulo [supuesto]" }
+            annotation { "Name" : "Tornillo radial 1: angulo [supuesto]" }
             isAngle(definition.angTornillo1, ANGULO);
             // Tornillo radial 2: ángulo: 180  (SUPUESTO)
-            annotation { "Name" : "Tornillo radial 2: ángulo [supuesto]" }
+            annotation { "Name" : "Tornillo radial 2: angulo [supuesto]" }
             isAngle(definition.angTornillo2, ANGULO);
             // Tornillo radial 3: ángulo: 270  (SUPUESTO)
-            annotation { "Name" : "Tornillo radial 3: ángulo [supuesto]" }
+            annotation { "Name" : "Tornillo radial 3: angulo [supuesto]" }
             isAngle(definition.angTornillo3, ANGULO);
         }
         annotation { "Group Name" : "Propulsor y conducto", "Collapsed By Default" : true }
         {
             // Diámetro del anillo (al centro del tubo): 45  (de la especificación o la guía. Especificación, apartado 9)
-            annotation { "Name" : "Diámetro del anillo (al centro del tubo)" }
+            annotation { "Name" : "Diametro del anillo (al centro del tubo)" }
             isLength(definition.diamAnillo, LONGITUD);
             // Diámetro exterior del tubo del anillo: 4  (de la especificación o la guía. Tubo de aluminio de 4 mm)
-            annotation { "Name" : "Diámetro exterior del tubo del anillo" }
+            annotation { "Name" : "Diametro exterior del tubo del anillo" }
             isLength(definition.diamTuboAnillo, LONGITUD);
             // Separación hilo-anillo (8 a 14 mm): 12  (de la especificación o la guía. 12 mm inicial, regulable de 8 a 14 mm con varillas de nailon)
-            annotation { "Name" : "Separación hilo-anillo (8 a 14 mm)" }
+            annotation { "Name" : "Separacion hilo-anillo (8 a 14 mm)" }
             isLength(definition.separacionHiloAnillo, LONGITUD);
             // Espacio libre sobre el hilo: 20  (de la especificación o la guía. 20 mm como mínimo hasta la placa separadora)
             annotation { "Name" : "Espacio libre sobre el hilo" }
             isLength(definition.espacioLibreSobreHilo, LONGITUD);
             // Lado del hexágono del hilo: 21  (de la especificación o la guía. 126 mm de perímetro)
-            annotation { "Name" : "Lado del hexágono del hilo" }
+            annotation { "Name" : "Lado del hexagono del hilo" }
             isLength(definition.ladoHexagono, LONGITUD);
             // Ancho de las barras del marco del hilo: 5  (SUPUESTO. Número y forma de los soportes: PENDIENTE de decidir)
             annotation { "Name" : "Ancho de las barras del marco del hilo [supuesto]" }
@@ -965,16 +965,16 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "Grosor del marco del hilo [supuesto]" }
             isLength(definition.grosorMarcoHilo, LONGITUD);
             // Diámetro de las clavijas del hilo (6): 3  (SUPUESTO. Una clavija en cada vértice; el hilo va por fuera)
-            annotation { "Name" : "Diámetro de las clavijas del hilo (6) [supuesto]" }
+            annotation { "Name" : "Diametro de las clavijas del hilo (6) [supuesto]" }
             isLength(definition.diamClavijaHilo, LONGITUD);
             // Altura de las clavijas del hilo: 4  (SUPUESTO. El hilo queda a media altura de la clavija)
             annotation { "Name" : "Altura de las clavijas del hilo [supuesto]" }
             isLength(definition.altoClavijaHilo, LONGITUD);
             // Diámetro de las varillas de nailon: 3  (de la especificación o la guía. M3 de nailon; el agujero es diámetro + holgura deslizante)
-            annotation { "Name" : "Diámetro de las varillas de nailon" }
+            annotation { "Name" : "Diametro de las varillas de nailon" }
             isLength(definition.diamVarilla, LONGITUD);
             // Ángulo de la primera varilla: 0  (SUPUESTO. Tres varillas a 120°)
-            annotation { "Name" : "Ángulo de la primera varilla [supuesto]" }
+            annotation { "Name" : "Angulo de la primera varilla [supuesto]" }
             isAngle(definition.angVarilla0, ANGULO);
             // Radio al que van las varillas: 26.5  (SUPUESTO. Entre el anillo (radio 24,5) y los deflectores (28,6))
             annotation { "Name" : "Radio al que van las varillas [supuesto]" }
@@ -989,13 +989,13 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "Largo de las varillas (solo referencia) [supuesto]" }
             isLength(definition.largoVarilla, LONGITUD);
             // Diámetro del taco de las varillas (tapa inferior): 7  (SUPUESTO)
-            annotation { "Name" : "Diámetro del taco de las varillas (tapa inferior) [supuesto]" }
+            annotation { "Name" : "Diametro del taco de las varillas (tapa inferior) [supuesto]" }
             isLength(definition.diamBosVarilla, LONGITUD);
             // Altura del taco de las varillas: 4  (SUPUESTO)
             annotation { "Name" : "Altura del taco de las varillas [supuesto]" }
             isLength(definition.altoBosVarilla, LONGITUD);
             // Diámetro de los postes del anillo: 6  (SUPUESTO. Tres postes con cuna para el tubo de 4 mm + holgura)
-            annotation { "Name" : "Diámetro de los postes del anillo [supuesto]" }
+            annotation { "Name" : "Diametro de los postes del anillo [supuesto]" }
             isLength(definition.diamPosteAnillo, LONGITUD);
             // Base del soporte del anillo: radio interior: 18  (SUPUESTO)
             annotation { "Name" : "Base del soporte del anillo: radio interior [supuesto]" }
@@ -1013,13 +1013,13 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "Abertura de la rejilla (0 a 1)" }
             isReal(definition.aberturaRejilla, REAL01);
             // Radio máximo de la rejilla: 28.6  (SUPUESTO. Deja macizo el borde de la tapa)
-            annotation { "Name" : "Radio máximo de la rejilla [supuesto]" }
+            annotation { "Name" : "Radio maximo de la rejilla [supuesto]" }
             isLength(definition.radioRejilla, LONGITUD);
             // Número de salidas laterales en laberinto: 6  (SUPUESTO. Altura y forma de las salidas: PENDIENTE (masa.py supone 4 g de laberinto))
-            annotation { "Name" : "Número de salidas laterales en laberinto [supuesto]" }
+            annotation { "Name" : "Numero de salidas laterales en laberinto [supuesto]" }
             isInteger(definition.nSalidas, ENTERO);
             // Ángulo de la primera salida: 30  (SUPUESTO)
-            annotation { "Name" : "Ángulo de la primera salida [supuesto]" }
+            annotation { "Name" : "Angulo de la primera salida [supuesto]" }
             isAngle(definition.angSalida0, ANGULO);
             // Ancho de cada salida: 12  (SUPUESTO)
             annotation { "Name" : "Ancho de cada salida [supuesto]" }
@@ -1058,34 +1058,34 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "Distancia entre los centros de las placas [supuesto]" }
             isLength(definition.separacionPlacas, LONGITUD);
             // Altura de las guías de las placas: 6  (SUPUESTO)
-            annotation { "Name" : "Altura de las guías de las placas [supuesto]" }
+            annotation { "Name" : "Altura de las guias de las placas [supuesto]" }
             isLength(definition.altoGuiaPlaca, LONGITUD);
             // Grosor de los labios de las guías: 1.6  (SUPUESTO)
-            annotation { "Name" : "Grosor de los labios de las guías [supuesto]" }
+            annotation { "Name" : "Grosor de los labios de las guias [supuesto]" }
             isLength(definition.grosorGuiaPlaca, LONGITUD);
             // Guía derecha (dos labios): x inicial: 4  (SUPUESTO)
-            annotation { "Name" : "Guía derecha (dos labios): x inicial [supuesto]" }
+            annotation { "Name" : "Guia derecha (dos labios): x inicial [supuesto]" }
             isLength(definition.guiaDerX0, LONGITUD);
             // Guía derecha (dos labios): x final: 24  (SUPUESTO)
-            annotation { "Name" : "Guía derecha (dos labios): x final [supuesto]" }
+            annotation { "Name" : "Guia derecha (dos labios): x final [supuesto]" }
             isLength(definition.guiaDerX1, LONGITUD);
             // Guía izquierda (labio exterior): x inicial: -25  (SUPUESTO. A la izquierda no hay sitio para el labio interior: está la caja de alta tensión)
-            annotation { "Name" : "Guía izquierda (labio exterior): x inicial [supuesto]" }
+            annotation { "Name" : "Guia izquierda (labio exterior): x inicial [supuesto]" }
             isLength(definition.guiaIzqX0, LONGITUD);
             // Guía izquierda (labio exterior): x final: -4  (SUPUESTO)
-            annotation { "Name" : "Guía izquierda (labio exterior): x final [supuesto]" }
+            annotation { "Name" : "Guia izquierda (labio exterior): x final [supuesto]" }
             isLength(definition.guiaIzqX1, LONGITUD);
             // Diámetro de la celda 18650: 18  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR: diámetro real de la celda (18,0 nominal; las hay de hasta 18,6))
-            annotation { "Name" : "Diámetro de la celda 18650 [PENDIENTE DE MEDIR]" }
+            annotation { "Name" : "Diametro de la celda 18650 [PENDIENTE DE MEDIR]" }
             isLength(definition.celdaD, LONGITUD);
             // Altura de la celda 18650: 65  (de la especificación o la guía. 18 × 65 mm sin protección)
             annotation { "Name" : "Altura de la celda 18650" }
             isLength(definition.celdaAlto, LONGITUD);
             // Celda: posición x: 14.3  (SUPUESTO. Planta propuesta (a la derecha de la caja))
-            annotation { "Name" : "Celda: posición x [supuesto]" }
+            annotation { "Name" : "Celda: posicion x [supuesto]" }
             isLength(definition.celdaX, LONGITUD);
             // Celda: posición y: 0  (SUPUESTO)
-            annotation { "Name" : "Celda: posición y [supuesto]" }
+            annotation { "Name" : "Celda: posicion y [supuesto]" }
             isLength(definition.celdaY, LONGITUD);
             // Pared de los soportes: 1.2  (de la especificación o la guía. La del cuerpo)
             annotation { "Name" : "Pared de los soportes" }
@@ -1103,7 +1103,7 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "Agujero del contacto inferior de la celda [supuesto]" }
             isLength(definition.diamAgujeroContacto, LONGITUD);
         }
-        annotation { "Group Name" : "Alta tensión", "Collapsed By Default" : true }
+        annotation { "Group Name" : "Alta tension", "Collapsed By Default" : true }
         {
             // Generador: largo (va de pie, en vertical): 42  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR: la ficha no se ha abierto (guía, apartado 10))
             annotation { "Name" : "Generador: largo (va de pie, en vertical) [PENDIENTE DE MEDIR]" }
@@ -1115,19 +1115,19 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "Generador: fondo (eje y) [PENDIENTE DE MEDIR]" }
             isLength(definition.genAlto, LONGITUD);
             // Pared de la caja de alta tensión: 3  (de la especificación o la guía. 3 mm de PLA macizo)
-            annotation { "Name" : "Pared de la caja de alta tensión" }
+            annotation { "Name" : "Pared de la caja de alta tension" }
             isLength(definition.paredAT, LONGITUD);
             // Caja de alta tensión: posición x: -12.5  (SUPUESTO. Planta propuesta)
-            annotation { "Name" : "Caja de alta tensión: posición x [supuesto]" }
+            annotation { "Name" : "Caja de alta tension: posicion x [supuesto]" }
             isLength(definition.cajaX, LONGITUD);
             // Caja de alta tensión: posición y: 0  (SUPUESTO)
-            annotation { "Name" : "Caja de alta tensión: posición y [supuesto]" }
+            annotation { "Name" : "Caja de alta tension: posicion y [supuesto]" }
             isLength(definition.cajaY, LONGITUD);
             // Altura extra dentro de la caja (resistencias): 0  (SUPUESTO. R30, R31 y R33-R35 van dentro de la caja: si no caben, aumentar)
             annotation { "Name" : "Altura extra dentro de la caja (resistencias) [supuesto]" }
             isLength(definition.extraCajaAlto, LONGITUD);
             // Paso del cable de alta tensión (suelo y separador): 6  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR: depende del cable (15 kV + funda))
-            annotation { "Name" : "Paso del cable de alta tensión (suelo y separador) [PENDIENTE DE MEDIR]" }
+            annotation { "Name" : "Paso del cable de alta tension (suelo y separador) [PENDIENTE DE MEDIR]" }
             isLength(definition.pasoCableAT, LONGITUD);
             // Paso del cable del anillo (separador): 5  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR)
             annotation { "Name" : "Paso del cable del anillo (separador) [PENDIENTE DE MEDIR]" }
@@ -1139,19 +1139,19 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "Paso del cable del anillo: y [supuesto]" }
             isLength(definition.pasoAnilloY, LONGITUD);
             // Salida de cables de baja tensión de la caja: ancho: 6  (SUPUESTO. Muesca en la pared hacia la celda; dónde salen los cables: PENDIENTE)
-            annotation { "Name" : "Salida de cables de baja tensión de la caja: ancho [supuesto]" }
+            annotation { "Name" : "Salida de cables de baja tension de la caja: ancho [supuesto]" }
             isLength(definition.anchoSalidaCablesCaja, LONGITUD);
             // Salida de cables de baja tensión de la caja: alto: 4  (SUPUESTO)
-            annotation { "Name" : "Salida de cables de baja tensión de la caja: alto [supuesto]" }
+            annotation { "Name" : "Salida de cables de baja tension de la caja: alto [supuesto]" }
             isLength(definition.altoSalidaCablesCaja, LONGITUD);
             // Grosor de la tapa de la caja de alta tensión: 3  (de la especificación o la guía. 3 mm de PLA macizo)
-            annotation { "Name" : "Grosor de la tapa de la caja de alta tensión" }
+            annotation { "Name" : "Grosor de la tapa de la caja de alta tension" }
             isLength(definition.grosorTapaCaja, LONGITUD);
             // Altura del encaje de la tapa de la caja: 1.5  (SUPUESTO)
             annotation { "Name" : "Altura del encaje de la tapa de la caja [supuesto]" }
             isLength(definition.enchufeTapaCaja, LONGITUD);
         }
-        annotation { "Group Name" : "Módulos y ventanas", "Collapsed By Default" : true }
+        annotation { "Group Name" : "Modulos y ventanas", "Collapsed By Default" : true }
         {
             // GPS BN-220: largo: 22  (de la especificación o la guía. 22 × 20 × 6 mm)
             annotation { "Name" : "GPS BN-220: largo" }
@@ -1163,10 +1163,10 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "GPS BN-220: alto" }
             isLength(definition.gpsH, LONGITUD);
             // GPS: posición x: -15  (SUPUESTO. Arriba, bajo la tapa, con vista al cielo)
-            annotation { "Name" : "GPS: posición x [supuesto]" }
+            annotation { "Name" : "GPS: posicion x [supuesto]" }
             isLength(definition.gpsX, LONGITUD);
             // GPS: posición y: 0  (SUPUESTO)
-            annotation { "Name" : "GPS: posición y [supuesto]" }
+            annotation { "Name" : "GPS: posicion y [supuesto]" }
             isLength(definition.gpsY, LONGITUD);
             // GPS: labio inferior del soporte: 1.5  (SUPUESTO. Cómo sale su cable: PENDIENTE)
             annotation { "Name" : "GPS: labio inferior del soporte [supuesto]" }
@@ -1181,37 +1181,37 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "BME280: grosor [PENDIENTE DE MEDIR]" }
             isLength(definition.bmeH, LONGITUD);
             // BME280: posición x: 28.3  (SUPUESTO. En el hueco de la derecha, de pie; entrada de aire por la pared)
-            annotation { "Name" : "BME280: posición x [supuesto]" }
+            annotation { "Name" : "BME280: posicion x [supuesto]" }
             isLength(definition.bmeX, LONGITUD);
             // BME280: altura de la base del soporte: 43  (SUPUESTO. Sobre el separador)
             annotation { "Name" : "BME280: altura de la base del soporte [supuesto]" }
             isLength(definition.bmeZ, LONGITUD);
             // BME280: ángulo de los agujeros de aire: 0  (SUPUESTO)
-            annotation { "Name" : "BME280: ángulo de los agujeros de aire [supuesto]" }
+            annotation { "Name" : "BME280: angulo de los agujeros de aire [supuesto]" }
             isAngle(definition.bmeAngulo, ANGULO);
             // BME280: diámetro de los agujeros de aire: 3  (SUPUESTO)
-            annotation { "Name" : "BME280: diámetro de los agujeros de aire [supuesto]" }
+            annotation { "Name" : "BME280: diametro de los agujeros de aire [supuesto]" }
             isLength(definition.bmeAireDiam, LONGITUD);
             // BME280: paso de los agujeros de aire: 5  (SUPUESTO. Rejilla de 3 filas × 2 columnas)
             annotation { "Name" : "BME280: paso de los agujeros de aire [supuesto]" }
             isLength(definition.bmePasoAire, LONGITUD);
             // Suelo de los soportes de módulos: 1  (SUPUESTO)
-            annotation { "Name" : "Suelo de los soportes de módulos [supuesto]" }
+            annotation { "Name" : "Suelo de los soportes de modulos [supuesto]" }
             isLength(definition.sueloSoporte, LONGITUD);
             // U1 apilada sobre el soporte del BME280: True  (SUPUESTO. Si no, se usa la altura u1Z)
             annotation { "Name" : "U1 apilada sobre el soporte del BME280 [supuesto]" }
             definition.apilarU1SobreBME is boolean;
             // Placa de protección U1: largo: 22  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR (4 pads, pequeña))
-            annotation { "Name" : "Placa de protección U1: largo [PENDIENTE DE MEDIR]" }
+            annotation { "Name" : "Placa de proteccion U1: largo [PENDIENTE DE MEDIR]" }
             isLength(definition.u1L, LONGITUD);
             // Placa de protección U1: ancho: 8  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR)
-            annotation { "Name" : "Placa de protección U1: ancho [PENDIENTE DE MEDIR]" }
+            annotation { "Name" : "Placa de proteccion U1: ancho [PENDIENTE DE MEDIR]" }
             isLength(definition.u1W, LONGITUD);
             // Placa de protección U1: grosor con componentes: 3  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR)
-            annotation { "Name" : "Placa de protección U1: grosor con componentes [PENDIENTE DE MEDIR]" }
+            annotation { "Name" : "Placa de proteccion U1: grosor con componentes [PENDIENTE DE MEDIR]" }
             isLength(definition.u1H, LONGITUD);
             // U1: posición x: 28.3  (SUPUESTO)
-            annotation { "Name" : "U1: posición x [supuesto]" }
+            annotation { "Name" : "U1: posicion x [supuesto]" }
             isLength(definition.u1X, LONGITUD);
             // U1: altura de la base (si no se apila): 60  (SUPUESTO)
             annotation { "Name" : "U1: altura de la base (si no se apila) [supuesto]" }
@@ -1226,10 +1226,10 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "Lector microSD: alto con la tarjeta [PENDIENTE DE MEDIR]" }
             isLength(definition.sdH, LONGITUD);
             // microSD: posición x: -12.5  (SUPUESTO. Sobre la tapa de la caja de alta tensión)
-            annotation { "Name" : "microSD: posición x [supuesto]" }
+            annotation { "Name" : "microSD: posicion x [supuesto]" }
             isLength(definition.sdX, LONGITUD);
             // microSD: posición y: 0  (SUPUESTO)
-            annotation { "Name" : "microSD: posición y [supuesto]" }
+            annotation { "Name" : "microSD: posicion y [supuesto]" }
             isLength(definition.sdY, LONGITUD);
             // microSD: suelo del soporte: 1  (SUPUESTO)
             annotation { "Name" : "microSD: suelo del soporte [supuesto]" }
@@ -1241,7 +1241,7 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "microSD: alto de la ventana para sacar la tarjeta [supuesto]" }
             isLength(definition.sdVentanaAlto, LONGITUD);
             // microSD: ángulo de la ventana: 180  (SUPUESTO. La ranura de la tarjeta mira a la pared izquierda)
-            annotation { "Name" : "microSD: ángulo de la ventana [supuesto]" }
+            annotation { "Name" : "microSD: angulo de la ventana [supuesto]" }
             isAngle(definition.sdAngulo, ANGULO);
             // Ventana USB del ESP32: ancho: 12  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR: tipo de conector y posición)
             annotation { "Name" : "Ventana USB del ESP32: ancho [PENDIENTE DE MEDIR]" }
@@ -1253,31 +1253,31 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "Ventana USB: altura del centro [supuesto]" }
             isLength(definition.usbZ, LONGITUD);
             // Ventana USB: ángulo: 30  (SUPUESTO. Junto al extremo de la placa A)
-            annotation { "Name" : "Ventana USB: ángulo [supuesto]" }
+            annotation { "Name" : "Ventana USB: angulo [supuesto]" }
             isAngle(definition.usbAngulo, ANGULO);
             // Ventana del tapón J1: ancho: 12  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR: puente (jumper) y cabecera de 2 pines)
-            annotation { "Name" : "Ventana del tapón J1: ancho [PENDIENTE DE MEDIR]" }
+            annotation { "Name" : "Ventana del tapon J1: ancho [PENDIENTE DE MEDIR]" }
             isLength(definition.j1Ancho, LONGITUD);
             // Ventana del tapón J1: alto: 8  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR)
-            annotation { "Name" : "Ventana del tapón J1: alto [PENDIENTE DE MEDIR]" }
+            annotation { "Name" : "Ventana del tapon J1: alto [PENDIENTE DE MEDIR]" }
             isLength(definition.j1Alto, LONGITUD);
             // Ventana J1: altura del centro: 100  (SUPUESTO)
             annotation { "Name" : "Ventana J1: altura del centro [supuesto]" }
             isLength(definition.j1Z, LONGITUD);
             // Ventana J1: ángulo: -30  (SUPUESTO. Junto a la placa B)
-            annotation { "Name" : "Ventana J1: ángulo [supuesto]" }
+            annotation { "Name" : "Ventana J1: angulo [supuesto]" }
             isAngle(definition.j1Angulo, ANGULO);
             // Zumbador: diámetro: 12  (de la especificación o la guía. Zumbador activo de 12 mm)
-            annotation { "Name" : "Zumbador: diámetro" }
+            annotation { "Name" : "Zumbador: diametro" }
             isLength(definition.buzD, LONGITUD);
             // Zumbador: alto (solo referencia): 9.5  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR)
             annotation { "Name" : "Zumbador: alto (solo referencia) [PENDIENTE DE MEDIR]" }
             isLength(definition.buzAlto, LONGITUD);
             // Zumbador: posición x: 0  (SUPUESTO. Detrás de la placa A, colgado de la tapa (a comprobar con la placa real))
-            annotation { "Name" : "Zumbador: posición x [supuesto]" }
+            annotation { "Name" : "Zumbador: posicion x [supuesto]" }
             isLength(definition.buzX, LONGITUD);
             // Zumbador: posición y: 23.8  (SUPUESTO)
-            annotation { "Name" : "Zumbador: posición y [supuesto]" }
+            annotation { "Name" : "Zumbador: posicion y [supuesto]" }
             isLength(definition.buzY, LONGITUD);
             // Zumbador: altura del aro: 5  (SUPUESTO)
             annotation { "Name" : "Zumbador: altura del aro [supuesto]" }
@@ -1304,13 +1304,13 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "Interruptores: alto del cuerpo [PENDIENTE DE MEDIR]" }
             isLength(definition.swAlto, LONGITUD);
             // Diámetro de los LED: 5  (SUPUESTO. Se decide entre 3 y 5 mm)
-            annotation { "Name" : "Diámetro de los LED [supuesto]" }
+            annotation { "Name" : "Diametro de los LED [supuesto]" }
             isLength(definition.ledD, LONGITUD);
             // LED: x del primero: 4  (SUPUESTO. Tres LED (D2, D3, D10) en fila)
             annotation { "Name" : "LED: x del primero [supuesto]" }
             isLength(definition.ledX0, LONGITUD);
             // LED: separación: 7  (SUPUESTO)
-            annotation { "Name" : "LED: separación [supuesto]" }
+            annotation { "Name" : "LED: separacion [supuesto]" }
             isLength(definition.ledPaso, LONGITUD);
             // LED: y: -20  (SUPUESTO)
             annotation { "Name" : "LED: y [supuesto]" }
@@ -1322,7 +1322,7 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "Paso de la antena: y [supuesto]" }
             isLength(definition.antenaY, LONGITUD);
             // Paso de la antena: diámetro: 3  (PENDIENTE DE MEDIR (valor supuesto). PENDIENTE DE MEDIR (cable))
-            annotation { "Name" : "Paso de la antena: diámetro [PENDIENTE DE MEDIR]" }
+            annotation { "Name" : "Paso de la antena: diametro [PENDIENTE DE MEDIR]" }
             isLength(definition.antenaDiam, LONGITUD);
             // Paso de la cuerda: x: 12  (SUPUESTO. Cuerda del paracaídas a la que se sujeta la antena)
             annotation { "Name" : "Paso de la cuerda: x [supuesto]" }
@@ -1331,7 +1331,7 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "Paso de la cuerda: y [supuesto]" }
             isLength(definition.cuerdaY, LONGITUD);
             // Paso de la cuerda: diámetro: 4  (SUPUESTO. Cuerda de 1,5 a 2 mm)
-            annotation { "Name" : "Paso de la cuerda: diámetro [supuesto]" }
+            annotation { "Name" : "Paso de la cuerda: diametro [supuesto]" }
             isLength(definition.cuerdaDiam, LONGITUD);
             // Enganche (ojal): ancho: 16  (SUPUESTO. Posición y forma del enganche: PENDIENTE; R7 (50 N) sin calcular)
             annotation { "Name" : "Enganche (ojal): ancho [supuesto]" }
@@ -1343,13 +1343,13 @@ export const cansatPiezas = defineFeature(function(context is Context, id is Id,
             annotation { "Name" : "Enganche (ojal): altura sobre la tapa [supuesto]" }
             isLength(definition.ojalAlto, LONGITUD);
             // Enganche (ojal): diámetro del agujero: 5.5  (SUPUESTO. Para el mosquetón)
-            annotation { "Name" : "Enganche (ojal): diámetro del agujero [supuesto]" }
+            annotation { "Name" : "Enganche (ojal): diametro del agujero [supuesto]" }
             isLength(definition.ojalDiam, LONGITUD);
             // Tope del contacto superior de la celda: diámetro: 10  (SUPUESTO. Bajo la tapa superior)
-            annotation { "Name" : "Tope del contacto superior de la celda: diámetro [supuesto]" }
+            annotation { "Name" : "Tope del contacto superior de la celda: diametro [supuesto]" }
             isLength(definition.bosContactoCelda, LONGITUD);
         }
-        annotation { "Group Name" : "Comprobación", "Collapsed By Default" : true }
+        annotation { "Group Name" : "Comprobacion", "Collapsed By Default" : true }
         {
             // Mostrar componentes de referencia y comprobar interferencias: False  (SUPUESTO. Crea cuerpos «REF …» (placas, celda, generador, módulos, anillo, varillas) que NO se imprimen)
             annotation { "Name" : "Mostrar componentes de referencia y comprobar interferencias [supuesto]" }

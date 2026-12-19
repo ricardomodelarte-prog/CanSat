@@ -5,13 +5,14 @@ Diseño en Onshape de las piezas impresas del CanSat, hecho con una operación p
 - **Documento de Onshape «cansat»**: [Feature Studio «CanSat piezas»](https://cad.onshape.com/documents/6d1e92f70ba0df8f1b39c078/w/e435904da991fb2ff7f6d9b0/e/b9499614f5441cb81a2b4a39)
 - **Copia en el repositorio**: [`cansat_piezas.fs`](cansat_piezas.fs) (la misma lógica, con comentarios; la copia de Onshape lleva solo una cabecera corta)
 - **Versión de FeatureScript**: 3149
+- **Etiquetas sin tildes**: Onshape solo admite ASCII imprimible en las anotaciones (nombres de parámetros y de grupos). Con una tilde o una «ñ» la operación no compila («precondition analysis failed») y no aparece en las Part Studios. Los comentarios y el texto del informe sí pueden llevarlas.
 
 ## Cómo se usa
 
 1. En el documento «cansat», crea una Part Studio nueva (por ejemplo «CanSat 3D»). No se ha creado desde aquí: las herramientas usadas no permiten crear Part Studios.
 2. En la barra de operaciones, pulsa **Insertar operación personalizada** (el icono del final) y elige **«CanSat piezas» → «CanSatPiezas»**.
 3. Salen 14 cuerpos con su nombre y material PLA. Todas las medidas son parámetros, en cinco grupos desplegables.
-4. Para ver los componentes de referencia y comprobar interferencias, activa **«Mostrar componentes de referencia»** (grupo «Comprobación»). Crea cuerpos «REF …» (placas, celda, generador, módulos, anillo, varillas) que **no se imprimen**. El informe con volúmenes, masas, interferencias y avisos sale en el mensaje de la operación.
+4. Para ver los componentes de referencia y comprobar interferencias, activa **«Mostrar componentes de referencia»** (grupo «Comprobacion»). Crea cuerpos «REF …» (placas, celda, generador, módulos, anillo, varillas) que **no se imprimen**. El informe con volúmenes, masas, interferencias y avisos sale en el mensaje de la operación.
 5. Para imprimir, exporta cada cuerpo por separado (clic derecho en el cuerpo → Exportar).
 
 Etiquetas de los parámetros: sin etiqueta = medida de la especificación o de la guía; **[supuesto]** = valor razonable puesto por nosotros, sin dato en los documentos; **[PENDIENTE DE MEDIR]** = medida real que falta.
