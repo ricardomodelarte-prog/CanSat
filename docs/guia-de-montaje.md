@@ -660,7 +660,7 @@ Hace falta una pieza impresa que sujete el hilo en un hexágono de 21 mm de lado
 
 ## 11. Piezas impresas y montaje en el cuerpo
 
-> **Las piezas impresas aún no existen.** Las diseñan Ricardo y Jorge en Onshape. Esta lista es **lo que necesita el montaje**: las medidas de la columna «Se sabe» salen de la especificación o de la lista de materiales; las de «Falta» hay que medirlas. No se da por hecha ninguna pieza.
+> **Las piezas impresas aún no existen (están diseñadas, no impresas).** Hay un primer diseño en Onshape, con sus volúmenes, masas y medidas pendientes, en [`mecanica/README.md`](../mecanica/README.md). Las diseñan Ricardo y Jorge en Onshape. Esta lista es **lo que necesita el montaje**: las medidas de la columna «Se sabe» salen de la especificación o de la lista de materiales; las de «Falta» hay que medirlas. No se da por hecha ninguna pieza.
 
 **Reglas de diseño que valen para todas (est.).** Dejad holgura: unos **0,2 mm** en ajustes deslizantes y **0,3-0,4 mm** en alojamientos de piezas (valor habitual de impresión FDM; **se comprueba con una pieza de prueba corta de la vuestra impresora**). Paredes de **1,2 mm** (la del cuerpo) y **3 mm macizos** donde haya alta tensión. Todos los agujeros de tornillo M3: **3,2 mm** (est.). Imprimid con los ejes de las piezas en vertical cuando haya que resistir los 20 g (R9).
 

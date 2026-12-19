@@ -1,0 +1,85 @@
+# Piezas impresas en 3D (Onshape)
+
+Diseño en Onshape de las piezas impresas del CanSat, hecho con una operación personalizada de FeatureScript. Corresponde a la [lista de piezas 11.1 de la guía de montaje](../docs/guia-de-montaje.md#111-lista-de-piezas-a-diseñar).
+
+- **Documento de Onshape «cansat»**: [Feature Studio «CanSat piezas»](https://cad.onshape.com/documents/6d1e92f70ba0df8f1b39c078/w/e435904da991fb2ff7f6d9b0/e/b9499614f5441cb81a2b4a39)
+- **Copia en el repositorio**: [`cansat_piezas.fs`](cansat_piezas.fs) (la misma lógica, con comentarios; la copia de Onshape lleva solo una cabecera corta)
+- **Versión de FeatureScript**: 3149
+
+## Cómo se usa
+
+1. En el documento «cansat», crea una Part Studio nueva (por ejemplo «CanSat 3D»). No se ha creado desde aquí: las herramientas usadas no permiten crear Part Studios.
+2. En la barra de operaciones, pulsa **Insertar operación personalizada** (el icono del final) y elige **«CanSat piezas» → «CanSatPiezas»**.
+3. Salen 14 cuerpos con su nombre y material PLA. Todas las medidas son parámetros, en cinco grupos desplegables.
+4. Para ver los componentes de referencia y comprobar interferencias, activa **«Mostrar componentes de referencia»** (grupo «Comprobación»). Crea cuerpos «REF …» (placas, celda, generador, módulos, anillo, varillas) que **no se imprimen**. El informe con volúmenes, masas, interferencias y avisos sale en el mensaje de la operación.
+5. Para imprimir, exporta cada cuerpo por separado (clic derecho en el cuerpo → Exportar).
+
+Etiquetas de los parámetros: sin etiqueta = medida de la especificación o de la guía; **[supuesto]** = valor razonable puesto por nosotros, sin dato en los documentos; **[PENDIENTE DE MEDIR]** = medida real que falta.
+
+Ejes: z va de la cara inferior del cuerpo (z = 0) hacia arriba. Placa A en y = +15 mm, placa B en y = −15 mm, celda 18650 en x = +14,3 mm, caja de alta tensión en x = −12,5 mm.
+
+## Piezas, volumen y masa
+
+Masa **calculada** con PLA macizo a 1,24 g/cm³ (la misma densidad que `tools/masa.py`). La masa real depende del relleno que pongáis al imprimir.
+
+| Pieza | Volumen (cm³) | Masa (g) |
+|---|---:|---:|
+| Cuerpo (Ø66 × 113 mm, con 3 × 3 agujeros M3, ventanas USB, J1 y microSD, agujeros de aire del BME280 y 6 salidas) | 26,46 | 32,81 |
+| Tapa superior (S1, S2, 3 LED, antena, cuerda, enganche, zumbador, tope de la celda) | 7,89 | 9,78 |
+| Tapa inferior con rejilla (50 % de abertura) | 6,11 | 7,58 |
+| Placa separadora con ranuras de placas | 10,44 | 12,94 |
+| Laberinto de salidas | 4,35 | 5,39 |
+| Soporte del hilo (hexágono de lado 21 mm, varillas M3 de nailon) | 2,47 | 3,07 |
+| Soporte del anillo (Ø45, tubo de 4 mm) | 0,94 | 1,16 |
+| Alojamiento de la celda 18650 | 1,56 | 1,94 |
+| Caja de alta tensión (paredes de 3 mm macizas) | 16,54 | 20,51 |
+| Tapa de la caja de alta tensión | 3,42 | 4,24 |
+| Soporte del GPS | 1,18 | 1,46 |
+| Soporte de la microSD | 0,96 | 1,19 |
+| Soporte del BME280 (con entrada de aire) | 0,49 | 0,61 |
+| Soporte de la placa de protección U1 | 0,60 | 0,75 |
+| **Total** | **83,41** | **103,43** |
+
+**Comparación con los ~90 g de estructura de `hardware/masa.csv`:** salen unos **13 g más** (+15 %), con PLA macizo. Por grupos de `masa.csv`: cuerpo 32,8 g (34 en el CSV); tapas + separador + laberinto 35,7 g (25); soportes interiores 10,2 g (14); caja del generador con su tapa 24,8 g (16, rango 12-19). Las diferencias grandes son dos: la placa separadora (12,9 g con 3 mm y guías de placa, frente a los 2,4 mm de `masa.py`) y la caja de alta tensión (paredes de 3 mm macizas y holgura de 0,3 mm). Imprimiendo con relleno bajo en las piezas gruesas baja, pero la caja de alta tensión debe quedar maciza. Con la masa nominal actual de `tools/masa.py` (311,8 g) y estos +13 g, el CanSat saldría en unos 325 g (cálculo aproximado). Hay que actualizar `masa.csv` con el valor definitivo cuando se impriman las piezas y se pesen.
+
+## Comprobaciones hechas (calculadas en Onshape con los valores por defecto)
+
+- **Diámetro máximo:** semiancho máximo 33,0 mm en x e y, es decir Ø66 mm. No pasa de 66 mm.
+- **Altura:** cuerpo + tapas = 113 mm (límite 115 mm). El **ojal del enganche** (supuesto, 10 mm) llega a z = 123 mm; la guía lo trata como enganche exterior (R1 permite hasta 45 mm por encima) y **no cuenta para los 115 mm**; si se prefiere que cuente, bajad `Enganche (ojal): altura` a 2 mm.
+- **Interferencias entre las 14 piezas impresas:** ninguna.
+- **Interferencias con los componentes de referencia** (placas, celda, generador, GPS, microSD, BME280, U1, zumbador, anillo, varillas): ninguna, salvo la de abajo.
+
+## Problemas que ha encontrado el diseño (a decidir)
+
+1. **Las placas de 57 mm no caben en el tubo con las placas a ±15 mm.** A la altura de la cara exterior de una placa, la cuerda interior mide 55,2 mm, y la placa propuesta (22 × 26 agujeros, ≈ 57 × 67 mm) la rebasa unos 0,9 mm por lado. Es la única interferencia (20 contactos entre el cuerpo y las dos placas). Soluciones: recortar las esquinas de la placa (≈ 54,8 mm de ancho útil), o acercar las placas (centros a unos ±13,3 mm, parámetro «Distancia entre los centros de las placas»). Hay que mirar la placa real antes de decidir.
+2. **Poco margen vertical:** hay 68 mm entre el separador y la tapa superior para una placa de 67 mm (1 mm de margen), y solo **1,5 mm** entre la celda 18650 y la tapa superior para los contactos (la guía contaba ~5,6 mm).
+3. **Grosor del separador:** el esquema dice 3 mm y `masa.py` 2,4 mm. Se ha usado 3 mm (parámetro).
+4. **Interior muy lleno:** el zumbador cuelga de la tapa superior detrás de la placa A, y los soportes del BME280 y de U1 van apilados en el hueco de la derecha. Hay que comprobarlo con las placas reales.
+5. **Resistencia del enganche (R7, 50 N):** no está calculada.
+
+## Parámetros pendientes de medir
+
+Todos llevan la etiqueta **[PENDIENTE DE MEDIR]** en Onshape. Los valores por defecto son suposiciones razonables.
+
+| Parámetro | Valor supuesto | Qué hay que medir |
+|---|---|---|
+| Diámetro de la celda 18650 | 18 mm | Celda real sin protección |
+| Generador: largo, ancho, fondo | 42 × 25 × 21 mm | La ficha del generador no se ha abierto; es la medida de la lista de materiales |
+| Paso del cable de alta tensión | 6 mm | Diámetro del cable (suelo de la caja y separador) |
+| Paso del cable del anillo | 5 mm | Diámetro del cable |
+| BME280: largo, ancho, grosor | 15 × 11 × 3 mm | Módulo real |
+| Placa U1: largo, ancho, grosor con componentes | 22 × 8 × 3 mm | Placa real |
+| Lector microSD: largo, ancho, alto con tarjeta | 25 × 18 × 4 mm | Módulo real |
+| Ventana USB del ESP32: ancho, alto | 12 × 7 mm | Conector real (tipo y posición) |
+| Ventana del tapón J1: ancho, alto | 12 × 8 mm | Puente y cabecera de 2 pines |
+| Zumbador: alto | 9,5 mm | Zumbador real |
+| Interruptores S1/S2: ancho, alto del cuerpo | 9 × 4 mm | Interruptores reales |
+| Paso de la antena: diámetro | 3 mm | Cable de la antena |
+
+Los parámetros **[supuesto]** (posiciones de módulos, ventanas, rejilla, laberinto, enganche, pestañas, etc.) son decisiones de diseño sin dato en los documentos; hay que revisarlos al imprimir una pieza de prueba. Las holguras (0,2 mm deslizante, 0,3 mm en alojamientos) también son estimadas, como dice la guía.
+
+## Qué no se ha hecho
+
+- **No hay Part Studio creada.** Las herramientas disponibles solo crean y editan Feature Studios. La geometría se ha comprobado en un documento temporal. Hay que insertar la operación a mano (pasos de arriba).
+- **No hay sujeción de lastre** (no hace falta con la masa nominal).
+- Las piezas no se han impreso: todo es diseño y cálculo. Los ajustes reales (holguras, encaje de las tapas, rosca de los tornillos) hay que probarlos con una pieza corta.
