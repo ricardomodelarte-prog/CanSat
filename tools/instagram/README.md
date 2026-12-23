@@ -27,6 +27,7 @@ Las fotos nuevas se dejan en `privado-instagram/fotos/original` y se preparan co
 4. **Vídeo provisional.** `python tools/instagram/exportar.py reel-3-nombre`. Lleva subtítulos y no lleva voz.
    Si el reel se publica **sin voz**: `python tools/instagram/exportar.py reel-3-nombre --solo-subtitulos` exporta `reel-3-nombre-final.mp4` y su `.srt`, y aquí termina (sin paso 5).
    Cada subtítulo se ve al menos 1,5 s y a 15 letras por segundo como mucho; para dar más aire a una escena, añádele `"extra_sin_voz": 0.5` en el guion.
+   También sale la portada (`…-portada.jpg`): el primer fotograma, o el segundo que diga `"portada"` en el guion. La lata y el paracaídas planos están en `figuras.js`.
 5. **Voz.** `python tools/instagram/voz.py reel-3-nombre toma1.m4a toma2.m4a toma3.m4a`. Elige la mejor toma, ajusta cada escena y cada subtítulo a la voz, iguala el volumen y exporta `reel-3-nombre-final.mp4`. Lee las líneas que empiezan por `REVISAR`: dicen en qué palabras la voz no coincide con el guion.
 6. **Imágenes.** `python tools/instagram/exportar.py carrusel-1-newton` (también las historias).
 

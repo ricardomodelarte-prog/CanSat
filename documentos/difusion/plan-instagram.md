@@ -22,6 +22,20 @@ Equipo Newton_CanSat · IES Isaac Newton (Madrid) · Borrador del 23 de diciembr
 - En la charla de ESO no se muestran caras de alumnos.
 - Confirmar con la dirección del centro el procedimiento antes de publicar el primer vídeo.
 
+## Orden propuesto para enero (23 de diciembre de 2026)
+
+Ya hay reels hechos para enero, sin voz y solo con subtítulos, que no dependen de pruebas ni del interior nuevo. Este orden **sustituye a las fechas de enero** del calendario de abajo, que se conserva. A partir de febrero no cambia nada.
+
+| Semana del | Publicar | Pieza |
+|---|---|---|
+| 4 ene | lunes 4, martes 5 y jueves 7 | **Primero** el reel «Qué es un CanSat» (lunes 4); carrusel de presentación (martes 5); reel «Un motor sin piezas móviles» e historias (jueves 7). Hace las veces de la semana 1 del calendario |
+| 11 ene | jueves 14 | «Nuestro primer diseño no cabía» |
+| 18 ene | jueves 21 | «Cómo sabe una lata a qué altura está» |
+| 25 ene | jueves 28 | «Cómo se frena una lata» |
+| Cuando esté el diseño nuevo | | «Todo esto, en una lata», rehecho con ese diseño |
+
+Las ideas de las semanas 2 («Llegó el material») y 3 («¿Mide bien nuestro sensor?») necesitan material comprado: el equipo decide si se publican como segundo vídeo de su semana o se pasan a más adelante.
+
 ## Calendario resumido
 
 | Sem. | Semana del | Publicar | Reel | Tarea de la lista | Depende de un resultado |

@@ -179,6 +179,9 @@ if __name__ == "__main__":
         else:
             sal = SALIDA / f"{ar.pieza}-{'final' if ar.solo_subtitulos else 'provisional'}.mp4"
             av = video(ar.pieza, pl, sal)
+            if ar.solo_subtitulos:      # portada para Instagram: un fotograma del propio vídeo (guion: "portada", en segundos)
+                subprocess.run([FFMPEG, "-nostdin", "-y", "-loglevel", "error", "-ss", str(guion(ar.pieza).get("portada", 0)), "-i", str(sal),
+                                "-frames:v", "1", "-q:v", "2", "-map_metadata", "-1", str(SALIDA / f"{ar.pieza}-portada.jpg")], check=True)
         print(sal, f"{pl['total']:.1f} s de vídeo")
     else:
         sal, av = imagenes(ar.pieza)

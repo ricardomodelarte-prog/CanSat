@@ -1,0 +1,13 @@
+{
+  "titulo": "Cómo se frena una lata",
+  "portada": 1.5,
+  "escenas": [
+    {"id": "gancho", "voz": "Si la sueltas, cae cada vez más deprisa.", "extra_sin_voz": 0.2},
+    {"id": "abre", "voz": "Por eso lleva un paracaídas.", "pausa": 0.4},
+    {"id": "fuerzas", "voz": "El peso tira hacia abajo y el aire, hacia arriba.", "pausa": 0.2},
+    {"id": "crece", "voz": "Cuanto más rápido cae, más la frena el aire.", "pausa": 0.3},
+    {"id": "igual", "voz": "Cuando el freno iguala al peso, ya no acelera.", "pausa": 0.3, "extra_sin_voz": 0.3},
+    {"id": "cifra", "voz": "Buscamos unos 9 metros por segundo, 32 km/h.", "pausa": 0.3, "extra_sin_voz": 0.3},
+    {"id": "final", "voz": "Está calculado. Falta ensayarlo.", "pausa": 0.6}
+  ]
+}

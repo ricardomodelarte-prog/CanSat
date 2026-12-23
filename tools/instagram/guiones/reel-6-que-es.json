@@ -1,0 +1,12 @@
+{
+  "titulo": "Qué es un CanSat",
+  "portada": 0,
+  "escenas": [
+    {"id": "gancho", "voz": "Un satélite metido en una lata de refresco."},
+    {"id": "medidas", "voz": "De 300 a 350 gramos, con paracaídas."},
+    {"id": "suelta", "voz": "No va al espacio: se suelta en el aire y baja."},
+    {"id": "mision1", "voz": "Misión de todos: medir temperatura y presión. Y enviarlas por radio al menos cada segundo.", "pausa": 0.2},
+    {"id": "mision2", "voz": "Cada equipo elige otra. La nuestra es ver si un propulsor iónico empuja menos con menos aire."},
+    {"id": "equipo", "voz": "Somos seis de 1.º de Bachillerato. El nuestro aún no está montado."}
+  ]
+}

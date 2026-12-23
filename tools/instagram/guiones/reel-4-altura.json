@@ -1,0 +1,12 @@
+{
+  "titulo": "Cómo sabe una lata a qué altura está",
+  "escenas": [
+    {"id": "gancho", "voz": "¿Cómo sabe una lata a qué altura está?", "extra_sin_voz": 0.2},
+    {"id": "peso", "voz": "Encima tiene aire, y el aire pesa.", "pausa": 0.3},
+    {"id": "sube", "voz": "Cuanto más sube, menos aire le queda encima.", "pausa": 0.2},
+    {"id": "presion", "voz": "Y menos aire es menos presión.", "pausa": 0.3},
+    {"id": "regla", "voz": "Cerca del suelo, cada 8 metros baja 1 hPa, más o menos.", "pausa": 0.3, "extra_sin_voz": 0.4},
+    {"id": "sensor", "voz": "Un sensor la mide y la compara con la del suelo.", "pausa": 0.3},
+    {"id": "final", "voz": "Todavía no lo hemos probado.", "pausa": 0.4, "extra_sin_voz": 0.4}
+  ]
+}

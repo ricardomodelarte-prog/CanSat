@@ -1,0 +1,11 @@
+{
+  "titulo": "Nuestro primer diseño no cabía",
+  "escenas": [
+    {"id": "gancho", "voz": "Nuestro primer diseño no cabía en la lata.", "extra_sin_voz": 0.2},
+    {"id": "fusible", "voz": "Un fusible se salía del cuerpo: 6,9 milímetros.", "pausa": 0.2},
+    {"id": "choques", "voz": "El ordenador encontró 97 choques entre piezas.", "pausa": 0.4},
+    {"id": "cables", "voz": "Y 13 de los 49 cables atravesaban alguna pieza.", "pausa": 0.2},
+    {"id": "antes", "voz": "Lo vimos antes de imprimir y soldar.", "pausa": 0.2},
+    {"id": "final", "voz": "Así que lo estamos rediseñando.", "pausa": 0.4, "extra_sin_voz": 0.6}
+  ]
+}
