@@ -6,21 +6,21 @@
 
 | Concepto | Total |
 |---|---:|
-| **Hay que comprar, con la balanza de 390,00 €** | **816,21 €** |
-| **Hay que comprar, sin esa balanza** | **426,21 €** |
-| De lo que hay que comprar, vuela | 301,19 € |
-| Lo que vuela en total (con lo que ya tenemos) | 308,61 € |
-| Queda hasta los 500,00 € de lo que vuela (regla R14) | 191,39 € |
+| **Hay que comprar, con la balanza de 390,00 €** | **840,08 €** |
+| **Hay que comprar, sin esa balanza** | **450,08 €** |
+| De lo que hay que comprar, vuela | 325,06 € |
+| Lo que vuela en total (con lo que ya tenemos) | 332,48 € |
+| Queda hasta los 500,00 € de lo que vuela (regla R14) | 167,52 € |
 
 - La regla R14 **solo cuenta lo que vuela**: la balanza, la estación de tierra y el taller no entran.
-- Si 500,00 € fueran **todo el dinero del equipo**: comprando la balanza de 390,00 €, **faltan 316,21 €**; sin comprarla, sobran 73,79 €.
+- Si 500,00 € fueran **todo el dinero del equipo**: comprando la balanza de 390,00 €, **faltan 340,08 €**; sin comprarla, sobran 49,92 €.
 
 **Ojo antes de fiarse de las cifras:**
 
 - Los **envíos no están incluidos** (ni el IVA de importación de lo que viene de EE. UU.).
-- **45,18 € son precios estimados** (marcados con *est.*): un valor razonable, no la oferta de una tienda.
-- **5 de 84 líneas no tienen enlace de compra:** U9, Varilla roscada M3 de nailon, Funda para el cable de alta tensión, Varilla roscada M3 de acero, Varilla de descarga. Los motivos están en la nota de cada línea del CSV.
-- El **GPS BN-220 no se encontró a la venta** en ninguna tienda comprobada.
+- **36,00 € son precios estimados** (marcados con *est.*): un valor razonable, no la oferta de una tienda.
+- **2 de 84 líneas no tienen enlace de compra:** Funda para el cable de alta tensión, Varilla de descarga. Los motivos están en la nota de cada línea del CSV.
+- El **GPS BN-220** solo se encontró en UpgradeRC (31,99 €, «In stock at supplier»): ya no hay que cambiar de modelo, pero es caro y su envío no se vio.
 - Varias líneas son de un paquete mayor que lo que se usa (BMS ×5, Ra-02 ×2, celdas ×2, tornillería ×280, giratorios ×50, tela ×14): el precio es el del paquete.
 - Datos leídos por resumen de un lector de páginas (no directamente): DigiKey y Tinytronics. Las fichas de Mouser, Farnell, TME, RS, eBay y Leroy Merlin no se pudieron abrir.
 
@@ -45,7 +45,7 @@ Subtotal: **421,60 €** (sin la balanza de 0,001 g: 31,60 €)
 
 ## Pedidos por tienda
 
-79 líneas en 8 tiendas, más las de «Tienda de electrónica cualquiera o taller». Suman **394,61 €**. Cada tienda cobra su envío aparte.
+79 líneas en 11 tiendas, más las de «Tienda de electrónica cualquiera o taller». Suman **418,48 €**. Cada tienda cobra su envío aparte.
 
 ### Amazon.es
 
@@ -122,6 +122,14 @@ Subtotal: **221,63 €** (21 líneas)
 
 Subtotal: **89,07 €** (40 líneas)
 
+### UpgradeRC (Bélgica)
+
+| ✔ | Referencias | Pieza y modelo | Cant. | €/ud | Subtotal | ¿Vuela? | Enlace | Nota |
+|:--:|---|---|---:|---:|---:|:--:|---|---|
+| [ ] | U9 | Receptor GPS. Beitian BN-220 (22 x 20 x 6 mm, 5,3 g) | 1 | 31,99 € | 31,99 € | sí | [ver](https://upgraderc.be/en/products/bn-220-gps-glonass-dual-mode-gps-module) | Es el BN-220 del diseño (UpgradeRC, el vendedor lo sirve desde su proveedor). Sustituto si no llega: Adafruit PA1010D (29,95 USD, 25,5 x 25,4 x 8,2 mm, 5,0 g): encaja sin cambiar circuito ni programa, pero pide más hueco en mecánica. Detalle en la nota del CSV |
+
+Subtotal: **31,99 €** (1 línea)
+
 ### DigiKey
 
 | ✔ | Referencias | Pieza y modelo | Cant. | €/ud | Subtotal | ¿Vuela? | Enlace | Nota |
@@ -143,6 +151,14 @@ Subtotal: **19,11 €** (7 líneas)
 | [ ] | — | Cable de alta tensión. Cable de silicona de alta tensión, 20 kV, 20 AWG, 1 m (B0CF2MYFNY) | 1 | 13,77 € | 13,77 € | sí | [ver](https://www.amazon.de/dp/B0CF2MYFNY) | 20 kV según el vendedor (sin hoja de datos). Envía desde Alemania. El de silicona normal (500 V) no vale |
 
 Subtotal: **13,77 €** (1 línea)
+
+### eBay.de (vendedor por decidir)
+
+| ✔ | Referencias | Pieza y modelo | Cant. | €/ud | Subtotal | ¿Vuela? | Enlace | Nota |
+|:--:|---|---|---:|---:|---:|:--:|---|---|
+| [ ] | — | Varilla roscada M3 de nailon. Varilla M3 de nailon (poliamida), 1 m | 1 | 10,00 € *est.* | 10,00 € | sí | [ver](https://www.ebay.de/itm/253114999022) | **Enlace sin comprobar** (eBay no abrió): sale de un resultado de búsqueda y el precio es una estimación |
+
+Subtotal: **10,00 €** (1 línea)
 
 ### Tinytronics (Países Bajos)
 
@@ -177,17 +193,22 @@ Subtotal: **5,00 €** (1 línea)
 
 Subtotal: **3,00 €** (1 línea)
 
+### Schraubenking (Austria)
+
+| ✔ | Referencias | Pieza y modelo | Cant. | €/ud | Subtotal | ¿Vuela? | Enlace | Nota |
+|:--:|---|---|---:|---:|---:|:--:|---|---|
+| [ ] | — | Varilla roscada M3 de acero. Varilla M3 de acero zincado, 1 m (se cortan 2 trozos), con tuercas | 1 | 1,06 € | 1,06 € | sí | [ver](https://www.schraubenking.at/M3-x-1000mm-Gewindestange-DIN975-Stahl-verzinkt-FKL48-P003965) | Enlace de ejemplo: acero zincado, 1 m; se cortan 2 trozos de unos 120 mm. Envío a España sin comprobar; en ferretería cuesta lo mismo |
+
+Subtotal: **1,06 €** (1 línea)
+
 ### Tienda de electrónica cualquiera o taller
 
 | ✔ | Referencias | Pieza y modelo | Cant. | €/ud | Subtotal | ¿Vuela? | Enlace | Nota |
 |:--:|---|---|---:|---:|---:|:--:|---|---|
-| [ ] | U9 | Receptor GPS. Beitian BN-220 (22 x 20 x 6 mm, 5,3 g) | 1 | 13,18 € *est.* | 13,18 € | sí | — | **Sin enlace: agotado en Maxterdrone y «No disponible» en Amazon.es.** Precio estimado. No el BN-220T, ni el Dual, ni el GY-NEO6MV2. Buscar otro vendedor y pedir la hoja de datos |
-| [ ] | — | Varilla roscada M3 de nailon. Varilla M3 de nailon (poliamida), 1 m | 1 | 3,00 € *est.* | 3,00 € | sí | — | **Sin enlace:** no se encontró en ninguna tienda consultada |
-| [ ] | — | Funda para el cable de alta tensión. Funda de silicona o termorretráctil de pared gruesa, 1 m | 1 | 3,00 € *est.* | 3,00 € | sí | — | **Sin enlace:** ninguna funda con tensión de ensayo en kV. De pared gruesa (doble aislamiento) |
-| [ ] | — | Varilla roscada M3 de acero. Varilla M3 de acero, 1 m (se cortan 2 trozos) con tuercas | 1 | 3,00 € *est.* | 3,00 € | sí | — | **Sin enlace:** la de 1 m de Amazon.es no estaba disponible. Ferretería: 2 trozos de unos 120 mm |
+| [ ] | — | Funda para el cable de alta tensión. Funda de silicona o termorretráctil de pared gruesa, 1 m | 1 | 3,00 € *est.* | 3,00 € | sí | — | **Sin enlace:** ninguna funda con tensión de ensayo apta para un cable de 4 mm. De pared gruesa (doble aislamiento); alternativa: otro trozo del cable de 20 kV |
 | [ ] | — | Varilla de descarga. Varilla metálica con mango aislante y cable a masa con pinza | 1 | 6,00 € *est.* | 6,00 € | no | — | Se hace en el taller; el precio es una estimación |
 
-Subtotal: **28,18 €** (5 líneas)
+Subtotal: **9,00 €** (2 líneas)
 
 X1 (propulsor: hilo y anillo) no se compra: se monta en el taller con el nicrom, el tubo y las varillas de nailon.
 

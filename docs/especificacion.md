@@ -29,7 +29,7 @@ Fuente: [bases CanSat Spain 2026-2027](https://esero.es/wp-content/uploads/2026/
 | R11 | Control accesible para activar o desactivar la radio | Segundo interruptor en la tapa superior |
 | R12 | Datos identificables | Cada trama lleva el identificador del equipo y un código de control |
 | R13 | Ayuda para encontrarlo (recomendado) | GPS y zumbador |
-| R14 | 500 € como máximo en lo que vuela | 308,61 € según la [lista de materiales](../hardware/lista-de-materiales.md) (precios de tienda leídos el 23-12-2026, sin envíos); de ellos, 22,18 € (7 %) son precios estimados. El nicrom ya no es un riesgo: hay bobina de 10 m a 8 € |
+| R14 | 500 € como máximo en lo que vuela | 332,48 € según la [lista de materiales](../hardware/lista-de-materiales.md) (precios de tienda leídos el 23-12-2026, sin envíos); de ellos, 13,00 € (4 %) son precios estimados. El nicrom ya no es un riesgo: hay bobina de 10 m a 8 € |
 
 ## Cambios respecto al PDR
 
@@ -198,7 +198,7 @@ Lo aprobado en la versión 2 no cambia. Estos son detalles que salieron al escri
 7. **Versiones fijadas:** placa ESP32 4.0.0, RadioLib 8.0.0 (cambió la forma de iniciar la radio) y el resto en `tools/versiones.json`.
 8. **Ciclos y tiempos:** entre 12 y 26 ciclos útiles de 4 s (antes ponía 13 y 27); 500 m a 9 m/s son 55,6 s, redondeados a 56 s en todas partes.
 9. **Densidad y ciclos en la tabla de vuelo bajo:** densidad recalculada desde el suelo de Madrid con su intervalo de temperaturas (0,9-1,0 % a 100 m; 9,0-9,6 % a 1.000 m). Ciclos de 1 s del perfil bajo: 8, 10, 52 y 108 (antes 7, 9, 51 y 107), y 1 ciclo de 4 s a 120 m (antes 1-2). Se explica qué tramos de altura se descuentan.
-10. **Coste (R14):** 308,61 € según la lista de materiales (antes 199,86 € con precios casi todos estimados); 22,18 € de ellos (7 %) son precios estimados. Los envíos no cuentan. Subió porque ahora vale lo que cuestan los paquetes reales (tornillería de 280 piezas, celdas de 2 en 2, 14 telas, 50 giratorios...).
+10. **Coste (R14):** 332,48 € según la lista de materiales (antes 199,86 € con precios casi todos estimados); 13,00 € de ellos (4 %) son precios estimados. Los envíos no cuentan. Subió porque ahora vale lo que cuestan los paquetes reales (tornillería de 280 piezas, celdas de 2 en 2, 14 telas, 50 giratorios, el BN-220 a 31,99 €...).
 11. **Texto igual que el esquema:** la resistencia del cable de alta tensión son 3 × 330 kΩ = 990 kΩ, y los fusibles son rearmables (F1 de 1,85 A y F2 de 0,5 A).
 12. **P6:** desde la presión del día en Madrid (930-950 hPa) hasta unos 800 hPa, a decidir por el equipo (antes 1.013-860 hPa, que es la presión del nivel del mar). La presión y la densidad bajan un 14-16 %.
 13. **Separación del hilo:** regulable de 8 a 14 mm (antes 8 a 18 mm), para mantener 20 mm libres sobre el hilo dentro de los 40 mm de conducto.
