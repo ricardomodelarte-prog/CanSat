@@ -6,6 +6,7 @@ Diseño en Onshape de las piezas impresas del CanSat, hecho con una operación p
 - **Copia en el repositorio**: [`cansat_piezas.fs`](cansat_piezas.fs) (la misma lógica, con comentarios; la copia de Onshape lleva solo una cabecera corta)
 - **Versión de FeatureScript**: 3149
 - **Etiquetas sin tildes**: Onshape solo admite ASCII imprimible en las anotaciones (nombres de parámetros y de grupos). Con una tilde o una «ñ» la operación no compila («precondition analysis failed») y no aparece en las Part Studios. Los comentarios y el texto del informe sí pueden llevarlas.
+- **Nombres, colores y material**: la operación pone a cada cuerpo su nombre, un color distinto por pieza (gris translúcido los «REF …») y material PLA a las piezas. Un nombre o color puesto a mano en la Part Studio tapa el de la operación.
 - **Valores por defecto**: la ventana de Onshape toma el valor por defecto de cada parámetro de su intervalo `[mínimo, por defecto, máximo]` (y de `"Default"` en las casillas), no del mapa `DEFECTOS`. Los dos tienen que coincidir; si no, la operación sale con 1 mm en todo y falla. Si cambias un valor por defecto, cámbialo en los dos sitios.
 
 ## Cómo se usa
@@ -53,7 +54,12 @@ Masa **calculada** con PLA macizo a 1,24 g/cm³ (la misma densidad que `tools/ma
 
 ## Problemas que ha encontrado el diseño (a decidir)
 
-1. **Las placas de 57 mm no caben en el tubo con las placas a ±15 mm.** A la altura de la cara exterior de una placa, la cuerda interior mide 55,2 mm, y la placa propuesta (22 × 26 agujeros, ≈ 57 × 67 mm) la rebasa unos 0,9 mm por lado. Es la única interferencia (20 contactos entre el cuerpo y las dos placas). Soluciones: recortar las esquinas de la placa (≈ 54,8 mm de ancho útil), o acercar las placas (centros a unos ±13,3 mm, parámetro «Distancia entre los centros de las placas»). Hay que mirar la placa real antes de decidir.
+1. **Las placas de 57 mm no caben, a ninguna distancia.** Tienen que caber entre la pared del cuerpo y la caja de alta tensión, y no hay sitio para las dos cosas:
+   - A ±15 mm (valor actual), la cuerda interior a la altura de la cara exterior de la placa mide 55,2 mm: la placa choca con el cuerpo, unos 0,9 mm por lado (20 contactos).
+   - A ±13,3 mm libra el cuerpo (sin holgura), pero su cara interior queda en y = 12,5 mm y la caja de alta tensión llega a y = 13,8 mm: choca 1,3 mm con la caja y con su tapa. Comprobado en Onshape (24 contactos). **Acercar las placas no es una solución.**
+   - Para librar la caja hacen falta al menos ±14,6 mm; para librar el cuerpo con 57 mm, como mucho ±13,3 mm.
+
+   Está **sin decidir**; hasta entonces todo sigue a ±15 mm y con 57 mm. Dos combinaciones probadas en Onshape con 0 interferencias: placas de 55 mm de ancho a ±14,7 mm (márgenes de 0,1 y unos 0,3 mm, muy justos), o placas de 57 mm a ±13,3 mm con las paredes de la caja de 1,6 mm en vez de 3 mm (menos aislamiento de alta tensión, y márgenes casi nulos). Antes de decidir hay que medir el generador y las placas reales.
 2. **Poco margen vertical:** hay 68 mm entre el separador y la tapa superior para una placa de 67 mm (1 mm de margen), y solo **1,5 mm** entre la celda 18650 y la tapa superior para los contactos (la guía contaba ~5,6 mm).
 3. **Grosor del separador:** el esquema dice 3 mm y `masa.py` 2,4 mm. Se ha usado 3 mm (parámetro).
 4. **Interior muy lleno:** el zumbador cuelga de la tapa superior detrás de la placa A, y los soportes del BME280 y de U1 van apilados en el hueco de la derecha. Hay que comprobarlo con las placas reales.

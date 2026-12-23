@@ -24,6 +24,9 @@ import(path : "onshape/std/common.fs", version : "3149.0");
 // el valor por defecto de ese intervalo (o de "Default" en los booleanos), no del mapa DEFECTOS, que solo
 // rellena parametros que falten en operaciones antiguas. Los dos tienen que coincidir.
 
+// Un color por pieza impresa, en el orden en que se crean (rojo, verde, azul de 0 a 1).
+const COLORES = [[0.85, 0.85, 0.85], [0.9, 0.2, 0.2], [0.95, 0.55, 0.1], [0.95, 0.85, 0.2], [0.55, 0.8, 0.2], [0.1, 0.6, 0.3], [0.1, 0.7, 0.7],
+[0.2, 0.5, 0.95], [0.15, 0.2, 0.6], [0.55, 0.3, 0.85], [0.9, 0.4, 0.75], [0.55, 0.35, 0.2], [0.6, 0.75, 0.95], [0.4, 0.4, 0.1]];
 const DEFECTOS = {
     "diamExt" : 66 * millimeter,
     "diamInt" : 63.6 * millimeter,
@@ -448,11 +451,30 @@ function cuna(context is Context, id is Id, xc is number, z0 is number, grosor i
 
 function registrar(context is Context, piezas is array, nombre is string, idp is Id, esPieza is boolean) returns array
 {
-    var q = captura(context, idp);
-    setProperty(context, { "entities" : q, "propertyType" : PropertyType.NAME, "value" : nombre });
-    if (esPieza)
-        setProperty(context, { "entities" : q, "propertyType" : PropertyType.MATERIAL, "value" : material("PLA", 1240 * kilogram / meter ^ 3) });
-    return append(piezas, { "nombre" : nombre, "q" : q });
+    return append(piezas, { "nombre" : nombre, "q" : qCreatedBy(idp, EntityType.BODY), "esPieza" : esPieza });
+}
+// Nombre, color y material. Se llama una sola vez, al final, cuando ya no cambia ningun cuerpo.
+function ponerPropiedades(context is Context, lista is array)
+{
+    for (var i = 0; i < size(lista); i += 1)
+    {
+        var p = lista[i];
+        var c = p.esPieza ? COLORES[i % size(COLORES)] : [0.6, 0.6, 0.6];
+        setProperty(context, { "entities" : p.q, "propertyType" : PropertyType.NAME, "value" : p.nombre });
+        setProperty(context, { "entities" : p.q, "propertyType" : PropertyType.APPEARANCE, "value" : color(c[0], c[1], c[2], p.esPieza ? 1 : 0.5) });
+        if (p.esPieza)
+            setProperty(context, { "entities" : p.q, "propertyType" : PropertyType.MATERIAL, "value" : material("PLA", 1240 * kilogram / meter ^ 3) });
+    }
+}
+// Dentro de una operacion no se puede usar getProperty sobre el contexto actual: el nombre se busca en la lista.
+function nombreDe(context is Context, lista is array, cuerpo is Query) returns string
+{
+    for (var p in lista)
+    {
+        if (size(evaluateQuery(context, qIntersection([p.q, cuerpo]))) > 0)
+            return p.nombre;
+    }
+    return "?";
 }
 
 function n2(x is number) returns string
@@ -501,8 +523,8 @@ function analizar(context is Context, piezas is array, refs is array, avisos is 
         {
             if (c["type"] == ClashType.INTERFERE || c["type"] == ClashType.TOOL_IN_TARGET || c["type"] == ClashType.TARGET_IN_TOOL)
             {
-                var nt = getProperty(context, { "entity" : c.toolBody, "propertyType" : PropertyType.NAME });
-                var ng = getProperty(context, { "entity" : c.targetBody, "propertyType" : PropertyType.NAME });
+                var nt = piezas[i].nombre;
+                var ng = nombreDe(context, concatenateArrays([piezas, refs]), c.targetBody);
                 t = t ~ "INTERFERENCIA: " ~ nt ~ " <-> " ~ ng ~ " | " ~ toString(c["type"]) ~ "\n";
                 nInt += 1;
             }
@@ -868,6 +890,7 @@ function crearPiezas(context is Context, id is Id, P is map) returns string
         }
     }
 
+    ponerPropiedades(context, concatenateArrays([piezas, refs]));
     return analizar(context, piezas, refs, avisos);
 }
 
