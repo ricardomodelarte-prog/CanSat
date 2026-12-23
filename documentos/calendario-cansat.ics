@@ -1,0 +1,1303 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Newton_CanSat//Calendario CanSat 2026-2027//ES
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Calendario CanSat Newton_CanSat 2026-2027
+X-WR-TIMEZONE:Europe/Madrid
+BEGIN:VTIMEZONE
+TZID:Europe/Madrid
+COMMENT:This timezone only works from 1970-01-01 to 2038-01-01.
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZNAME:CET
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0100
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19740414T000000
+RDATE:19750413T000000,19760328T000000,19770403T000000,19780402T030000,1979
+ 0401T030000,19800406T030000,19810329T030000,19820328T030000,19830327T03000
+ 0,19840325T030000,19850331T030000,19860330T030000,19870329T030000,19880327
+ T030000,19890326T030000,19900325T030000,19910331T030000,19920329T030000,19
+ 930328T030000,19940327T030000,19950326T030000,19960331T030000,19970330T030
+ 000,19980329T030000,19990328T030000,20000326T030000,20010325T030000,200203
+ 31T030000,20030330T030000,20040328T030000,20050327T030000,20060326T030000,
+ 20070325T030000,20080330T030000,20090329T030000,20100328T030000,20110327T0
+ 30000,20120325T030000,20130331T030000,20140330T030000,20150329T030000,2016
+ 0327T030000,20170326T030000,20180325T030000,20190331T030000,20200329T03000
+ 0,20210328T030000,20220327T030000,20230326T030000,20240331T030000,20250330
+ T030000,20260329T030000,20270328T030000,20280326T030000,20290325T030000,20
+ 300331T030000,20310330T030000,20320328T030000,20330327T030000,20340326T030
+ 000,20350325T030000,20360330T030000,20370329T030000
+TZNAME:CEST
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+END:DAYLIGHT
+BEGIN:STANDARD
+DTSTART:19741006T010000
+RDATE:19751005T010000,19760926T010000,19770925T010000,19781001T030000,1979
+ 0930T030000,19800928T030000,19810927T030000,19820926T030000,19830925T03000
+ 0,19840930T030000,19850929T030000,19860928T030000,19870927T030000,19880925
+ T030000,19890924T030000,19900930T030000,19910929T030000,19920927T030000,19
+ 930926T030000,19940925T030000,19950924T030000,19961027T030000,19971026T030
+ 000,19981025T030000,19991031T030000,20001029T030000,20011028T030000,200210
+ 27T030000,20031026T030000,20041031T030000,20051030T030000,20061029T030000,
+ 20071028T030000,20081026T030000,20091025T030000,20101031T030000,20111030T0
+ 30000,20121028T030000,20131027T030000,20141026T030000,20151025T030000,2016
+ 1030T030000,20171029T030000,20181028T030000,20191027T030000,20201025T03000
+ 0,20211031T030000,20221030T030000,20231029T030000,20241027T030000,20251026
+ T030000,20261025T030000,20271031T030000,20281029T030000,20291028T030000,20
+ 301027T030000,20311026T030000,20321031T030000,20331030T030000,20341029T030
+ 000,20351028T030000,20361026T030000,20371025T030000
+TZNAME:CET
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+SUMMARY:ATRASADA (propuesta) · Pedir primero 2 ionizadores de 12 V\, el e
+ levador a 12 V\, el ADS1115 y las resistencias de alta tensión — Pablo
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+DTSTAMP:20261223T120000Z
+UID:pedir-1-2027-01-04@newton-cansat
+CATEGORIES:ATRASADA
+DESCRIPTION:ATRASADA: la lista de tareas la tenía para el 21 de diciembre
+  de 2026 y no consta como hecha. Se ha puesto en la primera semana de ener
+ o. Si ya está hecha\, borra este evento.\nResponsable: Pablo.\nEstá term
+ inada cuando: Están pedidos. Son las piezas que pueden obligar a cambiar 
+ el diseño.\nFuente: documentos/lista-de-tareas.md\nAlta tensión: nada se
+  enciende sin el mentor presente\, y en vuelo solo con permiso escrito de 
+ la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Pedir ionizadores\, elevador 12 V\, ADS1115 y 
+ resistencias de AT
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Pedir ionizadores\, elevador 12 V\, ADS1115 y re
+ sistencias de AT
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:ATRASADA (propuesta) · Preguntar por escrito a la organización s
+ i se puede volar con un generador de 6-8 kV de muy baja corriente — Andr
+ és (mentor)\, Agustín
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+DTSTAMP:20261223T120000Z
+UID:preg-hv-2027-01-04@newton-cansat
+CATEGORIES:ATRASADA
+DESCRIPTION:ATRASADA: la lista de tareas la tenía para el 21 de diciembre
+  de 2026 y no consta como hecha. Se ha puesto en la primera semana de ener
+ o. Si ya está hecha\, borra este evento.\nResponsable: Andrés (mentor)\,
+  Agustín.\nEstá terminada cuando: La consulta está enviada y guardada. 
+ La respuesta decide si el propulsor se enciende en vuelo.\nFuente: documen
+ tos/lista-de-tareas.md\nAlta tensión: nada se enciende sin el mentor pres
+ ente\, y en vuelo solo con permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Preguntar a la organización por la alta tensi
+ ón en vuelo
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Preguntar a la organización por la alta tensió
+ n en vuelo
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:ATRASADA (propuesta) · Preguntar cómo será el lanzamiento de Ma
+ drid: dron\, cohete o globo\, altura de suelta\, velocidad de bajada\, fec
+ ha y plazo del CDR — Andrés (mentor)\, Pablo
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+DTSTAMP:20261223T120000Z
+UID:preg-lanz-2027-01-04@newton-cansat
+CATEGORIES:ATRASADA
+DESCRIPTION:ATRASADA: la lista de tareas la tenía para el 21 de diciembre
+  de 2026 y no consta como hecha. Se ha puesto en la primera semana de ener
+ o. Si ya está hecha\, borra este evento.\nResponsable: Andrés (mentor)\,
+  Pablo.\nEstá terminada cuando: Tenemos la altura y las dos fechas\, o sa
+ bemos cuándo las dirán.\nFuente: documentos/lista-de-tareas.md\nAlta ten
+ sión: nada se enciende sin el mentor presente\, y en vuelo solo con permi
+ so escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Preguntar cómo será el lanzamiento de Madrid
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Preguntar cómo será el lanzamiento de Madrid
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:ATRASADA (propuesta) · Comprobar si el instituto tiene campana de
+  vacío y medir su interior — Agustín
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+DTSTAMP:20261223T120000Z
+UID:campana-2027-01-05@newton-cansat
+CATEGORIES:ATRASADA
+DESCRIPTION:ATRASADA: la lista de tareas la tenía para el 22 de diciembre
+  de 2026 y no consta como hecha. Se ha puesto en la primera semana de ener
+ o. Si ya está hecha\, borra este evento.\nResponsable: Agustín.\nEstá t
+ erminada cuando: Sabemos si funciona\, sus medidas y si caben la balanza y
+  el propulsor.\nFuente: documentos/lista-de-tareas.md\nAlta tensión: nada
+  se enciende sin el mentor presente\, y en vuelo solo con permiso escrito 
+ de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Campana de vacío: ¿hay? ¿medidas?
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Campana de vacío: ¿hay? ¿medidas?
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:ATRASADA (propuesta) · Hacer inventario de lo que ya hay: placas
+ \, sensores\, herramientas\, cables y filamento — Pablo
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+DTSTAMP:20261223T120000Z
+UID:inventario-2027-01-05@newton-cansat
+CATEGORIES:ATRASADA
+DESCRIPTION:ATRASADA: la lista de tareas la tenía para el 22 de diciembre
+  de 2026 y no consta como hecha. Se ha puesto en la primera semana de ener
+ o. Si ya está hecha\, borra este evento.\nResponsable: Pablo.\nEstá term
+ inada cuando: La lista está escrita y sabemos qué no hay que comprar.\nF
+ uente: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende sin 
+ el mentor presente\, y en vuelo solo con permiso escrito de la organizaci
+ ón.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Inventario de lo que ya hay
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Inventario de lo que ya hay
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:PREGUNTAR (oficial sin fecha) · las fechas oficiales que aún no 
+ sabemos: plazo del CDR y día del lanzamiento de Madrid — Pablo\, André
+ s (mentor)
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+DTSTAMP:20261223T120000Z
+UID:preg-fechas-2027-01-05@newton-cansat
+CATEGORIES:PREGUNTAR
+DESCRIPTION:TAREA DE PREGUNTAR: la fecha oficial todavía no se conoce\, a
+ sí que no es una fecha del calendario.\nResponsable: Pablo\, Andrés (men
+ tor).\nEstá terminada cuando: Tenemos las dos fechas por escrito\, o sabe
+ mos cuándo las dirán.\nFECHAS OFICIALES DESCONOCIDAS: no se ponen en el 
+ calendario hasta que las confirme la organización. Según las bases (apar
+ tados 5.2 y 6.2)\, el plazo del CDR lo fija la comunidad o\, si no hay fas
+ e propia\, ESERO Spain. El lanzamiento autonómico es entre marzo y abril
+ \, en fecha variable según cada comunidad. [PENDIENTE: las dos fechas]. C
+ uando las sepáis\, añadid al calendario: escribir el CDR (una semana ant
+ es del plazo\; Pablo coordina)\, reunir las recomendaciones del PDR y resp
+ onderlas (Pablo)\, ensayo general (una semana antes del vuelo\; todos)\, p
+ reparar la presentación y las preguntas del jurado (una semana antes del 
+ vuelo\; Jaime coordina)\, preparar la caja del día (la víspera\; Jorge y
+  Jaime)\, poner la frecuencia que asigne la organización (antes de la ins
+ pección\; Mikel)\, inspección (Ricardo y Pablo)\, tapón de armado solo 
+ si se autoriza la alta tensión (Agustín y el mentor)\, copiar la microSD
+  al recuperar el CanSat (Mikel)\, calcular altitud\, velocidad\, densidad
+ \, corriente y empuje con sus errores (Agustín\, Mikel y Pablo) y compara
+ r con la hipótesis (Agustín).\nFuente: documentos/lista-de-tareas.md\nAl
+ ta tensión: nada se enciende sin el mentor presente\, y en vuelo solo con
+  permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Preguntar fecha del CDR y del lanzamiento de M
+ adrid
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Preguntar fecha del CDR y del lanzamiento de Mad
+ rid
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Revisar la lista de materiales que salga con los esqu
+ emas — Pablo\, Ricardo
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+DTSTAMP:20261223T120000Z
+UID:rev-lista-2027-01-05@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Pablo\, Ricardo.\nEst
+ á terminada cuando: Cada pieza tiene modelo\, precio\, enlace y medidas.
+ \nLa lista de tareas dice «Al recibirla»: la lista de materiales ya exis
+ te (hardware/lista-de-materiales.csv)\, así que se propone revisarla ya.
+ \nFuente: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende s
+ in el mentor presente\, y en vuelo solo con permiso escrito de la organiza
+ ción.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Revisar la lista de materiales
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Revisar la lista de materiales
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:ATRASADA (propuesta) · Enseñar la especificación aprobada a tod
+ o el equipo y al mentor — Ricardo\, todo el equipo
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+DTSTAMP:20261223T120000Z
+UID:espec-2027-01-07@newton-cansat
+CATEGORIES:ATRASADA
+DESCRIPTION:ATRASADA: la lista de tareas la tenía para el 18 de diciembre
+  de 2026 y no consta como hecha. Se ha puesto en la primera semana de ener
+ o. Si ya está hecha\, borra este evento.\nResponsable: Ricardo\, todo el 
+ equipo.\nEstá terminada cuando: Todos la han leído y han dicho si ven al
+ gún problema.\nFuente: documentos/lista-de-tareas.md\nAlta tensión: nada
+  se enciende sin el mentor presente\, y en vuelo solo con permiso escrito 
+ de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Enseñar la especificación al equipo y al men
+ tor
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Enseñar la especificación al equipo y al mento
+ r
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Conseguir una balanza de 0\,001 g\, comprada o presta
+ da — Agustín
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+DTSTAMP:20261223T120000Z
+UID:balanza-2027-01-08@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Agustín.\nEstá termi
+ nada cuando: Está disponible. El empuje previsto es de solo 0\,1-0\,2 g.
+ \nFuente: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende s
+ in el mentor presente\, y en vuelo solo con permiso escrito de la organiza
+ ción.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Conseguir una balanza de 0\,001 g
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Conseguir una balanza de 0\,001 g
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Estudiar la guía de componentes y contestar a sus pr
+ eguntas — todo el equipo
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+DTSTAMP:20261223T120000Z
+UID:guia-2027-01-08@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: todo el equipo.\nEstá
+  terminada cuando: Cada uno sabe explicar su parte y la de otro compañero
+ .\nFuente: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende 
+ sin el mentor presente\, y en vuelo solo con permiso escrito de la organiz
+ ación.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Estudiar la guía de componentes
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Estudiar la guía de componentes
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Publicar en Instagram el avance de la semana (cada vi
+ ernes) — Jaime
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+DTSTAMP:20261223T120000Z
+UID:insta-2027-01-08@newton-cansat
+RRULE:FREQ=WEEKLY;UNTIL=20270430
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Jaime.\nEstá terminad
+ a cuando: Publicado\, con algo aprendido y sin datos personales ni caras s
+ in permiso.\nEl día es una propuesta nuestra: la lista solo dice «Cada s
+ emana».\nFuente: documentos/lista-de-tareas.md\nAlta tensión: nada se en
+ ciende sin el mentor presente\, y en vuelo solo con permiso escrito de la 
+ organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Instagram: avance de la semana (viernes)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Pedir el resto: BME280\, 2 radios Ra-02\, segundo ESP
+ 32\, GPS BN-220\, microSD\, batería\, protección\, conectores y placa pe
+ rforada — Pablo
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+DTSTAMP:20261223T120000Z
+UID:pedir-resto-2027-01-08@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Pablo.\nEstá terminad
+ a cuando: Están en el presupuesto y\, al llegar\, se ha pesado cada pieza
+ .\nFuente: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende 
+ sin el mentor presente\, y en vuelo solo con permiso escrito de la organiz
+ ación.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Pedir el resto de piezas
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Pedir el resto de piezas
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Comprar la tela ripstop\, el cordino y el mosquetón 
+ giratorio — Jorge
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+DTSTAMP:20261223T120000Z
+UID:tela-2027-01-08@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Jorge.\nEstá terminad
+ a cuando: El material está en el taller.\nFuente: documentos/lista-de-tar
+ eas.md\nAlta tensión: nada se enciende sin el mentor presente\, y en vuel
+ o solo con permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Comprar tela\, cordino y mosquetón
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Comprar tela\, cordino y mosquetón
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Hacer una reunión corta para revisar la lista de tar
+ eas (cada lunes) — todo el equipo
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+DTSTAMP:20261223T120000Z
+UID:reunion-2027-01-11@newton-cansat
+RRULE:FREQ=WEEKLY;UNTIL=20270430
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: todo el equipo.\nEstá
+  terminada cuando: Se ha revisado la lista de tareas y se ha escrito un ac
+ ta de tres líneas.\nEl día es una propuesta nuestra: la lista solo dice 
+ «Cada semana». Normas que valen siempre: anotar cada gasto y el valor de
+  lo prestado o donado que vuele (Pablo\, con cada compra)\; escribir el di
+ ario de pruebas el mismo día (quien haga la prueba).\nFuente: documentos/
+ lista-de-tareas.md\nAlta tensión: nada se enciende sin el mentor presente
+ \, y en vuelo solo con permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Reunión semanal (lunes)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Pedir patrocinio a la AMPA y a las empresas previstas
+  (último día antes del 15 de enero) — Jaime
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+DTSTAMP:20261223T120000Z
+UID:sponsor-2027-01-14@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Jaime.\nEstá terminad
+ a cuando: Cartas enviadas y respuestas guardadas\, también los «no».\nF
+ uente: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende sin 
+ el mentor presente\, y en vuelo solo con permiso escrito de la organizaci
+ ón.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Pedir patrocinio (AMPA y empresas)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Pedir patrocinio (AMPA y empresas)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Probar el BME280 y comparar con un termómetro y con 
+ la presión de una estación meteorológica — Pablo\, Mikel
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+DTSTAMP:20261223T120000Z
+UID:bme-2027-01-15@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Pablo\, Mikel.\nEstá 
+ terminada cuando: Da datos estables y la diferencia está anotada.\nFuente
+ : documentos/lista-de-tareas.md\nAlta tensión: nada se enciende sin el me
+ ntor presente\, y en vuelo solo con permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Probar el BME280
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Probar el BME280
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Diseñar en Onshape el cuerpo\, el hueco del propulso
+ r y los soportes\, con las medidas reales de las piezas — Ricardo\, Jorg
+ e
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+DTSTAMP:20261223T120000Z
+UID:onshape-2027-01-15@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Ricardo\, Jorge.\nEst
+ á terminada cuando: Todo cabe en 115 × 66 mm dentro del montaje virtual.
+ \nFuente: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende s
+ in el mentor presente\, y en vuelo solo con permiso escrito de la organiza
+ ción.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Diseñar en Onshape cuerpo\, hueco y soportes
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Diseñar en Onshape cuerpo\, hueco y soportes
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Acordar con el mentor el protocolo de alta tensión (
+ antes de la primera prueba) — Agustín\, Andrés (mentor)
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+DTSTAMP:20261223T120000Z
+UID:proto-at-2027-01-15@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Agustín\, Andrés (me
+ ntor).\nEstá terminada cuando: Está escrito\, firmado y colgado en el ta
+ ller.\nLa lista de tareas dice «Antes de la primera prueba». La primera 
+ prueba con alta tensión es el 20 de enero: se propone cerrarlo el 15. Nad
+ a se enciende sin el mentor presente.\nFuente: documentos/lista-de-tareas.
+ md\nAlta tensión: nada se enciende sin el mentor presente\, y en vuelo so
+ lo con permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Acordar el protocolo de alta tensión
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Acordar el protocolo de alta tensión
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Mirar si la organización ha respondido (alta tensió
+ n y fechas) o cuándo lo hará — Pablo\, Andrés (mentor)
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+DTSTAMP:20261223T120000Z
+UID:resp-org-2027-01-15@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Pablo\, Andrés (mento
+ r).\nEstá terminada cuando: Hay respuesta escrita\, o una fecha en que la
+  darán. Si no\, volver a preguntar.\nHito del manual del equipo (15 de en
+ ero). Si la respuesta es que no se puede volar con alta tensión\, el CanS
+ at vuela sin tapón de armado.\nFuente: documentos/lista-de-tareas.md\nAlt
+ a tensión: nada se enciende sin el mentor presente\, y en vuelo solo con 
+ permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: ¿Ha respondido la organización?
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: ¿Ha respondido la organización?
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Probar el GPS al aire libre — Mikel
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+DTSTAMP:20261223T120000Z
+UID:gps-2027-01-18@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Mikel.\nEstá terminad
+ a cuando: Da la posición y se ha medido cuánto tarda en encontrarla.\nFu
+ ente: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende sin e
+ l mentor presente\, y en vuelo solo con permiso escrito de la organizació
+ n.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Probar el GPS al aire libre
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Probar el GPS al aire libre
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Probar la microSD escribiendo 50 medidas por segundo 
+ — Mikel
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+DTSTAMP:20261223T120000Z
+UID:sd-2027-01-18@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Mikel.\nEstá terminad
+ a cuando: Graba 10 minutos sin perder líneas.\nFuente: documentos/lista-d
+ e-tareas.md\nAlta tensión: nada se enciende sin el mentor presente\, y en
+  vuelo solo con permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Probar la microSD a 50 medidas/s
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Probar la microSD a 50 medidas/s
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta (hito) · sabemos si el ionizador sirve — todo el equi
+ po
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+DTSTAMP:20261223T120000Z
+UID:hito-ioniz-2027-01-20@newton-cansat
+CATEGORIES:HITO
+DESCRIPTION:PROPUESTA del equipo (hito del plan)\, no una fecha oficial.\n
+ Responsable: todo el equipo.\nFuente: documentos/lista-de-tareas.md\nAlta 
+ tensión: nada se enciende sin el mentor presente\, y en vuelo solo con pe
+ rmiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Hito: ¿sirve el ionizador?
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Hito: ¿sirve el ionizador?
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Medir el ionizador a 9\, 10\, 11 y 12 V durante 5 min
+ utos\, siempre con el mentor — Agustín\, Ricardo\, Andrés (mentor)
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+DTSTAMP:20261223T120000Z
+UID:ioniz-2027-01-20@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Agustín\, Ricardo\, A
+ ndrés (mentor).\nEstá terminada cuando: Llega a 6 kV con carga y varía 
+ menos del 2 %. Si no\, se cambia de módulo.\nFuente: documentos/lista-de-
+ tareas.md\nAlta tensión: nada se enciende sin el mentor presente\, y en v
+ uelo solo con permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Medir el ionizador a 9-12 V (con el mentor)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Medir el ionizador a 9-12 V (con el mentor)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Comprobar la polaridad y por dónde vuelve la corrien
+ te de alta tensión — Agustín\, Andrés (mentor)
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+DTSTAMP:20261223T120000Z
+UID:polar-2027-01-20@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Agustín\, Andrés (me
+ ntor).\nEstá terminada cuando: Se ha confirmado que los dos transistores 
+ cortan siempre el generador.\nFuente: documentos/lista-de-tareas.md\nAlta 
+ tensión: nada se enciende sin el mentor presente\, y en vuelo solo con pe
+ rmiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Polaridad y retorno de la corriente de AT
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Polaridad y retorno de la corriente de AT
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Enviar datos por radio de un ESP32 a otro — Mikel\,
+  Pablo
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+DTSTAMP:20261223T120000Z
+UID:radio-2027-01-22@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Mikel\, Pablo.\nEstá 
+ terminada cuando: Llega una trama por segundo con el identificador del equ
+ ipo.\nFuente: documentos/lista-de-tareas.md\nAlta tensión: nada se encien
+ de sin el mentor presente\, y en vuelo solo con permiso escrito de la orga
+ nización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Radio de un ESP32 a otro
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Radio de un ESP32 a otro
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta (hito) · todos los módulos funcionan por separado — 
+ todo el equipo
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+DTSTAMP:20261223T120000Z
+UID:hito-modulos-2027-01-31@newton-cansat
+CATEGORIES:HITO
+DESCRIPTION:PROPUESTA del equipo (hito del plan)\, no una fecha oficial.\n
+ Responsable: todo el equipo.\nFuente: documentos/lista-de-tareas.md\nAlta 
+ tensión: nada se enciende sin el mentor presente\, y en vuelo solo con pe
+ rmiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Hito: módulos por separado
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Hito: módulos por separado
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Calcular\, cortar y coser el primer paracaídas — J
+ orge
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+DTSTAMP:20261223T120000Z
+UID:paracaidas-2027-01-31@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Jorge.\nEstá terminad
+ a cuando: Está terminado y listo para la prueba de caída.\nFuente: docum
+ entos/lista-de-tareas.md\nAlta tensión: nada se enciende sin el mentor pr
+ esente\, y en vuelo solo con permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Primer paracaídas
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Primer paracaídas
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Montar el propulsor en el soporte de pruebas y fijar 
+ la separación entre hilo y anillo\, siempre con el mentor — Ricardo\, A
+ gustín\, Andrés (mentor)
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+DTSTAMP:20261223T120000Z
+UID:propulsor-2027-01-31@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Ricardo\, Agustín\, A
+ ndrés (mentor).\nEstá terminada cuando: Funciona sin chispas y con un 25
+  % de margen.\nFuente: documentos/lista-de-tareas.md\nAlta tensión: nada 
+ se enciende sin el mentor presente\, y en vuelo solo con permiso escrito d
+ e la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Montar el propulsor en el soporte (con el ment
+ or)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Montar el propulsor en el soporte (con el mentor
+ )
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Construir la antena Yagi de tierra — Jaime\, Jorge
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+DTSTAMP:20261223T120000Z
+UID:yagi-2027-01-31@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Jaime\, Jorge.\nEstá 
+ terminada cuando: Recibe mejor que la antena corta en la misma prueba.\nFu
+ ente: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende sin e
+ l mentor presente\, y en vuelo solo con permiso escrito de la organizació
+ n.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Construir la antena Yagi de tierra
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Construir la antena Yagi de tierra
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Dar la charla a 1.º y 2.º de ESO y publicar la noti
+ cia en la web del instituto (durante febrero) — Jaime\, todo el equipo
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270301
+DTSTAMP:20261223T120000Z
+UID:charla-2027-02-01@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Jaime\, todo el equipo
+ .\nEstá terminada cuando: La charla está dada y la noticia\, publicada.
+ \nLa lista de tareas solo dice «Febrero». [PENDIENTE: fijar el día exac
+ to con el instituto.] La charla del viento iónico se hace siempre con el 
+ mentor y con el protocolo de alta tensión.\nFuente: documentos/lista-de-t
+ areas.md\nAlta tensión: nada se enciende sin el mentor presente\, y en vu
+ elo solo con permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Charla a 1.º y 2.º de ESO (todo febrero)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Charla a 1.º y 2.º de ESO (todo febrero)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Soldar la electrónica en placa perforada siguiendo e
+ l esquema — Ricardo\, Mikel
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+DTSTAMP:20261223T120000Z
+UID:soldar-2027-02-10@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Ricardo\, Mikel.\nEst
+ á terminada cuando: Se han revisado todas las conexiones con el polímetr
+ o antes de poner la batería.\nFuente: documentos/lista-de-tareas.md\nAlta
+  tensión: nada se enciende sin el mentor presente\, y en vuelo solo con p
+ ermiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Soldar la electrónica
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Soldar la electrónica
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Cargar el programa de vuelo y ensayar cada estado —
+  Mikel
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+DTSTAMP:20261223T120000Z
+UID:programa-2027-02-14@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Mikel.\nEstá terminad
+ a cuando: Espera\, ascenso\, descenso y aterrizaje cambian cuando deben.\n
+ Fuente: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende sin
+  el mentor presente\, y en vuelo solo con permiso escrito de la organizaci
+ ón.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Cargar el programa y ensayar estados
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Cargar el programa y ensayar estados
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Comprobar los seguros del propulsor sin conectar el g
+ enerador\, con una bombilla o un LED en su lugar — Agustín\, Mikel
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+DTSTAMP:20261223T120000Z
+UID:seguros-2027-02-14@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Agustín\, Mikel.\nEst
+ á terminada cuando: Cada seguro\, por separado\, impide el encendido.\nFu
+ ente: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende sin e
+ l mentor presente\, y en vuelo solo con permiso escrito de la organizació
+ n.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Seguros del propulsor (con un LED)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Seguros del propulsor (con un LED)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Imprimir la estructura y montar todo — Ricardo\, Jo
+ rge
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+DTSTAMP:20261223T120000Z
+UID:imprimir-2027-02-17@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Ricardo\, Jorge.\nEst
+ á terminada cuando: Cabe y pesa entre 300 y 350 g con paracaídas.\nFuent
+ e: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende sin el m
+ entor presente\, y en vuelo solo con permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Imprimir la estructura y montar
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Imprimir la estructura y montar
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Probar la caída desde un lugar alto y seguro\, con u
+ n peso igual al CanSat — Jorge\, Andrés (mentor)
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+DTSTAMP:20261223T120000Z
+UID:caida-2027-02-20@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Jorge\, Andrés (mento
+ r).\nEstá terminada cuando: La velocidad medida está entre 8 y 12 m/s.\n
+ Fuente: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende sin
+  el mentor presente\, y en vuelo solo con permiso escrito de la organizaci
+ ón.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Prueba de caída
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Prueba de caída
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Colgar 5\,1 kg de la unión del paracaídas — Jorge
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+DTSTAMP:20261223T120000Z
+UID:colgar-2027-02-20@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Jorge.\nEstá terminad
+ a cuando: Aguanta los 50 N que piden las bases y hay foto o vídeo.\nFuent
+ e: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende sin el m
+ entor presente\, y en vuelo solo con permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Colgar 5\,1 kg del paracaídas
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Colgar 5\,1 kg del paracaídas
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Medir empuje\, corriente y tensión a presión normal
+ \, siempre con el mentor — Agustín\, Andrés (mentor)
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+DTSTAMP:20261223T120000Z
+UID:empuje-2027-02-20@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Agustín\, Andrés (me
+ ntor).\nEstá terminada cuando: Hay al menos 10 repeticiones y una gráfic
+ a con su error.\nFuente: documentos/lista-de-tareas.md\nAlta tensión: nad
+ a se enciende sin el mentor presente\, y en vuelo solo con permiso escrito
+  de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Medir empuje (con el mentor)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Medir empuje (con el mentor)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta (hito) · CanSat completo montado y empuje medido en tie
+ rra — todo el equipo
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+DTSTAMP:20261223T120000Z
+UID:hito-completo-2027-02-28@newton-cansat
+CATEGORIES:HITO
+DESCRIPTION:PROPUESTA del equipo (hito del plan)\, no una fecha oficial.\n
+ Responsable: todo el equipo.\nFuente: documentos/lista-de-tareas.md\nAlta 
+ tensión: nada se enciende sin el mentor presente\, y en vuelo solo con pe
+ rmiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Hito: CanSat completo y empuje medido
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Hito: CanSat completo y empuje medido
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Comparar la radio y los sensores con el propulsor enc
+ endido y apagado — Mikel
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+DTSTAMP:20261223T120000Z
+UID:radio-hv-2027-02-28@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Mikel.\nEstá terminad
+ a cuando: No hay reinicios y las tramas perdidas están contadas.\nFuente:
+  documentos/lista-de-tareas.md\nAlta tensión: nada se enciende sin el men
+ tor presente\, y en vuelo solo con permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Radio y sensores con el propulsor on/off
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Radio y sensores con el propulsor on/off
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Repetir la medida en la campana de vacío entre 1.013
+  y 860 hPa\, siempre con el mentor — Agustín\, Andrés (mentor)
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+DTSTAMP:20261223T120000Z
+UID:vacio-2027-02-28@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Agustín\, Andrés (me
+ ntor).\nEstá terminada cuando: Tenemos empuje frente a densidad para comp
+ arar con la teoría.\nFuente: documentos/lista-de-tareas.md\nAlta tensión
+ : nada se enciende sin el mentor presente\, y en vuelo solo con permiso es
+ crito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Medida en la campana de vacío (con el mentor)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Medida en la campana de vacío (con el mentor)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Medir el efecto del viento con un ventilador a 9 m/s
+ \, con y sin conducto — Agustín\, Ricardo
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+DTSTAMP:20261223T120000Z
+UID:viento-2027-02-28@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Agustín\, Ricardo.\nE
+ stá terminada cuando: Sabemos cuánto cambia la corriente por el viento.
+ \nFuente: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende s
+ in el mentor presente\, y en vuelo solo con permiso escrito de la organiza
+ ción.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Efecto del viento (ventilador)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Efecto del viento (ventilador)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Tener el CanSat encendido 4 horas seguidas — Mikel
+ \, Pablo
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+DTSTAMP:20261223T120000Z
+UID:cuatro-h-2027-03-05@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Mikel\, Pablo.\nEstá 
+ terminada cuando: Sigue enviando datos y está anotado el voltaje final.\n
+ Fuente: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende sin
+  el mentor presente\, y en vuelo solo con permiso escrito de la organizaci
+ ón.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: CanSat encendido 4 horas
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: CanSat encendido 4 horas
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Probar el alcance de la radio en campo abierto — Mi
+ kel\, Jaime
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+DTSTAMP:20261223T120000Z
+UID:alcance-2027-03-07@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Mikel\, Jaime.\nEstá 
+ terminada cuando: Recibe a la distancia prevista y se han contado las tram
+ as perdidas.\nFuente: documentos/lista-de-tareas.md\nAlta tensión: nada s
+ e enciende sin el mentor presente\, y en vuelo solo con permiso escrito de
+  la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Alcance de la radio en campo abierto
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Alcance de la radio en campo abierto
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Comprobar que la estructura aguanta 20 g con un méto
+ do acordado con el mentor — Ricardo\, Andrés (mentor)
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+DTSTAMP:20261223T120000Z
+UID:veinte-g-2027-03-10@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Ricardo\, Andrés (men
+ tor).\nEstá terminada cuando: Nada se suelta\, sigue funcionando y la pru
+ eba está documentada.\nFuente: documentos/lista-de-tareas.md\nAlta tensi
+ ón: nada se enciende sin el mentor presente\, y en vuelo solo con permiso
+  escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Estructura aguanta 20 g (con el mentor)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Estructura aguanta 20 g (con el mentor)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:OFICIAL · límite del informe previo al lanzamiento (PLR)\, solo 
+ si pasamos a la fase nacional — Pablo
+DTSTART;TZID=Europe/Madrid:20270430T230000
+DTEND;TZID=Europe/Madrid:20270430T235900
+DTSTAMP:20261223T120000Z
+UID:plr-2027-04-30@newton-cansat
+CATEGORIES:OFICIAL
+DESCRIPTION:FECHA OFICIAL (de las bases).\nResponsable: Pablo.\nFecha ofic
+ ial de las bases (apartado 6.3): 30 de abril de 2027 a las 23:59. Solo lo 
+ entrega el equipo seleccionado de cada comunidad. Responsable: [PENDIENTE:
+  confirmar\; propuesta\, Pablo\, que coordina la documentación].\nFuente:
+  bases oficiales de CanSat Spain 2026-2027.\nAlta tensión: nada se encien
+ de sin el mentor presente\, y en vuelo solo con permiso escrito de la orga
+ nización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: PLR (límite 23:59\, solo si pasamos)
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: PLR (límite 23:59\, solo si pasamos)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:OFICIAL · final nacional de CanSat Spain en Granada (12 y 13 de m
+ ayo)\, solo si pasamos — todo el equipo
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270514
+DTSTAMP:20261223T120000Z
+UID:nacional-2027-05-12@newton-cansat
+CATEGORIES:OFICIAL
+DESCRIPTION:FECHA OFICIAL (de las bases).\nResponsable: todo el equipo.\nF
+ echa oficial de las bases (apartado 5.4). Solo el equipo seleccionado de c
+ ada comunidad o ciudad autónoma.\nFuente: bases oficiales de CanSat Spain
+  2026-2027.\nAlta tensión: nada se enciende sin el mentor presente\, y en
+  vuelo solo con permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Final nacional en Granada (12-13 mayo)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Final nacional en Granada (12-13 mayo)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:OFICIAL · cumbre de ingeniería espacial CanSat en ESTEC (30 de j
+ unio a 2 de julio)\, solo el equipo ganador — todo el equipo
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270703
+DTSTAMP:20261223T120000Z
+UID:estec-2027-06-30@newton-cansat
+CATEGORIES:OFICIAL
+DESCRIPTION:FECHA OFICIAL (de las bases).\nResponsable: todo el equipo.\nF
+ echa oficial de las bases (apartado 5.5)\, para el equipo ganador de la fa
+ se nacional.\nFuente: bases oficiales de CanSat Spain 2026-2027.\nAlta ten
+ sión: nada se enciende sin el mentor presente\, y en vuelo solo con permi
+ so escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: ESTEC (30 jun - 2 jul)\, solo ganador
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: ESTEC (30 jun - 2 jul)\, solo ganador
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

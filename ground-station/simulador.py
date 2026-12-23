@@ -22,6 +22,11 @@ Usos:
     python ground-station/simulador.py --ensayo ensayo_vacio_SIMULADO.csv
 
 La estación de tierra lo usa con:  python ground-station/recepcion.py --simular
+
+Fallos simulados (opcionales; sin --fallo todo funciona como siempre):
+    --fallo perdida-radio   la radio se corta 25 s durante la caida; la microSD lo graba todo
+    --fallo sin-tapon       el tapon de armado no esta puesto: el propulsor no se enciende
+    --fallo bme-colgado     el BME280 se queda con su ultima lectura al pasar de 100 m
 """
 
 import argparse
@@ -88,6 +93,11 @@ PERFILES = {
 }
 HV_CAIDA_MIN_MS = 3.0
 HV_TIEMPO_TOTAL_S = 180.0
+# Fallos que se pueden activar para ensayar el diagnostico (por defecto no hay ninguno)
+FALLOS = ("perdida-radio", "sin-tapon", "bme-colgado")
+PERDIDA_RADIO_INICIO_S = 8.0     # la radio se corta 8 s despues de empezar la caida...
+PERDIDA_RADIO_DURACION_S = 25.0  # ...y vuelve 25 s despues
+BME_COLGADO_ALTURA_M = 100.0     # el BME280 deja de contestar al pasar de esta altura
 ATERRIZADO_VEL_MAX = 0.7
 ATERRIZADO_TIEMPO_S = 10.0
 DESCENSO_MAX_S = 300.0
@@ -157,7 +167,12 @@ class VueloSimulado:
     FIN_TRAS_ATERRIZAR_S = 20.0
 
     def __init__(self, altura_max=600.0, semilla=1, perfil="normal", perdidas=0.03,
-                 corruptas=0.005, p_suelo_pa=101325.0, t_suelo_c=15.0, hr_pct=40.0):
+                 corruptas=0.005, p_suelo_pa=101325.0, t_suelo_c=15.0, hr_pct=40.0, fallo=None):
+        if fallo is not None and fallo not in FALLOS:
+            raise ValueError(f"fallo desconocido: {fallo!r}. Valores posibles: {', '.join(FALLOS)}")
+        self.fallo = fallo
+        self.t_caida = None          # instante en que empieza la caida
+        self.bme_colgado = False
         self.rng = random.Random(semilla)
         self.altura_max = altura_max
         self.semilla = semilla
@@ -241,6 +256,7 @@ class VueloSimulado:
             self.h += self.v * dt
             if f >= 1.0:
                 self.fase, self.t_fase = "caida", self.t
+                self.t_caida = self.t
         elif self.fase == "caida":
             self.v = -self.V_CAIDA + 0.4 * math.sin(2 * math.pi * (self.t - self.t_fase) / 3.5)
             self.h += self.v * dt
@@ -263,19 +279,26 @@ class VueloSimulado:
         p_real, t_real = atmosfera_estandar(self.h, self.p_suelo, self.t_suelo)
         hr_real = self.hr
         hay_presion = self.paso_n % 2 == 0
+        if self.fallo == "bme-colgado" and not self.bme_colgado and self.h > BME_COLGADO_ALTURA_M:
+            self.bme_colgado = True   # el sensor se queda con su ultima lectura para siempre
+        if self.bme_colgado:
+            hay_presion = False       # no hay medidas nuevas: se repite la ultima
         if hay_presion:
             self.p_med = p_real + r.gauss(0, 3.0)
             self.t_med = t_real + r.gauss(0, 0.05)
             self.hr_med = hr_real + r.gauss(0, 0.3)
-        self.h_med = self.h + r.gauss(0, 0.3)
-        self.v_med = self.v + r.gauss(0, 0.15)
+        if not self.bme_colgado:      # la altura y la velocidad salen del BME280
+            self.h_med = self.h + r.gauss(0, 0.3)
+            self.v_med = self.v + r.gauss(0, 0.15)
+        else:
+            self.v_med = 0.0          # altura congelada: la velocidad que se deduce es cero
         estado = self.maquina.actualizar(self.t, self.h_med, self.v_med)
 
         # ¿Puede estar encendido el propulsor? (resumen de las condiciones de seguridad)
         (_, _, _, _, _, altura_min_hv, hv_on_s, hv_off_s) = self.perfil
         if estado == 3:
             self.bloqueado = True
-        permitido = (estado == 2 and self.v_med < -HV_CAIDA_MIN_MS and self.h_med > altura_min_hv
+        permitido = (self.fallo != "sin-tapon" and estado == 2 and self.v_med < -HV_CAIDA_MIN_MS and self.h_med > altura_min_hv
                      and not self.bloqueado
                      and (self.t_primer_encendido is None
                           or self.t - self.t_primer_encendido < HV_TIEMPO_TOTAL_S))
@@ -326,7 +349,8 @@ class VueloSimulado:
             p_med_texto(self.p_med, hay_presion, 1), p_med_texto(self.t_med, hay_presion, 2),
             p_med_texto(self.hr_med, hay_presion, 1),
             f"{self.h_med:.2f}", f"{self.v_med:.2f}", f"{i_med:.3f}", f"{-v_medida:.1f}",
-            f"{hv_in:.2f}", f"{self._bateria():.3f}", 1, int(self.hv_on), int(estable),
+            f"{hv_in:.2f}", f"{self._bateria():.3f}", 0 if self.fallo == "sin-tapon" else 1,
+            int(self.hv_on), int(estable),
             0, 0, lat_e7, lon_e7, sat, 1,
         ])
 
@@ -345,7 +369,11 @@ class VueloSimulado:
 
     def _telemetria(self):
         r = self.rng
-        bandera = (protocolo.B_TAPON | protocolo.B_BME_OK | protocolo.B_ADS_OK | protocolo.B_SD_OK)
+        bandera = protocolo.B_ADS_OK | protocolo.B_SD_OK
+        if self.fallo != "sin-tapon":
+            bandera |= protocolo.B_TAPON
+        if not self.bme_colgado:
+            bandera |= protocolo.B_BME_OK
         if self.hv_on:
             bandera |= protocolo.B_HV_ON
         if self.bloqueado:
@@ -374,10 +402,19 @@ class VueloSimulado:
         self._reiniciar_segundo()
         return t
 
+    def radio_cortada(self):
+        """Fallo 'perdida-radio': durante unos segundos de la caida no llega ninguna trama a tierra."""
+        if self.fallo != "perdida-radio" or self.t_caida is None:
+            return False
+        desde = self.t - self.t_caida
+        return PERDIDA_RADIO_INICIO_S <= desde < PERDIDA_RADIO_INICIO_S + PERDIDA_RADIO_DURACION_S
+
     def linea_de_radio(self, trama):
         """Convierte una trama en la línea de texto del receptor, o None si se pierde."""
         r = self.rng
         if r.random() < self.prob_perdida:
+            return None
+        if self.radio_cortada():
             return None
         hexa = protocolo.codificar(trama).hex()
         if r.random() < self.prob_corrupta:           # un carácter cambiado: el CRC lo detecta
@@ -405,8 +442,9 @@ class ReceptorSimulado:
     cosa se ignora: no existe ninguna orden para encender el propulsor.
     """
 
-    def __init__(self, altura_max=600.0, semilla=1, aceleracion=1.0, perdidas=0.03, perfil="normal"):
-        self.vuelo = VueloSimulado(altura_max, semilla, perfil, perdidas)
+    def __init__(self, altura_max=600.0, semilla=1, aceleracion=1.0, perdidas=0.03, perfil="normal",
+                 fallo=None):
+        self.vuelo = VueloSimulado(altura_max, semilla, perfil, perdidas, fallo=fallo)
         self.aceleracion = max(aceleracion, 0.01)
         self.lineas = deque([
             "# RECEPTOR SIMULADO: los datos NO son medidas",
@@ -453,9 +491,9 @@ class ReceptorSimulado:
 COLUMNAS_SD = analisis.COLUMNAS_VUELO
 
 
-def escribir_sd_csv(ruta, altura_max=600.0, semilla=1, perfil="normal"):
+def escribir_sd_csv(ruta, altura_max=600.0, semilla=1, perfil="normal", fallo=None):
     """Simula un vuelo entero y guarda el CSV de la microSD simulada."""
-    vuelo = VueloSimulado(altura_max, semilla, perfil)
+    vuelo = VueloSimulado(altura_max, semilla, perfil, fallo=fallo)
     vuelo.correr_hasta_el_final()
     cabecera = [
         f"# {AVISO}",
@@ -472,6 +510,8 @@ def escribir_sd_csv(ruta, altura_max=600.0, semilla=1, perfil="normal"):
         f"# v_ref_v={V_AJUSTE:g}",
         "# nota=motivos y fallos valen 0 en la simulacion",
     ]
+    if fallo:   # no se escribe cual: sirve para ensayar el diagnostico sin ver la respuesta
+        cabecera.insert(2, "# fallo_simulado=si (el nombre no se escribe: hay que diagnosticarlo)")
     ruta = Path(ruta)
     ruta.parent.mkdir(parents=True, exist_ok=True)
     with open(ruta, "w", encoding="utf-8", newline="\n") as f:
@@ -534,13 +574,15 @@ def main(argumentos=None):
     p.add_argument("--altura", type=float, default=600.0, help="altura de la suelta en m (600)")
     p.add_argument("--semilla", type=int, default=1, help="semilla del ruido (1)")
     p.add_argument("--perfil", choices=list(PERFILES), default="normal")
+    p.add_argument("--fallo", choices=FALLOS,
+                   help="activa un fallo simulado para ensayar el diagnostico (con --salida)")
     a = p.parse_args(argumentos)
     analisis.salida_segura()
     print("*** " + AVISO + " ***")
     if not (a.salida or a.calibracion or a.ensayo):
         p.error("indica --salida, --calibracion o --ensayo")
     if a.salida:
-        print("Guardado:", escribir_sd_csv(a.salida, a.altura, a.semilla, a.perfil))
+        print("Guardado:", escribir_sd_csv(a.salida, a.altura, a.semilla, a.perfil, a.fallo))
     if a.calibracion:
         print("Guardado:", generar_calibracion(a.calibracion, a.semilla))
     if a.ensayo:

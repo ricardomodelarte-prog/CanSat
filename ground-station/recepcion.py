@@ -462,6 +462,8 @@ def main(argumentos=None):
     p.add_argument("--semilla", type=int, default=1, help="[simulación] semilla del ruido (1)")
     p.add_argument("--aceleracion", type=float, default=1.0,
                    help="[simulación] segundos simulados por segundo real (1)")
+    p.add_argument("--fallo", choices=("perdida-radio", "sin-tapon", "bme-colgado"),
+                   help="[simulación] activa un fallo simulado para ensayar el diagnóstico")
     p.add_argument("--captura", help="guarda una imagen PNG de la ventana al terminar")
     a = p.parse_args(argumentos)
     if not a.simular and not a.puerto:
@@ -475,7 +477,7 @@ def main(argumentos=None):
 
     if a.simular:
         from simulador import ReceptorSimulado
-        receptor = ReceptorSimulado(a.altura, a.semilla, a.aceleracion)
+        receptor = ReceptorSimulado(a.altura, a.semilla, a.aceleracion, fallo=a.fallo)
         abrir = lambda: (receptor, "receptor SIMULADO")
         print("*** DATOS SIMULADOS: los números NO son medidas ***")
     else:
