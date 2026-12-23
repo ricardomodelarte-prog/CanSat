@@ -33,7 +33,7 @@ const escenas = {
   suelta(u, d) {
     fondo(C.negro);
     titular(['SE SUELTA', 'Y BAJA'], 290);
-    const abre = salida(tramo(u, .7, 1.3)), y = mez(760, 1090, tramo(u, .1, d));
+    const abre = salida(tramo(u, .7, 1.3)), y = mez(1010, 1125, tramo(u, .1, d));   // empieza baja: el paracaídas no cruza el título
     for (let i = 0; i < 40; i++) punto(90 + 900 * azar(i), 560 + 600 * azar(i + 90), 4, C.blanco + '77');
     if (abre > 0) paracaidas(W / 2, y - 200, 170, y - 70, { abre, hilo: C.blanco });
     lata(W / 2, y, 130, { tapa: C.rojo });

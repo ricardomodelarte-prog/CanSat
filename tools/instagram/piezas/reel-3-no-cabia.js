@@ -1,70 +1,75 @@
-// Reel 3 · Nuestro primer diseño no cabía. Usa las imágenes de mecanica/render/imagenes: son el diseño que falló.
-import { C, ctx, W, H, fondo, txt, encaja, mide, linea, punto, cota, lim, mez, tramo, salida, suave, cargar, pintarReel } from '../lienzo.js';
+// Reel 3 · Nuestro primer diseño no cabía. El modelo 3D es el del diseño que falló (mecanica/render, sin v4), dibujado sin rótulos.
+// Si preparar.py --modelo trae otro diseño, este reel ya no se debe volver a exportar.
+import { C, ctx, W, H, fondo, txt, encaja, mide, linea, cota, lim, mez, tramo, salida, suave, pintarReel } from '../lienzo.js';
+import { cargarModelo, modelo, proyecta, centroDe } from '../modelo.js';
 
-const X = 70, R = '/mecanica/render/imagenes/';
+const X = 70;
 const titular = (l, y, o = {}) => { const t = encaja(l, o.w ?? 860, o.max ?? 170); txt(l, X, y + t * .72, t, o); return y + t * l.length * .98; };
-const IMG = {};
-const ARCHIVOS = ['01-exterior', '02b-corte', '04-electronica-placa-B', '04b-electronica-placa-A'];
+const Y0 = 640, ALTO = 1920 - Y0;                 // el modelo ocupa la pantalla por debajo del titular
+const sinCuerpo = m => !['Cuerpo', 'Tornillos M3'].includes(m.ref);
 
-// Dibuja el trozo de la imagen centrado en (cx, cy), de `ancho` píxeles de origen, en la franja de pantalla [y0, H].
-function recorte(n, cx, cy, ancho, y0 = 640) {
-  const h = ancho * (H - y0) / W;
-  ctx.drawImage(IMG[n], cx - ancho / 2, cy - h / 2, ancho, h, 0, y0, W, H - y0);
-  return (x, y) => [(x - cx + ancho / 2) * W / ancho, y0 + (y - cy + h / 2) * W / ancho];
+// Dibuja el modelo debajo del titular y devuelve dónde cae en la pantalla un punto del espacio (mm).
+function vista(o) {
+  ctx.drawImage(modelo(W, ALTO, o), 0, Y0);
+  return p => { const [x, y] = proyecta(p, W, ALTO); return [x, y + Y0]; };
 }
-function cabecera(color, lineas, o = {}) { ctx.fillStyle = color; ctx.fillRect(0, 0, W, 640); titular(lineas, 265, o); }
-// rótulo fijo sobre la imagen: que nadie crea que este es el diseño que va a volar
+// rótulo fijo: que nadie crea que este es el diseño que va a volar
 function sello() {
   const t = 'Primer diseño (el que falló) · dibujo 3D', m = mide(t, 36, 700, 'normal', 0);
-  ctx.fillStyle = C.blanco; ctx.fillRect(X - 18, 658, m + 36, 58); txt(t, X, 700, 36, { color: C.negro, peso: 700, ancho: 'normal', esp: 0 });
+  ctx.fillStyle = C.blanco; ctx.fillRect(X - 18, 668, m + 36, 58); txt(t, X, 710, 36, { color: C.negro, peso: 700, ancho: 'normal', esp: 0 });
 }
-// el fusible F1 en la imagen exterior (píxeles de 01-exterior.png)
-function exterior(k) {
-  const P = recorte('01-exterior', mez(1010, 900, k), mez(2428, 2355, k), mez(960, 720, k));
-  return P;
-}
-function aro(x, y, r, k) {
+function aro(x, y, r, k, c) {
   if (k <= 0) return;
-  ctx.strokeStyle = C.rojo; ctx.lineWidth = 16; ctx.beginPath(); ctx.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * k); ctx.stroke();
+  ctx.strokeStyle = c; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * k); ctx.stroke();
+}
+// La cámara mira de modo que el fusible F1 quede de perfil, a la izquierda. `k` acerca.
+function fusibleVisto(k) {
+  const f = centroDe('F1'), th = Math.atan2(f[1], f[0]), r = mez(14, 24, k);
+  const P = vista({ az: th * 180 / Math.PI + 84, el: 7, centro: [r * Math.cos(th), r * Math.sin(th), f[2] - mez(23, 16, k)], alto: mez(98, 66, k), cuerpo: C.blanco });
+  const en = radio => P([radio * Math.cos(th), radio * Math.sin(th), f[2]]);
+  return { centro: en(Math.hypot(f[0], f[1])), pared: en(33), punta: en(39.9) };     // 33 mm es la pared; sobresale 6,9 mm
 }
 
 const escenas = {
   gancho(u, d) {
     fondo(C.rojo);
-    const P = exterior(.45 * suave(u / d));
-    cabecera(C.rojo, ['NO', 'CABÍA'], { max: 215 });
+    const F = fusibleVisto(.35 * suave(u / d));
+    titular(['NO', 'CABÍA'], 265, { max: 215 });
     sello();
-    const [x, y] = P(615, 2135);
-    aro(x, y, Math.min(100, x - 12), 1);
+    aro(...F.centro, 90, 1, C.negro);
   },
   fusible(u, d) {
     fondo(C.negro);
-    const P = exterior(.45 + .55 * salida(tramo(u, 0, .9)));
-    cabecera(C.negro, ['6,9 mm', 'DE MÁS'], { max: 190 });
+    const F = fusibleVisto(.35 + .65 * salida(tramo(u, 0, .9)));
+    titular(['6,9 mm', 'DE MÁS'], 265, { max: 190 });
     sello();
-    const [x, y] = P(615, 2135), [borde] = P(668, 2135), [punta] = P(563, 2135);
-    aro(x, y, Math.min(110, x - 12), salida(tramo(u, .1, .6)));
+    aro(...F.centro, 122, salida(tramo(u, .1, .6)), C.rojo);
     // la cota: desde la pared del cuerpo hasta el extremo del fusible
-    if (u > .5) { cota(punta, y + 190, borde, y + 190, C.rojo, salida(tramo(u, .5, 1)), 10, 34); txt('F1, el fusible', Math.max(X, punta - 10), y + 265, 46, { color: C.negro, peso: 800, ancho: 'normal', esp: 0 }); }
+    if (u > .5) {
+      const y = F.centro[1] + 150;
+      cota(F.punta[0], y, F.pared[0], y, C.rojo, salida(tramo(u, .5, 1)), 10, 34);
+      const t = 'F1, el fusible', x = Math.max(X, F.punta[0] - 10);
+      ctx.fillStyle = C.blanco; ctx.fillRect(x - 14, y + 32, mide(t, 46, 800, 'normal', 0) + 28, 64);
+      txt(t, x, y + 80, 46, { color: C.negro, peso: 800, ancho: 'normal', esp: 0 });
+    }
   },
   choques(u, d) {
     fondo(C.blanco);
-    recorte('04-electronica-placa-B', 1880 + 60 * suave(u / d), 1100, mez(1180, 1000, suave(u / d)));
-    cabecera(C.blanco, ['CHOQUES'], { color: C.rojo });
-    const n = Math.round(97 * suave(tramo(u, .1, 1.5)));
-    txt(String(n), X - 6, 615, 250, { color: C.negro });
+    vista({ ver: sinCuerpo, az: -96 + 14 * suave(u / d), el: 9, centro: [0, 0, 78], alto: mez(108, 98, suave(u / d)) });
+    txt(String(Math.round(97 * suave(tramo(u, .1, 1.5)))), X - 6, 455, 230, { color: C.negro });
+    titular(['CHOQUES'], 500, { color: C.rojo, max: 100 });
     sello();
   },
   cables(u, d) {
     fondo(C.hojaOscura);
-    recorte('04b-electronica-placa-A', 1850, mez(950, 1250, suave(u / d)), 1000);
-    cabecera(C.hojaOscura, ['13 DE 49', 'CABLES'], { max: 185 });
+    vista({ ver: sinCuerpo, az: 82 + 16 * suave(u / d), el: 9, centro: [0, 0, 80], alto: mez(104, 96, suave(u / d)) });
+    titular(['13 DE 49', 'CABLES'], 265, { max: 185 });
     sello();
   },
   antes(u, d) {
     fondo(C.rojo);
-    recorte('02b-corte', 1900, mez(1500, 700, suave(u / d)), 1180);
-    cabecera(C.rojo, ['VISTO', 'A TIEMPO'], { max: 180 });
+    vista({ ver: sinCuerpo, az: -52 + 40 * suave(u / d), el: 8, centro: [0, 0, 62], alto: 150 });
+    titular(['VISTO', 'A TIEMPO'], 265, { max: 180 });
     sello();
   },
   final(u, d) {
@@ -80,15 +85,4 @@ const escenas = {
   },
 };
 
-export default {
-  w: 1080, h: 1920,
-  async preparar() {
-    for (const n of ARCHIVOS) IMG[n] = await cargar(R + n + '.png');
-    // en la imagen exterior se borra la línea del rótulo que llega al fusible, copiando el fondo de justo debajo
-    const o = new OffscreenCanvas(IMG['01-exterior'].width, IMG['01-exterior'].height), c = o.getContext('2d');
-    c.drawImage(IMG['01-exterior'], 0, 0);
-    c.drawImage(IMG['01-exterior'], 380, 2185, 180, 60, 380, 2122, 180, 60);
-    IMG['01-exterior'] = o;
-  },
-  pintar: (t, plan) => pintarReel(escenas, plan, t),
-};
+export default { w: 1080, h: 1920, preparar: base => cargarModelo(base), pintar: (t, plan) => pintarReel(escenas, plan, t) };

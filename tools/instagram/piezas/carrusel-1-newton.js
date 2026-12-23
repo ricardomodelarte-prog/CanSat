@@ -1,6 +1,7 @@
 // Carrusel 1 · Newton vio caer una manzana (6 imágenes, 1080 x 1350)
 import { C, ctx, W, H, fondo, txt, encaja, cota, punto, linea, azar, propulsor, cargar, duotono } from '../lienzo.js';
-import { cargarModelo, modelo, soloExterior, soloInterior } from '../modelo.js';
+import { cargarModelo, modelo, soloExterior } from '../modelo.js';
+import { lata } from '../figuras.js';
 
 const X = 80, FOTO = '/privado-instagram/fotos/trabajo/IMG_3630.jpg', RECORTE = [520, 1650, 1370, 1370];   // manos y teclado: sin caras y sin texto legible en la pantalla
 const tit = (l, y, o = {}) => { const t = encaja(l, o.w ?? W - 2 * X, o.max ?? 150); txt(l, X, y + t * .72, t, { margen: 60, ...o }); return y + t * l.length * .98; };
@@ -42,7 +43,12 @@ const laminas = [
   () => {
     fondo(C.negro);
     tit(['MIENTRAS CAE,', 'MIDE EL AIRE'], 90);
-    ctx.drawImage(modelo(620, 900, { ver: soloInterior, az: 96, el: 9, centro: [0, 0, 84], alto: 122 }), 480, 400);
+    // la lata dibujada mandando ondas: no depende de cómo quede el interior
+    lata(715, 800, 400, { tapa: C.rojo });
+    for (let i = 0; i < 3; i++) {
+      ctx.save(); ctx.globalAlpha = 1 - i * .3; ctx.strokeStyle = C.blanco; ctx.lineWidth = 16;
+      ctx.beginPath(); ctx.arc(850, 690, 60 + 62 * i, -.62, .62); ctx.stroke(); ctx.restore();
+    }
     ['Temperatura', 'Presión', 'Humedad'].forEach((p, i) => txt(p, X, 560 + i * 92, 70, { ancho: 'normal', color: C.hojaClara }));
     par(['Está pensado para', 'mandar los datos', 'por radio una vez', 'por segundo y', 'guardarlos en una', 'tarjeta microSD.'], 890);
   },

@@ -19,7 +19,7 @@ const laminas = [
     const nx = 50, ny = 30, s = 18.4;     // 1.500 puntos: cada uno, un empuje
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) punto(X + 9 + i * s, 760 + j * s, 6.2, i + j ? C.blanco : C.hojaClara);
     linea(X + 9, 752, X + 9, 728, C.hojaClara, 6); txt('un punto = lo que empuja', X + 30, 738, 36, { peso: 700, ancho: 'normal', esp: 0, color: C.hojaClara });
-    txt(['Está calculado, no medido: 312 g de lata', 'y entre 0,1 y 0,2 g de empuje.', 'Lo que queremos saber es si con menos', 'aire empuja menos.'], X, 1390, 44, { peso: 500, ancho: 'normal', esp: 0, inter: 1.3, margen: 60 });
+    txt(['Está calculado, no medido: la lata,', 'entre 300 y 350 g; el empuje, 0,1 a 0,2 g.', 'Lo que queremos saber es si con menos', 'aire empuja menos.'], X, 1390, 44, { peso: 500, ancho: 'normal', esp: 0, inter: 1.3, margen: 60 });
   },
 ];
 export default { w: 1080, h: 1920, laminas, async preparar(base) { await cargarModelo(base); }, pintar: t => laminas[t]() };
