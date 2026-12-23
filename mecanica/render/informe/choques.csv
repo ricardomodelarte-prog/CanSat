@@ -1,0 +1,163 @@
+tipo;a;b;volumen_mm3;tamaño_mm;centro_xyz_mm
+pieza;Cuerpo;C9;0.99;1.3 x 0.8 x 3.5;17 27 47
+pieza;Cuerpo;C10;4.47;2.7 x 3.4 x 2.1;25 20 50
+pieza;Cuerpo;Q5;6.66;2.3 x 2.4 x 3.5;-23 22 106
+pieza;Cuerpo;R4;6.42;2.2 x 3.4 x 4.0;-24 21 100
+pieza;Cuerpo;R9;7.39;2.2 x 4.2 x 4.0;-27 19 52
+pieza;Cuerpo;R28;7.39;2.2 x 4.2 x 4.0;-27 19 100
+pieza;Cuerpo;C1;3.64;1.9 x 1.3 x 5.2;-17 -27 106
+pieza;Cuerpo;C17;4.47;2.7 x 3.4 x 2.1;25 -20 85
+pieza;Cuerpo;C18;4.47;2.7 x 3.4 x 2.1;25 -20 83
+pieza;Cuerpo;C19;0.99;1.3 x 0.8 x 3.5;-17 -27 55
+pieza;Cuerpo;C20;4.47;2.7 x 3.4 x 2.1;-25 -20 60
+pieza;Cuerpo;C21;6.08;3.3 x 3.4 x 2.2;-25 -20 57
+pieza;Cuerpo;C22;4.47;2.7 x 3.4 x 2.1;-25 -20 55
+pieza;Cuerpo;C23;4.47;2.7 x 3.4 x 2.1;-25 -20 52
+pieza;Cuerpo;D1;6.39;2.3 x 3.8 x 4.2;24 -21 108
+pieza;Cuerpo;D4;3.74;1.8 x 3.1 x 4.3;22 -23 80
+pieza;Cuerpo;D6;1.05;1.2 x 2.4 x 3.7;24 -21 64
+pieza;Cuerpo;D7;13.97;3.0 x 4.8 x 4.3;27 -19 64
+pieza;Cuerpo;D9;1.05;1.2 x 2.4 x 3.7;24 -21 59
+pieza;Cuerpo;F1;43.66;8.8 x 10.3 x 3.0;-23 -22 108
+pieza;Cuerpo;FB2;19.06;3.7 x 5.2 x 4.7;24 -21 75
+pieza;Cuerpo;Q1;10.79;10.5 x 2.5 x 1.2;4 -32 90
+pieza;Cuerpo;Q2;10.79;10.5 x 2.5 x 1.2;4 -32 82
+pieza;Cuerpo;Q3;6.66;2.3 x 2.4 x 3.5;23 -22 96
+pieza;Cuerpo;Q4;6.66;2.3 x 2.4 x 3.5;23 -22 91
+pieza;Cuerpo;R1;7.39;2.2 x 4.2 x 4.0;27 -19 74
+pieza;Cuerpo;R3;7.39;2.2 x 4.2 x 4.0;27 -19 107
+pieza;Cuerpo;R10;6.42;2.2 x 3.4 x 4.0;24 -21 80
+pieza;Cuerpo;R11;7.39;2.2 x 4.2 x 4.0;27 -19 80
+pieza;Cuerpo;R17;0.74;1.5 x 2.1 x 3.6;22 -23 74
+pieza;Cuerpo;R20;0.74;1.5 x 2.1 x 3.6;-22 -23 49
+pieza;Cuerpo;R23;7.44;2.2 x 4.2 x 4.0;-27 -19 49
+pieza;Cuerpo;R24;6.45;2.2 x 3.4 x 4.0;-24 -21 49
+pieza;Cuerpo;U4;17.85;48.6 x 3.5 x 26.0;1 21 68
+pieza;Cuerpo;U3;33.18;4.8 x 2.0 x 9.5;-7 -32 75
+pieza;Tapa superior;U5;3.04;10.0 x 2.0 x 0.9;2 19 106
+pieza;Tapa superior;BT1;23.99;10.0 x 10.0 x 0.4;14 0 110
+pieza;Tapa superior;S1;4.8;10.0 x 4.0 x 2.0;-13 -21 112
+pieza;Tapa superior;S2;3.22;10.0 x 4.0 x 2.0;-3 -21 112
+pieza;Placa separadora con ranuras de placas;C9;25.0;5.0 x 4.4 x 4.2;15 15 47
+pieza;Placa separadora con ranuras de placas;C13;18.88;3.6 x 4.4 x 4.2;6 15 47
+pieza;Placa separadora con ranuras de placas;R7;0.64;1.7 x 1.6 x 2.0;-9 17 48
+pieza;Placa separadora con ranuras de placas;R8;0.64;1.7 x 1.6 x 2.0;-11 17 48
+pieza;Placa separadora con ranuras de placas;R20;0.64;1.7 x 1.6 x 2.0;-22 -17 48
+pieza;Placa separadora con ranuras de placas;R24;0.64;1.7 x 1.6 x 2.0;-24 -17 48
+pieza;Placa separadora con ranuras de placas;R25;0.64;1.7 x 1.6 x 2.0;-19 -17 48
+pieza;Placa separadora con ranuras de placas;R26;0.64;1.7 x 1.6 x 2.0;-17 -17 48
+pieza;Placa separadora con ranuras de placas;R32;0.64;1.7 x 1.6 x 2.0;-14 -17 48
+pieza;Placa separadora con ranuras de placas;U7;72.0;25.4 x 4.4 x 2.5;3 -15 45
+pieza;Caja de alta tensión;C11;0.19;5.6 x 0.6 x 0.5;-4 14 50
+pieza;Caja de alta tensión;R7;0.23;0.5 x 0.6 x 3.1;-9 14 49
+pieza;Caja de alta tensión;R8;0.23;0.5 x 0.6 x 3.1;-11 14 49
+pieza;Caja de alta tensión;R9;0.23;0.5 x 0.6 x 3.1;-27 14 51
+pieza;Caja de alta tensión;C6;0.1;0.5 x 0.6 x 0.5;-1 -14 70
+pieza;Caja de alta tensión;C12;0.19;5.6 x 0.6 x 0.5;-17 -14 60
+pieza;Caja de alta tensión;C19;0.2;3.0 x 0.6 x 0.5;-15 -14 55
+pieza;Caja de alta tensión;C20;0.19;5.6 x 0.6 x 0.5;-24 -14 60
+pieza;Caja de alta tensión;C21;0.19;5.6 x 0.6 x 0.5;-24 -14 57
+pieza;Caja de alta tensión;C22;0.19;5.6 x 0.6 x 0.5;-24 -14 55
+pieza;Caja de alta tensión;C23;0.19;5.6 x 0.6 x 0.5;-24 -14 52
+pieza;Caja de alta tensión;Q1;0.22;0.8 x 0.6 x 0.5;1 -14 88
+pieza;Caja de alta tensión;Q2;0.22;0.8 x 0.6 x 0.5;1 -14 80
+pieza;Caja de alta tensión;R15;0.23;0.5 x 0.6 x 3.1;-1 -14 74
+pieza;Caja de alta tensión;R18;0.23;0.5 x 0.6 x 3.1;1 -14 74
+pieza;Caja de alta tensión;R20;0.23;0.5 x 0.6 x 3.1;-22 -14 49
+pieza;Caja de alta tensión;R23;0.23;0.5 x 0.6 x 3.1;-27 -14 49
+pieza;Caja de alta tensión;R24;0.23;0.5 x 0.6 x 3.1;-24 -14 49
+pieza;Caja de alta tensión;R25;0.23;0.5 x 0.6 x 3.1;-19 -14 49
+pieza;Caja de alta tensión;R26;0.23;0.5 x 0.6 x 3.1;-17 -14 49
+pieza;Caja de alta tensión;R32;0.23;0.5 x 0.6 x 3.1;-14 -14 49
+pieza;Caja de alta tensión;U4;4.06;21.0 x 0.6 x 26.0;-9 14 68
+pieza;Caja de alta tensión;U7;1.13;10.8 x 0.6 x 0.6;-4 -14 45
+pieza;Caja de alta tensión;U3;0.45;15.9 x 0.6 x 0.6;-11 -14 63
+pieza;Caja de alta tensión;R30;15.6;26.8 x 8.6 x 1.6;-12 -6 89
+pieza;Tapa de la caja de alta tensión;U5;0.45;3.2 x 0.6 x 0.6;0 14 90
+pieza;Tapa de la caja de alta tensión;R33;103.7;15.9 x 6.6 x 4.0;-12 7 91
+pieza;Tapa de la caja de alta tensión;R34;103.7;15.8 x 6.6 x 4.0;-13 3 91
+pieza;Tapa de la caja de alta tensión;R35;101.89;14.2 x 4.0 x 4.0;-12 -0 91
+pieza;Tapa de la caja de alta tensión;R30;570.34;26.8 x 10.3 x 2.6;-12 -5 90
+pieza;Tapa de la caja de alta tensión;R31;386.45;26.8 x 8.6 x 2.3;-12 -6 92
+pieza;Soporte de la microSD;U8;89.8;25.4 x 21.0 x 1.6;-12 0 95
+pieza;Soporte de la microSD;R31;205.19;26.8 x 8.6 x 1.0;-12 -6 94
+pieza;Soporte de la placa de protección U1;U6;5.28;1.2 x 11.0 x 0.4;28 0 59
+pieza;Placa B;J1;21.59;10.2 x 1.6 x 2.5;21 -15 100
+pieza;C1;S1;36.25;5.7 x 4.0 x 5.0;-15 -21 106
+pieza;C2;D10;17.13;3.7 x 3.8 x 2.3;19 -19 108
+pieza;C3;S2;36.58;5.7 x 4.0 x 5.0;-5 -21 106
+pieza;C4;D10;4.26;4.0 x 3.4 x 2.3;19 -19 106
+pieza;D4;FB1;8.26;0.9 x 7.0 x 2.2;20 -20 80
+pieza;D4;R10;0.15;0.2 x 5.9 x 1.0;23 -20 80
+pieza;FB2;R1;2.03;0.5 x 6.3 x 1.6;26 -20 75
+pieza;FB2;R17;2.03;0.5 x 6.3 x 1.6;23 -20 75
+pieza;U5;BZ1;89.98;9.3 x 4.4 x 5.7;1 20 104
+pieza;U2;S2;0.18;2.2 x 0.2 x 0.3;1 -19 107
+pieza;U2;D2;10.56;5.7 x 2.8 x 5.0;4 -20 105
+pieza;U2;D3;6.44;4.7 x 2.0 x 4.4;11 -19 105
+pieza;S2;D2;6.05;0.9 x 2.8 x 6.6;2 -20 110
+cable;W17;Soporte del BME280;0.88;4.0 x 14.0 x 1.1;28 0 58
+cable;W17;Soporte de la placa de protección U1;0.8;2.0 x 11.0 x 1.1;29 0 60
+cable;W27;Tapa de la caja de alta tensión;0.73;1.6 x 1.3 x 0.9;-14 13 93
+cable;W28;Placa A;0.44;2.7 x 1.5 x 0.5;-4 15 110
+cable;W29;Placa A;0.54;2.1 x 1.5 x 0.4;-6 15 110
+cable;W30;Placa A;2.47;1.6 x 1.6 x 1.9;-7 15 108
+cable;W31;Placa A;0.39;1.8 x 1.5 x 0.5;-8 15 110
+cable;W32;Soporte de la placa de protección U1;3.34;2.7 x 6.1 x 3.5;30 2 61
+cable;W33;Soporte de la placa de protección U1;0.43;1.5 x 0.9 x 0.9;30 5 59
+cable;W34;Soporte del BME280;2.05;1.9 x 1.2 x 1.5;29 6 55
+cable;W35;Soporte del BME280;2.01;1.7 x 1.2 x 1.5;29 6 57
+cable;W40;Tapa de la caja de alta tensión;0.55;1.6 x 1.1 x 0.8;-11 13 93
+cable;W44;Placa separadora con ranuras de placas;6.47;10.5 x 7.2 x 1.0;-5 2 42
+cable;W44;Caja de alta tensión;586.57;14.1 x 9.9 x 47.1;-4 3 67
+cable;W44;Tapa de la caja de alta tensión;61.16;7.2 x 7.3 x 4.2;-0 2 91
+cable;W44;U10;11.83;9.9 x 7.4 x 42.0;-5 4 67
+cable;W48;Tapa superior;15.21;6.5 x 1.7 x 7.0;-4 23 110
+cable;W48;BZ1;11.73;5.8 x 2.7 x 3.5;-3 23 109
+puente;A13;Caja de alta tensión;0.91;3.7 x 1.2 x 29.8;1 13 75
+puente;A20;Caja de alta tensión;0.39;0.5 x 1.2 x 8.3;3 13 56
+puente;A06;Caja de alta tensión;1.54;0.6 x 0.7 x 8.9;-17 13 86
+puente;A06;Tapa de la caja de alta tensión;0.55;0.5 x 0.5 x 3.0;-17 13 92
+puente;A19;Caja de alta tensión;0.6;13.4 x 0.5 x 15.6;-12 14 74
+puente;A04;Placa separadora con ranuras de placas;1.4;7.5 x 0.9 x 1.9;12 13 48
+puente;A04;Caja de alta tensión;0.89;23.1 x 0.6 x 7.5;-8 13 57
+puente;A12;Caja de alta tensión;0.78;14.4 x 0.7 x 15.9;-12 13 74
+puente;A05;Caja de alta tensión;1.04;17.3 x 0.5 x 28.6;-12 14 66
+puente;A09;Caja de alta tensión;1.53;0.2 x 1.0 x 33.4;3 12 73
+puente;B09;J1;0.35;2.3 x 0.5 x 1.6;20 -13 100
+puente;B07;Placa separadora con ranuras de placas;0.36;1.7 x 0.4 x 2.0;5 -14 46
+puente;B07;Caja de alta tensión;0.38;23.8 x 0.4 x 11.3;-9 -14 53
+puente;B08;Placa separadora con ranuras de placas;0.84;4.2 x 0.4 x 3.0;6 -14 47
+puente;B08;Caja de alta tensión;0.64;23.0 x 0.5 x 9.2;-8 -14 53
+puente;B36;Placa separadora con ranuras de placas;0.92;4.1 x 0.9 x 3.8;11 -14 47
+puente;B36;Caja de alta tensión;0.56;24.9 x 0.5 x 5.3;-9 -14 56
+puente;B22;Caja de alta tensión;1.07;8.0 x 0.7 x 7.3;-12 -13 57
+puente;M01;Soporte del BME280;0.39;0.5 x 3.6 x 0.4;29 -1 44
+enlace;W37·C9.2;Placa separadora con ranuras de placas;0.5;2.0 x 1.2 x 2.2;13 13 48
+cable-cable;W33;W34;;1.32 mm;31 3 55
+cable-cable;W28;W30;;0.52 mm;-6 18 90
+cable-cable;W12;W16;;0.41 mm;25 2 84
+cable-cable;W34;W35;;0.33 mm;30 3 55
+cable-cable;W33;W35;;0.32 mm;31 2 54
+cable-cable;W30;W31;;0.27 mm;-5 18 91
+cable-cable;W17;W33;;0.26 mm;29 5 58
+cable-cable;W29;W30;;0.26 mm;-6 19 95
+cable-cable;W19;W26;;0.25 mm;-6 -18 102
+cable-cable;W28;W29;;0.25 mm;-3 13 109
+cable-cable;W10;W27;;0.24 mm;-16 22 56
+cable-cable;W31;W38;;0.24 mm;-7 20 94
+cable-cable;W28;W36;;0.23 mm;-6 18 90
+cable-cable;W26;W27;;0.22 mm;-6 -19 101
+cable-cable;W12;W13;;0.21 mm;25 2 84
+cable-cable;W28;W31;;0.21 mm;-5 18 88
+cable-cable;W29;W31;;0.20 mm;-8 19 107
+cable-cable;W29;W38;;0.20 mm;-6 19 95
+cable-cable;W36;W37;;0.20 mm;-7 17 93
+cable-cable;W36;W38;;0.20 mm;-6 17 95
+cable-cable;W14;W28;;0.18 mm;6 20 82
+cable-cable;W02;W34;;0.17 mm;17 13 53
+cable-cable;W04;W09;;0.17 mm;-4 -10 102
+cable-cable;W07;W26;;0.17 mm;-6 -13 102
+cable-cable;W30;W36;;0.17 mm;-5 19 89
+cable-cable;W29;W33;;0.16 mm;1 18 51
+cable-cable;W33;W37;;0.15 mm;11 17 51

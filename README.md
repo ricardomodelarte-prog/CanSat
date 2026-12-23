@@ -30,7 +30,7 @@ La idea del experimento: durante la caída el propulsor se enciende y se apaga c
 |---|---|
 | `docs/` | Especificación, guía de montaje, pruebas y seguridad, consumo, instalación y tabla de pines. `docs/manual/` tiene las fuentes del manual completo |
 | `hardware/` | Esquemas de KiCad 10 del CanSat y de la estación de tierra, con sus PDF; lista de materiales, reparto de masa y conexiones esperadas (`redes_previstas.json`) |
-| `mecanica/` | Piezas impresas en 3D: diseño en Onshape (FeatureScript), con volúmenes, masas y medidas pendientes (ver su [README](mecanica/README.md)) |
+| `mecanica/` | Piezas impresas en 3D: diseño en Onshape (FeatureScript), con volúmenes, masas y medidas pendientes (ver su [README](mecanica/README.md)) e [imágenes 3D del CanSat completo](mecanica/render/README.md) |
 | `firmware/cansat/` | Programa de vuelo del ESP32 |
 | `firmware/ground/` | Programa del receptor de la estación de tierra (segundo ESP32) |
 | `firmware/tests/` | Programas de prueba módulo a módulo, del `01_i2c` al `09_propulsor_banco` |

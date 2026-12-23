@@ -1,0 +1,44 @@
+clave;valor;origen;nota
+separacionPlacas;30;provisional;Distancia entre centros de las placas A y B (a ±15 mm). Lo decide Ricardo
+anchoPlaca;54.8;provisional;Placa recortada (los 22 agujeros ocupan 53,34 mm). El .fs trae 57 mm
+altoPlaca;67;guía;22 x 26 agujeros
+grosorPlaca;1.6;masa.py;FR4
+esp_largo;51.5;guía (est.);ESP32 DevKit de 30 pines, a lo largo del USB
+esp_ancho;28.3;guía (est.);ESP32 DevKit de 30 pines
+esp_modulo_alto;3.2;supuesto;Blindaje del ESP-WROOM-32
+separador_pines;2.5;supuesto;Alto del plástico de la tira de pines (módulos soldados sin zócalo)
+ra02_largo;26.4;guía (est.);Ra-02 con adaptador
+ra02_ancho;18.8;guía (est.);Ra-02 con adaptador
+ads_largo;28;supuesto;ADS1115
+ads_ancho;16.5;supuesto;ADS1115
+mt_largo;37;guía (est.);MT3608
+mt_ancho;17.2;guía (est.);MT3608
+mt_pot_alto;10;supuesto;Potenciómetro multivuelta del MT3608
+pololu_largo;13.1;lista de materiales;U3V16F5
+pololu_ancho;8.1;lista de materiales;U3V16F5
+to220_alto;15.4;supuesto (encapsulado típico);IRF9540N: cuerpo y aleta
+to220_patas;4;supuesto;De la placa al plástico del TO-220
+elco100_d;6.3;guía (est.);Electrolíticos de 100 uF
+elco47_d;5;supuesto;Electrolíticos de 47 y 10 uF
+elco_alto;11;supuesto;Electrolíticos
+res_d;2.3;supuesto (0,25 W típico);Resistencias
+res_l;6.3;supuesto (0,25 W típico);Resistencias
+f1_d;12;supuesto;Disco del MF-R185
+f2_d;7.9;supuesto;Disco del MF-R050
+fb_l;7;supuesto;Ferritas
+fb_d;3.7;supuesto;Ferritas
+int_h;6;supuesto;Alto del cuerpo de los interruptores
+sm104_g;2.54;supuesto;Grueso de R30 y R31
+soldadura_alto;1.0;supuesto;Lo que sobresale la soldadura por detrás de la placa
+led_z_punta;114.8;supuesto;Altura de la punta de los LED (límite 115)
+vr37_d;4;supuesto;R33-R35
+vr37_l;9;supuesto;R33-R35
+sm104_l;25;supuesto;R30 y R31 (Slim-Mox SM104)
+sm104_a;7.6;supuesto;R30 y R31
+cable26_d;1.5;supuesto;Diámetro exterior del cable de silicona de 26 AWG
+cable22_d;1.7;supuesto;Diámetro exterior del cable de silicona de 22 AWG
+cableAT_d;3;supuesto;Cable de alta tensión con su funda
+antena_d;1.5;supuesto;Hilo de la antena, 0,5 mm2
+antena_largo;165;especificación;De la soldadura a la punta
+puente_d;0.5;supuesto;Hilo fino de los puentes de las placas
+hilo_d;0.05;especificación;Nicrom desnudo

@@ -1,0 +1,16 @@
+pieza;tabla_cm3;modelo_cm3;diferencia_%
+Cuerpo;26.46;26.46;-0.01
+Tapa superior;7.89;7.89;-0.06
+Tapa inferior con rejilla;6.11;6.11;+0.03
+Placa separadora con ranuras de placas;10.44;10.44;-0.03
+Laberinto de salidas;4.35;4.35;-0.06
+Soporte del hilo;2.47;2.47;+0.18
+Soporte del anillo;0.94;0.94;-0.46
+Alojamiento de la celda 18650;1.56;1.56;+0.19
+Caja de alta tensión;16.54;16.54;-0.02
+Tapa de la caja de alta tensión;3.42;3.42;-0.06
+Soporte del GPS;1.18;1.18;-0.19
+Soporte de la microSD;0.96;0.96;+0.35
+Soporte del BME280;0.49;0.49;-0.04
+Soporte de la placa de protección U1;0.60;0.60;+0.80
+Total;83.41;83.40;-0.01
