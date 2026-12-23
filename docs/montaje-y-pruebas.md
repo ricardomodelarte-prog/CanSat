@@ -107,11 +107,11 @@ El generador da entre 6 y 8 kV (est.). La corriente es pequeña, pero un calambr
 
 ### Antes de encender
 
-1. Tapón **quitado** e interruptor general apagado.
+1. Con el generador **desconectado** y el tapón **quitado**, carga `09_propulsor_banco`. Después, apaga el interruptor general.
 2. Con el mentor, revisa: cables de alta tensión sin cortes, aislante en buen estado, nada metálico cerca del hilo, hilo tensado y a la separación prevista del anillo, generador bien sujeto.
 3. Conecta la pinza de la varilla de descarga a GND de la placa (el anillo está a masa).
 4. Conecta el generador. Enciende el interruptor general. **Todavía sin tapón.**
-5. Carga o abre `09_propulsor_banco`. Escribe `estado` y `cero`: con todo apagado la entrada del generador debe estar por debajo de 2 V. Si no, **para**: un transistor conduce.
+5. Abre el monitor serie, **sin cargar nada**. Escribe `estado` y `cero`: con todo apagado la entrada del generador debe estar por debajo de 2 V. Si no, **para**: un transistor conduce.
 6. Todos a más de 30 cm del propulsor, manos fuera de la mesa.
 7. El mentor da el visto bueno. Se escribe `MENTOR PRESENTE`.
 8. Se pone el tapón. Se enciende el LED rojo de armado. El zumbador no suena con este programa.
