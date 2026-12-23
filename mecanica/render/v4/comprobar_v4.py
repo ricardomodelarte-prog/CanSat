@@ -1,7 +1,9 @@
-"""Comprueba la v4 con los sólidos de verdad y escribe los CSV. Sale con error si algo falla.
+"""Comprueba la v4 con los sólidos de verdad y escribe los CSV en informe/. Sale con error si algo falla.
 
-  python comprobar_v4.py                 todas las comprobaciones
-  python comprobar_v4.py --sabotaje      mete a propósito siete fallos y exige que los siete se detecten
+  python comprobar_v4.py choques     sólidos, contorno, redes y radios de curva
+  python comprobar_v4.py tension     distancias a la alta tensión
+  python comprobar_v4.py holguras    hueco mínimo de cada zona y qué deja de caber primero
+  python comprobar_v4.py sabotaje    mete fallos a propósito y exige que todos se detecten
 """
 import csv
 import math
@@ -62,15 +64,14 @@ def permitido(a, b, U, P, pos):
         if x.tipo == "conductor" and y.tipo in ("cable", "conductor") and {x.k["hilo"]["a"], x.k["hilo"]["b"]} & {y.k["hilo"]["a"], y.k["hilo"]["b"]} and x.k["hilo"]["red"] == y.k["hilo"]["red"]:
             return True
     for x, y in ((a, b), (b, a)):
-        if y.tipo == "soldadura" and x.ref in pos and pos[x.ref][0] == y.ref[-1]:
-            return True                      # la patilla dentro de su propia soldadura
         if x.grupo == "Paracaídas" and y.grupo == "Paracaídas":
             return True
     return False
 
 
-def choques(S, P, pos, L):
-    """Volumen común de todas las parejas. Las soldaduras ajenas se miran una a una."""
+def choques(S, P, pos, L, solo=None):
+    """Volumen común de todas las parejas. Las soldaduras ajenas se miran una a una. solo: refs cambiadas (en el sabotaje)."""
+    mira_ = lambda a, b: solo is None or a.ref in solo or b.ref in solo
     U = uniones(P, pos, L)
     juntas = []
     for k in "AB":
@@ -83,13 +84,13 @@ def choques(S, P, pos, L):
         for b in T[i + 1:]:
             if b.lo[2] >= a.hi[2]:
                 break
-            if toca(a, b) and not permitido(a, b, U, P, pos):
+            if mira_(a, b) and toca(a, b) and not permitido(a, b, U, P, pos):
                 par.append((a, b))
     # soldaduras contra puentes, cables y piezas: cada hilo solo puede tocar las suyas
-    C = np.array([(j.lo + j.hi) / 2 for j in juntas])
+    propias = {r: [cp.agujero(v[0], *q, P) for q in patas(r, pos)] for r, v in pos.items()}
     for a in T:
         for j in juntas:
-            if not toca(a, j):
+            if not mira_(a, j) or not toca(a, j):
                 continue
             c = (j.lo + j.hi) / 2
             if a.tipo in ("puente", "cobre"):
@@ -99,8 +100,8 @@ def choques(S, P, pos, L):
             elif a.tipo in ("cable", "conductor") and "hilo" in a.k:
                 if any(e and np.hypot(*(cp.agujero(*e, P) - c)[[0, 2]]) < .3 for e in a.k["hilo"]["ext"]):
                     continue
-            elif a.ref in pos and pos[a.ref][0] == j.ref[-1] or a.ref.startswith("Placa"):
-                continue
+            elif a.ref.startswith("Placa") or a.ref in propias and any(np.hypot(*(q - c)[[0, 2]]) < .3 for q in propias[a.ref]):
+                continue                     # cada patilla, solo en sus agujeros
             par.append((a, j))
 
     def mira(p):
@@ -215,12 +216,12 @@ def muestras(m, paso):
     return np.unique(np.round(v / (paso * .5)).astype(int), axis=0) * (paso * .5)
 
 
-def alta_tension(S, P, vox=.2):
+def alta_tension(S, P, vox=.2, zmax=116.):
     """Regla de la guía: entre la alta tensión y cualquier otra pieza, 20 mm de aire o 3 mm de PLA macizo."""
     from PIL import Image, ImageDraw
     pla = [s for s in S if s.tipo == "impresa"]
     o = np.array([-33.2, -33.2, 0.])
-    n = (332, 332, 580)
+    n = (332, 332, int(zmax / vox))
     vol = np.zeros(n, bool)
 
     def corte(iz):
@@ -284,23 +285,216 @@ def escribe(nombre, cab, filas):
         w.writerows([[str(x).replace(".", ",") if isinstance(x, float) else x for x in r] for r in filas])
 
 
+# ------------------------------------------------------------------ holguras
+def hueco(A, B, salta=lambda a, b: False):
+    """Hueco más pequeño entre dos grupos de sólidos y qué piezas lo dan. Busca primero muy cerca y va abriendo."""
+    def uno(p):
+        a, b, lim = p
+        lo, hi = np.maximum(a.lo, b.lo) - lim - .01, np.minimum(a.hi, b.hi) + lim + .01
+        c = caja(lo[0], hi[0], lo[1], hi[1], lo[2], hi[2])
+        x, y = a.m ^ c, b.m ^ c
+        return lim if x.is_empty() or y.is_empty() else x.min_gap(y, lim)
+    for lim in (.12, .3, .7, 1.5, 4.):
+        par = [(a, b, lim) for a in A for b in B if a is not b and a.nombre != b.nombre and toca(a, b, lim) and not salta(a, b)]
+        with ThreadPoolExecutor(12) as ex:
+            R = list(ex.map(uno, par))
+        if R and min(R) < lim - 1e-6:
+            i = int(np.argmin(R))
+            return R[i], par[i][0].nombre, par[i][1].nombre
+    return lim, "", ""
+
+
+ZONAS = [       # nombre, grupo a, grupo b, holgura mínima que se busca (mm), de qué medida depende
+    ("Esqueleto con la funda", "resto impreso", "funda", .2, "impresión: una pieza de Ø62,8 a 63,2 en un tubo de Ø63,6"),
+    ("Componentes y cables con la funda", "dentro", "funda", .3, "alto de cada componente (hojas de datos) y altura de soldado"),
+    ("Componentes con las varillas y sus tuercas", "placas", "varillas", .3, "alto de los componentes de la columna central"),
+    ("Componentes entre sí, misma placa", "comp", "comp", .05, "resistencias vecinas: Ø2,4 mm cada 2,54 mm; pueden tocarse, están barnizadas"),
+    ("Soldaduras y puentes con la caja de alta tensión", "cobre", "nucleo", .2, "alto de soldadura supuesto: 1,0 mm"),
+    ("Cables con piezas", "cable", "piezas", .0, "se apoyan en ellas; funda de Ø0,8 mm, supuesta"),
+    ("Cables con cables", "cable", "cable", .0, "son blandos: pueden tocarse, pero no atravesarse"),
+    ("Placa en su carril", "fr4", "nucleo", .1, "grueso de la placa: 1,5 mm (Reichelt)"),
+    ("Celda con su cuna y con el agujero de la tapa", "BT1", "impresas", .2, "diámetro de la celda: 18,4 mm como máximo (Samsung)"),
+    ("Generador con su cámara", "U10", "nucleo", .2, "medidas del vendedor: 42 x 25 x 21 mm, sin hoja de datos"),
+    ("R30 y R31 en su canal", "R30R31", "nucleo", .3, "hoja de datos de Ohmite, medidas máximas"),
+    ("R33, R34 y R35 en su compartimento", "R33", "nucleo", .2, "hoja de datos de Vishay, medidas máximas"),
+    ("GPS en su marco", "U9", "impresas", .05, "medidas de tiendas: 22 x 20 x 6 mm; falta la hoja de datos de Beitian"),
+    ("microSD en sus patas", "U8", "impresas", .05, "ficha de Adafruit"),
+    ("BME280 y U1 entre sus pestañas", "U1U6", "impresas", .04, "medidas de tiendas; U1, supuesta"),
+    ("Piezas de la tapa en sus agujeros", "tapa", "impresas", .05, "interruptores: ancho supuesto de 4 mm; zumbador: Ø12"),
+    ("Anillo en su rebaje", "anillo", "impresas", .15, "tubo de Ø4 doblado a mano"),
+    ("Varillas de acero en sus agujeros", "varilla", "impresas", .15, "varilla M3 normalizada"),
+]
+
+
+def grupos(S, pos):
+    es = lambda *n: [s for s in S if s.ref in n]
+    imp = [s for s in S if s.tipo == "impresa"]
+    fu = [s for s in imp if s.ref == "Cuerpo (funda)"]
+    comp = [s for s in S if s.ref in pos]
+    cab = [s for s in S if s.tipo == "cable" and s.ref not in ("W44", "W49")]
+    corta = lambda s: mu.Solido(s.nombre, s.tipo, s.ref, s.mat, s.m ^ caja(-50, 50, -50, 50, 2.6, 111.8), s.grupo)      # sin los apoyos previstos: el labio y el borde de la base
+    blando = {"cable", "conductor", "puente", "cobre"}
+    return {
+        "resto impreso": [corta(s) for s in imp if s.ref not in ("Cuerpo (funda)", "Tapita de la celda", "Soporte del hilo")], "funda": [corta(s) for s in fu], "impresas": [s for s in imp if s.ref != "Cuerpo (funda)"],
+        "dentro": [s for s in S if s.tipo not in ("impresa", "cobre", "conductor") and s.grupo != "Paracaídas" and not s.ref.startswith("Placa")],
+        "placas": comp, "comp": comp, "varillas": [s for s in S if s.ref.startswith(("Varilla M3", "Tuercas M3", "Terminal de masa"))],
+        "cobre": [s for s in S if s.tipo == "puente" or s.ref.startswith("Soldaduras")], "nucleo": [s for s in imp if s.ref in ("Núcleo", "Tapa de la caja de alta tensión", "Separador")],
+        "cable": cab, "piezas": [s for s in S if s.tipo not in blando | {"soldadura"} and not s.ref.startswith("Placa")], "fr4": [s for s in S if s.mat == "fr4"],
+        "BT1": es("BT1"), "U10": es("U10"), "R30R31": es("R30", "R31"), "R33": es("R33", "R34", "R35"), "U9": es("U9"), "U8": es("U8"), "U1U6": es("U1", "U6"),
+        "tapa": es("S1", "S2", "D2", "D3", "D10", "BZ1", "J1"), "anillo": es("Anillo X1"), "varilla": [s for s in S if s.ref.startswith("Varilla M3")]}
+
+
+def holguras(S, P, pos, L):
+    U = uniones(P, pos, L)
+    D = grupos(S, pos)
+    filas = []
+    for n, a, b, busca, nota in ZONAS:
+        salta = lambda x, y: frozenset((x.ref, y.ref)) in U or x.ref == y.ref or (a == "comp" and pos[x.ref][0] != pos[y.ref][0])
+        g, x, y = hueco(D[a], D[b], salta)
+        filas.append([n, round(g, 2), busca, f"{x} / {y}", nota, "sí" if g >= busca - 1e-3 else "NO"])
+    return filas
+
+
+# medida supuesta de cada pieza y cuánto podría variar de verdad (mm), según las fichas de otras tiendas
+DUDA = dict(U10=("42 x 25 x 21 mm, del vendedor", 1.0), U7=("28 x 17 x 4 mm; otros anuncios dan 30 x 20 x 5", 3.0), U5=("adaptador de 22 x 18 x 3 mm, supuesto", 2.0), U4=("48 x 26 mm, hoja de datos de Joy-it", .3),
+            U9=("22 x 20 x 6 mm, de tiendas", .5), U8=("25,4 x 22,8 x 3,5 mm, Adafruit", .3), U6=("15,4 x 11,6 x 2,4 mm, de tiendas", .5), U1=("22 x 8 x 3 mm, supuesto", 2.0), BT1=("Ø18,4 x 65,0 mm como máximo, Samsung", .1),
+            BZ1=("Ø12 x 9,5 mm; el alto, supuesto", 1.0), S1=("10 x 4 x 6 mm; el ancho, supuesto", 1.0), S2=("10 x 4 x 6 mm; el ancho, supuesto", 1.0), J1=("cabecera de 5,1 x 2,5 mm, típica", .3), F1=("Ø12,0 x 3,0 mm, DigiKey", .3),
+            F2=("7,4 x 12,7 x 3,1 mm, Bourns", .3), Q1=("IPAK, hoja de datos", .2), Q2=("IPAK, hoja de datos", .2), U2=("13,1 x 8,1 x 3 mm, Pololu", .2), U3=("13,1 x 8,1 x 3 mm, Pololu", .2), C1=("Ø6,3 x 11 mm, típico", .5), C16=("Ø6,3 x 11 mm, típico", .5),
+            C3=("Ø6,3 x 11 mm, típico", .5), C15=("Ø6,3 x 11 mm, típico", .5), C19=("Ø5 x 11 mm, típico", .5), R30=("27,4 x 8,6 x 2,5 mm, máximo de Ohmite", .1), R31=("27,4 x 8,6 x 2,5 mm, máximo de Ohmite", .1), R33=("Ø4,0 x 9,0 mm, máximo de Vishay", .1))
+JUNTAS = dict(U10=("U10", "Cinta de cobre"), J1=("J1", "J1 puente"))
+EJES = {"+x": (1, 0, 0), "-x": (-1, 0, 0), "+y": (0, 1, 0), "-y": (0, -1, 0), "+z": (0, 0, 1), "-z": (0, 0, -1)}
+PASOS = (.1, .2, .3, .5, .75, 1., 1.5, 2., 3.)
+
+
+def crece(S, P, pos, L):
+    """Cuánto puede crecer cada pieza hacia cada lado antes de tocar a otra: se empuja su cuerpo poco a poco."""
+    U = uniones(P, pos, L)
+    CUERPO = {"estano", "oro"}       # patillas y soldaduras no crecen
+    tareas = []
+    for r in DUDA:
+        yo = [s for s in S if s.ref in JUNTAS.get(r, (r,)) and s.mat not in CUERPO]
+        m = une([s.m for s in yo])
+        b = np.array(m.bounding_box())
+        lo, hi = b[:3] - 3.2, b[3:] + 3.2
+        otros = [s for s in S if s.ref not in JUNTAS.get(r, (r,)) and (s.lo < hi).all() and (s.hi > lo).all() and frozenset((s.ref, r)) not in U and not s.ref.startswith("Soldaduras")
+                 and s.tipo not in ("cobre", "conductor") and not (r in pos and s.ref == "Placa " + pos[r][0])]
+        for e, d in EJES.items():
+            tareas.append((r, e, np.array(d, float), m, otros))
+
+    def uno(t):
+        r, e, d, m, otros = t
+        for p in PASOS:
+            for s in otros:
+                if s.tipo in ("cable", "puente") and p < .3:      # los cables son blandos: ceden un poco
+                    continue
+                if (m.translate(tuple(d * p)) ^ s.m).volume() > .03:
+                    return r, e, p, s.nombre
+        return r, e, None, ""
+    with ThreadPoolExecutor(12) as ex:
+        R = list(ex.map(uno, tareas))
+    out = []
+    for r, (nota, duda) in DUDA.items():
+        f = {e: (p, c) for q, e, p, c in R if q == r}
+        # cada eje: lo que puede crecer en total es la suma de los dos lados
+        ejes = []
+        for a in "xyz":
+            (p1, c1), (p2, c2) = f["+" + a], f["-" + a]
+            libre = sum(0 if p == PASOS[0] else PASOS[PASOS.index(p) - 1] if p else PASOS[-1] for p in (p1, p2))
+            ejes.append((round(libre, 2), a, c1 if p1 and (not p2 or p1 <= p2) else c2 or c1))
+        m = min(ejes)
+        out.append([r, nota, duda, *[x[0] for x in ejes], m[0], m[2], round(m[0] / duda, 1)])
+    return sorted(out, key=lambda x: x[-1])
+
+
+# ------------------------------------------------------------------ sabotaje
+def sabotaje(P, W, L, H, pines, S, pos):
+    """Fallos metidos a propósito. Cada uno tiene que hacer saltar la comprobación que le toca."""
+    import copy
+    por = lambda r: [s for s in S if s.ref == r]
+
+    def movida(ref, d):
+        return [mu.Solido(s.nombre, s.tipo, s.ref, s.mat, s.m.translate(d), s.grupo, **s.k) if s.ref == ref else s for s in S]
+    pr = []
+    c = lambda n, S2, solo: pr.append((n, "choques", (lambda R: (len(R), f"{R[0][0].nombre} con {R[0][1].nombre}, {R[0][2]:.2f} mm3" if R else ""))(choques(S2, P, pos, L, solo)[0])))
+    c("El generador, 0,5 mm movido hacia +y", movida("U10", (0, .5, 0)), {"U10"})
+    c("Una resistencia (R4) soldada una fila más arriba", movida("R4", (0, 0, 2.54)), {"R4"})
+    c("La celda, 0,5 mm movida hacia la caja", movida("BT1", (-.5, 0, 0)), {"BT1"})
+    c("Un cable (W09) subido 1 mm", movida("W09", (0, 0, 1.)), {"W09"})
+    c("Un puente (PA010) corrido 1 mm", movida("PA010", (1.0, 0, 0)), {"PA010"})
+    f = contorno([s for s in movida("S2", (-3., 0, 0)) if s.ref == "S2"], P)
+    pr.append(("El interruptor S2, 3 mm hacia fuera", "contorno", (len(f), f"{f[0][0]}: {f[0][1]}" if f else "")))
+    H2 = [h for h in H if h is not H[20]]
+    f = redes(P, pos, pines, L, H2)[0]
+    pr.append((f"Falta un puente ({H[20]['id']})", "redes", (len(f), f"{f[0][0]} {f[0][1]}" if f else "")))
+    H2 = copy.copy(H)
+    H2[20] = dict(H[20], b=next(h for h in H if h["placa"] == H[20]["placa"] and h["red"] != H[20]["red"])["a"])
+    f = redes(P, pos, pines, L, H2)[0]
+    pr.append((f"Un puente soldado en el agujero de otra red ({H[20]['id']})", "redes", (len(f), f"{f[0][0]} {f[0][1]}" if f else "")))
+    w = copy.copy(L[0])
+    q = np.array(w["pts"])
+    i = len(q) // 2
+    w["pts"] = np.vstack([q[:i], q[i] + [1.2, 0, .2], q[i] + [0, 0, .5], q[i + 1:]])
+    f = [r for r in radios([w]) if r[2] < r[3]]
+    pr.append((f"Un cable ({w['id']}) doblado en pico", "radios", (len(f), f"radio de {f[0][2]} mm" if f else "")))
+    S2 = [mu.Solido(s.nombre, s.tipo, s.ref, s.mat, s.m - caja(4.0, 6.2, -5, 5, 43, 47.6), s.grupo, **s.k) if s.ref == "Núcleo" else s for s in S]
+    f = [x for x in alta_tension(S2, P, zmax=60.) if x[3] < LIM_AT]
+    pr.append(("La pared entre la caja y la celda, 2 mm más fina", "alta tensión", (len(f), f"{f[0][0]} a {f[0][1]}: {f[0][3]} mm de PLA" if f else "")))
+    return pr
+
+
+LIM_AT = 2.95        # 3 mm menos la precisión del cálculo (polígonos)
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
+    que = sys.argv[1] if len(sys.argv) > 1 else "choques"
     t = time.time()
     P, W, L, H, pines, S = mu.carga()
     pos = __import__("pickle").load((AQUI / "salida/hilos.pkl").open("rb"))["pos"]
     print(f"  {len(S)} sólidos, {time.time() - t:.0f} s", flush=True)
-    R, n = choques(S, P, pos, L) if "--at" not in sys.argv else ([], 0)
-    print(f"  {n} parejas miradas; {len(R)} choques; {time.time() - t:.0f} s", flush=True)
-    for a, b, v, c in R[:30]:
-        print(f"    {a.nombre} ({a.tipo}) | {b.nombre} ({b.tipo}) {v:.2f} mm3 en {np.round(c, 1)}")
-    print("  contorno:", contorno(S, P), f"{time.time() - t:.0f} s", flush=True)
-    if "--at" in sys.argv:
+    malo = False
+    if que == "choques":
+        R, n = choques(S, P, pos, L)
+        for a, b, v, c in R:
+            print(f"    CHOCAN {a.nombre} ({a.tipo}) | {b.nombre} ({b.tipo}) {v:.2f} mm3 en {np.round(c, 1)}")
+        escribe("solucion-choques.csv", ["pieza_a", "tipo_a", "pieza_b", "tipo_b", "volumen_mm3", "zona_xyz"], [[a.nombre, a.tipo, b.nombre, b.tipo, round(v, 3), " ".join(f"{x:.1f}" for x in c)] for a, b, v, c in R])
+        f = contorno(S, P)
+        r, nr = redes(P, pos, pines, L, H)
+        rad = radios(L)
+        cerr = [x for x in rad if x[2] < x[3]]
+        largo = {x[0]: x for x in rad}
+        escribe("solucion-cables.csv", ["cable", "de", "a", "red", "diametro_mm", "largo_mm", "radio_de_curva_minimo_mm", "agujero_de", "agujero_a"],
+                [[w["id"], w["a"], w["b"], w["red"], round(2 * w["r"], 2), largo[w["id"]][1], "recto" if largo[w["id"]][2] > 50 else largo[w["id"]][2], *[" ".join(map(str, e)) if e else "" for e in w["ext"]]] for w in L])
+        escribe("solucion-puentes.csv", ["puente", "placa", "red", "de_columna", "de_fila", "a_columna", "a_fila", "largo_mm"],
+                [[h["id"], h["placa"], h["red"], *h["a"], *h["b"], round(float(np.linalg.norm(np.diff(h["pts"], axis=0), axis=1).sum()), 1)] for h in H])
+        escribe("solucion-comprobacion.csv", ["comprobacion", "resultado", "limite", "bien"],
+                [["parejas de sólidos comparadas", n, "", "sí"], ["choques", len(R), 0, "NO" if R else "sí"], ["piezas fuera de Ø66 x 115 mm o rozando la funda", len(f), 0, "NO" if f else "sí"],
+                 ["redes con un fallo de conexión", len(r), f"0 de {nr}", "NO" if r else "sí"], ["cables con un radio de curva menor que su diámetro", len(cerr), 0, "NO" if cerr else "sí"]])
+        print(f"  {n} parejas miradas: {len(R)} choques; contorno: {f or 'bien'}; {nr} redes: {r or 'bien'}; curvas: {cerr or 'bien'}")
+        malo = R or f or r or cerr
+    elif que == "tension":
         F = alta_tension(S, P)
-        print(f"  alta tensión: {len(F)} parejas a menos de 20 mm; {time.time() - t:.0f} s")
-        for f in F[:40]:
-            print("   ", f[0], "->", f[1], "distancia", f[2], "PLA", f[3], np.round(f[4], 1), np.round(f[5], 1))
-        sys.exit()
-    print("  redes:", redes(P, pos, pines, L, H))
-    print("  radio de curva menor que 1,5 diámetros:", [(r[0], r[2], r[3]) for r in radios(L) if r[2] < 1.0 * r[3]])
-    print(f"  {time.time() - t:.0f} s")
+        escribe("solucion-alta-tension.csv", ["parte_en_tension", "pieza_cercana", "distancia_mm", "pla_que_atraviesa_mm", "desde_xyz", "hasta_xyz", "cumple_3_mm"],
+                [[a, b, d, m, *[" ".join(f"{x:.1f}" for x in q) for q in (p1, p2)], "sí" if m >= LIM_AT else "NO"] for a, b, d, m, p1, p2 in F])
+        malo = [f for f in F if f[3] < LIM_AT]
+        print(f"  alta tensión: {len(F)} parejas a menos de 20 mm; mínimo {F[0][3]} mm de PLA ({F[0][0]} - {F[0][1]}); {len(malo)} no cumplen")
+        for f in malo:
+            print("   ", *f)
+    elif que == "holguras":
+        F = holguras(S, P, pos, L)
+        for f in F:
+            print("   ", *f)
+        escribe("solucion-holguras.csv", ["zona", "hueco_minimo_mm", "hueco_buscado_mm", "entre", "de_que_depende", "bien"], F)
+        C = crece(S, P, pos, L)
+        for f in C:
+            print("   ", *f)
+        escribe("solucion-que-deja-de-caber.csv", ["pieza", "medida_usada", "duda_mm", "libre_x_mm", "libre_y_mm", "libre_z_mm", "libre_minimo_mm", "con_que_toca", "libre_entre_duda"], C)
+        malo = [f for f in F if f[-1] == "NO"]
+    elif que == "sabotaje":
+        R = sabotaje(P, W, L, H, pines, S, pos)
+        for n, k, (v, d) in R:
+            print(f"    {'DETECTADO' if v else 'NO DETECTADO'}  {n}  [{k}]  {d}")
+        escribe("solucion-sabotaje.csv", ["fallo_metido_a_proposito", "comprobacion", "detectado", "que_dice"], [[n, k, "sí" if v else "NO", d] for n, k, (v, d) in R])
+        malo = [r for r in R if not r[2][0]]
+    print(f"  {'MAL' if malo else 'BIEN'}: {que}, {time.time() - t:.0f} s")
+    sys.exit(bool(malo))

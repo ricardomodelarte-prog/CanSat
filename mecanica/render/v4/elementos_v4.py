@@ -4,7 +4,7 @@ La pieza se parte en cubos de medio milímetro (o algo más), se le ponen los ap
 lleva encima y se resuelve K·u = F. La tensión se promedia en cubos de unos 1,5 mm: en una esquina viva la
 cuenta exacta sale infinita y no significa nada.
 
-  python elementos_v4.py            todas las piezas y casos (escribe informe/solucion-tensiones.csv)
+  python elementos_v4.py            todas las piezas y casos (escribe informe/solucion-tensiones.csv; falla si algún factor baja de 4)
   python elementos_v4.py --prueba   una viga y una placa con solución conocida, para fiarnos del programa
 """
 import math
@@ -428,10 +428,18 @@ if __name__ == "__main__":
         print("  bien" if ok else "  MAL")
         sys.exit(not ok)
     from concurrent.futures import ProcessPoolExecutor
-    prueba()          # deja compilado el programa antes de repartir el trabajo
+
+    from comprobar_v4 import escribe
+    if not prueba():          # además deja compilado el programa antes de repartir el trabajo
+        sys.exit("la viga de prueba no sale: no me fío del programa")
     cuales = [a for a in sys.argv[1:] if a in CASOS] or list(CASOS)
+    todo = []
     with ProcessPoolExecutor(3) as ex:
         for n, (R, t) in zip(cuales, ex.map(_uno, cuales)):
             print(f"  {n}: {t} s", flush=True)
             for r in R:
-                print("   ", *r, flush=True)
+                print("   ", *r, "" if r[5] >= 4 else "<<< NO LLEGA A 4", flush=True)
+            todo += R
+    if len(cuales) == len(CASOS):
+        escribe("solucion-tensiones.csv", ["pieza", "caso", "tipo_de_tension", "tension_MPa", "limite_MPa", "factor_de_seguridad", "x", "y", "z", "flecha_maxima_mm"], todo)
+    sys.exit(any(r[5] < 4 for r in todo))

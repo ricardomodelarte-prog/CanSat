@@ -1,0 +1,11 @@
+fallo_metido_a_proposito;comprobacion;detectado;que_dice
+El generador, 0,5 mm movido hacia +y;choques;sí;Núcleo con U10, 210.00 mm3
+Una resistencia (R4) soldada una fila más arriba;choques;sí;R4 con R9, 29.16 mm3
+La celda, 0,5 mm movida hacia la caja;choques;sí;Núcleo con BT1, 119.06 mm3
+Un cable (W09) subido 1 mm;choques;sí;W13 con W09, 0.40 mm3
+Un puente (PA010) corrido 1 mm;choques;sí;PA010 con Soldaduras A, 0.16 mm3
+El interruptor S2, 3 mm hacia fuera;contorno;sí;S2: fuera de Ø66 x 115 mm
+Falta un puente (PA021);redes;sí;GND abierta
+Un puente soldado en el agujero de otra red (PA021);redes;sí;GND abierta
+Un cable (W01) doblado en pico;radios;sí;radio de 0.49 mm
+La pared entre la caja y la celda, 2 mm más fina;alta tensión;sí;HV_S2 a BT1: 1.0 mm de PLA

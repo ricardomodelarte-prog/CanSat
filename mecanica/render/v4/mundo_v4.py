@@ -1,4 +1,5 @@
 """Junta piezas impresas, componentes, puentes y cables en una sola lista de sólidos."""
+import os
 import pickle
 
 import numpy as np
@@ -7,7 +8,7 @@ import componentes_v4 as cp
 import piezas_v4 as pz
 import rutas_v4 as ru
 from componentes import barrido, curva
-from piezas_v4 import AQUI, Cotas, une
+from piezas_v4 import AQUI, Cotas, m3, une
 
 
 class Solido:
@@ -21,6 +22,29 @@ class Solido:
 
 
 def carga(paracaidas=True):
+    """Monta el mundo entero. Guarda las mallas en salida/mundo.pkl: si nada ha cambiado, la próxima vez tarda pocos segundos."""
+    fp = AQUI / "salida/mundo.pkl"
+    clave = ru.huella([(AQUI / f).read_bytes() for f in ("piezas_v4.py", "componentes_v4.py", "mundo_v4.py", "rutas_v4.py", "salida/hilos.pkl")], (AQUI.parent / "componentes.py").read_bytes())
+    g = pickle.load(fp.open("rb")) if fp.exists() else {}
+    if g.get("clave") != clave:
+        P, W, L, H, pines, S = _monta()
+        g = dict(clave=clave, L=L, H=H, pines=pines, term=W.term, S=[])
+        for s in S:
+            m = s.m.to_mesh64()
+            g["S"].append((s.nombre, s.tipo, s.ref, s.mat, s.grupo, s.k["hilo"]["id"] if "hilo" in s.k else None, np.asarray(m.vert_properties), np.asarray(m.tri_verts)))
+        tmp = fp.with_suffix(f".{os.getpid()}")
+        pickle.dump(g, tmp.open("wb"))
+        os.replace(tmp, fp)
+    por = {w["id"]: w for w in (*g["L"], *g["H"])}
+    S = [Solido(n, t, r, mat, m3.Manifold(m3.Mesh64(v, f)), gr, **({"hilo": por[h]} if h else {})) for n, t, r, mat, gr, h, v, f in g["S"] if paracaidas or gr != "Paracaídas" or r.startswith("Tuerca de ojo")]
+    malos = [s.nombre for s in S if s.m.is_empty()]
+    assert not malos, malos
+    W = cp.Mundo()
+    W.term = g["term"]
+    return Cotas(), W, g["L"], g["H"], g["pines"], S
+
+
+def _monta(paracaidas=True):
     d = pickle.load((AQUI / "salida/hilos.pkl").open("rb"))
     P = Cotas()
     W, L0, pines = ru.monta(P, d["pos"])

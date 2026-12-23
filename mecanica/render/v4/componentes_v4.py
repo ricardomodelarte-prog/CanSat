@@ -291,12 +291,14 @@ def resto(W, P):
     W.add("HV_DIV1", "estano", barrido(curva([(xr, -4.9, zq[1]), (xr, -5.6, zq[1] + .8), (xr, -5.6, zq[2] - .8), (xr, -4.9, zq[2])], 6), .41, 10), "Alta tensión")
     T["R31.2"] = [(v(xr, -5.0, zq[3]), v(0, -1, .3))]
     # W44: del nudo HILO recto hacia abajo; W49: salida del generador, recta hacia abajo
-    W.add("W44", "cable_at", cilz(P.xHV, 0, 2.0, P.zHilo + 3.0, P.zSep1 + .3), "Alta tensión", "cable")
-    W.add("W44", "estano", cilz(P.xHV, 0, .4, P.zHilo + .1, zr - .2) , "Alta tensión", "cable")
+    ze = P.zHilo + 5            # W44 acaba en un pin torneado que entra solo en el enchufe del hilo al juntar las dos mitades
+    W.add("W44", "cable_at", cilz(P.xHV, 0, 2.0, ze + .5, P.zSep1 + .3), "Alta tensión", "cable")
+    W.add("W44", "estano", cilz(P.xHV, 0, .4, ze + .2, zr - .2) + cilz(P.xHV, 0, .24, P.zHilo + 1.2, ze + .3), "Alta tensión", "cable")
     W.add("W49", "cable_at", cil((-.4, 5.6, zr + 2.6), (-.4, 5.6, gz), 1.6, seg=24), "Alta tensión", "cable"), W.add("W49", "estano", cil((-.4, 5.6, zr + .9), (-.4, 5.6, zr + 2.7), .4, seg=10), "Alta tensión", "cable")
     # hilo caliente y anillo
     q = [(P.lado + 1.8) * np.array([math.cos(math.radians(60 * i)), math.sin(math.radians(60 * i))]) for i in range(6)]
     W.add("Hilo X1", "nicrom", une([cil((*q[i], P.zHilo), (*q[(i + 1) % 6], P.zHilo), .08, seg=8) for i in range(6)]), "Propulsor")
+    W.add("Hilo X1", "oro", cilz(P.xHV, 0, P.dEnchufe / 2, P.zHilo, ze) - cilz(P.xHV, 0, .3, P.zHilo + .8, 60), "Propulsor")
     an = [(P.rAnillo * math.cos(t), P.rAnillo * math.sin(t), P.zAnillo) for t in np.linspace(math.radians(-87), math.radians(267), 73)]
     W.add("Anillo X1", "aluminio", barrido(np.array(an), 2.0, 20), "Propulsor")
     T["X1.2"] = [(v(P.xW46, -P.rv, P.zSep1 - 1.0), v(0, 0, 1))]       # sale del canal de la base; el tramo de abajo es fijo:
@@ -312,7 +314,7 @@ def resto(W, P):
         y = s * P.rv
         W.add(f"Varilla M3 {n}", "acero", cilz(0, y, P.dv / 2, P.zVar0, P.zVar1), "Varillas")
         tu = lambda z: hexa(0, y, P.afT, z, z + P.hT, 30) - cilz(0, y, P.dv / 2 + .01, 0, 130)
-        W.add(f"Tuercas M3 {n}", "acero", une([tu(P.zVar0), tu(P.zSep1 + .6), tu(P.zTapa0 - P.hT)]), "Varillas")
+        W.add(f"Tuercas M3 {n}", "acero", une([tu(P.zVar0), tu(P.zSep1 + .6)]), "Varillas")
         W.add(f"Terminal de masa {n}", "estano", tubo(0, y, 2.7, 1.55, P.zSep1 + .02, P.zSep1 + .55) + caja(1.8, 4.6, *sorted((y - s * 2.4, y - s * .6)), P.zSep1 + .02, P.zSep1 + .5) - cilz(0, y, 1.55, 0, 60), "Varillas")
         T["MASA" + n] = [(v(4.4, y - s * 1.5, P.zSep1 + .5), v(.4, -s * .5, 1))]
         b = cilz(0, y, 3.75, P.zTot, P.zTot + 3.0) - cilz(0, y, P.dv / 2 + .01, 0, 130)
@@ -365,7 +367,8 @@ def resto(W, P):
         T[f"U9.{i + 1}"] = [(v(x_, ly / 2 - 1.0, zg - .1), v(0, .6, -1))]
     # tornillos de la tapita: M3 x 8 avellanados con tuerca
     for x_, y_ in P.tor:
-        W.add("Tornillos de la tapita", "acero", cilz(x_, y_, 1.5, 107.0, 113.4) + cil((x_, y_, 113.3), (x_, y_, 114.98), 1.5, 3.0) + (hexa(x_, y_, 5.5, 108.1, 110.5) - cilz(x_, y_, 1.4, 0, 130)))
+        W.add("Tornillos de la tapita", "acero", cilz(x_, y_, 1.5, 107.0, 113.4) + cil((x_, y_, 113.3), (x_, y_, 114.98), 1.5, 3.0))
+        W.add("Tuercas de la tapita", "acero", hexa(x_, y_, 5.5, 108.1, 110.5) - cilz(x_, y_, 1.51, 0, 130))
     return W
 
 

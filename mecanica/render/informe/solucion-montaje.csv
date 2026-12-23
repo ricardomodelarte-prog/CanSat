@@ -1,0 +1,33 @@
+paso;bloque;pieza;como;posiciones_comprobadas;volumen_que_roza_mm3;resultado
+1;CONDUCTO;Base del conducto;Es la primera pieza: boca arriba sobre la mesa.;0;0,0;entra
+2;CONDUCTO;Anillo;Con W46 ya soldado. Entra inclinado 15 grados: primero el lado de +y, y luego se tumba. W46 se enhebra por su canal.;81;0,011;entra
+3;CONDUCTO;Varillas de nailon;Desde arriba, con una gota de pegamento.;47;0,0;entra
+4;CONDUCTO;Soporte del hilo con sus tuercas;"El hilo va ya tensado en sus seis clavijas y soldado a su enchufe; las tuercas de nailon dejan ajustar la altura.";47;0,0;entra
+5;CONDUCTO;Varillas de acero con su tuerca de abajo;Desde abajo. La tuerca (con fijador de roscas) queda hundida en la base.;62;0,0;entra
+6;NÚCLEO;Generador con su cinta de cobre;Desde arriba. El cable de -HV sale por la ranura del suelo.;62;0,0;entra
+7;NÚCLEO;R30 y R31, ya soldadas entre sí;Desde arriba, por su canal.;72;0,0;entra
+8;NÚCLEO;R33, R34 y R35;Por debajo, con el núcleo boca abajo.;32;0,0;entra
+9;NÚCLEO;W44 y el nudo HILO;Por debajo. Última soldadura de alta tensión antes de cerrar.;42;0,0;entra
+10;NÚCLEO;U1 (protección de la celda);De lado, entre sus pestañas.;17;0,0;entra
+11;NÚCLEO;Contacto negativo de níquel;"Por debajo, en el fondo del hueco de la celda; la cola se suelda a U1.";17;0,0;entra
+12;NÚCLEO;Separador;Por debajo, con un cordón de silicona neutra en la ranura.;47;0,0;entra
+13;NÚCLEO;Tapa de la caja de alta tensión;Con silicona neutra. Los tres cables del generador salen por la muesca.;27;0,0;entra
+14;NÚCLEO;BME280;De lado, con sus dos puentes ya hechos.;17;0,0;entra
+15;UNIÓN;Mitad de arriba sobre la base;Baja guiada por las dos varillas de acero. El pin de W44 entra solo en el enchufe del hilo.;87;0,0;entra
+16;UNIÓN;Tuercas de en medio y terminales de masa;Aprietan el separador contra las fundas de las varillas.;87;0,0;entra
+17;TAPA Y PLACAS, EN LA MESA;Tapa superior;Boca abajo sobre la mesa.;0;0,0;entra
+18;TAPA Y PLACAS, EN LA MESA;Tuercas de la tapita;En sus dos huecos hexagonales, con una gota de pegamento.;17;0,0;entra
+19;TAPA Y PLACAS, EN LA MESA;GPS;De lado, por el lado abierto de su marco. Lleva ya sus cuatro cables.;34;0,0;entra
+20;TAPA Y PLACAS, EN LA MESA;Interruptores, LED y zumbador;Por debajo de la tapa.;22;0,0;entra
+21;TAPA Y PLACAS, EN LA MESA;J1;Por arriba, en su pozo.;17;0,0;entra
+22;TAPA Y PLACAS, EN LA MESA;Placa A con sus componentes;Se apoya en el tope de la tapa.;17;0,0;entra
+23;TAPA Y PLACAS, EN LA MESA;Placa B con sus componentes;Se apoya en el tope de la tapa. Se sueldan los cables entre placas y tapa.;17;0,0;entra
+24;TAPA Y PLACAS, EN LA MESA;microSD con su tarjeta;De lado, por las ranuras de las cuatro patas.;42;0,01;entra
+25;CIERRE;Tapa y placas sobre el núcleo;Las placas entran a la vez por los carriles. Se sueldan los cables que quedan, desde fuera.;77;0,0;entra
+26;CIERRE;Funda;Desde arriba, como una camisa.;127;0,0;entra
+27;CIERRE;Celda 18650;Por el agujero de la tapa, con el polo negativo hacia abajo.;77;0,0;entra
+28;CIERRE;Tapita con el contacto positivo;Sin tornillos y con W01 pasado por su ranura.;27;0,0;entra
+29;CIERRE;Tornillos de la tapita;Dos M3 x 8 avellanados.;22;0,0;entra
+30;CIERRE;Tuercas de ojo;Cierran la funda y la tapa a la vez. Después, el paracaídas.;27;0,0;entra
+31;CIERRE;Conector USB (solo en tierra);Funda del conector de 10,6 x 8 mm, supuesta. Se quita antes de volar.;37;0,0;entra
+32;CIERRE;Tapón de armado;Lo último, justo antes del vuelo.;17;0,0;entra

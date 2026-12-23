@@ -1,0 +1,94 @@
+cable;extremo;donde_se_suelda;cuando;llega_el_soldador;direccion
+W01;U1.1;U1;todo montado, sin funda;sí;0.3 1.0 0.0
+W03;U1.3;U1;todo montado, sin funda;sí;0.3 1.0 -0.2
+W03;F1.1;placa B;placas abiertas como un libro;sí;
+W04;U1.4;U1;todo montado, sin funda;sí;0.3 -1.0 -0.2
+W04;C1.2;placa B;placas abiertas como un libro;sí;
+W05;F1.2;placa B;mesa;sí;-0.0 -1.0 -0.2
+W05;S1.1;S1;mesa;sí;-0.0 -0.6 -0.8
+W06;S1.2;S1;mesa;sí;-0.1 -0.6 -0.8
+W06;C1.1;placa B;mesa;sí;-0.0 -1.0 -0.2
+W07;C1.1;placa B;mesa;sí;-0.0 -1.0 -0.2
+W07;J1.1;J1;mesa;sí;-0.7 -0.7 -0.2
+W08;J1.2;J1;mesa;sí;0.2 0.7 -0.6
+W08;F2.1;placa B;mesa;sí;-0.0 -1.0 0.0
+W09;C3.1;placa B;placas abiertas como un libro;sí;
+W09;U4.15;placa A;placas abiertas como un libro;sí;
+W10;C3.2;placa B;placas abiertas como un libro;sí;
+W10;U4.14;placa A;placas abiertas como un libro;sí;
+W11;U4.30;placa A;placas abiertas como un libro;sí;
+W11;C12.1;placa B;placas abiertas como un libro;sí;
+W12;U4.20;placa A;placas abiertas como un libro;sí;
+W12;U7.4;placa B;placas abiertas como un libro;sí;
+W13;U4.17;placa A;placas abiertas como un libro;sí;
+W13;U7.3;placa B;placas abiertas como un libro;sí;
+W14;U4.8;placa A;placas abiertas como un libro;sí;
+W14;R11.1;placa B;placas abiertas como un libro;sí;
+W15;U4.9;placa A;placas abiertas como un libro;sí;
+W15;R14.1;placa B;placas abiertas como un libro;sí;
+W16;R1.2;placa B;placas abiertas como un libro;sí;
+W16;U4.2;placa A;placas abiertas como un libro;sí;
+W17;R5.2;placa B;placas abiertas como un libro;sí;
+W17;U4.3;placa A;placas abiertas como un libro;sí;
+W18;R3.2;placa B;mesa;sí;-0.0 -1.0 -0.2
+W18;D2.2;D2;mesa;sí;0.2 -0.2 -1.0
+W19;D2.1;D2;mesa;sí;-0.4 -0.4 -0.8
+W19;C1.2;placa B;mesa;sí;-0.0 -1.0 0.0
+W20;R21.2;placa B;mesa;sí;-0.0 -1.0 0.0
+W20;D3.2;D3;mesa;sí;-0.1 -0.6 -0.8
+W21;D3.1;D3;mesa;sí;-0.3 -0.5 -0.8
+W21;C2.2;placa B;mesa;sí;-0.0 -1.0 0.0
+W22;R28.2;placa A;mesa;sí;0.0 1.0 -0.2
+W22;D10.2;D10;mesa;sí;-0.3 0.5 -0.8
+W23;D10.1;D10;mesa;sí;0.4 0.4 -0.8
+W23;U4.14;placa A;mesa;sí;0.0 1.0 0.0
+W24;C13.1;placa A;mesa;sí;-0.3 1.0 0.0
+W24;BZ1.1;BZ1;mesa;sí;0.2 0.1 -1.0
+W25;Q5.1;placa A;mesa;sí;0.0 1.0 0.0
+W25;BZ1.2;BZ1;mesa;sí;0.1 0.6 -0.8
+W26;U4.10;placa A;placas abiertas como un libro;sí;
+W26;S2.1;S2;mesa;sí;0.3 0.0 -1.0
+W27;S2.2;S2;mesa;sí;0.3 0.0 -1.0
+W27;U4.14;placa A;placas abiertas como un libro;sí;
+W28;C13.1;placa A;placas abiertas como un libro;sí;
+W28;U9.1;U9;mesa;sí;0.2 0.1 -1.0
+W29;C13.2;placa A;placas abiertas como un libro;sí;
+W29;U9.2;U9;mesa;sí;0.2 0.1 -1.0
+W30;U4.25;placa A;placas abiertas como un libro;sí;
+W30;U9.3;U9;mesa;sí;0.2 0.1 -1.0
+W31;U4.24;placa A;placas abiertas como un libro;sí;
+W31;U9.4;U9;mesa;sí;0.3 0.0 -1.0
+W32;C11.1;placa A;placas abiertas como un libro;sí;
+W32;U6.1;U6;todo montado, sin funda;sí;0.7 0.7 0.0
+W33;C11.2;placa A;placas abiertas como un libro;sí;
+W33;U6.2;U6;todo montado, sin funda;sí;0.9 0.5 0.0
+W34;R8.2;placa A;placas abiertas como un libro;sí;
+W34;U6.3;U6;todo montado, sin funda;sí;0.7 0.7 0.0
+W35;R7.2;placa A;placas abiertas como un libro;sí;
+W35;U6.4;U6;todo montado, sin funda;sí;0.7 0.7 0.0
+W36;C9.1;placa A;placas abiertas como un libro;sí;
+W36;U8.1;U8;mesa con microSD;sí;0.7 0.2 0.6
+W37;C9.2;placa A;placas abiertas como un libro;sí;
+W37;U8.2;U8;mesa con microSD;sí;0.6 0.0 0.8
+W38;U4.11;placa A;placas abiertas como un libro;sí;
+W38;U8.3;U8;mesa con microSD;sí;0.6 0.0 0.8
+W39;U4.5;placa A;placas abiertas como un libro;sí;
+W39;U8.4;U8;mesa con microSD;sí;0.6 0.0 0.8
+W40;U4.13;placa A;placas abiertas como un libro;sí;
+W40;U8.5;U8;mesa con microSD;sí;0.6 0.0 0.8
+W41;U4.28;placa A;placas abiertas como un libro;sí;
+W41;U8.6;U8;mesa con microSD;sí;0.7 -0.2 0.6
+W42;FB2.2;placa B;todo montado, sin funda;sí;-0.3 -1.0 0.0
+W42;U10.1;U10;antes de montar;sí;
+W43;C18.2;placa B;todo montado, sin funda;sí;0.3 -1.0 0.0
+W43;U10.2;U10;antes de montar;sí;
+W45;R31.2;R31;antes de montar;sí;
+W45;R32.1;placa B;todo montado, sin funda;sí;-0.0 -1.0 0.0
+W46;R20.1;placa B;mesa;sí;-0.0 -1.0 0.0
+W47;U10.4;U10;antes de montar;sí;
+W47;C18.2;placa B;todo montado, sin funda;sí;-0.0 -1.0 -0.2
+W50;MASA-y;MASA-y;todo montado, sin funda;sí;0.2 -0.2 1.0
+W50;C2.2;placa B;mesa;sí;-0.0 -1.0 -0.2
+W51;MASA+y;MASA+y;todo montado, sin funda;sí;0.1 0.6 0.8
+W51;C7.2;placa A;mesa;sí;0.0 1.0 0.0
+W46;empalme;junto a la varilla de -y;todo montado, sin funda;sí;0.3 -1.0 0.2

@@ -29,7 +29,7 @@ C = dict(
     # caja de alta tensión
     pAT=3.0, xBox1=7.2, yBox=13.8, xCam0=-21.4, xCam1=4.2, yCam=10.8, xCanal1=-24.4, rCanal=28.4,
     zComp1=47.6, zGen0=50.6, zGen1=93.2, zBox1=94.7, zTapaCaja=96.2, zChim=99.0, ranura=1.0,
-    xHV=-23.2, dHV=4.6,                                         # bajada de W44
+    xHV=-23.2, dHV=4.6, dEnchufe=1.8,                                         # bajada de W44
     # celda
     cx=16.7, rCelda=9.2, hCelda=0.3, pCuna=1.2, zCelda0=43.5, zCelda1=108.5, xPlaca0=26.2, xPlaca1=27.2,
     # placas
@@ -183,6 +183,7 @@ def base(P):
         h.append(cil((x + tx, y + ty, P.zAnillo), (x - tx, y - ty, P.zAnillo), P.dTuboAnillo / 2 + .3))
     s = une(p) + une(col)
     s -= tubo(0, 0, P.rAnillo + 2.45, P.rAnillo - 2.45, P.zAnillo - 2.45, P.zAnillo + 2.9) - une([cilz(*pol(P.rAnillo, a), 3.2, 0, P.zAnillo) for a in (0, 120, 240)])  # sitio del anillo
+    s -= tubo(0, 0, 24.3, 23.0, P.zAnillo + 2.8, 15.0)      # rebaje para meter el anillo inclinado
     s -= une(h)
     for sy in (1, -1):
         s -= cilz(0, sy * P.rv, P.dagv / 2, -1, 60) + hexa(0, sy * P.rv, P.afT + .3, -1, P.zVar0 + P.hT + .2, 30)
@@ -202,7 +203,11 @@ def soporte_hilo(P):
     p = [giro(caja(-lb / 2, lb / 2, ap - w / 2, ap + w / 2, f0, f1), 60 * k) for k in range(6)]
     p += [cilz(*pol(L, 60 * k), P.dClavija / 2, f1 - .5, f1 + P.altoClavija) for k in range(6)]
     p += [giro(caja(ap, 29.0, -3.6, 3.6, f0, f1), a) for a in P.angNylon]
-    return (une(p) - une([cilz(*pol(P.rNylon, a), 1.6, 0, 60) for a in P.angNylon])) - caja(*(sorted((-30, -P.lado - 1.6))), -1.2, 1.2, f0 - 1, f0)
+    x = P.xHV
+    p.append(cilz(x, 0, 2.2, f0, P.zHilo + 5) ^ caja(x - 3, -P.lado, -3, 3, 0, 60))                  # columnita del enchufe de W44
+    h = [cilz(*pol(P.rNylon, a), 1.6, 0, 60) for a in P.angNylon]
+    h += [cilz(x, 0, P.dEnchufe / 2 + .05, P.zHilo - .1, 60), caja(x - .2, x + 2, -3, 3, P.zHilo - .2, P.zHilo + .9)]     # hueco del enchufe y paso del hilo
+    return une(p) - une(h)
 
 
 def funda(P):
@@ -215,7 +220,7 @@ def funda(P):
     # labio que apoya en todo el borde de la tapa; se corta donde asoman el zumbador, el LED verde y el USB
     lab = tubo(0, 0, P.Re - .1, P.rLabio, P.zTapa1, P.zTot)
     lab += tubo(0, 0, P.Ri + .1, P.Ri - 1.0, P.zTapa1 - 1.0, P.zTapa1 + .1) - cil((0, 0, P.zTapa1 - 1.01), (0, 0, P.zTapa1 + .11), P.Ri, P.Ri - 1.12)      # refuerzo a 45 grados bajo el labio
-    s = s + lab - cilz(*P.bz, P.rBz + .6, P.zTapa1 - 1, 120) - une([cilz(*q, P.rLed + .5, P.zTapa1, 120) for q in (P.d2, P.d10)]) - caja(P.usb[0] - P.usbA[0] / 2, P.usb[0] + P.usbA[0] / 2, 0, P.usb[1] + P.usbA[1] / 2, P.zTapa1, 120)
+    s = s + lab - cilz(*P.bz, P.rBz + .6, P.zTapa1 - 1.2, 120) - une([cilz(*q, P.rLed + .5, P.zTapa1 - 1.2, 120) for q in (P.d2, P.d10)]) - caja(P.usb[0] - P.usbA[0] / 2, P.usb[0] + P.usbA[0] / 2, 0, P.usb[1] + P.usbA[1] / 2, P.zTapa1 - 1.2, 120)
     h = [cilz(0, sy * P.rv, P.dagv / 2, 100, 120) for sy in (1, -1)]
     h += [ventana(a, P.Ri - 1, P.Re + 1, P.anchoSalida, P.zSalida, P.zSalida + P.altoSalida) for a in P.angSalidas]
     zb = P.zBme + P.bme[0] / 2

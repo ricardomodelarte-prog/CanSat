@@ -1,0 +1,19 @@
+zona;hueco_minimo_mm;hueco_buscado_mm;entre;de_que_depende;bien
+Esqueleto con la funda;0,2;0,2;Tapa superior / Cuerpo (funda);impresión: una pieza de Ø62,8 a 63,2 en un tubo de Ø63,6;sí
+Componentes y cables con la funda;0,31;0,3;Tuercas M3 +y / Cuerpo (funda);alto de cada componente (hojas de datos) y altura de soldado;sí
+Componentes con las varillas y sus tuercas;1,01;0,3;R22 / Varilla M3 -y;alto de los componentes de la columna central;sí
+Componentes entre sí, misma placa;0,06;0,05;R4 / R9;"resistencias vecinas: Ø2,4 mm cada 2,54 mm; pueden tocarse, están barnizadas";sí
+Soldaduras y puentes con la caja de alta tensión;0,25;0,2;PB119 / Núcleo;alto de soldadura supuesto: 1,0 mm;sí
+Cables con piezas;0,0;0,0;W03 / Núcleo;"se apoyan en ellas; funda de Ø0,8 mm, supuesta";sí
+Cables con cables;0,0;0,0;W03 / W04;son blandos: pueden tocarse, pero no atravesarse;sí
+Placa en su carril;0,1;0,1;Placa A / Separador;grueso de la placa: 1,5 mm (Reichelt);sí
+Celda con su cuna y con el agujero de la tapa;0,3;0,2;BT1 / Núcleo;diámetro de la celda: 18,4 mm como máximo (Samsung);sí
+Generador con su cámara;0,3;0,2;U10 / Núcleo;medidas del vendedor: 42 x 25 x 21 mm, sin hoja de datos;sí
+R30 y R31 en su canal;0,46;0,3;R30 / Núcleo;hoja de datos de Ohmite, medidas máximas;sí
+R33, R34 y R35 en su compartimento;0,25;0,2;R33 / Núcleo;hoja de datos de Vishay, medidas máximas;sí
+GPS en su marco;0,1;0,05;U9 / Tapa superior;"medidas de tiendas: 22 x 20 x 6 mm; falta la hoja de datos de Beitian";sí
+microSD en sus patas;0,1;0,05;U8 / Tapa superior;ficha de Adafruit;sí
+BME280 y U1 entre sus pestañas;0,05;0,04;U1 / Núcleo;"medidas de tiendas; U1, supuesta";sí
+Piezas de la tapa en sus agujeros;0,1;0,05;J1 / Tapa superior;"interruptores: ancho supuesto de 4 mm; zumbador: Ø12";sí
+Anillo en su rebaje;0,18;0,15;Anillo X1 / Base del conducto;tubo de Ø4 doblado a mano;sí
+Varillas de acero en sus agujeros;0,2;0,15;Varilla M3 +y / Tapa superior;varilla M3 normalizada;sí
