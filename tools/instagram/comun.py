@@ -17,6 +17,8 @@ FPS = 30
 PALABRAS_S = 2.5                          # ritmo de lectura del guion
 MAX_LINEA = 27                            # letras por línea de subtítulo
 MIN_SUBTITULO = .7                        # s
+MIN_LECTURA = 1.5                         # s; sin voz, lo mínimo que se ve un subtítulo
+LETRAS_S = 15                             # y lo más deprisa que se le puede pedir a alguien que lea
 
 
 def guion(nombre):
@@ -74,6 +76,31 @@ def plan_provisional(g):
         escenas.append(dict(id=e["id"], ini=t, fin=t + d, palabras=tiempos))
         t += d
     return plan(escenas, t)
+
+
+def plan_subtitulos(g):
+    """Tiempos para un reel sin voz: mandan los segundos que se tarda en leer cada subtítulo."""
+    escenas, subs, t = [], [], 0.
+    for e in g["escenas"]:
+        ps = e["voz"].split()
+        ts = []
+        for tr in trozos(ps):                 # dos trozos muy cortos seguidos se juntan: «¿Empuja mucho? No.»
+            corto = lambda x: len(" ".join(x)) < MIN_LECTURA * LETRAS_S
+            if ts and corto(ts[-1]) and corto(tr):
+                ts[-1] = ts[-1] + tr
+            else:
+                ts.append(tr)
+        minimos = [max(MIN_LECTURA, len(" ".join(x)) / LETRAS_S) for x in ts]
+        d = max(len(ps) / PALABRAS_S + e.get("pausa", 0), sum(minimos)) + e.get("extra_sin_voz", 0)
+        d = -int(-d * FPS // 1) / FPS
+        x = t
+        for tr, m in zip(ts, minimos):
+            y = x + d * m / sum(minimos)
+            subs.append(dict(ini=x, fin=y, lineas=lineas(tr)))
+            x = y
+        escenas.append(dict(id=e["id"], ini=t, fin=t + d))
+        t += d
+    return dict(total=round(t * FPS) / FPS, escenas=escenas, subs=subs)
 
 
 def plan(escenas, total):

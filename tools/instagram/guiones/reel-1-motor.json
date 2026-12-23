@@ -5,8 +5,8 @@
     {"id": "lata", "voz": "Y queremos lanzarlo dentro de una lata.", "pausa": 0.2},
     {"id": "hilo", "voz": "Un hilo muy fino carga el aire con electricidad.", "pausa": 0},
     {"id": "anillo", "voz": "Ese aire corre hacia un anillo y crea viento.", "pausa": 0.2},
-    {"id": "clip", "voz": "¿Empuja mucho? No. Menos de lo que pesa un clip.", "pausa": 0.2},
+    {"id": "clip", "voz": "¿Empuja mucho? No. Menos de lo que pesa un clip.", "pausa": 0.2, "extra_sin_voz": 0.4},
     {"id": "aire", "voz": "Queremos saber si con menos aire empuja menos.", "pausa": 0.1},
-    {"id": "equipo", "voz": "Todavía no está montado. ¿Nos acompañas?", "pausa": 0.7}
+    {"id": "equipo", "voz": "Todavía no está montado. ¿Nos acompañas?", "pausa": 0.7, "extra_sin_voz": 0.9}
   ]
 }

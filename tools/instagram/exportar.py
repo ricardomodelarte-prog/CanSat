@@ -2,6 +2,7 @@
 """Exporta las piezas de Instagram a vídeo o imagen, en privado-instagram/salida.
 
     python tools/instagram/exportar.py reel-1-motor               vídeo provisional con subtítulos, sin voz
+    python tools/instagram/exportar.py reel-1-motor --solo-subtitulos   versión definitiva sin voz (…-final.mp4)
     python tools/instagram/exportar.py reel-1-motor --hoja        solo una hoja con fotogramas para revisar
     python tools/instagram/exportar.py carrusel-1-newton          todas las imágenes de la pieza
 """
@@ -21,7 +22,7 @@ from pathlib import Path
 import imageio_ffmpeg
 from PIL import Image, ImageDraw
 
-from comun import AQUI, FPS, PRIVADO, RAIZ, SALIDA, guion, plan_provisional, srt
+from comun import AQUI, FPS, PRIVADO, RAIZ, SALIDA, guion, plan_provisional, plan_subtitulos, srt
 from preparar import comprobar_privado
 
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
@@ -164,18 +165,19 @@ if __name__ == "__main__":
     ap.add_argument("pieza")
     ap.add_argument("--hoja", action="store_true")
     ap.add_argument("--plan", help="tiempos ajustados a una voz (los crea voz.py)")
+    ap.add_argument("--solo-subtitulos", action="store_true", help="reel definitivo sin voz, con tiempos para leer")
     ar = ap.parse_args()
     comprobar_privado()
     SALIDA.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     if (AQUI / "guiones" / f"{ar.pieza}.json").exists():
-        pl = json.loads(open(ar.plan, encoding="utf-8").read()) if ar.plan else plan_provisional(guion(ar.pieza))
+        pl = json.loads(open(ar.plan, encoding="utf-8").read()) if ar.plan else (plan_subtitulos if ar.solo_subtitulos else plan_provisional)(guion(ar.pieza))
         if ar.hoja:
             sal = PRIVADO / "tmp" / f"hoja-{ar.pieza}.jpg"
             sal.parent.mkdir(exist_ok=True)
             av = hoja(ar.pieza, pl, sal)
         else:
-            sal = SALIDA / f"{ar.pieza}-provisional.mp4"
+            sal = SALIDA / f"{ar.pieza}-{'final' if ar.solo_subtitulos else 'provisional'}.mp4"
             av = video(ar.pieza, pl, sal)
         print(sal, f"{pl['total']:.1f} s de vídeo")
     else:
