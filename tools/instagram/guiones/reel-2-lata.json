@@ -1,0 +1,12 @@
+{
+  "titulo": "Todo esto, en una lata",
+  "escenas": [
+    {"id": "todo", "voz": "Todo esto tiene que caber en una lata.", "pausa": 0.2},
+    {"id": "medidas", "voz": "Sesenta y seis milímetros de ancho y ciento quince de alto.", "pausa": 0.1},
+    {"id": "electronica", "voz": "Lleva un miniordenador, una radio y sensores.", "pausa": 0.3},
+    {"id": "propulsor", "voz": "Abajo, un motor que mueve aire sin hélices.", "pausa": 0.2},
+    {"id": "peso", "voz": "Y con paracaídas, trescientos cincuenta gramos como máximo.", "pausa": 0.3},
+    {"id": "ordenador", "voz": "¿Cabrá? Primero lo probamos en el ordenador.", "pausa": 0.1},
+    {"id": "pregunta", "voz": "¿Tú qué quitarías?", "pausa": 1.2}
+  ]
+}

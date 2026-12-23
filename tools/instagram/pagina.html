@@ -1,0 +1,31 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Piezas de Instagram</title>
+<style>@font-face{font-family:Archivo;src:url(/privado-instagram/cache/Archivo.ttf);font-weight:100 900;font-stretch:62% 125%}body{margin:0;background:#777}canvas{display:block;height:100vh}</style>
+<script type="importmap">{"imports":{"three":"/privado-instagram/cache/three.module.js"}}</script>
+<canvas id="l"></canvas>
+<script type="module">
+// La abre exportar.py con ?pieza=...&trabajo=N; dibuja lo que se le pide y lo devuelve.
+import { abrir } from './lienzo.js';
+const q = new URLSearchParams(location.search), l = document.getElementById('l');
+try {
+  const p = (await import(`./piezas/${q.get('pieza')}.js`)).default;
+  l.width = p.w; l.height = p.h; abrir(l);
+  await document.fonts.load('900 50px Archivo'); await document.fonts.load('600 50px Archivo');
+  await p.preparar('/privado-instagram/cache/');
+  const pinta = (t, plan) => { l.getContext('2d').clearRect(0, 0, p.w, p.h); p.pintar(t, plan); };
+  const n = q.get('trabajo'), manda = async (que, t, d) => {   // si un envío se corta, se repite; el servidor ignora los repetidos
+    for (let i = 0; ; i++) {
+      try { return await fetch(`/${que}/${n}/${t}`, { method: 'POST', body: d }); } catch (e) { if (i === 4) throw e; await new Promise(ok => setTimeout(ok, 300 * (i + 1))); }
+    }
+  };
+  if (n !== null) {
+    const { tiempos, plan, tipo } = await (await fetch('/trabajo/' + n)).json();
+    let antes = Promise.resolve();
+    for (const t of tiempos ?? p.laminas.keys()) {
+      pinta(t, plan);
+      const d = await new Promise(ok => l.toBlob(ok, tipo, .95));
+      await antes; antes = manda('fotograma', t, d);        // se envían en orden mientras se dibuja el siguiente
+    }
+    await antes; await manda('fin', 0, JSON.stringify([...(window.avisos ?? [])]));
+  }
+} catch (e) { console.error(e); if (q.get('trabajo') !== null) fetch(`/fallo/${q.get('trabajo')}/0`, { method: 'POST', body: e.stack || String(e) }); }
+</script></html>
