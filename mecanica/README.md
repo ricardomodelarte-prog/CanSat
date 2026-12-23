@@ -21,6 +21,21 @@ Etiquetas de los parámetros: sin etiqueta = medida de la especificación o de l
 
 Ejes: z va de la cara inferior del cuerpo (z = 0) hacia arriba. Placa A en y = +15 mm, placa B en y = −15 mm, celda 18650 en x = +14,3 mm, caja de alta tensión en x = −12,5 mm.
 
+## Pieza de prueba de holguras (imprimir antes que el cuerpo)
+
+[Feature Studio «CanSat prueba de holguras»](https://cad.onshape.com/documents/6d1e92f70ba0df8f1b39c078/w/e435904da991fb2ff7f6d9b0/e/44339a4fae874308ba6143cb), operación **«CanSatPrueba»**. Copia: [`cansat_prueba.fs`](cansat_prueba.fs). Se inserta igual que la otra, en una Part Studio nueva. Son **8,03 cm³ y 9,95 g** (PLA macizo) y ocupan unos 134 × 66 mm. Tiempo de impresión: alrededor de 1 hora (**estimación**, sin laminar).
+
+Prueba cuatro holguras: **0,1 / 0,2 / 0,3 / 0,4 mm**, marcadas con **1, 2, 3 o 4** muescas, ranuras o puntos.
+
+| Pieza | Qué se hace | El diseño usa |
+|---|---|---|
+| 1. Anillo del cuerpo (Ø66, pared de 1,2 mm, 10 mm de alto) | Medir la pared con el calibre y pasar un M3 por los 4 agujeros: Ø3,1 / 3,2 / 3,3 / 3,4 | Ø3,2 (2 marcas) |
+| 2. Tapón escalonado de la tapa | Meterlo en el anillo por el lado de 4 ranuras. Vale el último escalón que entra con la mano, sin forzar | 0,2 mm (2 marcas) |
+| 3. Ranuras de la placa (1,8 / 2,0 / 2,2 / 2,4 mm) | Meter la placa perforada; debe entrar y no bailar | 0,2 mm (2 marcas) |
+| 4. Alojamientos de la celda (Ø18,2 / 18,4 / 18,6 / 18,8) | Meter la celda **con su funda, sin cables y sin forzar** | 0,3 mm (3 marcas) |
+
+La holgura es **por lado**, igual que en «CanSatPiezas»; en los agujeros M3 se suma al diámetro. Imprimidla tal como sale, sin soportes y con el mismo perfil que usaréis en el CanSat. Meted el tapón por la cara de **arriba** del anillo (la de las muescas): la de abajo puede salir más estrecha por la primera capa. Con el resultado, cambiad en «CanSatPiezas» «Holgura de ajuste deslizante», «Holgura de alojamientos de piezas» y «Diametro de los agujeros M3».
+
 ## Piezas, volumen y masa
 
 Masa **calculada** con PLA macizo a 1,24 g/cm³ (la misma densidad que `tools/masa.py`). La masa real depende del relleno que pongáis al imprimir.
@@ -63,7 +78,9 @@ Masa **calculada** con PLA macizo a 1,24 g/cm³ (la misma densidad que `tools/ma
 2. **Poco margen vertical:** hay 68 mm entre el separador y la tapa superior para una placa de 67 mm (1 mm de margen), y solo **1,5 mm** entre la celda 18650 y la tapa superior para los contactos (la guía contaba ~5,6 mm).
 3. **Grosor del separador:** el esquema dice 3 mm y `masa.py` 2,4 mm. Se ha usado 3 mm (parámetro).
 4. **Interior muy lleno:** el zumbador cuelga de la tapa superior detrás de la placa A, y los soportes del BME280 y de U1 van apilados en el hueco de la derecha. Hay que comprobarlo con las placas reales.
-5. **Resistencia del enganche (R7, 50 N):** no está calculada.
+5. **Resistencia del enganche (R7, 50 N) y a 20 g (R9):** calculada en [`resistencia.md`](resistencia.md). A 50 N lo más débil es la tapa superior, que se dobla junto al ojal (factor de seguridad 1,5). A 20 g de lado, las guías de las placas y el alojamiento de la celda no bastan solos. No sustituye a los ensayos.
+6. **El separador no se puede atornillar:** mide 3 mm de grueso y los agujeros del cuerpo son de 3,2 mm.
+7. **Faltan los agujeros de los M3 en las pestañas y en el aro de las tapas**, y las dos varillas M3 de acero del manual no están en el diseño.
 
 ## Parámetros pendientes de medir
 
