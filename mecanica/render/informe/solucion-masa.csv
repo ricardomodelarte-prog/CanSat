@@ -15,7 +15,7 @@ Recuperacion;Paracaidas, cuerdas, giratorio y mosqueton;11,0;15,0;21,0;masa.csv
 Impreso en PLA;Cuerpo (funda);31,8;33,8;35,8;"Volumen del modelo x 1,24 g/cm3, macizo; ±6 % por la impresora"
 Impreso en PLA;Tapa superior;7,2;7,7;8,2;"Volumen del modelo x 1,24 g/cm3, macizo; ±6 % por la impresora"
 Impreso en PLA;Tapita de la celda;1,5;1,6;1,6;"Volumen del modelo x 1,24 g/cm3, macizo; ±6 % por la impresora"
-Impreso en PLA;Base del conducto;20,5;21,9;23,2;"Volumen del modelo x 1,24 g/cm3, macizo; ±6 % por la impresora"
+Impreso en PLA;Base del conducto;20,3;21,6;22,9;"Volumen del modelo x 1,24 g/cm3, macizo; ±6 % por la impresora"
 Impreso en PLA;Soporte del hilo;3,2;3,4;3,6;"Volumen del modelo x 1,24 g/cm3, macizo; ±6 % por la impresora"
 Impreso en PLA;Separador;11,4;12,1;12,9;"Volumen del modelo x 1,24 g/cm3, macizo; ±6 % por la impresora"
 Impreso en PLA;Núcleo;36,4;38,7;41,0;"Volumen del modelo x 1,24 g/cm3, macizo; ±6 % por la impresora"
@@ -31,5 +31,5 @@ Electronica;Dos placas perforadas de 50,8 x 61 mm;15,1;16,3;17,9;Modelo: FR4 de 
 Electronica;Soldaduras, puentes, cables y antena;6,5;7,2;11,1;Modelo: soldadura 2.4 g, puentes 1.6 g, cables y antena 3.3 g
 Alta tension;Cinta de cobre y Kapton;1,1;1,9;3,1;Modelo: 0,07 mm de cobre
 Propulsor;Anillo hueco, hilo, enchufe y varillas de nailon;4,4;5,0;5,9;Modelo: tubo de 4 x 2 mm
-TOTAL;Suma;293,4;327,8;377,0;
-TOTAL;Nominal más la raíz de la suma de cuadrados de los márgenes;;338,8;;lo peor razonable: no todas las piezas salen a la vez en su máximo
+TOTAL;Suma;293,2;327,5;376,7;
+TOTAL;Nominal más la raíz de la suma de cuadrados de los márgenes;;338,5;;lo peor razonable: no todas las piezas salen a la vez en su máximo

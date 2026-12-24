@@ -74,7 +74,11 @@ const DEFECTOS = {
     "altoSalida" : 14 * millimeter,
     "zSalida" : 12 * millimeter,
     "margenDef" : 3.2 * millimeter,
-    "rDef" : 29.8 * millimeter,
+    "rRej" : 25 * millimeter,
+    "pasoRej" : 6.75 * millimeter,
+    "ranRej" : 4 * millimeter,
+    "gNervio" : 2.5 * millimeter,
+    "rDef" : 29.3 * millimeter,
     "gDef" : 1.2 * millimeter,
     "gPuntal" : 1.7 * millimeter,
     "aPuntal" : 9 * millimeter,
@@ -201,6 +205,10 @@ function aNumeros(d is map) returns map
         "altoSalida" : d.altoSalida / millimeter,
         "zSalida" : d.zSalida / millimeter,
         "margenDef" : d.margenDef / millimeter,
+        "rRej" : d.rRej / millimeter,
+        "pasoRej" : d.pasoRej / millimeter,
+        "ranRej" : d.ranRej / millimeter,
+        "gNervio" : d.gNervio / millimeter,
         "rDef" : d.rDef / millimeter,
         "gDef" : d.gDef / millimeter,
         "gPuntal" : d.gPuntal / millimeter,
@@ -690,18 +698,20 @@ function crearPiezas(context is Context, id is Id, P is map, mostrarReferencias 
 
     // ======================= 4. Base del conducto: rejilla, fundas de las varillas, laberinto, puntales y soporte del anillo =======================
     idp = id + "base";
-    // suelo con la rejilla de entrada de aire
+    // suelo con la rejilla de entrada de aire; los nervios son algo más altos que el suelo
     q = idp + "s";
     cilZ(context, q + "a", 0, 0, P.Re, 0, P.zBase);
+    cilZ(context, q + "b", 0, 0, P.rRej + 0.2, P.zBase - 0.5, P.gNervio);
+    unirTodo(context, q + "u", q);
     base = captura(context, q);
     h = [];
     for (var k = -3; k <= 3; k += 1)
     {
-        var yMax = abs(k * 8) + 2;
-        if (yMax < 25)
+        var yMax = abs(k * P.pasoRej) + P.ranRej / 2;
+        if (yMax < P.rRej)
         {
-            var semi = sqrt(25 * 25 - yMax * yMax);
-            h = append(h, caja(context, q + ("g" ~ toString(k + 3)), -semi, semi, k * 8 - 2, k * 8 + 2, -1, 3));
+            var semi = sqrt(P.rRej * P.rRej - yMax * yMax);
+            h = append(h, caja(context, q + ("g" ~ toString(k + 3)), -semi, semi, k * P.pasoRej - P.ranRej / 2, k * P.pasoRej + P.ranRej / 2, -1, 4));
         }
     }
     restar(context, q + "z", base, qUnion(h));
@@ -720,7 +730,8 @@ function crearPiezas(context is Context, id is Id, P is map, mostrarReferencias 
     trozoTubo(context, idp + "r1", P.Rlid, P.Rlid - 1.6, 270, 15.2, 6, 13);
     for (var k = 0; k < 4; k += 1)      // cuatro puntales que sujetan el borde del separador
         trozoTubo(context, idp + ("pu" ~ toString(k)), P.Rlid, P.Rlid - P.gPuntal, P.angNylon[k], P.aPuntal, 5, P.zSep0);
-    anillo(context, idp + "ba", 0, 0, 25.2, 20.6, P.zBase - 0.5, P.zBase + 1);                // base del anillo
+    for (var k = 0; k < 3; k += 1)      // apoyo de los tres postes del anillo
+        trozoTubo(context, idp + ("ba" ~ toString(k)), 25.2, 20.6, 120 * k, 13, 0.5, P.zBase + 1);
     for (var k = 0; k < 3; k += 1)
         cilZ(context, idp + ("po" ~ toString(k)), P.rAnillo * cos(120 * k * degree), P.rAnillo * sin(120 * k * degree), 3, P.zBase - 0.5, P.zAnillo);
     unirTodo(context, idp + "v", idp);
@@ -1048,8 +1059,16 @@ export const cansatPiezasV4 = defineFeature(function(context is Context, id is I
             isLength(definition.zSalida, { (millimeter) : [0, 12, 200] } as LengthBoundSpec);
             annotation { "Name" : "Laberinto: margen a cada lado [supuesto]" }
             isLength(definition.margenDef, { (millimeter) : [0, 3.2, 200] } as LengthBoundSpec);
+            annotation { "Name" : "Rejilla: radio [supuesto]" }
+            isLength(definition.rRej, { (millimeter) : [0, 25, 200] } as LengthBoundSpec);
+            annotation { "Name" : "Rejilla: distancia entre ranuras [supuesto]" }
+            isLength(definition.pasoRej, { (millimeter) : [0, 6.75, 200] } as LengthBoundSpec);
+            annotation { "Name" : "Rejilla: ancho de las ranuras [supuesto]" }
+            isLength(definition.ranRej, { (millimeter) : [0, 4, 200] } as LengthBoundSpec);
+            annotation { "Name" : "Rejilla: altura de los nervios [supuesto]" }
+            isLength(definition.gNervio, { (millimeter) : [0, 2.5, 200] } as LengthBoundSpec);
             annotation { "Name" : "Laberinto: radio exterior [supuesto]" }
-            isLength(definition.rDef, { (millimeter) : [0, 29.8, 200] } as LengthBoundSpec);
+            isLength(definition.rDef, { (millimeter) : [0, 29.3, 200] } as LengthBoundSpec);
             annotation { "Name" : "Laberinto: grosor [supuesto]" }
             isLength(definition.gDef, { (millimeter) : [0, 1.2, 200] } as LengthBoundSpec);
             annotation { "Name" : "Puntales del separador: grosor [supuesto]" }

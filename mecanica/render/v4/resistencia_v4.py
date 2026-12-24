@@ -48,6 +48,9 @@ def filas():
         ("20 g boca abajo", "Separador: cortante alrededor de la tuerca de en medio", nuc / 2 / (math.pi * 5.5 * 6), CORTE, "MPa"),
         ("20 g boca abajo", "Junta de silicona entre núcleo y separador (338 mm2)", nuc / 338, SILICONA, "MPa"),
         ("20 g boca abajo", "Tapita de la celda: flexión entre sus dos tornillos", flexion(cel * 2 * P.rTor / 4, 23.2 - 8.8, 2.0), PLANO, "MPa"),
+        # de lado, el núcleo se ladea 0,4 mm y se apoya arriba en la funda: la junta y la funda se reparten la carga
+        ("20 g de lado", "Junta de silicona: aguanta la mitad de lo que lleva el núcleo", (MASA_ARRIBA() - V["Separador"]) * G20 / 2 / 338, SILICONA, "MPa"),
+        ("20 g de lado", "Funda: flexión como un tubo de 113 mm apoyado en los extremos, con los 350 g en el centro", todo * 113 / 4 / (math.pi * 32.4**2 * 1.2), CAPAS, "MPa"),
         ("20 g de lado", "Placa perforada: flexión entre carriles (FR4: 300 MPa)", flexion(plc * 47.0 / 8, 61.0, 1.5), 300.0, "MPa"),
         ("20 g de lado", "Varillas de nailon: marco, hilo y enchufe en voladizo de 13 mm", 8 * G20 / 4 * 13 / W, NAILON, "MPa"),
     ]

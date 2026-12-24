@@ -23,7 +23,8 @@ C = dict(
     # conducto (igual que en la v3 salvo ángulos)
     zHilo=20.0, zAnillo=8.0, lado=21.0, anchoMarco=5.0, grosorMarco=3.0, altoClavija=4.0, dClavija=3.0,
     rNylon=26.5, angNylon=(31.0, 149.0, 211.0, 332.0), rAnillo=22.5, dTuboAnillo=4.0,
-    angSalidas=(0.0, 58.0, 122.0, 180.0, 238.0, 304.0), anchoSalida=12.0, altoSalida=14.0, zSalida=12.0, margenDef=3.2, rDef=29.8, gDef=1.2,
+    angSalidas=(0.0, 58.0, 122.0, 180.0, 238.0, 304.0), anchoSalida=12.0, altoSalida=14.0, zSalida=12.0, margenDef=3.2, rDef=29.3, gDef=1.2,
+    rRej=25.0, pasoRej=6.75, ranRej=4.0, gNervio=2.5,           # rejilla de entrada: ranuras y nervios
     gPuntal=1.7, aPuntal=9.0, rCubo=8.5, zCubo=37.0,            # puntales del borde y cubos del separador
     xW46=3.6, dW46=1.6,                                         # canal del cable del anillo, junto a la varilla de -y
     # caja de alta tensión
@@ -156,15 +157,14 @@ def base(P):
         if s < 0:
             c = m3.Manifold.batch_hull([c, cilz(P.xW46, -P.rv, P.dW46 / 2 + 3, .5, P.zCubo)])
         col.append(c ^ cilz(0, 0, Rl, 0, 60))
-    ran, paso = 4.0, 8.0
-    r = 25.0
+    ran, paso, r = P.ranRej, P.pasoRej, P.rRej
     rej = []
     for k in range(-3, 4):
         yc = k * paso
         if abs(yc) + ran / 2 < r:
             sx = math.sqrt(r * r - (abs(yc) + ran / 2) ** 2)
-            rej.append(caja(-sx, sx, yc - ran / 2, yc + ran / 2, -1, 3))
-    p = [cilz(0, 0, P.Re, 0, P.zBase) - une(rej), tubo(0, 0, Rl, Rl - 1.6, P.zBase - .5, 7)]
+            rej.append(caja(-sx, sx, yc - ran / 2, yc + ran / 2, -1, 4))
+    p = [cilz(0, 0, P.Re, 0, P.zBase) + cilz(0, 0, r + .2, P.zBase - .5, P.gNervio) - une(rej), tubo(0, 0, Rl, Rl - 1.6, P.zBase - .5, 7)]
     ny = [pol(P.rNylon, a) for a in P.angNylon]
     p += [cilz(x, y, 3.2, P.zBase - .5, 6) ^ cilz(0, 0, Rl, 0, 60) for x, y in ny]
     ri = P.rDef - P.gDef
@@ -174,7 +174,7 @@ def base(P):
     p += [tubo(0, 0, Rl, ri, 5, 10) ^ sect, tubo(0, 0, P.rDef, ri, 5, z1) ^ sect]
     p += [tubo(0, 0, Rl, Rl - 1.6, 6, 13) ^ giro(caja(0, 40, -7.6, 7.6, 0, 60), a) for a in (90, 270)]      # refuerzo del aro junto a las varillas
     p += [tubo(0, 0, Rl, Rl - P.gPuntal, 5, zs) ^ giro(caja(0, 40, -P.aPuntal / 2, P.aPuntal / 2, 0, 60), a) for a in P.angNylon]     # cuatro puntales: sujetan el borde del separador
-    p.append(tubo(0, 0, 25.2, 20.6, P.zBase - .5, P.zBase + 1.0))                                  # base del anillo
+    p.append(tubo(0, 0, 25.2, 20.6, .5, P.zBase + 1.0) ^ une([giro(caja(0, 40, -6.5, 6.5, 0, 60), a) for a in (0, 120, 240)]))     # apoyo de los tres postes del anillo
     h = []
     for a in (0, 120, 240):
         x, y = pol(P.rAnillo, a)

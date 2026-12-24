@@ -43,6 +43,7 @@ def tabla():
       *[(f"angNylon{i + 1}", a, "gr", f"Varilla de nailon {i + 1}: angulo", S) for i, a in enumerate(P.angNylon)],
       ("rAnillo", P.rAnillo, "mm", "Radio medio del anillo", ""), ("dTuboAnillo", P.dTuboAnillo, "mm", "Diametro del tubo del anillo", ""), *[(f"angSalida{i + 1}", a, "gr", f"Salida de aire {i + 1}: angulo", S) for i, a in enumerate(P.angSalidas)],
       ("anchoSalida", P.anchoSalida, "mm", "Salidas de aire: ancho", ""), ("altoSalida", P.altoSalida, "mm", "Salidas de aire: alto", ""), ("zSalida", P.zSalida, "mm", "Salidas de aire: altura", ""), ("margenDef", P.margenDef, "mm", "Laberinto: margen a cada lado", S),
+      ("rRej", P.rRej, "mm", "Rejilla: radio", S), ("pasoRej", P.pasoRej, "mm", "Rejilla: distancia entre ranuras", S), ("ranRej", P.ranRej, "mm", "Rejilla: ancho de las ranuras", S), ("gNervio", P.gNervio, "mm", "Rejilla: altura de los nervios", S),
       ("rDef", P.rDef, "mm", "Laberinto: radio exterior", S), ("gDef", P.gDef, "mm", "Laberinto: grosor", S), ("gPuntal", P.gPuntal, "mm", "Puntales del separador: grosor", S), ("aPuntal", P.aPuntal, "mm", "Puntales del separador: ancho", S),
       ("xW46", P.xW46, "mm", "Canal del cable del anillo: x", S), ("dW46", P.dW46, "mm", "Canal del cable del anillo: diametro", M), ("xHV", P.xHV, "mm", "Bajada del cable de alta tension: x", S), ("dHV", P.dHV, "mm", "Bajada del cable de alta tension: diametro", M),
       ("dEnchufe", P.dEnchufe, "mm", "Enchufe torneado del hilo: diametro", M))

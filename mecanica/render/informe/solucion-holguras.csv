@@ -1,5 +1,5 @@
 zona;hueco_minimo_mm;hueco_buscado_mm;entre;de_que_depende;bien
-Esqueleto con la funda;0,2;0,2;Tapa superior / Cuerpo (funda);impresión: una pieza de Ø62,8 a 63,2 en un tubo de Ø63,6;sí
+Esqueleto con la funda;0,2;0,2;Base del conducto / Cuerpo (funda);impresión: una pieza de Ø62,8 a 63,2 en un tubo de Ø63,6;sí
 Componentes y cables con la funda;0,31;0,3;Tuercas M3 +y / Cuerpo (funda);alto de cada componente (hojas de datos) y altura de soldado;sí
 Componentes con las varillas y sus tuercas;1,01;0,3;R22 / Varilla M3 -y;alto de los componentes de la columna central;sí
 Componentes entre sí, misma placa;0,06;0,05;R4 / R9;"resistencias vecinas: Ø2,4 mm cada 2,54 mm; pueden tocarse, están barnizadas";sí

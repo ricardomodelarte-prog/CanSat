@@ -12,5 +12,7 @@ caso;que_se_mira;valor;limite;unidad;factor_de_seguridad;llega_a_4
 20 g boca abajo;Separador: cortante alrededor de la tuerca de en medio;0,091;10,0;MPa;109,7;sí
 20 g boca abajo;Junta de silicona entre núcleo y separador (338 mm2);0,056;0,3;MPa;5,4;sí
 20 g boca abajo;Tapita de la celda: flexión entre sus dos tornillos;7,19;45,0;MPa;6,3;sí
+20 g de lado;Junta de silicona: aguanta la mitad de lo que lleva el núcleo;0,064;0,3;MPa;4,7;sí
+20 g de lado;Funda: flexión como un tubo de 113 mm apoyado en los extremos, con los 350 g en el centro;0,49;14,0;MPa;28,6;sí
 20 g de lado;Placa perforada: flexión entre carriles (FR4: 300 MPa);1,814;300,0;MPa;165,4;sí
 20 g de lado;Varillas de nailon: marco, hilo y enchufe en voladizo de 13 mm;3,82;50,0;MPa;13,1;sí
