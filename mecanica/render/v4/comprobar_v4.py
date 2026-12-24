@@ -320,7 +320,7 @@ ZONAS = [       # nombre, grupo a, grupo b, holgura mínima que se busca (mm), d
     ("GPS en su marco", "U9", "impresas", .05, "medidas de tiendas: 22 x 20 x 6 mm; falta la hoja de datos de Beitian"),
     ("microSD en sus patas", "U8", "impresas", .05, "ficha de Adafruit"),
     ("BME280 y U1 entre sus pestañas", "U1U6", "impresas", .04, "medidas de tiendas; U1, supuesta"),
-    ("Piezas de la tapa en sus agujeros", "tapa", "impresas", .05, "interruptores: ancho supuesto de 4 mm; zumbador: Ø12"),
+    ("Piezas de la tapa en sus agujeros", "tapa", "impresas", .05, "interruptores de 10 x 2,5 mm (APEM); zumbador: Ø12 (Mallory)"),
     ("Anillo en su rebaje", "anillo", "impresas", .15, "tubo de Ø4 doblado a mano"),
     ("Varillas de acero en sus agujeros", "varilla", "impresas", .15, "varilla M3 normalizada"),
 ]
@@ -356,10 +356,10 @@ def holguras(S, P, pos, L):
 
 
 # medida supuesta de cada pieza y cuánto podría variar de verdad (mm), según las fichas de otras tiendas
-DUDA = dict(U10=("42 x 25 x 21 mm, del vendedor", 1.0), U7=("28 x 17 x 4 mm; otros anuncios dan 30 x 20 x 5", 3.0), U5=("adaptador de 22 x 18 x 3 mm, supuesto", 2.0), U4=("48 x 26 mm, hoja de datos de Joy-it", .3),
-            U9=("22 x 20 x 6 mm, de tiendas", .5), U8=("25,4 x 22,8 x 3,5 mm, Adafruit", .3), U6=("15,4 x 11,6 x 2,4 mm, de tiendas", .5), U1=("22 x 8 x 3 mm, supuesto", 2.0), BT1=("Ø18,4 x 65,0 mm como máximo, Samsung", .1),
-            BZ1=("Ø12 x 9,5 mm; el alto, supuesto", 1.0), S1=("10 x 4 x 6 mm; el ancho, supuesto", 1.0), S2=("10 x 4 x 6 mm; el ancho, supuesto", 1.0), J1=("cabecera de 5,1 x 2,5 mm, típica", .3), F1=("Ø12,0 x 3,0 mm, DigiKey", .3),
-            F2=("7,4 x 12,7 x 3,1 mm, Bourns", .3), Q1=("IPAK, hoja de datos", .2), Q2=("IPAK, hoja de datos", .2), U2=("13,1 x 8,1 x 3 mm, Pololu", .2), U3=("13,1 x 8,1 x 3 mm, Pololu", .2), C1=("Ø6,3 x 11 mm, típico", .5), C16=("Ø6,3 x 11 mm, típico", .5),
+DUDA = dict(U10=("42 x 25 x 21 mm, del vendedor", 1.0), U7=("28 x 17 mm; otros anuncios dan 30 x 20 x 5", 3.0), U5=("adaptador de 27,7 x 20,4 mm, de otro vendedor", 1.0), U4=("51,31 x 28,17 mm, dibujo de Joy-it", .3),
+            U9=("22 x 20 x 6 mm, de tiendas", .5), U8=("22,86 x 25,4 x 3,5 mm, archivos de Adafruit", .3), U6=("15,4 x 11,6 x 2,4 mm, de tiendas", .5), U1=("22 x 8 x 3 mm, supuesto", 2.0), BT1=("Ø18,4 x 65,0 mm como máximo, Samsung", .1),
+            BZ1=("Ø12 x 9,5 mm, plano de Mallory", .2), S1=("10 x 2,5 x 6 mm, plano de APEM", .2), S2=("10 x 2,5 x 6 mm, plano de APEM", .2), J1=("cabecera de 5,1 x 2,5 mm, típica", .3), F1=("Ø12,0 x 3,0 mm como máximo, Bourns", .1),
+            F2=("Ø7,9 x 3,1 mm como máximo, Bourns", .1), Q1=("IPAK, hoja de datos", .2), Q2=("IPAK, hoja de datos", .2), U2=("13,1 x 8,1 x 3 mm, Pololu", .2), U3=("13,1 x 8,1 x 3 mm, Pololu", .2), C1=("Ø6,3 x 11 mm, típico", .5), C16=("Ø6,3 x 11 mm, típico", .5),
             C3=("Ø6,3 x 11 mm, típico", .5), C15=("Ø6,3 x 11 mm, típico", .5), C19=("Ø5 x 11 mm, típico", .5), R30=("27,4 x 8,6 x 2,5 mm, máximo de Ohmite", .1), R31=("27,4 x 8,6 x 2,5 mm, máximo de Ohmite", .1), R33=("Ø4,0 x 9,0 mm, máximo de Vishay", .1))
 JUNTAS = dict(U10=("U10", "Cinta de cobre"), J1=("J1", "J1 puente"))
 EJES = {"+x": (1, 0, 0), "-x": (-1, 0, 0), "+y": (0, 1, 0), "-y": (0, -1, 0), "+z": (0, 0, 1), "-z": (0, 0, -1)}

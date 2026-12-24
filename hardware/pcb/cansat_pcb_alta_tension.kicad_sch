@@ -7,9 +7,9 @@
 	(title_block
 		(title "4. Alta tension y medida")
 		(date "2026-12-24")
-		(rev "1")
+		(rev "1.1")
 		(company "CanSat con propulsor ionico, version con PCB")
-		(comment 1 "Generado con hardware/pcb/programas/esquema_pcb.py - los pines coinciden con config.h")
+		(comment 1 "Generado con esquema_pcb.py - los pines coinciden con config.h")
 	)
 	(lib_symbols
 		(symbol "cansat:+3V3"
@@ -2031,7 +2031,7 @@
 			(at 213.106 69.85 90)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "cansat_pcb:Diodo_DO-15_tumbada"
+		(property "Footprint" "cansat_pcb:Diodo_DO-15_de_pie"
 			(at 205.74 68.58 90)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -2343,7 +2343,7 @@
 			(at 237.363 110.49 90)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "cansat_pcb:Diodo_DO-35_de_pie"
+		(property "Footprint" "cansat_pcb:Diodo_DO-35_tumbada"
 			(at 231.14 109.22 90)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))

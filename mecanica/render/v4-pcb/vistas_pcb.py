@@ -6,7 +6,6 @@ for a, b in (("Propuesta v4 dibujada con los mismos sólidos que se han comproba
              ('titulo="Interior: lado de la caja de alta tensión"', 'titulo="Versión con PCB. Interior: lado de la caja de alta tensión"'),
              ('titulo="Corte por las dos varillas: por dónde va el tirón del paracaídas"', 'titulo="Versión con PCB. Corte por las dos varillas"'),
              ('titulo="Despiece de la v4"', 'titulo="Despiece de la versión con PCB"'),
-             ("En negrita, las 8 piezas impresas.", "En negrita, las 8 piezas impresas, iguales que en la v4 perforada."),
              ("cara de las soldaduras y los puentes", "cara de las soldaduras"),
              ('titulo=f"Placa {k}: {cara}"', 'titulo=f"PCB {k}: {cara}"'),
              ("20 × 24 agujeros (50,8 × 61 mm), paso de 2,54 mm. Columnas de 0 a 19 y filas de 0 a 23, como en solucion-puentes.csv. ", "PCB de 2 caras, 50,8 × 61 mm y 1,6 mm de grueso. Verde claro: cobre bajo el barniz (pistas y plano de masa). "),

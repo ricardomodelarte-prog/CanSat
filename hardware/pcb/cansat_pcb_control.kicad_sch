@@ -7,9 +7,9 @@
 	(title_block
 		(title "2. Control, sensores y radio")
 		(date "2026-12-24")
-		(rev "1")
+		(rev "1.1")
 		(company "CanSat con propulsor ionico, version con PCB")
-		(comment 1 "Generado con hardware/pcb/programas/esquema_pcb.py - los pines coinciden con config.h")
+		(comment 1 "Generado con esquema_pcb.py - los pines coinciden con config.h")
 	)
 	(lib_symbols
 		(symbol "cansat:+3V3"
@@ -3234,7 +3234,7 @@
 			(at 203.2 110.49 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "cansat_pcb:ESP32_DevKit_30p_Joy-it"
+		(property "Footprint" "cansat_pcb:ESP32_SBC-NodeMCU-ESP32_Joy-it"
 			(at 203.2 88.9 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -3585,7 +3585,7 @@
 			(at 325.12 67.31 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "cansat_pcb:Ra-02_adaptador_1x8"
+		(property "Footprint" "cansat_pcb:Ra-02_soldada_por_los_bordes"
 			(at 325.12 53.34 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -3771,7 +3771,7 @@
 			(at 366.649 59.69 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "cansat_pcb:Electrolitico_D5.0_de_pie"
+		(property "Footprint" "cansat_pcb:Electrolitico_D5.0_tumbado"
 			(at 358.14 58.42 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -4135,7 +4135,7 @@
 			(at 366.649 102.87 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "cansat_pcb:Electrolitico_D5.0_tumbado"
+		(property "Footprint" "cansat_pcb:Electrolitico_D5.0_de_pie"
 			(at 358.14 101.6 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -4817,7 +4817,7 @@
 			(at 140.2715 52.07 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "cansat_pcb:Resistencia_0207_tumbada"
+		(property "Footprint" "cansat_pcb:Resistencia_0207_de_pie"
 			(at 134.62 50.8 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -5029,7 +5029,7 @@
 			(at 105.029 102.87 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "cansat_pcb:Electrolitico_D5.0_de_pie"
+		(property "Footprint" "cansat_pcb:Electrolitico_D5.0_tumbado"
 			(at 96.52 101.6 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -5251,7 +5251,7 @@
 			(at 43.18 156.21 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "cansat_pcb:Resistencia_0207_tumbada"
+		(property "Footprint" "cansat_pcb:Resistencia_0207_de_pie"
 			(at 38.1 154.94 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -5600,7 +5600,7 @@
 			(at 368.3 146.304 90)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "cansat_pcb:Resistencia_0207_de_pie"
+		(property "Footprint" "cansat_pcb:Resistencia_0207_tumbada"
 			(at 368.3 142.24 90)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))

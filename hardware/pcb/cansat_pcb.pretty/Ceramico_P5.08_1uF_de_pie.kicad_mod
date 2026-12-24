@@ -5,9 +5,9 @@
 	(layer "F.Cu")
 	(descr "Taladro 0.8 mm, corona 1.6 mm. cerámico de paso 5,08: 0,5 mm.")
 	(property "Reference" ""
-		(at 2.54 -2.15 0)
+		(at 2.54 -2.855 0)
 		(layer "F.SilkS")
-		(uuid "8d0f2cac-52e4-4b57-a268-b95f031c9437")
+		(uuid "1260e2af-8770-4e6d-b07c-412d2269e9bb")
 		(effects
 			(font
 				(size 1 0.85)
@@ -16,9 +16,9 @@
 		)
 	)
 	(property "Value" ""
-		(at 2.54 2.15 0)
+		(at 2.54 2.855 0)
 		(layer "F.Fab")
-		(uuid "8a54a4bc-43b0-4e0c-b95b-0f6035bbc63a")
+		(uuid "989c40ac-0bfb-44c3-84b4-62c25c2a7245")
 		(effects
 			(font
 				(size 1 0.85)
@@ -30,7 +30,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "ab9193db-7e22-41e6-bf94-9e55f3dfc65a")
+		(uuid "35ff31cd-04c9-4591-ab4e-714f37d04e4e")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -41,7 +41,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "db5daa98-6ec3-47e8-8ca4-ae8bca46642a")
+		(uuid "51fd1197-1b21-470c-bac1-ab96086e3e39")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -51,104 +51,84 @@
 	(attr through_hole)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
-		(start -0.83 -1.13)
-		(end 5.91 -1.13)
+		(start -1.2 -1.835)
+		(end 6.279999 -1.835)
 		(stroke
 			(width 0.15)
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "1147723e-1fb2-4af5-84eb-ab489b7fe0a1")
+		(uuid "851688ae-1579-45e3-b299-59abb6afe54c")
 	)
 	(fp_line
-		(start -0.83 -0.728222)
-		(end -0.83 -1.13)
+		(start -1.2 1.835)
+		(end -1.2 -1.834999)
 		(stroke
 			(width 0.15)
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "4e27d61c-04a5-4e56-b6fb-c3f6c92f4445")
+		(uuid "70fbef94-e9de-4c16-b682-985de60a889f")
 	)
 	(fp_line
-		(start -0.83 1.13)
-		(end -0.83 0.728222)
+		(start 6.28 -1.835)
+		(end 6.28 1.834999)
 		(stroke
 			(width 0.15)
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "889f30f8-19e7-4f37-9fff-5dca012aefad")
+		(uuid "e876d84c-683c-49fa-8020-10f95609776e")
 	)
 	(fp_line
-		(start 5.91 -1.13)
-		(end 5.91 -0.728222)
+		(start 6.28 1.835)
+		(end -1.199999 1.835)
 		(stroke
 			(width 0.15)
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "47076f3b-222a-43d3-b160-386dcb0794a1")
+		(uuid "3c15a66e-06f8-4e7b-9411-b1403d11994c")
 	)
 	(fp_line
-		(start 5.91 0.728222)
-		(end 5.91 1.13)
-		(stroke
-			(width 0.15)
-			(type default)
-		)
-		(layer "F.SilkS")
-		(uuid "0612c16f-fd6d-4a53-b7ba-572bf90428eb")
-	)
-	(fp_line
-		(start 5.91 1.13)
-		(end -0.83 1.13)
-		(stroke
-			(width 0.15)
-			(type default)
-		)
-		(layer "F.SilkS")
-		(uuid "02b2f537-21b9-46ad-9276-c4311468fd75")
-	)
-	(fp_line
-		(start -0.95 -1.25)
-		(end 6.03 -1.25)
+		(start -1.32 -1.955)
+		(end 6.4 -1.955)
 		(stroke
 			(width 0.1)
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "d0c89f18-b3dc-4e8f-a8d8-82794e63bd8d")
+		(uuid "8aa09dd4-fd10-450e-b9a2-851ff6e02ac0")
 	)
 	(fp_line
-		(start -0.95 1.25)
-		(end -0.95 -1.25)
+		(start -1.32 1.955)
+		(end -1.32 -1.955)
 		(stroke
 			(width 0.1)
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "5ac70e31-67f1-45d4-a4be-0bf0d9afb7ed")
+		(uuid "26f83cd1-2cf5-4d99-a204-9c48d5a68115")
 	)
 	(fp_line
-		(start 6.03 -1.25)
-		(end 6.03 1.25)
+		(start 6.4 -1.955)
+		(end 6.4 1.955)
 		(stroke
 			(width 0.1)
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "a336ab23-cfe9-4c53-9ee2-961e576e1ff5")
+		(uuid "59616e3d-6203-4b41-b3eb-0e38a6e22c14")
 	)
 	(fp_line
-		(start 6.03 1.25)
-		(end -0.95 1.25)
+		(start 6.4 1.955)
+		(end -1.32 1.955)
 		(stroke
 			(width 0.1)
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "427e8f01-3e3c-4e60-b269-38c75544651c")
+		(uuid "985c0367-f929-408c-932c-24341f4615f5")
 	)
 	(pad "1" thru_hole circle
 		(at 0 0)
@@ -156,7 +136,7 @@
 		(drill 0.8)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "75c832ff-66bf-426d-b109-96bd214896ee")
+		(uuid "5ad757e0-b28a-4b57-91c2-41881338c8f9")
 	)
 	(pad "2" thru_hole circle
 		(at 5.08 0)
@@ -164,7 +144,7 @@
 		(drill 0.8)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "8dcd385c-3529-40ef-bd41-6a9856270675")
+		(uuid "896bdf55-ebb0-4197-91b0-942846e48265")
 	)
 	(embedded_fonts no)
 )

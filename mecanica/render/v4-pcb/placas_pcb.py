@@ -36,7 +36,8 @@ def pon(W, k, Mk, P, us):
     if SOLO_TALADROS:
         return
     d = cobre(k)
-    pads = [(*uv(p["p"], P), p["d"], p["t"], p["n"]) for p in d["pads"]]
+    pads = [(*uv(p["p"], P), p["d"], p["t"], p["n"]) for p in d["pads"] if p["t"]]
+    smd = [p for p in d["pads"] if not p["t"]]                  # las de la Ra-02: sin agujero y solo en la cara de componentes
     mios = np.array([(u_col(c, P), z_fila(f, P)) for c, f in us])
     suyos = np.array([p[:2] for p in pads])
     dis = np.linalg.norm(mios[:, None] - suyos[None], axis=2)
@@ -48,8 +49,13 @@ def pon(W, k, Mk, P, us):
     bor = C.square((P.wPl, P.zPl1 - P.zPl0), False).translate((-P.wPl / 2, P.zPl0))
     pla = lambda s, g, z: Mk.m(m3.Manifold.extrude(s, g).translate((0, 0, z)))
     W.add(f"Placa {k}", "fr4", pla(bor - ag, P.gPl, -P.gPl), f"Placa {k}")
-    W.add(f"Placa {k}", "cobre", pla((cor - ag) ^ bor, COBRE, -P.gPl - COBRE) + pla((cor - ag) ^ bor, COBRE, 0), f"Placa {k}")
+    W.add(f"Placa {k}", "cobre", pla((cor - ag) ^ bor, COBRE, -P.gPl - COBRE) + pla((cor - ag + suma([larga(p) for p in smd]).mirror((0, 1)).translate((-P.wPl / 2, P.zPl1))) ^ bor if smd else (cor - ag) ^ bor, COBRE, 0), f"Placa {k}")
     W.add(f"Soldaduras {k}", "estano", Mk.m(une([cil((u, v, -P.gPl - COBRE), (u, v, -P.gPl - SOLD), D / 2, .35, 16) for u, v, D, _, _ in pads])), f"Placa {k}")
+
+
+def larga(p):
+    """Almohadilla alargada, en mm desde la esquina de arriba a la izquierda."""
+    return m3.CrossSection.batch_hull([m3.CrossSection.circle(p["d"] / 2, 16).translate(p[e]) for e in "ab"])
 
 
 def unidos(P, pines, L):
@@ -84,10 +90,12 @@ def dibujo(P):
     S = []
     for k in "AB":
         d, Mk = cobre(k), cp.marco(k, P)
-        nudos = d["pads"] + d["vias"]
+        nudos = [p for p in d["pads"] if p["t"]] + d["vias"]
         ag = suma([C.circle(x["t"] / 2, 16).translate(x["p"]) for x in nudos])
-        cor = suma([C.circle(p["d"] / 2, 28).translate(p["p"]) for p in d["pads"]])
+        cor_ = suma([C.circle(p["d"] / 2, 28).translate(p["p"]) for p in d["pads"] if p["t"]])
+        smd = [larga(p) for p in d["pads"] if not p["t"]]
         for c, z in ((0, lambda a, g: a), (1, lambda a, g: -P.gPl - a - g)):
+            cor = suma([cor_, *smd]) if c == 0 and smd else cor_
             pis = suma([trozo(q["pol"]) for q in d["zonas"] if q["c"] == c] + [C.circle(x["d"] / 2, 16).translate(x["p"]) for x in d["vias"]]
                        + [C.batch_hull([C.circle(t["w"] / 2, 12).translate(t[e]) for e in "ab"]) for t in d["pistas"] if t["c"] == c]) - ag - cor
             for mat, s, a, g in (("pcb_pista", pis, 0., .03), ("pcb_estano", cor - ag, .035, .02), ("pcb_letra", suma([trozo(q) for q in d["seri"][c]]), .03, .03)):
@@ -104,7 +112,7 @@ def pesa(P):
         for c in (0, 1):
             q = [trozo(z["pol"]) for z in d["zonas"] if z["c"] == c]
             q += [C.batch_hull([C.circle(t["w"] / 2, 12).translate(t[e]) for e in "ab"]) for t in d["pistas"] if t["c"] == c]
-            q += [C.circle(x["d"] / 2, 16).translate(x["p"]) for x in d["pads"] + d["vias"]]
+            q += [C.circle(x["d"] / 2, 16).translate(x["p"]) for x in d["pads"] + d["vias"] if x["t"]] + [larga(x) for x in d["pads"] if not x["t"] and c == 0]
             cu += abs(C.batch_boolean(q, m3.OpType.Add).area()) * COBRE * 8.96e-3
         cu += sum(np.pi * x["t"] * P.gPl * .025 for x in d["pads"] + d["vias"]) * 8.96e-3        # el metal de dentro de los taladros
         bz += 2 * P.wPl * (P.zPl1 - P.zPl0) * .02 * 1.4e-3

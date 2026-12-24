@@ -3,11 +3,11 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Taladro 1.1 mm, corona 2.0 mm. Bourns MF-R185: 0,81 mm.")
+	(descr "Taladro 1.0 mm, corona 2.0 mm. Bourns MF-R185: 0,51 mm.")
 	(property "Reference" ""
-		(at 2.54 -15.3 0)
+		(at 2.54 -19.4 0)
 		(layer "F.SilkS")
-		(uuid "437a9392-6c44-47e5-93a8-d9ca8b1024b4")
+		(uuid "59b6f886-4df3-4ffd-88b0-99585e688151")
 		(effects
 			(font
 				(size 1 0.85)
@@ -18,7 +18,7 @@
 	(property "Value" ""
 		(at 2.54 1.85 0)
 		(layer "F.Fab")
-		(uuid "47210bfc-e05f-4b66-a84d-5a94fd1a9de7")
+		(uuid "e4768bf0-abed-43bc-91f1-93abedc84857")
 		(effects
 			(font
 				(size 1 0.85)
@@ -30,7 +30,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "fdd4ccc3-7a8b-4f5e-bc4a-25eaa0fc064f")
+		(uuid "5cf96b4b-dc88-45ff-a1dc-0142a8a2adec")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -41,7 +41,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "60ffd64f-a6b1-4ee0-ab37-52ec87dfd636")
+		(uuid "97b808f1-557b-40d6-a809-5e3be5826673")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -51,24 +51,24 @@
 	(attr through_hole)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
-		(start -3.44 -14.28)
-		(end 8.52 -14.28)
+		(start -3.44 -18.38)
+		(end 8.52 -18.38)
 		(stroke
 			(width 0.15)
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "1ab89b4f-1282-4864-8143-d3c0a93452c3")
+		(uuid "6c13003a-1fe3-4f6c-8ba9-5f560a27ae03")
 	)
 	(fp_line
 		(start -3.44 0.83)
-		(end -3.44 -14.28)
+		(end -3.44 -18.38)
 		(stroke
 			(width 0.15)
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "c3b71b9e-0a74-4752-b46c-17a7cc97f763")
+		(uuid "d42b802d-b361-40f8-9447-37d5e508f578")
 	)
 	(fp_line
 		(start -0.987949 0.83)
@@ -78,7 +78,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "964cae21-29b0-4b5b-a873-6dbfda9b2fc9")
+		(uuid "771cb4e3-653c-4923-8cfa-bf021286623a")
 	)
 	(fp_line
 		(start 4.066276 0.83)
@@ -88,17 +88,17 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "482b1aaa-91f5-4fe1-961a-33bba13e5e5f")
+		(uuid "594e26c5-d296-41fe-8a5d-588a6c305293")
 	)
 	(fp_line
-		(start 8.52 -14.28)
-		(end 8.52 0.83)
+		(start 8.52 -18.38)
+		(end 8.52 0.829999)
 		(stroke
 			(width 0.15)
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "c343b057-1117-4f28-a04e-e6459472304e")
+		(uuid "6de31226-d515-4d54-8d2b-8df2c7dc87c8")
 	)
 	(fp_line
 		(start 8.52 0.83)
@@ -108,37 +108,37 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "8b066a79-bd41-4d61-8a80-3903963ad01c")
+		(uuid "a6e3a282-c568-4135-b5c8-41ddfdb34407")
 	)
 	(fp_line
-		(start -3.56 -14.4)
-		(end 8.64 -14.4)
+		(start -3.56 -18.5)
+		(end 8.64 -18.5)
 		(stroke
 			(width 0.1)
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "e1b2e473-9121-42fd-9ffa-971943e20ff6")
+		(uuid "74aab65b-02f8-4cbc-903c-3801931154f8")
 	)
 	(fp_line
 		(start -3.56 0.95)
-		(end -3.56 -14.4)
+		(end -3.56 -18.5)
 		(stroke
 			(width 0.1)
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "f4980516-01d8-4a66-bd18-499f82fef2f6")
+		(uuid "99d0659f-da81-4440-a313-4ca44ab06705")
 	)
 	(fp_line
-		(start 8.64 -14.4)
+		(start 8.64 -18.5)
 		(end 8.64 0.95)
 		(stroke
 			(width 0.1)
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "af21fbb4-1359-4a63-a34b-60f8ed407ebc")
+		(uuid "5e193954-9aea-4212-9df1-b326dba504b0")
 	)
 	(fp_line
 		(start 8.64 0.95)
@@ -148,23 +148,23 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "0ea4f1af-6050-421b-8ffb-eb46b3f8ba2a")
+		(uuid "ad64a40a-3414-414e-bbfb-5dde9b70b20a")
 	)
 	(pad "1" thru_hole circle
 		(at 0 0)
 		(size 2 2)
-		(drill 1.1)
+		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "b7a20629-bb28-408a-80d9-5005116fd989")
+		(uuid "be031dab-22f5-49f4-bb69-5978086097d4")
 	)
 	(pad "2" thru_hole circle
 		(at 5.08 0)
 		(size 2 2)
-		(drill 1.1)
+		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "45e39e4e-8d48-4557-8d36-b5dbdf0ffa19")
+		(uuid "f511ff49-5c91-4183-8d66-2cebe2641618")
 	)
 	(embedded_fonts no)
 )

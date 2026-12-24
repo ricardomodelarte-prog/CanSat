@@ -7,7 +7,7 @@
 	(property "Reference" ""
 		(at 0 -1.9 0)
 		(layer "F.SilkS")
-		(uuid "ec42291a-9d36-4d63-ae31-91f4b9d9bd73")
+		(uuid "0e5bd60f-97fe-438e-8af4-148fadd1d281")
 		(effects
 			(font
 				(size 1 0.85)
@@ -18,7 +18,7 @@
 	(property "Value" ""
 		(at 0 1.9 0)
 		(layer "F.Fab")
-		(uuid "7d0e2780-4d7f-466b-8a25-484729939327")
+		(uuid "9ab7a5e7-bb7a-4f69-b69d-e0d1a0de2c92")
 		(effects
 			(font
 				(size 1 0.85)
@@ -30,7 +30,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "b6be9f9b-8cea-422a-b83c-3fa14cc60b47")
+		(uuid "9b5337cb-c507-4b68-a455-e02760cfd4a3")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -41,7 +41,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "31fe68ae-9c27-4ca5-926f-fb17308fdde3")
+		(uuid "29227654-a508-46dc-b7eb-6e95c74dc990")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -56,7 +56,7 @@
 		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "69c16c91-e34d-4857-916c-4fb016dfd8d4")
+		(uuid "841b75d0-8c87-4862-b201-3ba6209c4d9e")
 	)
 	(embedded_fonts no)
 )

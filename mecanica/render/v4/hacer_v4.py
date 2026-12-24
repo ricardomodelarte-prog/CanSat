@@ -4,6 +4,9 @@
     python hacer_v4.py --prueba          todo, con imágenes pequeñas en salida/pruebas/
     python hacer_v4.py --solo-comprobar  sin imágenes (unos 10 minutos)
 
+OJO (24-12-2026): con las medidas reales de los módulos, la electrónica NO cabe en las placas perforadas. Este programa lo comprueba
+primero y se para. La versión que se usa es la de las PCB: ../v4-pcb/hacer_v4_pcb.py.
+
 Hacen falta Node y, para las imágenes, Blender 5.3. Los paquetes de Python se instalan solos en el mismo entorno que usa ../hacer.py.
 Termina con error si falla cualquier comprobación.
 """
@@ -50,6 +53,9 @@ def tanda(titulo, *ordenes, hilos=3):
 
 def main():
     entorno()
+    if tanda("¿Caben los módulos en las placas perforadas?", ["no_cabe.py"], hilos=8):
+        print("\nLa v4 perforada no se puede montar. Lo demás no se comprueba: usa ../v4-pcb/hacer_v4_pcb.py.")
+        sys.exit(1)
     mal = tanda("Piezas y cables", ["rutas_v4.py", "9"], hilos=8)
     mal += tanda("Choques, redes y curvas", ["comprobar_v4.py", "choques"], ["fs_v4.py", "comprobar"], ["resistencia_v4.py"], ["aire_v4.py"])
     mal += tanda("Alta tensión, holguras y montaje", ["comprobar_v4.py", "tension"], ["comprobar_v4.py", "holguras"], ["montaje_v4.py"])

@@ -7,8 +7,8 @@ caso;que_se_mira;valor;limite;unidad;factor_de_seguridad;llega_a_4
 50 N;Rosca de la tuerca M3 (carga de prueba, 2.515 N);50,0;2515,0;N;50,3;sí
 20 g de pie;Las dos tuercas de abajo sostienen 350 g;2,005;45,0;MPa;22,4;sí
 20 g de pie;Puntal del separador: pandeo (carga crítica de Euler, articulado);7,636;100,18;N;13,1;sí
-20 g boca abajo;Tuerca de ojo sobre la oreja de la funda: aplastamiento;0,52;45,0;MPa;86,5;sí
-20 g boca abajo;Oreja de la funda: cortante alrededor de la tuerca de ojo;0,387;10,0;MPa;25,8;sí
+20 g boca abajo;Tuerca de ojo sobre la oreja de la funda: aplastamiento;0,521;45,0;MPa;86,4;sí
+20 g boca abajo;Oreja de la funda: cortante alrededor de la tuerca de ojo;0,388;10,0;MPa;25,8;sí
 20 g boca abajo;Separador: cortante alrededor de la tuerca de en medio;0,091;10,0;MPa;109,7;sí
 20 g boca abajo;Junta de silicona entre núcleo y separador (338 mm2);0,056;0,3;MPa;5,4;sí
 20 g boca abajo;Tapita de la celda: flexión entre sus dos tornillos;7,19;45,0;MPa;6,3;sí

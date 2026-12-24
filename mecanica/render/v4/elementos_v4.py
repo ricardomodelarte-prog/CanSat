@@ -368,7 +368,7 @@ def tapa(L, P):
     c.nuevo("20 g, boca abajo: placas, celda, GPS y tapa")
     c.peso(2, 1)
     c.empuja(2 * MASA["placa"] * g, 2, 1, c.zona(z=(104, 106), f=lambda X, Y, Z: (np.abs(Y) > 16) & (np.abs(Y) < 18.9)))
-    c.empuja(MASA["sd"] * g, 2, 1, c.zona(z=(98, 99.8), f=lambda X, Y, Z: np.abs(Y) < 11.6))
+    c.empuja(MASA["sd"] * g, 2, 1, c.zona(z=(98, 99.8), f=lambda X, Y, Z: np.abs(Y) < P.sd[3] / 2 + .2))
     c.empuja((MASA["celda"] + RHO * L["Tapita de la celda"].volume()) * g, 2, 1, c.zona(z=(110, 111.6), f=lambda X, Y, Z: np.min([np.hypot(X - a, Y - b) for a, b in P.tor], 0) < 3.6))
     c.empuja((MASA["gps"] + MASA["tapa_piezas"]) * g, 2, 1, c.zona(z=(110.5, 112.5)))
     c.empuja((RHO * L["Cuerpo (funda)"].volume() - 7) * g, 2, 1, c.zona(z=(92, 93), f=lambda X, Y, Z: np.hypot(X, Y) > P.Ri))

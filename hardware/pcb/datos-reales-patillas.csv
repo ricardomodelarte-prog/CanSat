@@ -1,0 +1,106 @@
+pieza;patilla_del_circuito;nombre_real;x_mm;y_mm;red_que_le_toca;como
+U3V16Fx;3;VOUT;1,52;11,83;"U2: 5V_ELEV; U3: +12V_HV";leído
+U3V16Fx;2;GND;4,06;11,83;GND;leído
+U3V16Fx;1;VIN;6,6;11,83;"U2: VBAT; U3: BAT_HV_L";leído
+ESP32;1;EN;1,46;6,15;sin conectar;leído
+ESP32;2;VP(36);1,46;8,69;BAT_MED;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;3;VN(39);1,46;11,23;TAPON_MED;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;4;34;1,46;13,77;LORA_DIO0;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;5;35;1,46;16,31;SD_MISO;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;6;32;1,46;18,85;ZUMBADOR;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;7;33;1,46;21,39;LED_ESTADO;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;8;25;1,46;23,93;HV_ARMAR;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;9;26;1,46;26,47;HV_DISPARO;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;10;27;1,46;29,01;RADIO_ACTIVA;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;11;14;1,46;31,55;SD_SCK;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;12;12;1,46;34,09;sin conectar;leído
+ESP32;13;13;1,46;36,63;SD_MOSI;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;14;GND;1,46;39,17;GND;leído
+ESP32;15;VIN;1,46;41,71;+5V;leído
+ESP32;16;23;26,71;6,15;LORA_MOSI;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;17;22;26,71;8,69;SCL;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;18;TX0(1);26,71;11,23;sin conectar;leído
+ESP32;19;RX0(3);26,71;13,77;sin conectar;leído
+ESP32;20;21;26,71;16,31;SDA;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;21;19;26,71;18,85;LORA_MISO;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;22;18;26,71;21,39;LORA_SCK;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;23;5;26,71;23,93;LORA_NSS;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;24;TX2(17);26,71;26,47;GPS_RX;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;25;RX2(16);26,71;29,01;GPS_TX;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;26;4;26,71;31,55;LORA_RST;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;27;2;26,71;34,09;sin conectar;leído
+ESP32;28;15;26,71;36,63;SD_CS;"leído: sitio, del plano de Joy-it; red, de config.h del firmware"
+ESP32;29;GND;26,71;39,17;GND;leído
+ESP32;30;3V3;26,71;41,71;+3V3;leído
+Ra-02;2;GND;0;1,5;GND;leído
+Ra-02;2b;GND;0;3,5;GND;leído
+Ra-02;1;3.3V;0;5,5;+3V3;leído
+Ra-02;7;RESET;0;7,5;LORA_RST;leído
+Ra-02;8;DIO0;0;9,5;LORA_DIO0;leído
+Ra-02;DIO1;DIO1;0;11,5;sin conectar;leído
+Ra-02;DIO2;DIO2;0;13,5;sin conectar;leído
+Ra-02;DIO3;DIO3;0;15,5;sin conectar;leído
+Ra-02;2d;GND;16;1,5;GND;leído
+Ra-02;6;NSS;16;3,5;LORA_NSS;leído
+Ra-02;5;MOSI;16;5,5;LORA_MOSI;leído
+Ra-02;4;MISO;16;7,5;LORA_MISO;leído
+Ra-02;3;SCK;16;9,5;LORA_SCK;leído
+Ra-02;DIO5;DIO5;16;11,5;sin conectar;leído
+Ra-02;DIO4;DIO4;16;13,5;sin conectar;leído
+Ra-02;2c;GND;16;15,5;GND;leído
+Ra-02 con adaptador;2;GND;1,15;1,31;GND;"orden, del anuncio; sitio, medido sobre foto"
+Ra-02 con adaptador;2b;GND;1,15;3,85;GND;"orden, del anuncio; sitio, medido sobre foto"
+Ra-02 con adaptador;1;3.3V;1,15;6,39;+3V3;"orden, del anuncio; sitio, medido sobre foto"
+Ra-02 con adaptador;7;RESET;1,15;8,93;LORA_RST;"orden, del anuncio; sitio, medido sobre foto"
+Ra-02 con adaptador;8;DIO0;1,15;11,47;LORA_DIO0;"orden, del anuncio; sitio, medido sobre foto"
+Ra-02 con adaptador;DIO1;DIO1;1,15;14,01;sin conectar;"orden, del anuncio; sitio, medido sobre foto"
+Ra-02 con adaptador;DIO2;DIO2;1,15;16,55;sin conectar;"orden, del anuncio; sitio, medido sobre foto"
+Ra-02 con adaptador;DIO3;DIO3;1,15;19,09;sin conectar;"orden, del anuncio; sitio, medido sobre foto"
+Ra-02 con adaptador;2d;GND;26,55;1,31;GND;"orden, del anuncio; sitio, medido sobre foto"
+Ra-02 con adaptador;6;NSS;26,55;3,85;LORA_NSS;"orden, del anuncio; sitio, medido sobre foto"
+Ra-02 con adaptador;5;MOSI;26,55;6,39;LORA_MOSI;"orden, del anuncio; sitio, medido sobre foto"
+Ra-02 con adaptador;4;MISO;26,55;8,93;LORA_MISO;"orden, del anuncio; sitio, medido sobre foto"
+Ra-02 con adaptador;3;SCK;26,55;11,47;LORA_SCK;"orden, del anuncio; sitio, medido sobre foto"
+Ra-02 con adaptador;DIO5;DIO5;26,55;14,01;sin conectar;"orden, del anuncio; sitio, medido sobre foto"
+Ra-02 con adaptador;DIO4;DIO4;26,55;16,55;sin conectar;"orden, del anuncio; sitio, medido sobre foto"
+Ra-02 con adaptador;2c;GND;26,55;19,09;GND;"orden, del anuncio; sitio, medido sobre foto"
+ADS1115;1;VDD;2,66;15,24;+3V3;"orden, leído; sitio, medido sobre foto"
+ADS1115;2;GND;5,2;15,24;GND;"orden, leído; sitio, medido sobre foto"
+ADS1115;3;SCL;7,74;15,24;SCL;"orden, leído; sitio, medido sobre foto"
+ADS1115;4;SDA;10,28;15,24;SDA;"orden, leído; sitio, medido sobre foto"
+ADS1115;5;ADDR;12,82;15,24;GND;"orden, leído; sitio, medido sobre foto"
+ADS1115;6;ALRT;15,36;15,24;sin conectar;"orden, leído; sitio, medido sobre foto"
+ADS1115;7;A0;17,9;15,24;AIN0;"orden, leído; sitio, medido sobre foto"
+ADS1115;8;A1;20,44;15,24;AIN1;"orden, leído; sitio, medido sobre foto"
+ADS1115;9;A2;22,98;15,24;HV_IN_MED;"orden, leído; sitio, medido sobre foto"
+ADS1115;10;A3;25,52;15,24;VBIAS;"orden, leído; sitio, medido sobre foto"
+IPAK;1;puerta;1,079;1,15;;leído
+IPAK;2;drenador;3,365;1,15;;leído
+IPAK;3;surtidor;5,651;1,15;;leído
+IPAK;cara;lengüeta metálica;3,365;0;;leído
+TO-92;1;colector;0,06;2,4;;leído
+TO-92;2;base;2,6;2,4;;leído
+TO-92;3;emisor;5,14;2,4;;leído
+TO-92;cara;cara plana;2,6;4,19;;leído
+MF-R185;1;da igual;3,45;18,4;;leído
+MF-R185;2;da igual;8,55;18,4;;leído
+MF-R050;1;da igual;1,4;13,7;;leído
+MF-R050;2;da igual;6,5;13,7;;leído
+microSD;1;3V;2,54;20,32;;leído
+microSD;2;GND;5,08;20,32;;leído
+microSD;3;CLK;7,62;20,32;;leído
+microSD;4;SO;10,16;20,32;;leído
+microSD;5;SI;12,7;20,32;;leído
+microSD;6;CS;15,24;20,32;;leído
+microSD;7;D1;17,78;20,32;;leído
+microSD;8;D2;20,32;20,32;;leído
+microSD;9;DET;22,86;20,32;;leído
+GPS;2;GND;9,5;20;;"orden y paso, leídos en tiendas; sitio, supuesto"
+GPS;3;TX;10,5;20;;"orden y paso, leídos en tiendas; sitio, supuesto"
+GPS;4;RX;11,5;20;;"orden y paso, leídos en tiendas; sitio, supuesto"
+GPS;1;VCC;12,5;20;;"orden y paso, leídos en tiendas; sitio, supuesto"
+NK236;sin cable;contacto;2,46;1,25;;leído
+NK236;1;común;5,0;1,25;;leído
+NK236;2;contacto;7,54;1,25;;leído
+Zumbador;1;+;2,2;6;;leído
+Zumbador;2;-;9,8;6;;leído

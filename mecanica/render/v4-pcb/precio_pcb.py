@@ -1,8 +1,11 @@
-"""Líneas de coste de la versión con PCB: qué se suma y qué deja de volar. Precios leídos el 24-12-2026; la tabla entera está en ../informe/solucion-pcb.md.
+"""Precios de las PCB en cuatro fabricantes, leídos el 24-12-2026, y coste de todo lo que vuela (de hardware/lista-de-materiales.csv).
 
     python precio_pcb.py       escribe ../informe/solucion-pcb-precio.csv
 """
+import csv
 import sys
+
+import variante
 
 DOLAR = 1 / 1.0678        # € por dólar: cambio de referencia del BCE del 23-12-2026
 IVA, ARANCEL, TASA = .21, 3., 2.      # AEAT: 3 € por categoría de artículo desde el 1-7-2026 y 2 € de tramitación desde el 1-11-2026
@@ -35,12 +38,19 @@ T = [
 ]
 PRECIO = 2 * 3.20 * DOLAR * (1 + IVA)              # pedido entero, 5 + 5 placas, con IVA y sin envío: el mismo criterio que el resto de la lista
 TODO = sum(T[1][3])                                # con envío rápido, aduana e IVA
-LINEAS = [
-    ("Dos PCB a medida: pedido entero de 5 + 5 placas (sustituyen a la placa perforada)", PRECIO, -8.03, f"6,40 $ sin impuestos (JLCPCB). Las dos que vuelan: {PRECIO / 5:.2f} €. Con envío rápido y aduana, el pedido sale por {TODO:.2f} €".replace(".", ","), JLC),
-]
+
+
+def lista():
+    """Lo que cuesta lo que vuela, por grupos: se suma de la lista de materiales, que es la única que lleva precios."""
+    G = {}
+    for f in csv.DictReader((variante.AQUI.parents[2] / "hardware/lista-de-materiales.csv").open(encoding="utf-8-sig"), delimiter=";"):
+        if f["vuela"] == "si":
+            g = G.setdefault(f["grupo"], [f["grupo"], 0, 0., ""])
+            g[1] += 1
+            g[2] += float(f["subtotal_eur"].replace(",", "."))
+    return [[a, b, round(c, 2), d] for a, b, c, d in G.values()], sum(g[2] for g in G.values())
 
 if __name__ == "__main__":
-    import variante   # noqa: F401
     from comprobar_v4 import escribe
     sys.stdout.reconfigure(encoding="utf-8")
     F = [[a, b, n, *[round(x, 2) for x in e], round(sum(e), 2), round(sum(e) / n, 2), f, s, l, k] for a, b, n, e, f, s, l, k in T]

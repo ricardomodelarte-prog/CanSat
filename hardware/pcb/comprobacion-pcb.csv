@@ -1,20 +1,20 @@
 comprobacion;placa;resultado;limite;bien
-patillas y cables comparados con el circuito v4;A;97;;sí
+patillas y cables comparados con el circuito v4;A;109;;sí
 diferencias de conexión con el circuito v4;A;0;0;sí
 nombres de red distintos de los del circuito;A;0;0;sí
 redes de potencia que pasan por una pista más fina que su cuello;A;0;0;sí
 corona mínima de las patillas, mm;A;0,35;0,25;sí
 cobres dentro de la zona de la antena del ESP32;A;0;0;sí
-cobres dentro de la zona de la antena de la Ra-02;A;0;0;sí
+pistas y vías debajo de la Ra-02;A;0;0;sí
 separación mínima entre la serigrafía y las coronas, mm;A;0,16;0,15;sí
-plano de masa en la cara de componentes, % de la placa;A;49;;sí
-plano de masa en la cara de soldadura, % de la placa;A;70;;sí
-vías;A;90;;sí
-taladros en el zip de fabricación;A;187;187;sí
+plano de masa en la cara de componentes, % de la placa;A;51;;sí
+plano de masa en la cara de soldadura, % de la placa;A;71;;sí
+vías;A;86;;sí
+taladros en el zip de fabricación;A;179;179;sí
 archivos en el zip de fabricación;A;10;9;sí
 errores y avisos del DRC de KiCad;A;0;0;sí
 redes sin unir según KiCad;A;0;0;sí
-patillas y cables comparados con el circuito v4;B;155;;sí
+patillas y cables comparados con el circuito v4;B;151;;sí
 diferencias de conexión con el circuito v4;B;0;0;sí
 nombres de red distintos de los del circuito;B;0;0;sí
 redes de potencia que pasan por una pista más fina que su cuello;B;0;0;sí
@@ -22,16 +22,37 @@ corona mínima de las patillas, mm;B;0,275;0,25;sí
 separación de la red ANILLO con cualquier otra, mm;B;0,6;0,6;sí
 separación de la red VDIV con cualquier otra, mm;B;0,25;0,25;sí
 separación mínima entre la serigrafía y las coronas, mm;B;0,159;0,15;sí
-plano de masa en la cara de componentes, % de la placa;B;45;;sí
-plano de masa en la cara de soldadura, % de la placa;B;74;;sí
-vías;B;63;;sí
-taladros en el zip de fabricación;B;218;218;sí
+plano de masa en la cara de componentes, % de la placa;B;53;;sí
+plano de masa en la cara de soldadura, % de la placa;B;70;;sí
+vías;B;65;;sí
+taladros en el zip de fabricación;B;216;216;sí
 archivos en el zip de fabricación;B;10;9;sí
 errores y avisos del DRC de KiCad;B;0;0;sí
 redes sin unir según KiCad;B;0;0;sí
-condensador más lejos de la patilla que alimenta, mm;A y B;14,2;15;sí
+condensador más lejos de la patilla que alimenta, mm;A y B;15,0;15;sí
 sabotaje detectado: Se borra el tramo más largo de la pista VBAT;B;1;más de 0;sí
-sabotaje detectado: Falta una vía de HV_ARMAR;B;1;más de 0;sí
+sabotaje detectado: Falta una vía de Q1_G;B;1;más de 0;sí
 sabotaje detectado: Pista de más entre las patillas 1 y 2 de U2;B;1;más de 0;sí
 sabotaje detectado: Q1 con la puerta y la fuente cambiadas en su huella;B;4;más de 0;sí
 sabotaje detectado: Sin el plano de masa;B;1;más de 0;sí
+real: patillas del modelo mecánico y de la PCB, distancia mayor (mm);A y B;"74 piezas; de 0,0 a 0,0";0,02 o menos;sí
+real: agujero más estrecho posible menos pata más gruesa (mm);A y B;"73 piezas; de 0,01 a 0,41";0 o más;sí
+real: paso de la huella frente al de la pieza (mm);A y B;"24 piezas; de 0,0 a 0,54";0,6 o menos;sí
+real: cuerpo del modelo menos cuerpo real, en la peor de sus tres medidas (mm);A y B;"62 piezas; de -0,12 a 0,2";-0.2 o más;sí
+real: patillas reales sin agujero o agujeros sin patilla;A y B;12 piezas;0;sí
+real: de cada patilla real a su agujero, la que más (mm);A y B;"12 piezas; de 0,0 a 0,4";según la pieza;sí
+real: patillas con una red que no es la suya;A y B;12 piezas;0;sí
+real: contorno del modelo: lo que sobra alrededor de la pieza real, de menos a más (mm);A y B;12 piezas;de -0,15 a 0,5;sí
+real: sitio reservado: lo que sobra alrededor de la pieza real, de menos a más (mm);A y B;12 piezas;de -0,15 a 2,0;sí
+real: la lengüeta o la cara plana mira hacia su lado;A y B;5 piezas;sí;sí
+real: altura del modelo menos altura real (mm);A y B;"5 piezas; de 0,0 a 0,05";-0.15 o más;sí
+real: tamaño del modelo menos el real, de menos a más (mm);A y B;14 piezas;de -0,15 a 1,0;sí
+real: distancias entre patillas, la que más se aparta (mm);A y B;"5 piezas; de 0,0 a 0,0";0,2 o menos;sí
+sabotaje detectado: v1.0 (commit c150fa6): patillas en el lado largo y en espejo (U2);A y B;5;más de 0;sí
+sabotaje detectado: v1.0 (commit c150fa6): patillas en el lado largo y en espejo (U3);A y B;5;más de 0;sí
+sabotaje detectado: v1.0 (commit c150fa6): una sola fila de 8 (U5);A y B;6;más de 0;sí
+sabotaje detectado: v1.0 (commit c150fa6): placa de 26 x 48 mm y filas a 22,86 mm (U4);A y B;4;más de 0;sí
+sabotaje detectado: U7 en espejo, en la PCB y en el modelo a la vez (U7);A y B;4;más de 0;sí
+sabotaje detectado: La Ra-02 con SCK y MISO cambiados (U5);A y B;1;más de 0;sí
+sabotaje detectado: Q1 con la lengüeta hacia el otro lado (Q1);A y B;1;más de 0;sí
+sabotaje detectado: Agujeros de 0,8 mm en el ESP32 (U4);A y B;1;más de 0;sí

@@ -7,9 +7,9 @@
 	(title_block
 		(title "CanSat con propulsor ionico, version con PCB: indice")
 		(date "2026-12-24")
-		(rev "1")
+		(rev "1.1")
 		(company "CanSat con propulsor ionico, version con PCB")
-		(comment 1 "Generado con hardware/pcb/programas/esquema_pcb.py - los pines coinciden con config.h")
+		(comment 1 "Generado con esquema_pcb.py - los pines coinciden con config.h")
 	)
 	(lib_symbols
 	)

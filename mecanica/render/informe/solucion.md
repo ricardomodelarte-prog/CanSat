@@ -1,8 +1,16 @@
 # Solución v4: interior sin choques y con las dos varillas de acero
 
-> **⚠️ En revisión (24-12-2026).** Los contornos de U2, U3 y U5 de este modelo no coinciden con los módulos reales. Hasta que se corrija, no sueldes las placas perforadas con estas posiciones.
+> **⛔ Las placas perforadas de este informe NO caben (24-12-2026).** Se colocaron con medidas equivocadas de U2, U3, U4 y U5. Con las reales, el ESP32 y la radio con su adaptador necesitan **48,6 mm** de ancho y hay **46,8**; uno encima del otro, 71,7 mm de alto y hay 61,0. La mejor de 8 búsquedas deja 6 piezas pisándose. Lo comprueba [`no_cabe.py`](../v4/no_cabe.py). **No sueldes nada con estas posiciones y no uses esta versión como plan B.**
+>
+> **La versión que vale es la de las dos PCB: [solucion-pcb.md](solucion-pcb.md).** Usa la misma estructura que se explica aquí.
+>
+> | De este informe | ¿Sigue valiendo? |
+> |---|---|
+> | Piezas impresas, varillas, enganche, caja de alta tensión, aire y orden de montaje | **Sí.** Solo cambia la tapa superior: hueco de la microSD girado e interruptores de 2,5 mm de ancho |
+> | Placas perforadas, puentes, posiciones, largos de los cables, masa, coste y número de choques | **No.** Los buenos están en el informe de la PCB |
+> | [`posiciones-v4.csv`](../v4/posiciones-v4.csv), los `solucion-*.csv` sin «pcb» y las imágenes de `imagenes-v4` | **No**, si se mira la electrónica o la tapa superior. Se guardan como historia: no se han vuelto a hacer, porque el programa se para al ver que no cabe |
 
-**Estado: propuesta.** No cambia nada del diseño actual hasta que Ricardo la apruebe. No hay nada comprado, impreso ni ensayado. Las piezas nuevas están en [`cansat_piezas_v4.fs`](../../cansat_piezas_v4.fs), la versión con **placas perforadas**. Compila en Onshape sin errores ni avisos y da las piezas esperadas ([resultados](../../README.md#qué-se-ha-comprobado-en-onshape)). Se prepara aparte una versión con placa a medida (PCB) y **falta elegir entre las dos**.
+**Estado: la mecánica se usa; las placas perforadas, no.** Ricardo ha elegido la versión con PCB. No hay nada comprado, impreso ni ensayado. Las piezas nuevas están en [`cansat_piezas_v4.fs`](../../cansat_piezas_v4.fs), la versión con **placas perforadas**. Compila en Onshape sin errores ni avisos y da las piezas esperadas ([resultados](../../README.md#qué-se-ha-comprobado-en-onshape)). En ese archivo falta cambiar la tapa superior: `sdX` = −9,57, `sdL` = 22,86, `sdW` = 25,4 y `swA` = 2,5.
 
 Etiquetas: **calculado** (sale de un programa o de una cuenta), **supuesto** (lo hemos puesto nosotros), **[PENDIENTE: …]** (falta medirlo o decidirlo). No hay ningún dato medido.
 
@@ -10,7 +18,9 @@ Etiquetas: **calculado** (sale de un programa o de una cuenta), **supuesto** (lo
 
 ## 1. El resultado en pocas líneas
 
-- **0 choques** entre 892 sólidos: piezas impresas, componentes con sus patillas y soldaduras, 185 puentes, 50 cables, tornillos, varillas, contactos, antena y enganche.
+**Ojo:** los números de choques, puentes, masa y coste son los que salieron con las medidas equivocadas. Los buenos están en [solucion-pcb.md](solucion-pcb.md).
+
+- **0 choques** entre 892 sólidos, **pero con cuatro módulos mal dibujados**: piezas impresas, componentes con sus patillas y soldaduras, 185 puentes, 50 cables, tornillos, varillas, contactos, antena y enganche.
 - **Cabe todo en Ø66 × 115 mm.** Por encima solo asoman la antena, las tuercas de ojo y el paracaídas (hasta z = 159,5 mm; el límite es 160).
 - **Las dos varillas M3 de acero van de abajo a arriba** y el paracaídas tira de ellas, no del PLA.
 - **Alta tensión:** siempre hay 3 mm de PLA macizo o 20 mm de aire. No se ha rebajado la regla de la guía.
@@ -18,7 +28,7 @@ Etiquetas: **calculado** (sale de un programa o de una cuenta), **supuesto** (lo
 - **Se puede montar:** los 32 pasos entran y el soldador llega a las 93 soldaduras de los cables.
 - **Masa: 327 g** (calculada). Si todo saliera en su máximo serían **377 g, y eso sigue pasando de 350 g**: hay que pesar cada pieza.
 - **Coste de lo que vuela: 389,71 €** (hoy 332,48 €; límite, 500 €).
-- **Funciona con placas perforadas y cables.** No hace falta una placa a medida.
+- **Con las medidas reales no funciona con placas perforadas.** Hace falta la placa a medida.
 
 Lo más delicado: el interior va muy justo. **Hay que medir las piezas reales antes de imprimir** (apartado 10).
 
@@ -33,7 +43,7 @@ Las 14 piezas impresas pasan a ser **8**:
 | Pieza | Qué junta | Masa (g, calculada, maciza) |
 |---|---|---:|
 | Cuerpo (funda) | El tubo de 1,2 mm, con un labio arriba que sujeta la tapa | 33,8 |
-| Tapa superior | S1, S2, los LED, el zumbador, J1, el paso del USB, el GPS y la microSD | 7,7 |
+| Tapa superior | S1, S2, los LED, el zumbador, J1, el paso del USB, el GPS y la microSD | 8,0 (antes, 7,7) |
 | Tapita de la celda | El contacto positivo. Se quita con dos tornillos para cambiar la batería | 1,6 |
 | Base del conducto | Rejilla, laberinto, soporte del anillo y dos columnas que aíslan las varillas | 21,6 |
 | Soporte del hilo | Marco hexagonal y columnita con un enchufe | 3,4 |
@@ -48,7 +58,7 @@ Las 14 piezas impresas pasan a ser **8**:
 |---|---|
 | Desaparecen los 9 tornillos M3 que atravesaban el cuerpo | Sus cabezas sobresalían 1,7 mm y no había dónde hacer la rosca |
 | Placas de 20 × 24 agujeros (50,8 × 61 mm), con la cara interior a ±16,1 mm del eje | Las de 57 mm no caben a ninguna distancia. Así queda sitio para las soldaduras y para los 3 mm de PLA |
-| Todos los componentes se recolocan | La lista está en [`posiciones-v4.csv`](../v4/posiciones-v4.csv) y se ve en las [imágenes de las placas](#13-imágenes) |
+| Todos los componentes se recolocan | **Sustituida por la de la [PCB](../v4-pcb/posiciones-pcb.csv).** La lista vieja está en [`posiciones-v4.csv`](../v4/posiciones-v4.csv) y se ve en las [imágenes de las placas](#13-imágenes) |
 | R30-R35 van dentro de la caja, en dos huecos propios | Antes no tenían sitio |
 | El cable W44 baja recto y **se enchufa** al hilo | Con la electrónica puesta, el soldador no llegaba |
 | El anillo se mete inclinado 15° | Recto no pasa entre las columnas: hay un rebaje para él |
@@ -117,15 +127,15 @@ Ejes: z sube desde la cara de abajo. +x va hacia la batería. La placa A está e
 | W44, bajada | centro en −23,2 | centro en 0 | 20 a 45 |
 | U1 Protección | 27,2 a 29,6 | −4,0 a 4,0 | 45,5 a 67,5 |
 | U6 BME280 | 27,2 a 29,8 | −5,8 a 5,8 | 72,0 a 87,4 |
-| U8 Lector microSD | −21,0 a 4,4 | −11,4 a 11,4 | 96,7 a 100,9 |
+| U8 Lector microSD | −21,0 a 1,9 | −12,7 a 12,7 | 96,7 a 100,9 |
 | U9 GPS | −23,5 a −1,5 | −10,0 a 10,0 | 104,8 a 110,9 |
 | J1 Tapón de armado | 20,0 a 25,0 | −20,4 a −14,8 | 104,4 a 114,9 |
-| S1 | −17,0 a −7,0 | −25,6 a −21,6 | 103,8 a 114,9 |
-| S2 | −30,4 a −26,4 | −5,0 a 5,0 | 103,8 a 114,9 |
+| S1 | −17,0 a −7,0 | −24,9 a −22,3 | 103,8 a 114,9 |
+| S2 | −29,7 a −27,1 | −5,0 a 5,0 | 103,8 a 114,9 |
 | BZ1 Zumbador | 5,9 a 17,9 | 16,2 a 28,2 | 102,6 a 114,5 |
 | D2, D3 y D10 (centros) | 8,8; 15,4; −20,2 | −25,0; −21,4; 20,2 | 103,6 a 114,7 |
 
-Los componentes de las placas van por agujeros (columna y fila) en [`posiciones-v4.csv`](../v4/posiciones-v4.csv). Los puentes, en [`solucion-puentes.csv`](solucion-puentes.csv), y los cables, en [`solucion-cables.csv`](solucion-cables.csv).
+Las posiciones de U8, S1 y S2 ya están corregidas (24-12-2026). **Lo que sigue es de la versión perforada y no se usa.** Los componentes de las placas van por agujeros (columna y fila) en [`posiciones-v4.csv`](../v4/posiciones-v4.csv). Los puentes, en [`solucion-puentes.csv`](solucion-puentes.csv), y los cables, en [`solucion-cables.csv`](solucion-cables.csv).
 
 ## 5. Las varillas y el enganche
 
@@ -202,6 +212,8 @@ Cuándo se suelda cada extremo de cable está en [`solucion-soldador.csv`](soluc
 
 ## 9. Holguras: qué va justo y de qué depende
 
+**Estas dos tablas son de la versión perforada.** Las que valen están en [solucion-pcb.md](solucion-pcb.md#lo-que-va-más-justo). S1 y S2 ya no son una duda: su plano dice 2,5 mm de ancho.
+
 | Zona | Hueco mínimo (mm) | De qué depende |
 |---|---:|---|
 | Esqueleto con la funda | 0,20 | De la impresora: una pieza de Ø63,2 en un tubo de Ø63,6 |
@@ -245,7 +257,7 @@ Con calibre, tres veces cada medida, y apuntando la mayor:
 2. **U1:** largo, ancho y grosor con sus componentes.
 3. **Interruptores y zumbador:** el cuerpo entero, no solo la palanca.
 4. **GPS, microSD, BME280 y ADS1115:** los tres lados y la posición de los pines.
-5. **Adaptador de la radio Ra-02:** ancho y separación de los pines.
+5. **Radio Ra-02:** ya no lleva adaptador. Se mide como dice el [informe de la PCB](solucion-pcb.md#9-qué-hay-que-medir-antes-de-pedir).
 6. **Cables:** grosor con funda del de alta tensión (modelo: 4,0 mm), del de 30 AWG (0,8 mm; otra marca lo vende de 1,0) y del Kynar (0,5 mm).
 
 Y antes de la pieza buena, **imprimir tres pruebas pequeñas**: un anillo de funda con un disco dentro (¿entra con 0,2 mm?), un trozo de carril con un trozo de placa, y una pared de 3 mm maciza para medirla y cortarla. Si se ven huecos en el corte, no vale para la alta tensión.
@@ -284,18 +296,17 @@ Precios leídos el 23 de diciembre de 2026, sin envíos ni aduanas. Los que est�
 
 ## 12. ¿Y una placa a medida?
 
-No hace falta: con placas perforadas cabe todo. Pero hay que hacer 185 puentes a mano, y ahí es fácil equivocarse.
+**Sí hace falta.** Este informe decía que no, y estaba equivocado: con las medidas reales de los módulos, las placas perforadas no caben.
 
-| | Placas perforadas (v4) | Dos placas a medida de 0,8 mm |
-|---|---|---|
-| Masa | 16,3 g + 1,6 g de puentes | Unos 9 g (calculado): **8-9 g menos** |
-| Precio | Incluido en los 389,71 € | [PENDIENTE: pedir presupuesto] |
-| Plazo | El de comprar las piezas | Diseñarlas, más fabricación y envío [PENDIENTE] |
-| Errores al soldar | 185 puentes que revisar | Casi ninguno |
+- **Por qué la PCB sí cabe:** la radio va sin adaptador, soldada por sus bordes. Sus contactos van cada 2 mm y no coinciden con los agujeros de una placa perforada, que van cada 2,54.
+- **Además,** las pistas sustituyen a los 185 puentes hechos a mano, que eran 185 ocasiones de equivocarse.
+- **Para qué sirven aún las perforadas:** para probar los módulos en la mesa, fuera del CanSat.
 
-La decisión D8 de la especificación es usar solo placa perforada. **Recomendación:** seguir así, y pensarlo otra vez si la primera placa de prueba cuesta más de lo previsto.
+La especificación ya lo recoge: la decisión D8 son dos PCB a medida. Comparación, precio y plazo: [solucion-pcb.md](solucion-pcb.md).
 
 ## 13. Imágenes
+
+Son de la versión perforada. **Las placas y los módulos que se ven tienen medidas equivocadas.** Para la electrónica, mira las [imágenes de la versión con PCB](solucion-pcb.md#12-imágenes).
 
 | Imagen | Qué enseña |
 |---|---|
@@ -314,12 +325,13 @@ La decisión D8 de la especificación es usar solo placa perforada. **Recomendac
 python mecanica/render/v4/hacer_v4.py --solo-comprobar
 ```
 
-Sin `--solo-comprobar` hace también las imágenes. Usa el mismo entorno de Python que `hacer.py`, con un paquete más, **`pyamg`**, para el cálculo de resistencia: se instala solo. También necesita Node.
+**Ahora se para al empezar**, porque `no_cabe.py` ve que las placas no caben. Las comprobaciones que valen se repiten con [`hacer_v4_pcb.py`](../v4-pcb/hacer_v4_pcb.py), que usa estos mismos programas. Sin `--solo-comprobar` hacía también las imágenes. Usa el mismo entorno de Python que `hacer.py`, con un paquete más, **`pyamg`**, para el cálculo de resistencia: se instala solo. También necesita Node.
 
 | Programa | Qué hace |
 |---|---|
 | `piezas_v4.py`, `componentes_v4.py` | Las piezas impresas y las compradas, con sus medidas |
 | `colocar_v4.py`, `rutas_v4.py` | Buscan sitio a cada componente y trazan puentes y cables |
+| `no_cabe.py` | Demuestra que, con las medidas reales, las placas perforadas no caben |
 | `comprobar_v4.py` | Choques, conexiones, curvas, alta tensión, holguras y fallos a propósito |
 | `montaje_v4.py`, `aire_v4.py` | Orden de montaje, acceso del soldador y paso del aire |
 | `elementos_v4.py`, `resistencia_v4.py`, `masa_v4.py` | Resistencia, masa y coste |
@@ -330,7 +342,7 @@ Sin `--solo-comprobar` hace también las imágenes. Usa el mismo entorno de Pyth
 
 ## 15. Qué habría que actualizar si se aprueba
 
-Nada de esto se ha tocado.
+Esta lista era para la versión perforada. Lo que queda por actualizar con la PCB está en [solucion-pcb.md](solucion-pcb.md#14-qué-queda-por-actualizar).
 
 | Archivo | Qué cambia |
 |---|---|
@@ -358,14 +370,13 @@ El programa del ESP32 (`firmware`) no cambia.
 
 No las hemos resuelto. Hay que decidirlas:
 
-1. **Separación de 14 mm.** La especificación dice que el hilo se regula de 8 a 14 mm conservando 20 mm libres por encima. Con el anillo fijo a z = 8, a 14 mm el hilo queda en z = 22 y solo hay **18 mm**. Ya pasa en el diseño actual. Si P3 pide 14 mm, hay que imprimir la base con el anillo 2 mm más abajo (`zAnillo` = 6). El largo del pin de W44 se corta después de P3.
+1. **Separación de 14 mm.** La especificación dice que el hilo se regula de 8 a 14 mm conservando 20 mm libres por encima. Con el anillo fijo a z = 8, a 14 mm el hilo queda en z = 22 y solo hay **18 mm**. Ya pasa en el diseño actual. Si P3 pide 14 mm, hay que imprimir la base con el anillo 2 mm más abajo (`zAnillo` = 6). El largo del pin de W44 se corta después de P3. **Con la base actual, el máximo que cumple son 12 mm** ([cuenta](solucion-pcb.md#11-otras-cosas-que-hay-que-saber)).
 2. **Masa máxima.** La decisión D18 habla de 348 g en el peor caso; la propia especificación da 376 g, y la v4, 377 g.
 3. **R9** dice que las placas van atornilladas. En la v4 van en carriles, con topes en la tapa.
 4. **Tamaño del ADS1115.** Unos vendedores dan 28 × 17 mm y otros 30 × 20 mm.
 
 ## 17. Lo que falta
 
-- [PENDIENTE: visto bueno de Ricardo y elegir entre placas perforadas y PCB a medida]
 - [PENDIENTE: medir las piezas del apartado 10]
 - [PENDIENTE: imprimir las pruebas, después de medir]
 - [PENDIENTE: ensayo de la silicona con 3 kg, tirón de 50 N, caída y alcance de la radio]

@@ -5,7 +5,6 @@ ya no está igual en la v4, el programa se para: así no se usa por error una ve
 Los resultados van a salida/ (de esta carpeta) y a ../informe/solucion-pcb-*.csv. Los de la v4 no se tocan.
 
     python variante.py comprobar_v4 choques       lo mismo que «python ../v4/comprobar_v4.py choques», pero con las PCB
-    python variante.py --v4 comprobar_v4 choques  la v4 tal cual, escribiendo en salida/control-v4/ para comparar
 """
 import ast
 import importlib.abc
@@ -16,11 +15,8 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 V4 = AQUI.parent / "v4"
-CONTROL = "--v4" in sys.argv or os.environ.get("CANSAT_CONTROL_V4") == "1"      # la v4 sin cambios
 GROSOR = float(os.environ.get("CANSAT_GROSOR", "1.6"))                            # grosor de la PCB, mm
-SALIDA = AQUI / "salida" / ("control-v4" if CONTROL else "" if GROSOR == 1.6 else f"grosor-{GROSOR:.1f}")
-if CONTROL:
-    os.environ["CANSAT_CONTROL_V4"] = "1"       # lo heredan los procesos que se lancen desde aquí
+SALIDA = AQUI / "salida" / ("" if GROSOR == 1.6 else f"grosor-{GROSOR:.1f}")
 SALIDA.mkdir(parents=True, exist_ok=True)
 os.environ.setdefault("NUMBA_CACHE_DIR", str(AQUI / "salida/numba"))
 sys.path[:0] = [str(AQUI), str(V4), str(V4.parent)]
@@ -30,8 +26,6 @@ COMUNES = [('AQUI / "salida', 'SALIDA_V / "salida'), ("(AQUI / 'salida", "(SALID
 
 
 def cambios():
-    if CONTROL:
-        return {}
     from cambios import CAMBIOS
     return CAMBIOS
 
@@ -71,17 +65,17 @@ class Cargador(importlib.abc.MetaPathFinder, importlib.abc.InspectLoader):
             viejo = mod.escribe
 
             def escribe(nombre, cab, filas):
-                if "puentes" in nombre and not CONTROL:      # en la PCB no hay
+                if "puentes" in nombre:      # en la PCB no hay
                     return
-                if CONTROL or GROSOR != 1.6:
+                if GROSOR != 1.6:
                     mod.INF = SALIDA
                     viejo(nombre, cab, filas)
                 else:
                     viejo(nombre.replace("solucion-", "solucion-pcb-"), cab, filas)
             mod.escribe = escribe
-        if mod.__name__ == "colocar_v4" and not CONTROL:
+        if mod.__name__ == "colocar_v4":
             mod.lee = lambda: importlib.import_module("colocar_pcb").lee()
-        if mod.__name__ == "rutas_v4" and not CONTROL:
+        if mod.__name__ == "rutas_v4":
             from cables_pcb import reparte
             cables = mod.cables
             mod.cables = lambda P, pos, W: reparte(P, pos, W, cables(P, pos, W))
@@ -109,6 +103,5 @@ def principal(nombre):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    a = [x for x in sys.argv[1:] if x != "--v4"]
-    sys.argv = a
-    principal(a[0])
+    sys.argv = sys.argv[1:]
+    principal(sys.argv[0])

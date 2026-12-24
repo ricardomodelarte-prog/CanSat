@@ -14,6 +14,7 @@ from piezas_v4 import G, u_col
 ENTRE = "W10 W09 W11 W12 W13 W14 W15 W16 W17".split()       # W09 (5 V) en la fila de dentro: su pista es la más ancha y no pasa entre dos agujeros
 CINTA_X, CINTA_PASO = -11.7, 2.4                     # centro y paso de los nueve cables (x del CanSat, mm)
 FILA1, FILA2, FILA_GORDA = 1.15, 4.25, 1.40          # del borde de arriba al centro del agujero, mm
+PATA = dict(A=(-6.3, -1.0), B=(-6.3, -1.3))          # x de las dos patas de la tapa que sujetan la microSD: delante de ellas no sale ningún cable
 ABAJO = {"W46": ("B", 11), "W50": ("B", 13), "W51": ("A", 7)}      # como en la v4: junto a las varillas
 
 
@@ -27,7 +28,7 @@ def reparte(P, pos, W, L):
     pads = {}
     for ref, (k, c, f, fo, g) in pos.items():
         for i, (dc, df) in enumerate(cp.gira(cp.formas(ref)[fo], g)[1]):
-            red = cp.RED.get(f"{ref}.{i + 1}")
+            red = cp.red(cp.pin(ref, i))
             if red:
                 pads.setdefault((k, red), []).append((u_col(c + dc, P), P.zPl1 - G / 2 - (f + df) * G))
     col = lambda u: u / G + (P.cols - 1) / 2
@@ -43,7 +44,7 @@ def reparte(P, pos, W, L):
     for k in "AB":
         sg = -1 if k == "A" else 1
         E = [(w, i) for w in L for i in (0, 1) if w["ext"][i] and w["ext"][i][0] == k and w["id"] not in ENTRE and w["id"] not in ABAJO]
-        us = [u for u in (u_col(c, P) for c in range(1, P.cols - 1)) if all(abs(u - v) > 2.3 for v in ocupa[k])]
+        us = [u for u in (u_col(c, P) for c in range(1, P.cols - 1)) if all(abs(u - v) > 2.3 for v in ocupa[k]) and not PATA[k][0] < sg * u < PATA[k][1]]
         gord = [x for x in E if x[0]["r"] > .5]
         fino = [x for x in E if x[0]["r"] <= .5]
 

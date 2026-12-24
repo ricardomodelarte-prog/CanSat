@@ -1,4 +1,4 @@
-"""Hace las dos PCB de principio a fin y las comprueba. Tarda unos dos minutos.
+"""Hace las dos PCB de principio a fin y las comprueba. Tarda unos tres minutos.
 
     python hacer_pcb.py            todo
     python hacer_pcb.py sin-pistas usa las pistas ya trazadas (salida/pistas-*.json)
@@ -30,14 +30,27 @@ def a_la_vez(*tareas):
         list(ex.map(lambda t: t(), tareas))
 
 
+def monta(k):
+    """Monta la placa. Si el DRC le encuentra algo, prueba con el siguiente trazado que haya guardado trazar.py."""
+    S = rg.AQUI / "salida"
+    while True:
+        corre("montar.py", k, py=KIPY)
+        r = subprocess.run([sys.executable, "drc.py", k], cwd=rg.AQUI, capture_output=True, text=True, encoding="utf-8", errors="replace", env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+        otras = sorted(S.glob(f"pistas-{k}-otra*.json"))
+        if r.returncode == 0 or not otras:
+            return
+        print(f"  placa {k}: este trazado no pasa el DRC; se prueba el siguiente\n{r.stdout.rstrip()}", flush=True)
+        otras[0].replace(S / f"pistas-{k}.json")
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     pasos = sys.argv[1:]
     a_la_vez(lambda: corre("reglas.py"), lambda: corre("datos_pcb.py"))
     if "sin-pistas" not in pasos:
-        a_la_vez(lambda: corre("trazar.py", "A"), lambda: corre("trazar.py", "B"))
+        a_la_vez(lambda: corre("trazar.py", "A", "x4"), lambda: corre("trazar.py", "B", "x4"))
     corre("montar.py", "bib", py=KIPY)
-    a_la_vez(lambda: corre("montar.py", "A", py=KIPY), lambda: corre("montar.py", "B", py=KIPY), lambda: corre("esquema_pcb.py"))
+    a_la_vez(lambda: monta("A"), lambda: monta("B"), lambda: corre("esquema_pcb.py"))
     corre("drc.py")
     corre("extraer.py", py=KIPY)
     corre("fabricar.py")

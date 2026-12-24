@@ -3,7 +3,7 @@
 Trabaja en una rejilla de 0,127 mm. El plano de masa no se traza: ocupa todo lo que queda libre (lo rellena KiCad) y aquí
 solo se añaden las pistas y vías que hacen falta para que no quede ningún trozo suelto.
 
-    python trazar.py A|B [semilla]     lee salida/placas.json y escribe salida/pistas-A.json o pistas-B.json
+    python trazar.py A|B [semilla | x6]     lee salida/placas.json y escribe salida/pistas-A.json o pistas-B.json (x6: prueba 6 semillas a la vez y se queda con la mejor)
 """
 import heapq
 import json
@@ -23,6 +23,8 @@ MARGEN = .03            # por el redondeo a la rejilla
 CAPA_B = 1.7            # la cara de soldadura cuesta más: así el plano de masa queda entero ahí
 PRISA = 1.25            # la búsqueda mira antes lo que se acerca al destino; el repaso final lo compensa
 VIA_COSTE = 20.         # en pasos de rejilla
+ALIVIO = .30             # hueco entre una patilla de masa y el plano: la unen cuatro radios de 0,5 mm (igual que en montar.py)
+ENTRE_TALADROS = .50    # mm entre los bordes de dos taladros
 V8 = np.array([(1, 0), (0, 1), (-1, 0), (0, -1), (1, 1), (-1, 1), (-1, -1), (1, -1)])
 
 
@@ -165,13 +167,15 @@ class Placa:
     def __init__(s, k, D, semilla=0):
         s.k, s.D, s.semilla = k, D, semilla
         s.n = (round(D["ancho"] / S) + 1, round(D["alto"] / S) + 1)
-        s.pads = []
+        s.pads, s.taladro = [], {}
         for h in D["huellas"]:
             a = math.radians(h["giro"])
             for p in h["pads"]:
+                s.taladro[f"{h['ref']}.{p['n']}"] = h["taladro"]
                 x = h["x"] + p["dx"] * math.cos(a) + p["dy"] * math.sin(a)
                 y = h["y"] - p["dx"] * math.sin(a) + p["dy"] * math.cos(a)
-                s.pads.append((x, y, h["corona"] / 2, p["red"] or f"libre {h['ref']}.{p['n']}", f"{h['ref']}.{p['n']}", h["ref"][0] == "R" and ohmios(h["valor"]) >= 1000))
+                l = (p["l"] * math.cos(a), -p["l"] * math.sin(a))              # las almohadillas de la Ra-02 son alargadas y están en una sola cara
+                s.pads.append((x, y, h["corona"] / 2, p["red"] or f"libre {h['ref']}.{p['n']}", f"{h['ref']}.{p['n']}", h["ref"][0] == "R" and ohmios(h["valor"]) >= 1000, l, (0, 1) if h["taladro"] else (0,)))
         s.redes = {}
         for p in s.pads:
             s.redes.setdefault(p[3], []).append(p)
@@ -192,12 +196,31 @@ class Placa:
 
     def duro(s, red, r):
         """Casillas prohibidas para una pista de radio r de esa red: coronas ajenas y bordes."""
-        m = np.zeros(s.n, np.int16)
-        for x, y, rp, q, *_ in s.pads:
-            if q != red:
-                cuad = 1.0
-                _disco(m, x, y, (rp * cuad) + r + max(rg.separa(red), rg.separa(q)) + MARGEN, 1)
-        return (m > 0) | s.borde(r)
+        m = np.zeros((2, *s.n), np.int16)
+        for x, y, rp, q, _, _, l, caras in s.pads:
+            for k in caras:
+                if q != red:
+                    _tramo(m[k], x - l[0], y - l[1], x + l[0], y + l[1], rp + r + max(rg.separa(red), rg.separa(q)) + MARGEN, 1)
+        m = (m > 0) | s.borde(r)
+        X, Y = s.x[:, None], s.y[None, :]
+        for z in s.D["sin_pistas"]:
+            m[0] |= (X > z["x0"] - r) & (X < z["x1"] + r) & (Y > z["y0"] - r) & (Y < z["y1"] + r)
+        return m
+
+    def duro_via(s, red, mas=0.):
+        """Lo mismo para una vía, que pasa por las dos caras. Tampoco puede caer en una almohadilla: se tragaría el estaño."""
+        r = rg.VIA / 2 + mas
+        m = s.duro(red, r).any(0).astype(np.int16)
+        if red != "GND":                    # entre la vía y el canto cabe una tira de masa o no cabe; con 0,25 mm justos queda un hilo roto
+            X, Y = s.x[:, None], s.y[None, :]
+            d = np.minimum(np.minimum(X, s.D["ancho"] - X), np.minimum(Y, s.D["alto"] - Y)) - rg.VIA / 2 - max(rg.SEPARA_MASA, rg.separa(red)) - rg.BORDE_MIN
+            m[(d > .15) & (d < .32)] = 1
+        for x, y, rp, q, n, _, l, caras in s.pads:
+            if len(caras) == 1:
+                _tramo(m, x - l[0], y - l[1], x + l[0], y + l[1], rp + r + .1, 1)
+            elif q == red:                  # entre dos taladros tiene que quedar material, aunque sean de la misma red
+                _disco(m, x, y, s.taladro[n] / 2 + rg.VIA_TALADRO / 2 + ENTRE_TALADROS + mas, 1)
+        return m > 0
 
     def junta(s):
         """Todas las pistas en dos tablas, para mirarlas de una vez."""
@@ -233,29 +256,30 @@ class Placa:
         return T, V
 
     def _une(s, red, P, T, V, juntas, grupo, r, rc, pf, estricto):
-        lleno, dp, dv = s.duro(red, r), s.duro(red, rc), s.duro(red, rg.VIA / 2)       # donde no cabe la pista entera, va con su cuello
+        lleno, dp, dv = s.duro(red, r), s.duro(red, rc), s.duro_via(red)       # donde no cabe la pista entera, va con su cuello
         bp, bv = s.blando(red, r), s.blando(red, rg.VIA / 2)
         if rc < r:
             b2 = s.blando(red, rc)
-            bp[:, lleno] = b2[:, lleno]
+            bp[lleno] = b2[lleno]
         cos = np.empty((2, *s.n), np.float32)
         for k in (0, 1):
             cos[k] = (1. if k == 0 else CAPA_B) * (1 + pf * bp[k] + s.hist[k])
-            cos[k][lleno] *= 3
-            cos[k][dp] = 1e9
+            cos[k][lleno[k]] *= 3
+            cos[k][dp[k]] = 1e9
             if estricto:
                 cos[k][bp[k] > 0] = 1e9
         bv = bv.sum(0)
         via = (VIA_COSTE * (12 if rg.ancho(red) > 1 else 1) * (1 + pf * bv + s.hist.sum(0))).astype(np.float32)      # la corriente de la batería, mejor sin vías
         via[dv | ((bv > 0) & estricto)] = 1e9
         while grupo - juntas:              # siempre la patilla que salga más barata
+            via[s.cerca_de(V)] = 1e9
             ini = np.zeros((2, *s.n), np.uint8)
             fin = np.zeros((2, *s.n), np.uint8)
-            for i, (x, y, rp, *_) in enumerate(P):
+            for i, (x, y, rp, *_, caras) in enumerate(P):
                 if i not in juntas and i not in grupo:
                     continue
                 m = ini if i in juntas else fin
-                for k in (0, 1):
+                for k in caras:
                     _disco(m[k], x, y, min(.12, rp), 1)
             for k, a, b, c, d, _ in T:
                 _tramo(ini[k], a, b, c, d, .08, 1)
@@ -282,6 +306,7 @@ class Placa:
     def anchos(s, t, lleno, w, wc):
         """Parte un tramo donde la pista tiene que estrecharse."""
         k, a, b, c, d = t
+        lleno = lleno[k]
         L = math.hypot(c - a, d - b)
         if L < 1e-6:
             return []
@@ -341,6 +366,13 @@ class Placa:
             T += [[k, *a, *b] for a, b in zip(m, m[1:])]
         return T, V
 
+    def cerca_de(s, V):
+        """Sitios donde otra vía quedaría demasiado cerca de estas."""
+        m = np.zeros(s.n, np.int16)
+        for x, y in V:
+            _disco(m, x, y, rg.VIA_TALADRO + ENTRE_TALADROS, 1)
+        return m > 0
+
     def choca(s, red, suma=.5):
         """¿Cuántos tramos de esta red quedan demasiado cerca de otra?"""
         s.junta()
@@ -351,7 +383,12 @@ class Placa:
         """La patilla de masa n se ha quedado encerrada: entra en el reparto con la patilla de masa de una pieza cercana."""
         G = s.redes["GND"]
         a = next(p for p in G if p[4] == n)
-        s.masa_antes.append((a, min((p for p in G if p[4][0] != "W" and p[4] != n), key=lambda p: math.hypot(p[0] - a[0], p[1] - a[1]))))
+        juntas = {n}                                    # las que ya están unidas a ella por una pista no sirven: estarían igual de encerradas
+        for _ in s.masa_antes:
+            for x, y in s.masa_antes:
+                if {x[4], y[4]} & juntas:
+                    juntas |= {x[4], y[4]}
+        s.masa_antes.append((a, min((p for p in G if p[4][0] != "W" and p[4] not in juntas), key=lambda p: math.hypot(p[0] - a[0], p[1] - a[1]))))
         s.ori.pop("GND", None)
 
     def resuelve(s, vueltas=90, lim=150):
@@ -387,6 +424,36 @@ class Placa:
             M = [r for r in orden if s.choca(r, 0.)]
         return M
 
+    def sobras(s, red, corta=.8):
+        """Quita los trocitos de pista que no hacen falta: la red sigue unida sin ellos."""
+        T, V = s.ori[red]
+        toca = lambda a, b: a[0] == b[0] and (min(_ps(*a[i:i + 2], *b[1:5])[0] for i in (1, 3)) < .48 * b[5] or min(_ps(*b[i:i + 2], *a[1:5])[0] for i in (1, 3)) < .48 * a[5])
+
+        def trozos(T):
+            pad = list(range(len(T) + len(V) + len(s.redes[red])))
+
+            def raiz(a):
+                while pad[a] != a:
+                    a = pad[a]
+                return a
+            for i, a in enumerate(T):
+                for j in range(i):
+                    if toca(a, T[j]):
+                        pad[raiz(i)] = raiz(j)
+                for j, (x, y) in enumerate(V):
+                    if _ps(x, y, *a[1:5])[0] < rg.VIA / 2 * .9:
+                        pad[raiz(i)] = raiz(len(T) + j)
+                for j, p in enumerate(s.redes[red]):
+                    if a[0] in p[7] and _ps(p[0], p[1], *a[1:5])[0] < p[2] * .9:
+                        pad[raiz(i)] = raiz(len(T) + len(V) + j)
+            return len({raiz(i) for i in range(len(pad))})
+        n = trozos(T)
+        for t in sorted((t for t in T if math.dist(t[1:3], t[3:5]) < corta), key=lambda t: math.dist(t[1:3], t[3:5])):
+            U = [x for x in T if x is not t]
+            if trozos(U) <= n:
+                T = U
+        s.ori[red] = (T, V)
+
     def largo_de(s, tv):
         return sum(math.hypot(a[1] - a[3], a[2] - a[4]) * (1 if a[0] == 0 else CAPA_B) for a in tv[0]) + 2.5 * len(tv[1])
 
@@ -398,10 +465,11 @@ class Placa:
         """Dónde llega el plano de masa en cada capa (con el ancho mínimo) y a qué trozo pertenece cada corona de GND."""
         r = .13
         L = np.zeros((2, *s.n), bool)
-        base = np.zeros(s.n, np.int16)
-        for x, y, rp, q, *_ in s.pads:
-            if q != "GND":
-                _disco(base, x, y, rp + max(rg.SEPARA_MASA, rg.separa(q)) + r, 1)
+        base = np.zeros((2, *s.n), np.int16)
+        for x, y, rp, q, _, _, l, caras in s.pads:
+            for k in caras:
+                # alrededor de las patillas de masa el plano también se corta (alivio térmico): solo llega por cuatro radios
+                _tramo(base[k], x - l[0], y - l[1], x + l[0], y + l[1], rp + (ALIVIO if q == "GND" else max(rg.SEPARA_MASA, rg.separa(q))) + r, 1)
         base = (base > 0) | s.borde(r + .15)
         for k in (0, 1):
             m = np.zeros(s.n, np.int16)
@@ -414,7 +482,7 @@ class Placa:
                         _tramo(m, a, b, c, d, w / 2 + sep, 1)
                 for a, b in V:
                     _disco(m, a, b, rg.VIA / 2 + sep, 1)
-            L[k] = ~((m > 0) | base)
+            L[k] = ~((m > 0) | base[k])
         return L
 
     def masa(s):
@@ -431,11 +499,17 @@ class Placa:
                     a = pad[a]
                 return a
             T, V = s.ori["GND"]
-            nudos = [(p[0], p[1], p[2] + .3, p[4]) for p in s.redes["GND"]] + [(x, y, rg.VIA / 2 + .05, f"via {i}") for i, (x, y) in enumerate(V)]
-            for x, y, r, n in nudos:
-                for k in (0, 1):
+            nudos = [(p[0], p[1], p[2] + .3, p[4], p[7], p[6]) for p in s.redes["GND"]] + [(x, y, rg.VIA / 2 + .05, f"via {i}", (0, 1), None) for i, (x, y) in enumerate(V)]
+            for x, y, r, n, caras, l in nudos:
+                for k in caras:
                     m = np.zeros(s.n, np.uint8)
-                    _disco(m, x, y, r, 1)
+                    if l is None:
+                        _disco(m, x, y, r, 1)
+                    else:                       # KiCad une cada patilla al plano con cuatro radios: tiene que haber plano al final de uno
+                        q = r - .3 + ALIVIO + .2
+                        g = .7071              # en las coronas redondas KiCad los pone en diagonal; en las almohadillas de la Ra-02, rectos
+                        for dx, dy in ((g, g), (-g, g), (g, -g), (-g, -g)) if len(caras) == 2 else ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                            _disco(m, x + dx * (q + abs(l[0])), y + dy * (q + abs(l[1])), .06, 1)
                     for z in np.unique(la[k][m > 0]):
                         if z:
                             pad[raiz((k, int(z)))] = raiz(n)
@@ -445,8 +519,8 @@ class Placa:
                 for z in np.unique(la[k][m > 0]):
                     if z:
                         pad[raiz((k, int(z)))] = raiz(f"pista {i}")
-                for x, y, r, n in nudos:
-                    if min(math.hypot(x - a, y - b), math.hypot(x - c, y - d)) < r:
+                for x, y, r, n, caras, _ in nudos:
+                    if k in caras and min(math.hypot(x - a, y - b), math.hypot(x - c, y - d)) < r:
                         pad[raiz(n)] = raiz(f"pista {i}")
             G = {}
             for p in s.redes["GND"]:
@@ -457,20 +531,22 @@ class Placa:
             otros = [p for q in G.values() if q is not g for p in q]
             r = rg.PISTA_GND / 2
             cos = np.empty((2, *s.n), np.float32)
-            dp, dv = s.duro("GND", r), s.duro("GND", rg.VIA / 2)
+            dp, dv = s.duro("GND", r), s.duro_via("GND") | s.cerca_de(V)
             bp, bv = s.blando("GND", r), s.blando("GND", rg.VIA / 2).sum(0)
             for k in (0, 1):
                 cos[k] = 1 if k == 0 else 1.2
-                cos[k][dp | (bp[k] > 0)] = 1e9
+                cos[k][dp[k] | (bp[k] > 0)] = 1e9
             via = np.full(s.n, 12, np.float32)
             via[dv | (bv > 0)] = 1e9
             ini, fin = np.zeros((2, *s.n), np.uint8), np.zeros((2, *s.n), np.uint8)
             z0, z1 = {raiz(p[4]) for p in g}, {raiz(p[4]) for p in otros}
             for k in (0, 1):
-                for x, y, rp, *_ in g:
-                    _disco(ini[k], x, y, .12, 1)
-                for x, y, rp, *_ in otros:
-                    _disco(fin[k], x, y, .12, 1)
+                for x, y, *_, caras in g:
+                    if k in caras:
+                        _disco(ini[k], x, y, .12, 1)
+                for x, y, *_, caras in otros:
+                    if k in caras:
+                        _disco(fin[k], x, y, .12, 1)
                 for z in range(1, la[k].max() + 1):      # también vale llegar al plano, lejos de su canto
                     if (la[k] == z).sum() > 150:
                         if raiz((k, z)) in z1:
@@ -490,7 +566,10 @@ class Placa:
             V += v
         # vías de cosido: cada 6 mm como mucho donde las dos capas están libres
         L = s.plano()
-        libre = L[0] & L[1] & ~s.duro("GND", rg.VIA / 2 + .1) & (s.blando("GND", rg.VIA / 2 + .1).sum(0) == 0)
+        la = [label(L[k], np.ones((3, 3)))[0] for k in (0, 1)]
+        buena = raiz(s.redes["GND"][0][4])              # al menos una de las dos caras tiene que ser del plano grande, no de una isla suelta
+        unida = [np.isin(la[k], [z for z in range(1, la[k].max() + 1) if raiz((k, z)) == buena]) for k in (0, 1)]
+        libre = (unida[0] | unida[1]) & L[0] & L[1] & ~s.duro_via("GND", .1) & (s.blando("GND", rg.VIA / 2 + .1).sum(0) == 0)
         puestas = [(p[0], p[1]) for p in s.redes["GND"]] + list(V)
         for i in range(10, s.n[0], 10):
             for j in range(10, s.n[1], 10):
@@ -525,7 +604,7 @@ def _codo(cos, a, b, tope):
     return mejor and mejor[1]
 
 
-def hazlo(k, D, semilla=0):
+def hazlo(k, D, semilla=0, nombre=""):
     p = Placa(k, D, semilla)
     M = p.resuelve()
     for _ in range(12):
@@ -535,19 +614,57 @@ def hazlo(k, D, semilla=0):
         print(f"  placa {k}: {n} (masa) está encerrada; se vuelve a repartir", flush=True)
         p.libera(n)
         M = p.resuelve()
+    for r in p.ori:
+        if r != "GND":
+            p.sobras(r)
     if M or p.masa_falta:
         print(f"  placa {k}, semilla {semilla}: no sale")
         return False
     tr = [dict(red=r, capa=t[0], ancho=round(t[5], 3), p=[round(float(x), 4) for x in t[1:5]]) for r, (T, V) in p.ori.items() for t in T]
     vi = [dict(red=r, x=round(float(x), 4), y=round(float(y), 4)) for r, (T, V) in p.ori.items() for x, y in V]
-    (rg.AQUI / f"salida/pistas-{k}.json").write_text(json.dumps(dict(pistas=tr, vias=vi), ensure_ascii=False), encoding="utf-8")
+    (rg.AQUI / f"salida/pistas-{k}{nombre}.json").write_text(json.dumps(dict(pistas=tr, vias=vi), ensure_ascii=False), encoding="utf-8")
     L = [sum(math.hypot(t["p"][0] - t["p"][2], t["p"][1] - t["p"][3]) for t in tr if t["capa"] == c) for c in (0, 1)]
     print(f"  placa {k}: {len(tr)} tramos ({L[0]:.0f} mm en la cara de componentes y {L[1]:.0f} en la de soldadura), {len(vi)} vías")
     return True
+
+
+def uno(a):
+    """Una semilla, en su propio proceso. Devuelve lo que ha escrito y su nota: longitud más 2,5 mm por vía."""
+    import contextlib
+    import io
+    k, D, s = a
+    b = io.StringIO()
+    with contextlib.redirect_stdout(b):
+        ok = hazlo(k, D, s, f"-{s}")
+    f = rg.AQUI / f"salida/pistas-{k}-{s}.json"
+    if not ok:
+        return 1e9, s, b.getvalue(), None
+    t = f.read_text(encoding="utf-8")
+    f.unlink()
+    d = json.loads(t)
+    return sum(math.dist(p["p"][:2], p["p"][2:]) for p in d["pistas"]) + 2.5 * len(d["vias"]), s, b.getvalue(), t
+
+
+def varias(k, D, semillas):
+    """Prueba varias semillas a la vez y guarda las que salen, de mejor a peor: pistas-B.json, pistas-B-otra1.json..."""
+    from concurrent.futures import ProcessPoolExecutor
+    for f in (rg.AQUI / "salida").glob(f"pistas-{k}-otra*.json"):
+        f.unlink()
+    with ProcessPoolExecutor(len(semillas)) as ex:
+        R = sorted(ex.map(uno, [(k, D, s) for s in semillas]), key=lambda r: r[0])
+    R = [r for r in R if r[3]]
+    for i, (n, s, b, t) in enumerate(R):
+        (rg.AQUI / f"salida/pistas-{k}{f'-otra{i}' if i else ''}.json").write_text(t, encoding="utf-8")
+    print(f"  placa {k}: salen {len(R)} de {len(semillas)} semillas; la mejor, la {R[0][1] if R else '-'}")
+    if R:
+        print(R[0][2].rstrip().splitlines()[-1])
+    return bool(R)
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     D = json.loads((rg.AQUI / "salida/placas.json").read_text(encoding="utf-8"))
     k = sys.argv[1]
-    sys.exit(not hazlo(k, D[k], int(sys.argv[2]) if len(sys.argv) > 2 else 0))
+    q = sys.argv[2] if len(sys.argv) > 2 else "0"
+    import trazar                      # con su nombre: si no, numba guarda las funciones compiladas a nombre de __mp_main__ y los demás programas no pueden leerlas
+    sys.exit(not (trazar.varias(k, D[k], range(int(q[1:]))) if q[0] == "x" else trazar.hazlo(k, D[k], int(q))))

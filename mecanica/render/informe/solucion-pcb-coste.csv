@@ -1,12 +1,10 @@
-pieza;se_suma_eur;se_quita_eur;nota;enlace
-Lo que vuela hoy (lista de materiales);332,48;0,0;;
-Elevador fijo de 12 V Pololu U3V16F12 (sustituye al MT3608, que se queda en el taller);8,3;-2,0;"7,95 USD sin impuestos; se cuenta con el cambio y el IVA que usa la lista para el U3V16F5";https://www.pololu.com/product/4945
-2 transistores IRFU9024N en IPAK (sustituyen a los 2 IRF9540N);1,48;-1,58;"0,74 € con IVA cada uno (RS, Irlanda); 1,24 € en DigiKey";https://es.rs-online.com/web/p/mosfet/5411657
-Contacto de lámina Keystone 209 (polo positivo);0,35;0,0;0,29 € sin IVA (DigiKey);https://www.digikey.fr/en/products/detail/keystone-electronics/209/151583
-Tira de níquel puro de 0,15 x 8 mm (polo negativo);12,1;-10,89;"Vendedor de eBay.de; sustituye al paquete de contactos de muelle, que no caben";https://www.ebay.de/itm/226892171404
-2 tuercas de ojo M3 de acero inoxidable;5,55;0,0;"Tipo DIN 582; 1,19 GBP cada una en GS Products";https://gsproducts.co.uk/stainless-steel-lifting-eye-nuts-din-582-a4-marine-grade
-Cable de silicona de 30 AWG (Ø0,8 mm), 6 colores x 2 m;5,45;0,0;"0,75 USD cada color (Adafruit 2001 a 2006); el de 22 AWG sigue para la batería";https://www.adafruit.com/product/2051
-Dos PCB a medida: pedido entero de 5 + 5 placas (sustituyen a la placa perforada);7,25;-8,03;6,40 $ sin impuestos (JLCPCB), Las dos que vuelan: 1,45 €, Con envío rápido y aduana, el pedido sale por 38,07 €;https://cart.jlcpcb.com/quote
-Silicona neutra transparente, 290 ml;5,39;0,0;Leroy Merlin;https://www.leroymerlin.es/productos/silicona-multiuso-neutra-soudal-290-ml-transparente-82530172.html
-Tira de pines torneados macho y hembra de 2,54 mm (enchufe del hilo);3,0;0,0;Precio ESTIMADO [PENDIENTE: elegir tienda];
-TOTAL;358,85;;"límite: 500 €; sin envíos ni aduanas";
+grupo;piezas;coste_eur;nota
+Energía;2;18,8;
+Módulos de vuelo;12;107,6;
+Alta tensión y propulsor;10;82,18;
+Semiconductores y protección;12;8,77;
+Resistencias y condensadores;17;6,59;
+Montaje y cables;10;74,27;
+Estructura;5;36,86;
+Paracaídas;4;45,91;
+TOTAL;;380,98;"límite: 500 €; sin envíos ni aduanas. Es la suma de las líneas con vuela = si de hardware/lista-de-materiales.csv"

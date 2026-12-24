@@ -67,8 +67,10 @@ def laminas(k):
                     ax.add_collection(LineCollection(q, colors="#c98a3c", linewidths=w * pt, capstyle="round"))
                 ax.add_collection(PatchCollection([Circle(v["p"], v["d"] / 2) for v in C["vias"]], fc="#c98a3c", ec="none"))
                 ax.add_collection(PatchCollection([Circle(v["p"], v["t"] / 2) for v in C["vias"]], fc="white", ec="none"))
-            ax.add_collection(PatchCollection([Circle(p["p"], p["d"] / 2) for p in C["pads"]], fc="#e3b341" if hoja < 2 else "#e8e8e8", ec="#777777", lw=.3))
-            ax.add_collection(PatchCollection([Circle(p["p"], p["t"] / 2) for p in C["pads"]], fc="white", ec="#777777", lw=.3))
+            ax.add_collection(PatchCollection([Circle(p["p"], p["d"] / 2) for p in C["pads"] if p["t"]], fc="#e3b341" if hoja < 2 else "#e8e8e8", ec="#777777", lw=.3))
+            if not c:                                # almohadillas sin agujero, solo en la cara de componentes
+                ax.add_collection(LineCollection([(p["a"], p["b"]) for p in C["pads"] if not p["t"]], colors="#e3b341" if hoja < 2 else "#cccccc", linewidths=1.2 * pt, capstyle="round"))
+            ax.add_collection(PatchCollection([Circle(p["p"], p["t"] / 2) for p in C["pads"] if p["t"]], fc="white", ec="#777777", lw=.3))
             if hoja < 2:
                 ax.add_collection(PatchCollection([PathPatch(camino(s)) for s in C["seri"][c]], fc="black", ec="none", zorder=5))
             else:

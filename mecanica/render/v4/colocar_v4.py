@@ -13,17 +13,15 @@ from piezas_v4 import AQUI, G, Cotas, u_col, z_fila
 
 P = Cotas()
 SAL = AQUI / "posiciones-v4.csv"
-FIJOS = {"U4": ("A", 1, 4, 0, 0), "U5": ("A", 1, 4, 0, 0)}     # se rellena abajo con la columna buena
-CANTO = dict(U4=3.1, U5=3.1, U7=3.55)   # altura en los bordes de los módulos (lo alto queda en el centro); luego se comprueba con sólidos
+CANTO = dict(U4=3.2, U5=4.9, U7=4.55)   # altura en los bordes de los módulos (lo alto queda en el centro); luego se comprueba con sólidos
 RESERVA = 2      # filas de arriba para los cables
+REJILLA = 1      # posiciones por cada 2,54 mm: en la placa perforada, solo los agujeros
 
 
 def fijos():
-    # U4: patillas en x = 1,27 (30..16) y -21,59 (15..1). La patilla 1 (EN) es la de abajo de la columna de -x.
-    # En la placa A, u = -x.  U5: patillas en x = 21,59, la 1 arriba.
-    c4 = round(-1.27 / G + (P.cols - 1) / 2)
-    c5 = round(-21.59 / G + (P.cols - 1) / 2)
-    return {"U4": ("A", c4, 4, 0, 0), "U5": ("A", c5, 4, 0, 0)}
+    # U4: columnas de patillas en u = -3,81 (30..16) y 21,59 (15..1): lo más a la derecha que deja la funda. En la placa A, u = -x.
+    # La patilla 1 (EN) es la de abajo de la columna de la derecha; el USB queda arriba, debajo de su agujero de la tapa.
+    return {"U4": ("A", 8, 6, 0, 0)}
 
 
 def prohibidas(k):
@@ -41,8 +39,8 @@ def prohibidas(k):
 
 
 @nb.njit(cache=True, nogil=True)
-def _pon(i, est, tab, bx):
-    u, z = est[i, 1] * 2.54, est[i, 2] * 2.54
+def _pon(i, est, tab, bx, pp):
+    u, z = est[i, 1] * pp, est[i, 2] * pp
     k = est[i, 0]
     bx[i, 0], bx[i, 1], bx[i, 2], bx[i, 3], bx[i, 4] = tab[i, k, 0] + u, tab[i, k, 1] + u, tab[i, k, 2] - z, tab[i, k, 3] - z, tab[i, k, 4]
 
@@ -71,12 +69,12 @@ def _malo(i, bx, n, reg, yf, rl, g):
 
 
 @nb.njit(cache=True, nogil=True)
-def _red(r, est, pin, rp, ru, ri, pes, top):
+def _red(r, est, pin, rp, ru, ri, pes, top, pp):
     a = c = 1e9
     b = d = -1e9
     for t in range(rp[r], rp[r + 1]):
         i, q = ru[t], ri[t]
-        x, z = pin[i, est[i, 0], q, 0] + est[i, 1] * 2.54, pin[i, est[i, 0], q, 1] - est[i, 2] * 2.54
+        x, z = pin[i, est[i, 0], q, 0] + est[i, 1] * pp, pin[i, est[i, 0], q, 1] - est[i, 2] * pp
         a, b, c, d = min(a, x), max(b, x), min(c, z), max(d, z)
     if top[r] > 0:
         d = max(d, top[r])
@@ -84,22 +82,22 @@ def _red(r, est, pin, rp, ru, ri, pes, top):
 
 
 @nb.njit(cache=True, nogil=True)
-def _coste(i, j, est, bx, n, reg, yf, rl, g, marca, sello, pin, rp, ru, ri, pes, top, cp_, cr, peso):
+def _coste(i, j, est, bx, n, reg, yf, rl, g, marca, sello, pin, rp, ru, ri, pes, top, cp_, cr, peso, pp):
     """Coste de lo que tocan las piezas i y j (j = -1: solo i). Cada red se cuenta una vez."""
     s = _malo(i, bx, n, reg, yf, rl, g)
     for t in range(cp_[i], cp_[i + 1]):
         marca[cr[t]] = sello
-        s += peso * _red(cr[t], est, pin, rp, ru, ri, pes, top)
+        s += peso * _red(cr[t], est, pin, rp, ru, ri, pes, top, pp)
     if j >= 0:
         s += _malo(j, bx, n, reg, yf, rl, g)
         for t in range(cp_[j], cp_[j + 1]):
             if marca[cr[t]] != sello:
-                s += peso * _red(cr[t], est, pin, rp, ru, ri, pes, top)
+                s += peso * _red(cr[t], est, pin, rp, ru, ri, pes, top, pp)
     return s
 
 
 @nb.njit(cache=True, nogil=True)
-def recuece(n, mov, nf, tab, pin, reg, rp, ru, ri, pes, top, cp_, cr, yf, rl, g, pasos, sem, est, peso, cols, filas):
+def recuece(n, mov, nf, tab, pin, reg, rp, ru, ri, pes, top, cp_, cr, yf, rl, g, pasos, sem, est, peso, cols, filas, pp):
     np.random.seed(sem)
     nr, nm, sello = len(rp) - 1, len(mov), 0
     for i in mov:
@@ -107,8 +105,8 @@ def recuece(n, mov, nf, tab, pin, reg, rp, ru, ri, pes, top, cp_, cr, yf, rl, g,
     marca = np.zeros(nr, np.int64)
     bx = np.zeros((n, 5))
     for i in range(n):
-        _pon(i, est, tab, bx)
-    T0, T1 = 12., .05
+        _pon(i, est, tab, bx, pp)
+    T0, T1, sal = 12., .05, 2.54 / pp
     for p in range(pasos):
         T = T0 * (T1 / T0) ** (p / pasos)
         i, j, w = mov[np.random.randint(nm)], -1, np.random.random()
@@ -120,37 +118,38 @@ def recuece(n, mov, nf, tab, pin, reg, rp, ru, ri, pes, top, cp_, cr, yf, rl, g,
                 continue
             b1, b2 = est[j, 1], est[j, 2]
         sello += 1
-        c0 = _coste(i, j, est, bx, n, reg, yf, rl, g, marca, sello, pin, rp, ru, ri, pes, top, cp_, cr, peso)
+        c0 = _coste(i, j, est, bx, n, reg, yf, rl, g, marca, sello, pin, rp, ru, ri, pes, top, cp_, cr, peso, pp)
         if j >= 0:
             est[i, 1], est[i, 2], est[j, 1], est[j, 2] = b1, b2, a1, a2
         elif w < .35:
             est[i, 0] = np.random.randint(nf[i])
         elif w < .92:
-            d = 1 + int(9 * math.sqrt(T / T0))
+            d = 1 + int(9 * sal * math.sqrt(T / T0))
             est[i, 1] = min(cols - 1, max(0, a1 + np.random.randint(-d, d + 1)))
             est[i, 2] = min(filas - 1, max(0, a2 + np.random.randint(-d, d + 1)))
         else:
             est[i, 0], est[i, 1], est[i, 2] = np.random.randint(nf[i]), np.random.randint(1, cols - 1), np.random.randint(2, filas)
-        _pon(i, est, tab, bx)
+        _pon(i, est, tab, bx, pp)
         if j >= 0:
-            _pon(j, est, tab, bx)
+            _pon(j, est, tab, bx, pp)
         sello += 1
-        c1 = _coste(i, j, est, bx, n, reg, yf, rl, g, marca, sello, pin, rp, ru, ri, pes, top, cp_, cr, peso)
+        c1 = _coste(i, j, est, bx, n, reg, yf, rl, g, marca, sello, pin, rp, ru, ri, pes, top, cp_, cr, peso, pp)
         if c1 > c0 and np.random.random() > math.exp((c0 - c1) / T):
             est[i, 0], est[i, 1], est[i, 2] = a0, a1, a2
             if j >= 0:
                 est[j, 1], est[j, 2] = b1, b2
-                _pon(j, est, tab, bx)
-            _pon(i, est, tab, bx)
+                _pon(j, est, tab, bx, pp)
+            _pon(i, est, tab, bx, pp)
     m = l = 0.
     for i in range(n):
         m += _malo(i, bx, n, reg, yf, rl, g)
     for r in range(nr):
-        l += _red(r, est, pin, rp, ru, ri, pes, top)
+        l += _red(r, est, pin, rp, ru, ri, pes, top, pp)
     return m, l
 
 
-def coloca(k, semillas=8, pasos=6_000_000, g=.25, peso=.15):
+def coloca(k, semillas=8, pasos=6_000_000, g=.25, peso=.15, nota=None, desde=0):
+    """nota: función que puntúa cada resultado (menos es mejor); sin ella gana el que menos se pisa y, a igualdad, el de conexiones más cortas."""
     F = {r: v for r, v in fijos().items() if v[0] == k}
     refs = [r for r, q in cp.PLACA.items() if q == k]
     n = len(refs)
@@ -161,15 +160,16 @@ def coloca(k, semillas=8, pasos=6_000_000, g=.25, peso=.15):
     for i, x in enumerate(fo):
         for j, (_, pp, (a, b, c, d), h) in enumerate(x):
             h = CANTO.get(refs[i], h)
-            tab[i, j] = (a + u_col(0, P), b + u_col(0, P), c + z_fila(0, P), d + z_fila(0, P), h)
+            c0, f0 = F[refs[i]][1:3] if refs[i] in F else (0, 0)           # las piezas fijas pueden estar fuera de la rejilla
+            tab[i, j] = (a + u_col(c0, P), b + u_col(c0, P), c + z_fila(f0, P), d + z_fila(f0, P), h)
             for q, (dc, df) in enumerate(pp):
-                pin[i, j, q] = (u_col(dc, P), z_fila(df, P))
+                pin[i, j, q] = (u_col(c0 + dc, P), z_fila(f0 + df, P))
     ix = {r: i for i, r in enumerate(refs)}
     redes = {}
-    for pt, red in cp.RED.items():
-        r, q = pt.split(".")
-        if red and r in ix and int(q) <= len(fo[ix[r]][0][1]):
-            redes.setdefault(red, []).append((ix[r], int(q) - 1))
+    for r, i in ix.items():
+        for q in range(len(fo[i][0][1])):
+            if cp.red(cp.pin(r, q)):
+                redes.setdefault(cp.red(cp.pin(r, q)), []).append((i, q))
     fuera = {red for pt, red in cp.RED.items() if red and pt.split(".")[0] not in ix}
     nom = [r for r in redes if len(redes[r]) > 1 or r in fuera]
     rp = np.cumsum([0] + [len(redes[r]) for r in nom])
@@ -181,20 +181,19 @@ def coloca(k, semillas=8, pasos=6_000_000, g=.25, peso=.15):
     crr = np.array([j for x in cr for j in x], np.int64)
     mov = np.array([i for i, r in enumerate(refs) if r not in F])
     est0 = np.zeros((n, 3), np.int64)
-    for r, (_, c, f, a, b) in F.items():
-        est0[ix[r]] = (0, c, f)
     reg = np.array(prohibidas(k), float)
-    ar = [(n, mov, nf, tab, pin, reg, rp, ru, ri, pes, top, cpp, crr, P.yOut, P.Resq - .1, g, pasos, s, est0.copy(), peso, P.cols, P.filas) for s in range(semillas)]
+    ar = [(n, mov, nf, tab, pin, reg, rp, ru, ri, pes, top, cpp, crr, P.yOut, P.Resq - .1, g, pasos, s, est0.copy(), peso, (P.cols - 1) * REJILLA + 1, (P.filas - 1) * REJILLA + 1, G / REJILLA) for s in range(desde, desde + semillas)]
     with ThreadPoolExecutor(semillas) as ex:
         res = list(ex.map(_uno, ar))
     print(f"  placa {k}: {n} piezas; solape y longitud por semilla: {[(round(m, 2), round(l)) for m, l, _ in res]}", flush=True)
-    m, l, est = min(res, key=lambda r: (round(r[0], 2), r[1]))
-    nfm = {r: len(cp.formas(r)) for r in refs}
-    out = {}
-    for i, r in enumerate(refs):
-        j, c, f = map(int, est[i])
-        out[r] = (k, c, f, *((0, 0) if r in F else divmod(j, 4)))
-    return out, m, l
+    def saca(est):
+        out = {}
+        for i, r in enumerate(refs):
+            j, c, f = map(int, est[i])
+            out[r] = F[r] if r in F else (k, *((c, f) if REJILLA == 1 else (c / REJILLA, f / REJILLA)), *divmod(j, 4))
+        return out
+    m, l, est = min(res, key=lambda r: nota(r[0], r[1], saca(r[2])) if nota else (round(r[0], 2), r[1]))
+    return saca(est), m, l
 
 
 def _uno(a):

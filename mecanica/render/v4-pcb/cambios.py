@@ -18,12 +18,17 @@ CAMBIOS = {
     ],
     # ---------------------------------------------------------------- componentes: grueso de la PCB, taladros de verdad e IPAK con su paso real
     "componentes_v4": [
-        ("MH = 1.5            # hueco", "GP = Cotas().gPl\nMH = 1.5            # hueco"),
+        ("HUECO = dict(U2=2.54, U3=2.54, U4=1.5, U5=2.54, U7=2.54)", "GP = Cotas().gPl\nHUECO = dict(U2=2.54, U3=2.54, U4=.8, U5=0., U7=2.54)"),
+        ("SUELTA = False      #", "SUELTA = True       #"),            # la Ra-02 se suelda sin adaptador: con él no cabe al lado del ESP32
+        ("FILAS4 = 10         #", "FILAS4 = 25.25 / G  #"),            # la distancia que da Joy-it
+        # C5 y C6 filtran lo que lee el ESP32 (batería y tapón): en la PCB van junto a él, y la placa B se queda más despejada
+        ('A="C7 C8 C9', 'A="C5 C6 C7 C8 C9'),
+        ('B="C1 C2 C3 C4 C5 C6 C12', 'B="C1 C2 C3 C4 C12'),
         ("def patilla(u, h1, gp=1.5, r=.3):", "def patilla(u, h1, gp=GP, r=.3):"),
         ('VAL.get(ref, ""), 1.5', 'VAL.get(ref, ""), GP'),
         # IPAK con su paso real (2,286 mm): en la placa perforada había que abrir las patillas a 2,54 mm
-        ('return [("de pie", [(0, 0), (1, 0), (2, 0)], (G - 3.5, G + 3.5, -1.3, 1.3), 9.0), ("tumbado", [(0, 0), (1, 0), (2, 0)]',
-         'return [("de pie", [(.1, 0), (1, 0), (1.9, 0)], (G - 3.5, G + 3.5, -1.3, 1.3), 9.0), ("tumbado", [(.1, 0), (1, 0), (1.9, 0)]'),
+        ('return [("de pie", [(0, 0), (1, 0), (2, 0)], (G - 3.5, G + 3.5, -1.3, 1.45), 9.0), ("tumbado", [(0, 0), (1, 0), (2, 0)]',
+         'return [("de pie", [(.1, 0), (1, 0), (1.9, 0)], (G - 3.5, G + 3.5, -1.3, 1.45), 9.0), ("tumbado", [(.1, 0), (1, 0), (1.9, 0)]'),
         ("-gp - SOLD, 2.0) for x in (0, G, 2 * G)]", "-gp - SOLD, 2.0) for x in (.1 * G, G, 1.9 * G)]"),
         ("-.25, 2.4, 1.3, 1.8) for x in (0, G, 2 * G)]", "-.25, 2.4, 1.3, 1.8) for x in (.1 * G, G, 1.9 * G)]"),
         ("        pun = [(u_col(c, P), z_fila(f, P)) for c in range(P.cols) for f in range(P.filas)]",
@@ -34,7 +39,8 @@ CAMBIOS = {
         ("    rp = np.cumsum([0] + [len(redes[r]) for r in nom])", "    nom += extra(redes, ix)\n    rp = np.cumsum([0] + [len(redes[r]) for r in nom])"),
         ('.7 if r in ("+3V3", "VBIAS", "+5V") else 1. for r in nom]', '.7 if r in ("+3V3", "VBIAS", "+5V") else PESO.get(r, 1.) for r in nom]'),
         ('top = np.array([P.zPl1 - G if r in fuera and r != "GND" else 0. for r in nom])', 'top = np.array([P.zPl1 - G if r in fuera and r != "GND" or r in SUBE else 0. for r in nom])'),
-        ("np.random.randint(3, filas - 2)", "np.random.randint(4, filas - 2)"),
+        ("np.random.randint(2, cols - 2), np.random.randint(3, filas - 2)", "np.random.randint(8, cols - 8), np.random.randint(16, filas - 8)"),
+        ("REJILLA = 1 ", "REJILLA = 4 "),
     ],
     # ---------------------------------------------------------------- la copia del modelo que se guarda en disco: se rehace si cambia algo de aquí
     "mundo_v4": [
@@ -49,10 +55,11 @@ CAMBIOS = {
             une_(a, b)
 """),
         ('"grueso de la placa: 1,5 mm (Reichelt)"', '"grueso de la PCB: 1,6 mm; el fabricante admite ±10 %, y con 1,76 mm quedan 0,02 mm por lado"'),
+        ('U5=("adaptador de 27,7 x 20,4 mm, de otro vendedor", 1.0)', 'U5=("16 x 17 x 3,2 mm, hoja de datos de Ai-Thinker", .3)'),
         ('"Soldaduras y puentes con la caja de alta tensión"', '"Soldaduras con la caja de alta tensión"'),
         ("""    c("Un puente (PA010) corrido 1 mm", movida("PA010", (1.0, 0, 0)), {"PA010"})""",
          """    c("La placa A, 0,5 mm movida hacia fuera", movida("Placa A", (0, .5, 0)), {"Placa A"})
-    c("Un componente (C16) 1 mm más alto", movida("C16", (0, -1., 0)), {"C16"})"""),
+    c("Un componente (C1) 1,5 mm más alto", movida("C1", (0, -1.5, 0)), {"C1"})"""),
         ("""    H2 = [h for h in H if h is not H[20]]""", """    H = __import__("placas_pcb").unidos(P, pines, L)
     g, o = [i for i, x in enumerate(H) if len(x) > 2][:2]
     H2 = [x[1:] if i == g else x for i, x in enumerate(H)]"""),
@@ -72,9 +79,18 @@ CAMBIOS = {
     ad("Electronica", f"Dos PCB de 50,8 x 61 x {P.gPl:.1f} mm".replace(".", ","), fr * .9 + cu * .85 + bz * .7, fr + cu + bz, fr * 1.1 + cu * 1.15 + bz * 1.5, f"Modelo: FR4 {fr:.1f} g (±10 % de grueso), cobre de 35 µm {cu:.1f} g, barniz y letras {bz:.1f} g")"""),
         ('"Soldaduras, puentes, cables y antena"', '"Soldaduras, cables y antena"'),
         ('soldadura {so:.1f} g, puentes {pu:.1f} g, cables', 'soldadura {so:.1f} g, cables'),
-        ("""    ("Hilo Kynar de 30 AWG (Ø0,5 mm) para los puentes, 30 m", 24.86 * 1.21, 0, "24,86 USD el carrete (DigiKey); se usan 2,6 m", "https://www.digikey.com/en/products/detail/R30W-0100/K397-ND/221682"),
-""", """    *__import__("precio_pcb").LINEAS,
-"""),
+        # la radio va sin adaptador y con su latiguillo, que en la v4 no se contaba
+        ('VIEJO = {"Placa', 'VIEJO = {"Radio Ra-02 con adaptador", "Placa'),
+        ("""    ac = vol(lambda s: s.ref.startswith(("Tuercas M3",""", """    ad("Electronica", "Radio Ra-02, sin adaptador", .4, .5, .6, "Hoja de datos de Ai-Thinker: 0,45 g")
+    ad("Electronica", "Latiguillo IPEX de la radio", .2, .3, .6, "Supuesto: 50 mm de cable coaxial de 1,1 a 1,4 mm y su clavija; [PENDIENTE: pesarlo]")
+    ac = vol(lambda s: s.ref.startswith(("Tuercas M3","""),
+        # el coste sale entero de la lista de materiales: así hay una sola cifra
+        ("""    antes = 332.48
+    c = antes + sum(a + b for _, a, b, *_ in COSTE)
+    print(f"  coste de lo que vuela: {antes:.2f} -> {c:.2f} €")""", """    G_, c = __import__("precio_pcb").lista()
+    print(f"  coste de lo que vuela, sumado de hardware/lista-de-materiales.csv: {c:.2f} €")"""),
+        ('["pieza", "se_suma_eur", "se_quita_eur", "nota", "enlace"], [["Lo que vuela hoy (lista de materiales)", antes, 0., "", ""], *[[a, round(b, 2), round(float(d), 2), n, e] for a, b, d, n, e in COSTE], ["TOTAL", round(c, 2), "", "límite: 500 €; sin envíos ni aduanas", ""]]',
+         '["grupo", "piezas", "coste_eur", "nota"], [*G_, ["TOTAL", "", round(c, 2), "límite: 500 €; sin envíos ni aduanas. Es la suma de las líneas con vuela = si de hardware/lista-de-materiales.csv"]]'),
     ],
     # ---------------------------------------------------------------- cables: que dejen libre el paso por el que entra la microSD
     "rutas_v4": [

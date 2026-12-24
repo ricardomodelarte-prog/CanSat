@@ -1,12 +1,28 @@
-# Las dos PCB del CanSat
+# Las dos PCB del CanSat (v1.1)
 
-> **⛔ NO PEDIR la v1.0.** Hay huellas que no coinciden con los módulos reales. Si se fabrica, los módulos no se pueden montar.
+> **✅ Buena: la v1.1. ⛔ NO PIDAS la v1.0.** Los zip que empiezan por `NO-PEDIR` tienen mal las huellas de U2, U3, U4 y U5. Se guardan solo como prueba.
+>
+> **Antes de pedir la v1.1 hay que medir las piezas** y hacer la prueba de papel.
 
-Aviso del 24 de diciembre de 2026. Lo que está mal en la v1.0:
+El informe completo está en [`solucion-pcb.md`](../../mecanica/render/informe/solucion-pcb.md): qué estaba mal, qué ha cambiado, [qué hay que medir](../../mecanica/render/informe/solucion-pcb.md#9-qué-hay-que-medir-antes-de-pedir) y [cómo se hace el pedido](../../mecanica/render/informe/solucion-pcb.md#10-cómo-hacer-el-pedido).
 
-- **U2 y U3 (elevadores Pololu).** Las tres patillas están en el lado corto del módulo, no en el largo, y su orden sale al revés: VIN y VOUT quedan cruzados.
-- **U5 (radio Ra-02 con adaptador).** El adaptador que se iba a comprar tiene dos filas de 8 patillas. La huella solo tiene una.
+| Archivo | Qué es |
+|---|---|
+| [`cansat_A.pdf`](cansat_A.pdf) y [`cansat_B.pdf`](cansat_B.pdf) | Las dos caras y el plano de montaje de cada placa, a escala 3:1 |
+| [`cansat_pcb.pdf`](cansat_pcb.pdf) | El esquema |
+| `cansat_A.kicad_pcb` y `cansat_B.kicad_pcb` | Las placas, para abrirlas con KiCad 10 |
+| [`fabricacion/`](fabricacion/) | Un zip por placa, con gerbers y taladros: [`cansat_A_v1.1.zip`](fabricacion/cansat_A_v1.1.zip) y [`cansat_B_v1.1.zip`](fabricacion/cansat_B_v1.1.zip) |
+| [`datos-reales.csv`](datos-reales.csv) y [`datos-reales-patillas.csv`](datos-reales-patillas.csv) | Las medidas de las piezas **reales**, con la fuente de cada una |
+| [`comprobacion-pcb.csv`](comprobacion-pcb.csv) y [`comprobacion-esquema.csv`](comprobacion-esquema.csv) | Los resultados de las comprobaciones |
+| [`anchos-de-pista.csv`](anchos-de-pista.csv) | La corriente y el ancho de cada red |
+| `cansat_pcb.pretty/` | Las huellas |
+| `programas/` | Los programas que lo hacen y lo comprueban todo |
 
-Se están revisando **todas** las huellas y se prepara la **v1.1**. Los archivos de fabricación de la v1.0 se llaman ahora `NO-PEDIR_…` y se quitarán cuando exista la v1.1.
+## Si al medir una pieza sale otra medida
 
-El informe está en [`solucion-pcb.md`](../../mecanica/render/informe/solucion-pcb.md).
+1. Cambia el dato en `datos-reales.csv` o en `datos-reales-patillas.csv`. **No toques primero el diseño.**
+2. Ejecuta `python hardware/pcb/programas/comparar_modulos.py`. Si la huella no coincide con la pieza, dice cuál y por cuánto.
+3. Corrige la pieza en `mecanica/render/v4/componentes_v4.py`.
+4. Repite `hacer_pcb.py` y `mecanica/render/v4-pcb/hacer_v4_pcb.py`. Los dos tienen que acabar bien.
+
+**¿Por qué en ese orden?** En la v1.0, la huella y su comprobación salían de la misma medida. Estaba mal en los dos sitios y nadie lo vio. Ahora la pieza real y el diseño van en archivos distintos, y el programa los compara.

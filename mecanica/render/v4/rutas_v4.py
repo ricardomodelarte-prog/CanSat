@@ -267,7 +267,7 @@ def cables(P, pos, W):
     piezas = {}
     for ref, (k, c, f, fo, g) in pos.items():
         for i, (dc, df) in enumerate(cp.gira(cp.formas(ref)[fo], g)[1]):
-            red = cp.RED.get(f"{ref}.{i + 1}")
+            red = cp.red(cp.pin(ref, i))
             if red:
                 piezas.setdefault((k, red), []).append((c + dc, f + df))
     # extremos de placa que hay que repartir entre las dos filas de arriba
@@ -534,9 +534,9 @@ def etapa_puentes(P, pos):
         for q, (kk, c, f) in pines.items():
             if kk == k:
                 assert (c, f) not in pin, (q, c, f)
-                pin[(c, f)] = cp.RED.get(q)
-                if cp.RED.get(q):
-                    red.setdefault(cp.RED[q], []).append((c, f))
+                pin[(c, f)] = cp.red(q)
+                if cp.red(q):
+                    red.setdefault(cp.red(q), []).append((c, f))
         for w in L:
             for e in w["ext"]:
                 if e and e[0] == k:

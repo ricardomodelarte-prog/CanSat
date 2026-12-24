@@ -15,6 +15,7 @@ import zipfile
 import numba as nb
 import numpy as np
 
+import comparar_modulos
 import datos_pcb as dp
 import reglas as rg
 from colocar_pcb import distancias, lee
@@ -96,7 +97,7 @@ def lados(pol):
 
 def grupos(C, fino=0.):
     """Patillas unidas por el cobre. fino: no cuenta las pistas más estrechas que esto."""
-    nodos = [(p["n"], (1, 1), [*p["p"], *p["p"]], p["d"] / 2) for p in C["pads"]] + [("", (1, 1), [*v["p"], *v["p"]], v["d"] / 2) for v in C["vias"]]
+    nodos = [(p["n"], (1, int(p["t"] > 0)), [*p["a"], *p["b"]], p["d"] / 2) for p in C["pads"]] + [("", (1, 1), [*v["p"], *v["p"]], v["d"] / 2) for v in C["vias"]]
     nodos += [("", (t["c"] == 0, t["c"] == 1), [*t["a"], *t["b"]], t["w"] / 2) for t in C["pistas"] if t["w"] > fino - 1e-6]
     Z = [lados(z["pol"]) for z in C["zonas"]]
     R = _grupos(np.array([q[2] for q in nodos], float), np.array([q[3] for q in nodos], float), np.array([q[1] for q in nodos], bool), np.vstack(Z) if Z else np.zeros((0, 4)),
@@ -111,7 +112,7 @@ def grupos(C, fino=0.):
 # ------------------------------------------------------------------ circuito
 def previsto(k, D):
     """Patilla o cable de la placa k -> red, según el circuito de la v4 y la tabla de cables (sin mirar la PCB)."""
-    out = {f"{r}.{i + 1}": cp.RED.get(f"{r}.{i + 1}") for r, q in cp.PLACA.items() if q == k for i in range(len(cp.formas(r)[0][1]))}
+    out = {cp.pin(r, i): cp.red(cp.pin(r, i)) for r, q in cp.PLACA.items() if q == k for i in range(len(cp.formas(r)[0][1]))}
     W, L, _ = dp.ru.monta(dp.P, lee())
     red = {f["id"]: f["red"] for f in csv.DictReader((cp.RAIZ / "hardware/tabla-de-cables.csv").open(encoding="utf-8-sig"), delimiter=";")}
     for w in L:
@@ -197,7 +198,7 @@ def main():
                 print(f"    placa {k} {r}: {tot:.0f} mm de pista; {L(lambda w: w >= rg.ancho(r) - 1e-3) / tot:.0%} a {rg.ancho(r)} mm, cuello de {rg.cuello(r)} mm; mínimo por IPC-2221 {rg.ipc2221(rg.REDES[r][0]):.2f}")
         ap("redes de potencia que pasan por una pista más fina que su cuello", k, " ".join(flojas) or 0, 0, not flojas)
         # corona de cobre alrededor del taladro
-        co = min((p["d"] - p["t"]) / 2 for p in C[k]["pads"])
+        co = min((p["d"] - p["t"]) / 2 for p in C[k]["pads"] if p["t"])
         ap("corona mínima de las patillas, mm", k, round(co, 3), rg.CORONA_MIN, co >= rg.CORONA_MIN - 1e-6)
         # separación de ANILLO y VDIV con todo lo demás
         for r, lim in rg.SEPARA_RED.items():
@@ -207,6 +208,9 @@ def main():
         for z in D[k]["sin_cobre"]:
             n = cobre_en(C[k], z)
             ap(f"cobres dentro de la zona de la {z['que']}", k, n, 0, n == 0)
+        for z in D[k]["sin_pistas"]:
+            n = cobre_en(dict(pads=[], vias=C[k]["vias"], pistas=[t for t in C[k]["pistas"] if t["c"] == 0], zonas=[]), z)
+            ap(f"pistas y vías debajo de la {z['que']}", k, n, 0, n == 0)
         # serigrafía y coronas
         s = min((seri_corona(C[k], c) for c in (0, 1)))
         ap("separación mínima entre la serigrafía y las coronas, mm", k, round(s, 3), .15, s >= .15 - 2e-3)
@@ -219,7 +223,7 @@ def main():
         if f.exists():
             z = zipfile.ZipFile(f)
             dr = sum(sum(1 for l in z.read(n).decode().splitlines() if l.startswith("X") and "Y" in l) for n in z.namelist() if n.endswith(".drl"))
-            esp = len(C[k]["pads"]) + len(C[k]["vias"])
+            esp = sum(p["t"] > 0 for p in C[k]["pads"]) + len(C[k]["vias"])
             ap("taladros en el zip de fabricación", k, dr, esp, dr == esp)
             ap("archivos en el zip de fabricación", k, len(z.namelist()), 9, len(z.namelist()) >= 9)
         v = json.loads((dp.SAL / f"drc-{k}.json").read_text(encoding="utf-8"))
@@ -230,6 +234,9 @@ def main():
     for n, v, que in sabotajes(C["B"], prev["B"]):
         print(f"    {'DETECTADO' if v else 'NO DETECTADO'}  {n}: {que}")
         ap("sabotaje detectado: " + n, "B", v, "más de 0", v > 0)
+    q, m = comparar_modulos.revisa()          # huellas y modelo frente a las medidas reales de cada pieza
+    F += q
+    mal += [f"{x[0]}: {x[1]}" for x in m]
     with (rg.PCB / "comprobacion-pcb.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, delimiter=";")
         w.writerow(["comprobacion", "placa", "resultado", "limite", "bien"])
@@ -248,7 +255,7 @@ def separacion(C, red):
     """Lo más cerca que pasa cualquier otro cobre (pistas, coronas, vías y plano) de una red."""
     m = None
     for c in (0, 1):
-        q = [([*p["p"], *p["p"]], p["d"] / 2, p["red"]) for p in C["pads"] + C["vias"]] + [([*t["a"], *t["b"]], t["w"] / 2, t["red"]) for t in C["pistas"] if t["c"] == c]
+        q = [([*p.get("a", p["p"]), *p.get("b", p["p"])], p["d"] / 2, p["red"]) for p in C["pads"] + C["vias"] if c == 0 or p["t"]] + [([*t["a"], *t["b"]], t["w"] / 2, t["red"]) for t in C["pistas"] if t["c"] == c]
         Z = [lados(z["pol"]) for z in C["zonas"] if z["c"] == c]
         for s, r, n in q:
             if n == red:
@@ -268,7 +275,7 @@ def cobre_en(C, z):
 def seri_corona(C, c):
     """De la serigrafía al agujero de la máscara (corona + 0,05 mm)."""
     S = np.vstack([lados(p) for p in C["seri"][c]])
-    return min(_cerca(np.array([*p["p"], *p["p"]], float), S, 4.) - p["d"] / 2 - .05 for p in C["pads"])
+    return min(_cerca(np.array([*p["a"], *p["b"]], float), S, 4.) - p["d"] / 2 - .05 for p in C["pads"] if c == 0 or p["t"])
 
 
 if __name__ == "__main__":

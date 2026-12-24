@@ -7,7 +7,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 PCB = AQUI.parent
-VERSION, FECHA = "v1.0", "2026-12-24"
+VERSION, FECHA = "v1.1", "2026-12-24"
 COBRE = 35e-3            # grosor del cobre terminado, mm (1 oz)
 SUBE = 10.0              # calentamiento que aceptamos en la pista, grados
 # Lo mínimo que hacemos nosotros. Cumple a la vez JLCPCB (0,10/0,10), Aisler HASL (0,20/0,15) y Eurocircuits (0,15/0,15)

@@ -45,7 +45,7 @@ def genera():
     assert t.count(viejo) == 1
     kicad_gen.HUELLA = huella
     t = t.replace(viejo, 's += prop("Footprint", HUELLA.get(ref, ""), 0, 0, True) + prop("Datasheet"')
-    for a, b in (('(date "2026-12-17")', '(date "2026-12-24")'), ("Generado con tools/esquemas.py - ", "Generado con hardware/pcb/programas/esquema_pcb.py - ")):
+    for a, b in (('(date "2026-12-17")', '(date "2026-12-24")'), ('(rev "1")', f'(rev "{rg.VERSION[1:]}")'), ("Generado con tools/esquemas.py - los pines coinciden", "Generado con esquema_pcb.py - los pines coinciden")):
         assert t.count(a) == 1, a
         t = t.replace(a, b)
     exec(compile(t, "kicad_gen.py", "exec"), kicad_gen.__dict__)

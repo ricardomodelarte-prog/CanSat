@@ -1,12 +1,12 @@
 fallo_metido_a_proposito;comprobacion;detectado;que_dice
 El generador, 0,5 mm movido hacia +y;choques;sí;Núcleo con U10, 210.00 mm3
-Una resistencia (R4) soldada una fila más arriba;choques;sí;Placa A con R4, 0.85 mm3
+Una resistencia (R4) soldada una fila más arriba;choques;sí;R4 con C9, 10.80 mm3
 La celda, 0,5 mm movida hacia la caja;choques;sí;Núcleo con BT1, 119.06 mm3
-Un cable (W09) subido 1 mm;choques;sí;W09 con W10, 0.68 mm3
-La placa A, 0,5 mm movida hacia fuera;choques;sí;Núcleo con Placa A, 43.86 mm3
-Un componente (C16) 1 mm más alto;choques;sí;Cuerpo (funda) con C16, 0.41 mm3
+Un cable (W09) subido 1 mm;choques;sí;W09 con W10, 0.50 mm3
+La placa A, 0,5 mm movida hacia fuera;choques;sí;Placa A con U5, 122.40 mm3
+Un componente (C1) 1,5 mm más alto;choques;sí;Cuerpo (funda) con C1, 1.88 mm3
 El interruptor S2, 3 mm hacia fuera;contorno;sí;S2: fuera de Ø66 x 115 mm
-Falta una pista (agujero ('A', 3.7205, 3.7323));redes;sí;GND abierta
-Dos pistas de redes distintas que se tocan (('A', 3.7205, 3.7323) y ('A', 1.7205, 3.7323));redes;sí;+3V3 en corto con GND
-Un cable (W01) doblado en pico;radios;sí;radio de 0.51 mm
+Falta una pista (agujero ('A', 7.0, 2.4945));redes;sí;+3V3 abierta
+Dos pistas de redes distintas que se tocan (('A', 7.0, 2.4945) y ('A', 7.0, 4.4945));redes;sí;+3V3 en corto con GND
+Un cable (W01) doblado en pico;radios;sí;radio de 0.49 mm
 La pared entre la caja y la celda, 2 mm más fina;alta tensión;sí;HV_S2 a BT1: 1.0 mm de PLA

@@ -62,6 +62,14 @@ def recorta(P, x0, y0, x1, y1, r):
 def dibuja(fp, h):
     """Contorno del cuerpo, polaridad y patilla 1, sin pisar ninguna corona."""
     P = [(p["dx"], p["dy"]) for p in h["pads"]]
+    if h["tipo"] == "S":                    # Ra-02: borde del módulo entre las dos filas y sitio de su conector de antena
+        Q = [(x + e * l["l"], y) for (x, y), l in zip(P, h["pads"]) for e in np.linspace(-1, 1, 7)]
+        r, a, b, c, d = h["corona"] / 2 + .29, .4, -1.5, 16.4, 15.5
+        for q in ((a, b, c, b), (c, b, c, d), (c, d, a, d), (a, d, a, b)):
+            for u, v in recorta(Q, *q, r):
+                linea(fp, F, u, v)
+        circulo(fp, F, (a + 2.7, b + 1.8), 1.1)
+        return
     r = h["corona"] / 2 + .29              # al eje de la línea: 0,05 del barniz, 0,15 libres y medio trazo
     x0, y0, x1, y1 = h["caja"]
     t = h["tipo"]
@@ -90,12 +98,12 @@ def dibuja(fp, h):
         a, b, c, d = x0 + .12, y0 + .12, x1 - .12, y1 - .12
         lados = ((c, b, c, d), (c, d, a, d), (a, d, a, b), (a, b, c, b))
         if h["ref"] == "U4":                # arriba queda abierto: ahí están los números de los cables
-            lados = ((c, b + .8, c, d), (c, d, a, d), (a, d, a, b + .8))
+            lados = ((c, b + 1.7, c, d), (c, d, a, d), (a, d, a, b + 1.7))
         for q in lados:
             for u, v in recorta(P, *q, r):
                 linea(fp, F, u, v)
         if t == "CP":                       # tumbado: el + va al lado de la patilla 1
-            c = (-1.35, -1.0)
+            c = (-.3, -1.6)
             linea(fp, F, (c[0] - .4, c[1]), (c[0] + .4, c[1])), linea(fp, F, (c[0], c[1] - .4), (c[0], c[1] + .4))
         if t.startswith("D"):               # diodo de pie: K en la patilla 1
             circulo(fp, F, (-h["corona"] / 2 - .36, 0), .1, .1, True)
@@ -105,7 +113,7 @@ def dibuja(fp, h):
         if t == "IPAK":                     # lengüeta metálica
             for u, v in recorta(P, a, b + .35, c, b + .35, r):
                 linea(fp, F, u, v)
-    if t in ("M", "TO92", "IPAK"):          # patilla 1: punto relleno
+    if t in ("M", "M4", "TO92", "IPAK"):          # patilla 1: punto relleno
         i = 1 if len(P) > 1 else 0
         dx, dy = P[0][0] - P[i][0], P[0][1] - P[i][1]
         n = math.hypot(dx, dy)
@@ -119,15 +127,16 @@ def dibuja(fp, h):
 def huella(h):
     fp = pn.FOOTPRINT(None)
     fp.SetFPID(pn.LIB_ID("cansat_pcb", h["huella"]))
-    fp.SetAttributes(pn.FP_THROUGH_HOLE)
-    fp.SetLibDescription(f"Taladro {h['taladro']} mm, corona {h['corona']} mm. {h['origen']}. {h['nota']}".strip())
+    smd = h["tipo"] == "S"
+    fp.SetAttributes(pn.FP_SMD if smd else pn.FP_THROUGH_HOLE)
+    fp.SetLibDescription((f"Almohadillas de {h['corona'] + 2 * h['pads'][0]['l']:.1f} x {h['corona']} mm, sin taladro. " if smd else f"Taladro {h['taladro']} mm, corona {h['corona']} mm. ") + f"{h['origen']}. {h['nota']}".strip())
     for p in h["pads"]:
         q = pn.PAD(fp)
-        q.SetNumber(p["n"])
-        q.SetShape(pn.F_Cu, pn.PAD_SHAPE_CIRCLE)
-        q.SetAttribute(pn.PAD_ATTRIB_PTH)
-        q.SetLayerSet(pn.PAD.PTHMask())
-        q.SetSize(pn.F_Cu, XY(h["corona"], h["corona"])), q.SetDrillSize(XY(h["taladro"], h["taladro"]))
+        q.SetNumber(p["num"])
+        q.SetShape(pn.F_Cu, pn.PAD_SHAPE_OVAL if smd else pn.PAD_SHAPE_CIRCLE)
+        q.SetAttribute(pn.PAD_ATTRIB_SMD if smd else pn.PAD_ATTRIB_PTH)
+        q.SetLayerSet(pn.PAD.SMDMask() if smd else pn.PAD.PTHMask())
+        q.SetSize(pn.F_Cu, XY(h["corona"] + 2 * p["l"], h["corona"])), q.SetDrillSize(XY(h["taladro"], h["taladro"]))
         q.SetFPRelativePosition(XY(p["dx"], p["dy"]))
         fp.Add(q)
     x0, y0, x1, y1 = h["caja"]
@@ -162,7 +171,7 @@ class Rotulos:
         m[max(0, int(x0 / S)):max(0, int(math.ceil(x1 / S))), max(0, int(y0 / S)):max(0, int(math.ceil(y1 / S)))] = True
 
     def rotulo(s, x0, y0, x1, y1):
-        s.caja(s.no, x0, y0, x1, y1)
+        s.caja(s.no, x0 - .08, y0 - .08, x1 + .08, y1 + .08)
         s.caja(s.vecino, x0 - .5, y0 - .5, x1 + .5, y1 + .5)
 
     def suma(s, m):
@@ -273,15 +282,19 @@ def placa(k, D, T, grosor):
         b.Add(fp)
         fp.SetPosition(XY(OX + h["x"], OY + h["y"]))
         fp.SetOrientationDegrees(h["giro"])
-        for p, q in zip(h["pads"], fp.Pads()):
-            assert q.GetNumber() == p["n"]
+        for q in fp.Pads():                 # KiCad las ordena a su manera: cada una se busca por su sitio
+            c = q.GetFPRelativePosition()
+            p = min(h["pads"], key=lambda p: math.hypot(pn.ToMM(c.x) - p["dx"], pn.ToMM(c.y) - p["dy"]))
+            assert q.GetNumber() == p["num"] and math.hypot(pn.ToMM(c.x) - p["dx"], pn.ToMM(c.y) - p["dy"]) < .001, (h["ref"], p["n"])
             if p["red"]:
                 q.SetNet(redes[p["red"]])
                 if p["red"] == "GND" and h["corona"] >= 2:      # cables de batería: radios anchos
                     q.SetLocalThermalSpokeWidthOverride(mm(1.0))
             c = q.GetPosition()
-            for R in (rf, rb):
-                R.disco(pn.ToMM(c.x) - OX, pn.ToMM(c.y) - OY, h["corona"] / 2 + .05 + .15 + .07)
+            a = math.radians(h["giro"])
+            for R in (rf, rb) if h["taladro"] else (rf,):
+                for e in np.linspace(-1, 1, 7) if p["l"] else (0,):
+                    R.disco(pn.ToMM(c.x) - OX + e * p["l"] * math.cos(a), pn.ToMM(c.y) - OY - e * p["l"] * math.sin(a), h["corona"] / 2 + .05 + .15 + .07)
         fps[h["ref"]] = fp
         for s in fp.GraphicalItems():
             if s.GetLayer() == F:
@@ -408,9 +421,54 @@ def placa(k, D, T, grosor):
     reglas(k, grosor)
     b.BuildConnectivity()
     pn.ZONE_FILLER(b).Fill(b.Zones())
+    n = quita_sueltos(b)
+    if n:
+        pn.ZONE_FILLER(b).Fill(b.Zones())
+        print(f"  placa {k}: {n} trozos del plano sin unir a masa, quitados")
     b.BuildConnectivity()
     pn.SaveBoard(str(f), b, True)
     print(f"  placa {k}: {len(D['huellas'])} huellas, {b.GetConnectivity().GetUnconnectedCount(False)} uniones sin hacer")
+
+
+def dentro(V, x, y):
+    """¿Está el punto dentro del polígono de vértices V? Cuenta cortes hacia la derecha."""
+    U = np.roll(V, -1, 0)
+    c = (V[:, 1] > y) != (U[:, 1] > y)
+    return bool(((V[c, 0] + (y - V[c, 1]) / (U[c, 1] - V[c, 1]) * (U[c, 0] - V[c, 0])) > x).sum() % 2)
+
+
+def quita_sueltos(b):
+    """Trozos pequeños del plano que solo rozan una patilla de masa (el radio que los une está cortado a lo largo): KiCad no los da por unidos. Se pone encima una zona sin relleno."""
+    n = 0
+    for z in [z for z in b.Zones() if not z.GetIsRuleArea()]:
+        capa = z.GetLayer()
+        Q = []
+        for q in (q for fp in b.GetFootprints() for q in fp.Pads() if q.GetNetname() == "GND" and q.IsOnLayer(capa)):
+            c, w = q.GetPosition(), q.GetBoundingBox()                  # el eje de cada uno de sus cuatro radios, justo dentro de la corona
+            e, f = w.GetWidth() // 2 - mm(.12), w.GetHeight() // 2 - mm(.12)
+            g = round(e * .7071)                                        # en las redondas los radios salen en diagonal; en las de la Ra-02, rectos
+            D = ((g, g), (-g, g), (g, -g), (-g, -g)) if q.GetAttribute() == pn.PAD_ATTRIB_PTH else ((e, 0), (-e, 0), (0, f), (0, -f))
+            Q += [c, *(c + pn.VECTOR2I(*d) for d in D)]
+        for t in b.GetTracks():
+            if t.GetNetname() == "GND" and t.IsOnLayer(capa):
+                Q += [t.GetStart(), t.GetEnd()]
+        L = z.GetFilledPolysList(capa)
+        for i in range(L.OutlineCount()):
+            o = L.Outline(i)
+            V = np.array([(o.CPoint(j).x, o.CPoint(j).y) for j in range(o.PointCount())], float)
+            if any(dentro(V, q.x, q.y) for q in Q):
+                continue
+            a = pn.ZONE(b)
+            a.SetIsRuleArea(True), a.SetDoNotAllowTracks(False), a.SetDoNotAllowVias(False), a.SetDoNotAllowPads(False), a.SetDoNotAllowFootprints(False), a.SetDoNotAllowZoneFills(True)
+            a.SetLayer(capa), a.SetZoneName("sin plano: trozo suelto")
+            p = a.Outline()
+            p.NewOutline()
+            for j in range(o.PointCount()):
+                p.Append(o.CPoint(j))
+            p.Inflate(mm(.05), pn.CORNER_STRATEGY_CHAMFER_ALL_CORNERS, mm(.01))
+            b.Add(a)
+            n += 1
+    return n
 
 
 def biblioteca(D):

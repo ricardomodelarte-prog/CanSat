@@ -7,9 +7,9 @@
 	(title_block
 		(title "1. Alimentacion y armado")
 		(date "2026-12-24")
-		(rev "1")
+		(rev "1.1")
 		(company "CanSat con propulsor ionico, version con PCB")
-		(comment 1 "Generado con hardware/pcb/programas/esquema_pcb.py - los pines coinciden con config.h")
+		(comment 1 "Generado con esquema_pcb.py - los pines coinciden con config.h")
 	)
 	(lib_symbols
 		(symbol "cansat:+5V"
@@ -3497,7 +3497,7 @@
 			(at 70.5485 120.65 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "cansat_pcb:Resistencia_0207_de_pie"
+		(property "Footprint" "cansat_pcb:Resistencia_0207_tumbada"
 			(at 66.04 119.38 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -3605,7 +3605,7 @@
 			(at 88.9 113.284 90)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "cansat_pcb:Fusible_MF-R050_de_pie"
+		(property "Footprint" "cansat_pcb:Fusible_MF-R050_tumbado"
 			(at 88.9 109.22 90)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -4140,7 +4140,7 @@
 			(at 33.5915 185.42 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "cansat_pcb:Resistencia_0207_tumbada"
+		(property "Footprint" "cansat_pcb:Resistencia_0207_de_pie"
 			(at 27.94 184.15 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -4296,7 +4296,7 @@
 			(at 107.2515 170.18 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "cansat_pcb:Resistencia_0207_tumbada"
+		(property "Footprint" "cansat_pcb:Resistencia_0207_de_pie"
 			(at 101.6 168.91 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -4338,7 +4338,7 @@
 			(at 107.2515 185.42 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "cansat_pcb:Resistencia_0207_tumbada"
+		(property "Footprint" "cansat_pcb:Resistencia_0207_de_pie"
 			(at 101.6 184.15 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
