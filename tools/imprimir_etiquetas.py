@@ -76,9 +76,13 @@ def dibujar_etiqueta(ax, x, y, c, extremo):
         sec = "alta tensión" if "kV" in sec else "0,15 x 8 mm" if "níquel" in sec else "coaxial"
     corta = f"cortar a {c['cortar_mm']} mm" if c["cortar_mm"] else "a medida"
     info = f"{nom} · {sec}" if not hv else "⚠ ALTA TENSIÓN"
-    rotulo(ax, x + ETQ_W - 1.2, y + 6.3, corta, pt=7.4, ha="right", negrita=True)
     momento = c["se_suelda_de"] if extremo == 1 else c["se_suelda_a"]
-    y1 = texto(ax, xt, y + 7.2, info, w, pt=6.8, color=ROJO if hv else NEGRO, negrita=hv, interlineado=1.15)
+    y0 = y + 7.2
+    if "+" in corta:  # dos trozos (W42 y W43, a cada lado del conector J2): a la derecha taparia el numero, va en su linea
+        y0 = texto(ax, xt, y0, f"**{corta}**", w, pt=7.0, interlineado=1.15)
+    else:
+        rotulo(ax, x + ETQ_W - 1.2, y + 6.3, corta, pt=7.4, ha="right", negrita=True)
+    y1 = texto(ax, xt, y0, info, w, pt=6.8, color=ROJO if hv else NEGRO, negrita=hv, interlineado=1.15)
     y1 = texto(ax, xt, y1 + 0.3, "**AQUÍ:** " + aqui, w, pt=7.0, interlineado=1.1, maxlineas=2)
     y1 = texto(ax, xt, y1 + 0.2, "**VA A:** " + va_a, w, pt=7.0, interlineado=1.1, maxlineas=2)
     rotulo(ax, xt, y + ETQ_H - 1.3, f"red {red}", pt=6.2, color=GRIS)

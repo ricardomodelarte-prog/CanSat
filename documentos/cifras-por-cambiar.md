@@ -2,13 +2,14 @@
 
 Hecho el 24 de diciembre de 2026, con las placas v1.2 y la lista de materiales de ese día. Todas las cifras son **calculadas**: no hay nada comprado, pesado ni ensayado.
 
-**Estado (24 de diciembre): aplicada.** ✅ quiere decir hecho en el repositorio y en la copia de Drive. Quedan sin hacer:
+**Estado (24 de diciembre): aplicada, y después una segunda tanda con el conector del generador (J2).** ✅ quiere decir hecho en el repositorio y en la copia de Drive. Las tablas de más abajo son el historial de la primera tanda: sus cifras «nuevas» de coste y masa ya han vuelto a cambiar. Las que valen están en «Las cifras de hoy».
 
-- La hoja de Drive «CanSat: seguimiento de patrocinios». No se puede editar con el conector: hay que cambiarla a mano.
-- El coste. Después de hacer esta lista se añadió el conector del generador (J2). La [lista de materiales](../hardware/lista-de-materiales.md) dice ahora 395,84 € en lo que vuela (quedan 104,16 €) y 945,68 € en total. La especificación, el [informe de la PCB](../mecanica/render/informe/solucion-pcb.md), el `README.md` y los documentos de esta lista siguen en 392,39 €.
-- El conector J2 «para desenchufarlo sin soldar» contradice a la especificación, la guía de montaje y la CDR, donde el cable W42 va soldado. [PENDIENTE: decide el mentor]
+En la segunda tanda cambió esto en todos los documentos: lo que vuela, de 392,39 a 395,84 €; la masa, de 321,7 a 322,0 g; el cable W42 ya no se suelda al final, sino que J2 se enchufa lo último; y la antena Yagi del manual es la de la guía de montaje (333, 327 y 293 mm).
+
+Quedan sin hacer:
+
+- La hoja de Drive «CanSat: seguimiento de patrocinios». No se puede editar con el conector: hay que cambiar a mano las celdas F6, E15, F15, G15, F16 y G13 para que digan lo mismo que [`seguimiento-patrocinios.csv`](difusion/seguimiento-patrocinios.csv).
 - El vídeo 2 de Instagram (semana del 11 al 17 de enero) dice 312 g y ahora son 322 g: está en `tools/instagram/piezas/reel-2-lata.js` y en el Doc de Drive con los textos de los vídeos. No se ha tocado.
-- Fuera de esta lista: el manual dice Yagi de 346, 328 y 311 mm y la guía de montaje, 333, 327 y 293 mm. [PENDIENTE: el equipo elige una]
 
 **Cómo se usa.** Busca el texto viejo y pon el nuevo. La línea es la del archivo del repositorio; en Drive, usa «Buscar». Un programa ha comprobado que cada texto viejo está en su archivo. En Drive solo se ha mirado con el buscador, sin abrir los documentos: alguien puede haberlos cambiado.
 
@@ -16,12 +17,12 @@ Hecho el 24 de diciembre de 2026, con las placas v1.2 y la lista de materiales d
 
 | Dato | Valor | De dónde sale |
 |---|---|---|
-| Masa nominal | **321,7 g** (unos 322) | [`masa.csv`](../hardware/masa.csv) |
-| Masa, de mínimo a máximo | 287,9 a **368,9 g: el máximo pasa de 350 g** | Lo mismo |
-| Lo peor razonable | 332,3 g | Lo mismo |
-| Coste de lo que vuela | **392,39 €**. Quedan 107,61 € | [Lista de materiales](../hardware/lista-de-materiales.md) |
-| Hay que comprar, sin la balanza de 0,001 g | 541,36 € | Lo mismo |
-| Todo el proyecto | 938,78 €. Sin la balanza, 548,78 € | Lo mismo |
+| Masa nominal | **322,0 g** | [`masa.csv`](../hardware/masa.csv) |
+| Masa, de mínimo a máximo | 288,0 a **369,4 g: el máximo pasa de 350 g** | Lo mismo |
+| Lo peor razonable | 332,6 g | Lo mismo |
+| Coste de lo que vuela | **395,84 €**. Quedan 104,16 € | [Lista de materiales](../hardware/lista-de-materiales.md) |
+| Hay que comprar, sin la balanza de 0,001 g | 548,26 € | Lo mismo |
+| Todo el proyecto | 945,68 €. Sin la balanza, 555,68 € | Lo mismo |
 | Separación entre hilo y anillo | De 8 a 12 mm, con 20 mm libres encima | [Especificación](../docs/especificacion.md), D20 |
 | Piezas impresas | 8 (antes, 14) | [Informe de la PCB](../mecanica/render/informe/solucion-pcb.md) |
 | Placas | Dos PCB de 50,8 × 60,96 × 1,0 mm (v1.2) | Especificación, D8 |
@@ -304,7 +305,7 @@ Archivo: [`tools/difusion/charla_eso.py`](../tools/difusion/charla_eso.py). En D
 - **Póster** (`documentos/difusion/poster-a2.pdf`): no tiene ninguna cifra vieja. Usa `docs/img/corte-lateral.png`, que ya es el dibujo nuevo: basta con volver a generarlo con `tools/difusion/poster.py`. ✅ **Hecho: render de la versión con PCB, rótulo del propulsor y cabecera sin cortes.**
 - **Presentación, apartado 6** («las placas no cabían»): sigue siendo verdad como historia. Falta el final: ahora son dos PCB de 50,8 mm y en el modelo no choca nada. ✅ **Hecho.**
 - **Vídeo 3 de Instagram** («Nuestro primer diseño no cabía»): sus cifras son del diseño antiguo y se cuentan como tal. No hay que cambiarlo. **No se ha tocado.**
-- **Protocolo de alta tensión y fichas de ensayo:** ninguna cifra vieja. Pero las dos hojas dicen de cargar programas «con el generador desconectado», y en el diseño nuevo su cable (W42) va soldado. [PENDIENTE: el mentor decide si hace falta un conector] **No se ha tocado.**
+- **Protocolo de alta tensión y fichas de ensayo:** ninguna cifra vieja. En la segunda tanda dicen «generador desenchufado (J2 separado)» y el protocolo explica cuándo se enchufa J2.
 - **Lista de tareas de Drive:** es la del 18 de diciembre. Se sustituye entera por [`lista-de-tareas.md`](lista-de-tareas.md). ✅ **Hecho.**
 - **Guía de montaje de Drive:** describe las placas perforadas. Se sustituye entera por [`guia-de-montaje.md`](../docs/guia-de-montaje.md). ✅ **Hecho, con los dibujos. En el Doc, cada fila de una tabla va en una línea.**
 - **Drive, «CanSat: índice de PDF para imprimir»:** enlaza con los PDF del repositorio, que ya son los nuevos. Solo hay que cambiar «49 cables» por «50 cables y 3 más: la tira de níquel y los dos de alta tensión». **Quien haya impreso las plantillas viejas, que las tire:** tienen otras posiciones. ✅ **Hecho.**

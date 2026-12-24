@@ -66,7 +66,7 @@ El mentor, profesor de Tecnología e Ingeniería, orienta al equipo y está pres
 | Balanza de 0,01 g | Balanza de 0,001 g | Esperamos 0,1-0,2 g (calc.): con 0,01 g el error sería del 5-10 % |
 | Arduino Nano o ESP32 | ESP32 | Trabaja a 3,3 V como los módulos y tiene más memoria y dos núcleos |
 | Encendido solo por programa | Tapón de armado, dos transistores y programa | Un fallo del programa no debe poder encender el propulsor |
-| 155 € en total | 392,39 € lo que vuela | El PDR era una estimación; ahora hay precios de tienda y paquetes completos |
+| 155 € en total | 395,84 € lo que vuela | El PDR era una estimación; ahora hay precios de tienda y paquetes completos |
 
 ## **1.4 Recomendaciones recibidas sobre el PDR**
 
@@ -156,13 +156,13 @@ El diseño tiene 8 piezas impresas con sus medidas como parámetros. En el model
 | Parte | Prevista (calc., ficha o sup.) | Pesada (med.) |
 | :---- | :---- | :---- |
 | Batería, protección, contactos y fusible | 48,8 g |  |
-| Electrónica, dos PCB, soldaduras y cables | 60,7 g |  |
+| Electrónica, dos PCB, soldaduras, cables y conector J2 | 61,0 g |  |
 | Alta tensión, sin la caja (va con el PLA) | 47,4 g |  |
 | Propulsor | 5,0 g |  |
 | Las 8 piezas de PLA | 121,5 g |  |
 | Varillas, tuercas, silicona, barniz y pegamento | 23,3 g |  |
 | Paracaídas y enganche | 15,0 g |  |
-| **Total** | **321,7 g (probable: 314-332 g)** | \[PENDIENTE: masas; Ricardo; báscula, P9\] |
+| **Total** | **322,0 g (probable: 314-333 g)** | \[PENDIENTE: masas; Ricardo; báscula, P9\] |
 
 Todas estas masas son calculadas: cambiarán cuando pesemos las piezas. Con 322 g quedarían 28 g hasta el máximo. Si todas las piezas de la tabla saliesen en su valor más alto a la vez, serían 369 g y **no cumpliríamos R2**. Pesaremos cada pieza al recibirla. Si el conjunto pasa de 340 g recortaremos en este orden: celda 18500 en lugar de 18650 (unos 13 g) y paredes altas de la caja del generador más finas (unos 2 g). Con los dos, el peor caso quedaría en unos 354 g, todavía por encima. La varilla ya no se puede quitar: sujeta el paracaídas.
 
@@ -211,7 +211,7 @@ El propulsor está apagado mientras no se cumplan **todas** estas condiciones a 
 > * Han pasado menos de 180 s desde el primer encendido, la batería supera 3,3 V y el sensor de presión, la corriente y la tensión son normales.  
 > * No ha llegado la orden de apagado. Por radio se puede apagar, pero nunca encender.
 
-Si el control se bloquea 200 ms, un temporizador aparte apaga los transistores. En el taller, las pruebas se hacen siempre con el mentor. Antes de tocar nada se quita el tapón, se esperan 30 s y se descarga el hilo con una varilla unida a masa. \[PENDIENTE: protocolo de alta tensión firmado; Agustín y mentor; antes de la prueba 6.3\]
+Si el control se bloquea 200 ms, un temporizador aparte apaga los transistores. En el taller, las pruebas se hacen siempre con el mentor. Antes de tocar nada se quita el tapón, se esperan 30 s y se descarga el hilo con una varilla unida a masa. El generador se puede desenchufar sin soldar, porque su cable lleva un conector (J2). Va desenchufado en todo el montaje y al cargar programas. Se enchufa lo último: con el mentor, sin batería, sin USB, con el tapón quitado y con dos personas mirando. No tiene pestillo: se sujeta por fricción y con una vuelta de Kapton. \[PENDIENTE: protocolo de alta tensión firmado; Agustín y mentor; antes de la prueba 6.3\]
 
 ## **3.7 Programa de vuelo**
 
@@ -277,7 +277,7 @@ La evidencia que hay es de diseño: cálculos, esquemas, programa o modelo 3D. N
 | **R11.** Activar y desactivar la radio | Segundo interruptor en la tapa superior | Esquema y programa | \[PENDIENTE: vídeo; Mikel; 6.2\] |
 | **R12.** Datos identificables | Identificador del equipo y código de control | Pruebas del programa en el ordenador | \[PENDIENTE: tramas reales y ajenas; Mikel; 6.10\] |
 | **R13.** Localización (recomendado) | GPS y zumbador que pita cada 2 s al aterrizar | Esquema y programa | \[PENDIENTE: posición real y alcance del pitido; Mikel; 6.2\] |
-| **R14.** 500 € como máximo en lo que vuela | 392,39 € | Lista de precios del 23 y el 24-12-2026 | \[PENDIENTE: facturas; Pablo; al comprar\] |
+| **R14.** 500 € como máximo en lo que vuela | 395,84 € | Lista de precios del 23 y el 24-12-2026 | \[PENDIENTE: facturas; Pablo; al comprar\] |
 | **R15.** Preparación rápida y segura | Dos interruptores, avisos de luz y sonido y lista de comprobación | Procedimiento del apartado 8 | \[PENDIENTE: tiempo de preparación cronometrado; todos; ensayo general\] |
 
 # **6\. Pruebas y resultados**
@@ -444,15 +444,15 @@ Precios con IVA consultados el 23 y el 24 de diciembre de 2026, sin envíos. Con
 | :---- | :---- | :---- |
 | Energía | Celda 18650: 8,44 · Placas de protección, paquete de 5: 10,36 | 18,80 € |
 | Módulos de vuelo | ESP32: 7,42 · Radio y latiguillo: 10,13 y 4,94 · BME280: 6,00 · ADS1115: 5,27 · Lector microSD: 3,90 · Tarjeta: 8,08 · GPS: 31,99 · Elevadores: 14,25 y 14,25 · Zumbador: 1,37 | 107,60 € |
-| Alta tensión y propulsor | Generador: 12,89 · Resistencias de alta tensión: 12,02 y 1,92 · Nicrom: 8,00 · Tubo de aluminio: 11,99 · Cable: 13,77 · Cinta de cobre: 8,59 · Varilla de nailon y funda: 13,00 (est.) · Kapton: 3,16 | 85,34 € |
+| Alta tensión y propulsor | Generador: 12,89 · Resistencias de alta tensión: 12,02 y 1,92 · Nicrom: 8,00 · Tubo de aluminio: 11,99 · Cable: 13,77 · Cinta de cobre: 8,59 · Varilla de nailon y funda: 13,00 (est.) · Kapton: 3,16 · Conector J2 del generador: 3,45 | 88,79 € |
 | Componentes electrónicos | Transistores, diodos, LED, fusibles y ferritas: 8,77 · Resistencias y condensadores: 6,59 | 15,36 € |
 | Montaje y cables | Interruptores: 3,00 · Dos PCB: 7,25 · Cables: 15,45 y 5,10 · Contactos: 0,39 y 12,10 · Pines, tapón y enchufe: 5,64 · Tornillería: 24,99 | 73,92 € |
 | Estructura | PLA, 1 kg: 13,99 · Varilla de acero: 1,06 · Tuercas de ojo y terminales: 3,16 · Pegamento, barniz y bridas: 10,87 · Silicona: 5,39 · Fijador: 10,99 | 45,46 € |
 | Paracaídas | Tela: 13,99 · Cuerda: 7,99 · Giratorios: 11,99 · Mosquetón: 11,94 | 45,91 € |
-| **Total que cuenta para R14** | 16,00 € (4 %) son precios estimados (est.). Quedan 107,61 € hasta el límite | **392,39 €** |
+| **Total que cuenta para R14** | 16,00 € (4 %) son precios estimados (est.). Quedan 104,16 € hasta el límite | **395,84 €** |
 | Estación de tierra (no vuela) | ESP32, radio y antena Yagi | 48,49 € |
-| Taller y repuestos (no vuela) | Balanza de 0,001 g: 390,00 · Cargador, repuestos, báscula y consumibles: 107,90 | 497,90 € |
-| **Todo el proyecto** | Sin la balanza serían 548,78 € | **938,78 €** |
+| Taller y repuestos (no vuela) | Balanza de 0,001 g: 390,00 · Cargador, repuestos, báscula y consumibles: 111,35 | 501,35 € |
+| **Todo el proyecto** | Sin la balanza serían 555,68 € | **945,68 €** |
 
 El mayor gasto es la balanza. Antes de comprarla intentaremos que nos la presten. El GPS BN-220 está en UpgradeRC (31,99 €). \[PENDIENTE: precios pagados, envíos y facturas; Pablo; hoja de gastos\] \[PENDIENTE: balanza prestada o comprada; Agustín; consulta a institutos o universidades\]
 

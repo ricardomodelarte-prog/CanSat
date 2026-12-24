@@ -99,7 +99,7 @@
 <h3>Antenas</h3>
 <p><b>CanSat.</b> Un hilo flexible de 165 mm sujeto a una cuerda del paracaídas. Sale de un cuarto de la longitud de onda: 300 / 433,5 = 0,692 m, y entre 4 son 173 mm. Se corta algo más corto y se ajusta probando. Debe colgar recto, sin nudos ni metal al lado.
 <p><b>Tierra.</b> Yagi de 3 elementos: reflector detrás, elemento activo en el centro y director delante. Concentra la señal en una dirección, como un foco, y alguien tiene que apuntarla. Su ganancia es de unos 5 dB sobre un dipolo (est.). Se descartó una vertical: más cómoda, con menos señal.
-<p>Medidas de partida para construirla (est.; hay que ajustarla con pruebas): reflector de 346 mm, activo de 328 mm, director de 311 mm y unos 138 mm entre elementos. Todos paralelos y en la misma orientación que la antena del CanSat.
+<p>Medidas de partida para construirla (est.; hay que ajustarla con pruebas): reflector de 333 mm, activo de 327 mm, director de 293 mm y unos 138 mm entre elementos. Todos paralelos y en la misma orientación que la antena del CanSat.
 <p><b>Legal.</b> Una Yagi concentra también lo que se transmite. Para no pasar de 10 mW radiados, la estación emite a 2 dBm: con los 5-6 dB de la Yagi (est.) quedan unos 7-8 dBm. El límite exacto está pendiente de leer la nota UN-30 vigente (P11).
 <h2>Recuperación y estructura</h2>
 <h3>Paracaídas</h3>
@@ -112,27 +112,27 @@
 <p>Suma del archivo <code>hardware/masa.csv</code> con <code>tools/masa.py</code>. Ninguna cifra es una medida: son cálculos, datos de vendedores o estimaciones. Incluye las dos PCB (14,9 g) y la caja del generador. Cambiará al pesar las piezas reales.
 <table><thead><tr><th style="width:318pt">Parte<th style="width:150pt">Masa nominal (est.)</thead>
 <tr><td>Batería, protección, contactos y fusible<td>48,8 g
-<tr><td>Electrónica, PCB, soldaduras y cables<td>60,7 g
+<tr><td>Electrónica, PCB, soldaduras, cables y el conector J2<td>61,0 g
 <tr><td>Alta tensión, sin la caja<td>47,4 g
 <tr><td>Propulsor<td>5,0 g
 <tr><td>Las 8 piezas de PLA, con la caja del generador<td>121,5 g
 <tr><td>Varillas, tuercas, silicona, barniz y pegamento<td>23,3 g
 <tr><td>Paracaídas y enganche<td>15,0 g
-<tr><td><b>Total</b><td><b>321,7 g</b></table>
-<p>Todas las piezas en su mínimo: 287,9 g. Intervalo probable: 314-332 g. Todas en su máximo: <b>368,9 g</b>. <b>Conclusión:</b> lo más probable es que pese entre 314 y 332 g, dentro de los 300-350 g y sin lastre. Pero si todo saliese en su máximo a la vez, se pasaría de 350 g. Por eso:
+<tr><td><b>Total</b><td><b>322,0 g</b></table>
+<p>Todas las piezas en su mínimo: 288,0 g. Intervalo probable: 314-333 g. Todas en su máximo: <b>369,4 g</b>. <b>Conclusión:</b> lo más probable es que pese entre 314 y 333 g, dentro de los 300-350 g y sin lastre. Pero si todo saliese en su máximo a la vez, se pasaría de 350 g. Por eso:
 <ol><li>Pesad cada pieza al recibirla (P9) y anotadla en <code>masa.csv</code>, con el mismo número en mínimo, nominal y máximo.<li>Si el conjunto pasa de 340 g, recortad antes de seguir: usar una celda 18500 (unos 13 g menos) y hacer más finas las paredes altas de la caja del generador (unos 2 g; hay que repetir la comprobación de alta tensión). Con los dos, el peor caso baja a unos 354 g (est.): todavía por encima. Las varillas de acero ya no se pueden quitar: sujetan el paracaídas.<li>Si no llega a 300 g, lastre fijo hasta unos 310 g, cerca del eje y lejos de la alta tensión.</ol>
 <h2>Presupuesto de lo que vuela</h2>
 <p>Datos de <code>hardware/lista-de-materiales.md</code>, con precios consultados entre el 17 y el 24 de diciembre de 2026. El límite es 500 € (R14). La versión 2 de la especificación estimaba 110-130 €; ahora se usa la cifra de la lista, que incluye todas las piezas del esquema y lo que pide la guía de montaje.
 <table><thead><tr><th style="width:320pt">Grupo (solo lo que vuela)<th style="width:148pt">Subtotal</thead>
 <tr><td>Energía<td>18,80 €
 <tr><td>Módulos de vuelo<td>107,60 €
-<tr><td>Alta tensión y propulsor<td>85,34 €
+<tr><td>Alta tensión y propulsor<td>88,79 €
 <tr><td>Semiconductores y protección<td>8,77 €
 <tr><td>Resistencias y condensadores<td>6,59 €
 <tr><td>Montaje y cables<td>73,92 €
 <tr><td>Estructura<td>45,46 €
 <tr><td>Paracaídas<td>45,91 €
-<tr><td><b>Total</b><td><b>392,39 €</b></table>
-<p><b>Cuidado con esta cifra.</b> 16,00 € (el 4 %) son precios <b>estimados</b>, no ofertas de una tienda. Los envíos no están incluidos. Algunos precios venían en libras o en dólares y se pasaron a euros. El precio real se sabrá al comprar. Quedan 107,61 € hasta los 500 €.
-<p>No cuentan en los 500 € porque no vuelan: la estación de tierra (48,49 €) y el taller y los repuestos (497,90 €): generador de repuesto, balanzas, cargador y herramientas. Todo el proyecto suma 938,78 €. Lo regalado o prestado que vuela sí cuenta, a precio de mercado. Por ejemplo, el ESP32 que ya tenéis está contado a 7,42 €.
+<tr><td><b>Total</b><td><b>395,84 €</b></table>
+<p><b>Cuidado con esta cifra.</b> 16,00 € (el 4 %) son precios <b>estimados</b>, no ofertas de una tienda. Los envíos no están incluidos. Algunos precios venían en libras o en dólares y se pasaron a euros. El precio real se sabrá al comprar. Quedan 104,16 € hasta los 500 €.
+<p>No cuentan en los 500 € porque no vuelan: la estación de tierra (48,49 €) y el taller y los repuestos (501,35 €): generador de repuesto, balanzas, cargador y herramientas. Todo el proyecto suma 945,68 €. Lo regalado o prestado que vuela sí cuenta, a precio de mercado. Por ejemplo, el ESP32 que ya tenéis está contado a 7,42 €.
 <p>Antes de comprar, leed el apartado «Qué mirar antes de comprar» de la lista de materiales. Allí se explican los errores típicos, como comprar un BMP280 en vez de un BME280 o un generador de 3,7 V que da pulsos.

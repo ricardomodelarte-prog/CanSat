@@ -55,7 +55,7 @@
 <p>Es normal y positivo que un diseño cambie. Las bases valoran explicar por qué. Contadlo en el CDR.
 <h3>Qué ha cambiado en esta versión del manual</h3>
 <p>La versión 4 de la especificación cambia el montaje: dos placas de circuito impreso (PCB) a medida en vez de placas perforadas. Este manual se ha puesto al día con ella (24 de diciembre de 2026):
-<ul><li><b>Masa:</b> 321,7 g nominales (est.), calculados con las dos PCB; cambiarán al pesar las piezas. No se prevé lastre, pero en el peor caso se pasaría de 350 g (apartado 5).<li><b>Coste:</b> 392,39 € en lo que vuela, según la lista de materiales.<li><b>Radio:</b> 8 dBm en el CanSat y 2 dBm en tierra; la frecuencia se cambia por USB dentro de 433 MHz.<li><b>Propulsor:</b> separación regulable de 8 a 12 mm; tres resistencias de 330 kΩ y fusibles rearmables, como en el esquema.<li><b>Seguridad:</b> temporizador de hombre muerto de 200 ms y orden de apagado repetida hasta que el CanSat la confirma.<li><b>Campana de vacío:</b> desde la presión del día hasta unos 800 hPa, a decidir por el equipo.<li><b>Ya existen:</b> esquemas, programa de vuelo, receptor, programas de prueba, órdenes de compilación y guía de montaje. Nada está probado todavía con piezas reales.</ul>
+<ul><li><b>Masa:</b> 322,0 g nominales (est.), calculados con las dos PCB; cambiarán al pesar las piezas. No se prevé lastre, pero en el peor caso se pasaría de 350 g (apartado 5).<li><b>Coste:</b> 395,84 € en lo que vuela, según la lista de materiales.<li><b>Generador:</b> lleva un conector (J2). Se enchufa lo último y se desenchufa sin soldar.<li><b>Radio:</b> 8 dBm en el CanSat y 2 dBm en tierra; la frecuencia se cambia por USB dentro de 433 MHz.<li><b>Propulsor:</b> separación regulable de 8 a 12 mm; tres resistencias de 330 kΩ y fusibles rearmables, como en el esquema.<li><b>Seguridad:</b> temporizador de hombre muerto de 200 ms y orden de apagado repetida hasta que el CanSat la confirma.<li><b>Campana de vacío:</b> desde la presión del día hasta unos 800 hPa, a decidir por el equipo.<li><b>Ya existen:</b> esquemas, programa de vuelo, receptor, programas de prueba, órdenes de compilación y guía de montaje. Nada está probado todavía con piezas reales.</ul>
 <h1 id=a2>2. El concurso</h1>
 <p>CanSat es un desafío de la Agencia Espacial Europea (ESA). En España lo coordina ESERO Spain. Hay que meter en el volumen de una lata un pequeño satélite de prueba, soltarlo desde cierta altura, recibir sus datos y explicar lo aprendido. Todo este apartado resume las <a href="https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf">bases 2026-2027</a>. Ante la duda, leed el original.
 <h2>Fases y fechas oficiales</h2>
@@ -94,7 +94,7 @@
 <p>«Cómo lo cumplimos» describe el diseño. Ninguna prueba está hecha todavía, así que todas las evidencias están <b>pendientes</b>. Guardad foto, vídeo o tabla de cada una.
 <table><thead><tr><th style="width:74pt">Requisito<th style="width:138pt">Qué piden las bases<th style="width:136pt">Cómo lo cumplimos<th style="width:120pt">Cómo se demuestra</thead>
 <tr><td><b>R1</b> Dimensiones<td>115 mm de alto y 66 mm de diámetro. Antenas de radio y GPS, arriba o abajo, nunca a los lados. Antenas, enganches y paracaídas plegado sobresalen como mucho 45 mm en altura y nada por los lados<td>Cuerpo de 66 mm por fuera, 63,6 mm por dentro. Antena plegada con el paracaídas<td>Foto con calibre y paso por una plantilla de 66 mm. Medir el diámetro en varios puntos: el PLA impreso puede quedar algo más grande
-<tr><td><b>R2</b> Masa<td>300-350 g con el sistema de recuperación. Si falta masa, se añade lastre<td>322 g (est., cambiará al pesar); lo probable, 314-332 g. Si todo saliese en su máximo, 369 g: hay que pesar cada pieza y recortar si pasa de 340 g<td>Foto en la báscula, completo
+<tr><td><b>R2</b> Masa<td>300-350 g con el sistema de recuperación. Si falta masa, se añade lastre<td>322 g (est., cambiará al pesar); lo probable, 314-333 g. Si todo saliese en su máximo, 369 g: hay que pesar cada pieza y recortar si pasa de 340 g<td>Foto en la báscula, completo
 <tr><td><b>R3</b> Materiales<td>Prohibidos explosivos, detonadores, pirotecnia y materiales inflamables o peligrosos, incluidas las LiPo. Pueden pedir la ficha de seguridad (SDS)<td>Celda 18650 de ion-litio con cuerpo metálico, protección y fusibles rearmables. Alta tensión consultada por escrito (P1)<td>Fichas de la celda y respuesta de la organización
 <tr><td><b>R4</b> Alimentación<td>Autónoma, 4 horas seguidas encendido, baterías fáciles de cambiar<td>0,21 A y 3 Ah: unas 13 h (est.)<td>Registro de 4 h y vídeo del cambio de batería
 <tr><td><b>R5</b> Encendido<td>Interruptor o sistema general accesible<td>Interruptor deslizante en la tapa superior<td>Foto y demostración
@@ -106,7 +106,7 @@
 <tr><td><b>R11</b> Control de radio<td>Mando accesible para activar o desactivar la transmisión<td>Segundo interruptor en la tapa superior<td>Vídeo: se apaga y dejan de llegar tramas
 <tr><td><b>R12</b> Identificación<td>Distinguir sin duda vuestros datos de los de otros equipos<td>Identificador del equipo y código de control en cada trama<td>Prueba con una trama de otro identificador, que se descarta
 <tr><td><b>R13</b> Localización<td>Recomendado: GPS, zumbador o similar<td>GPS y zumbador<td>Búsqueda real en un parque
-<tr><td><b>R14</b> Presupuesto<td>500 € como máximo en lo que vuela, donaciones incluidas a precio de mercado. La estación de tierra y las herramientas no cuentan<td>392,39 € según la lista de materiales; 16,00 € (4 %) son precios estimados<td>Hoja de gastos con facturas o enlaces
+<tr><td><b>R14</b> Presupuesto<td>500 € como máximo en lo que vuela, donaciones incluidas a precio de mercado. La estación de tierra y las herramientas no cuentan<td>395,84 € según la lista de materiales; 16,00 € (4 %) son precios estimados<td>Hoja de gastos con facturas o enlaces
 <tr><td><b>R15</b> Preparación<td>Quedar listo para volar, rápido y con seguridad, en el tiempo que dé la organización<td>Dos interruptores y tapón accesibles, y listas de comprobación<td>Ensayo cronometrado, dos veces seguidas</table>
 <p><b>Ojo con R10.</b> El módulo de radio elegido, el Ra-02, solo funciona entre 410 y 525 MHz. Dentro de la banda de 433 MHz basta con la orden <code>freq</code>. Si la organización asignase 868 MHz, haría falta: otro módulo de 868 MHz (por ejemplo, Ra-01H o RFM95W), con otras patillas, así que habría que volver a cablear y a dibujar el esquema; cambiar el tipo de radio y los límites de frecuencia en el código; una antena de unos 82 mm y otra Yagi. Además, en 868,0-868,6 MHz solo se puede emitir el 1 % del tiempo: una trama cada 10 s, o usar 869,4-869,65 MHz, que admite el 10 %. Preguntad la banda en la misma consulta que la altura.
 <h2>Inspección técnica</h2>
@@ -369,7 +369,7 @@
 <h3>Antenas</h3>
 <p><b>CanSat.</b> Un hilo flexible de 165 mm sujeto a una cuerda del paracaídas. Sale de un cuarto de la longitud de onda: 300 / 433,5 = 0,692 m, y entre 4 son 173 mm. Se corta algo más corto y se ajusta probando. Debe colgar recto, sin nudos ni metal al lado.
 <p><b>Tierra.</b> Yagi de 3 elementos: reflector detrás, elemento activo en el centro y director delante. Concentra la señal en una dirección, como un foco, y alguien tiene que apuntarla. Su ganancia es de unos 5 dB sobre un dipolo (est.). Se descartó una vertical: más cómoda, con menos señal.
-<p>Medidas de partida para construirla (est.; hay que ajustarla con pruebas): reflector de 346 mm, activo de 328 mm, director de 311 mm y unos 138 mm entre elementos. Todos paralelos y en la misma orientación que la antena del CanSat.
+<p>Medidas de partida para construirla (est.; hay que ajustarla con pruebas): reflector de 333 mm, activo de 327 mm, director de 293 mm y unos 138 mm entre elementos. Todos paralelos y en la misma orientación que la antena del CanSat.
 <p><b>Legal.</b> Una Yagi concentra también lo que se transmite. Para no pasar de 10 mW radiados, la estación emite a 2 dBm: con los 5-6 dB de la Yagi (est.) quedan unos 7-8 dBm. El límite exacto está pendiente de leer la nota UN-30 vigente (P11).
 <h2>Recuperación y estructura</h2>
 <h3>Paracaídas</h3>
@@ -382,29 +382,29 @@
 <p>Suma del archivo <code>hardware/masa.csv</code> con <code>tools/masa.py</code>. Ninguna cifra es una medida: son cálculos, datos de vendedores o estimaciones. Incluye las dos PCB (14,9 g) y la caja del generador. Cambiará al pesar las piezas reales.
 <table><thead><tr><th style="width:318pt">Parte<th style="width:150pt">Masa nominal (est.)</thead>
 <tr><td>Batería, protección, contactos y fusible<td>48,8 g
-<tr><td>Electrónica, PCB, soldaduras y cables<td>60,7 g
+<tr><td>Electrónica, PCB, soldaduras, cables y el conector J2<td>61,0 g
 <tr><td>Alta tensión, sin la caja<td>47,4 g
 <tr><td>Propulsor<td>5,0 g
 <tr><td>Las 8 piezas de PLA, con la caja del generador<td>121,5 g
 <tr><td>Varillas, tuercas, silicona, barniz y pegamento<td>23,3 g
 <tr><td>Paracaídas y enganche<td>15,0 g
-<tr><td><b>Total</b><td><b>321,7 g</b></table>
-<p>Todas las piezas en su mínimo: 287,9 g. Intervalo probable: 314-332 g. Todas en su máximo: <b>368,9 g</b>. <b>Conclusión:</b> lo más probable es que pese entre 314 y 332 g, dentro de los 300-350 g y sin lastre. Pero si todo saliese en su máximo a la vez, se pasaría de 350 g. Por eso:
+<tr><td><b>Total</b><td><b>322,0 g</b></table>
+<p>Todas las piezas en su mínimo: 288,0 g. Intervalo probable: 314-333 g. Todas en su máximo: <b>369,4 g</b>. <b>Conclusión:</b> lo más probable es que pese entre 314 y 333 g, dentro de los 300-350 g y sin lastre. Pero si todo saliese en su máximo a la vez, se pasaría de 350 g. Por eso:
 <ol><li>Pesad cada pieza al recibirla (P9) y anotadla en <code>masa.csv</code>, con el mismo número en mínimo, nominal y máximo.<li>Si el conjunto pasa de 340 g, recortad antes de seguir: usar una celda 18500 (unos 13 g menos) y hacer más finas las paredes altas de la caja del generador (unos 2 g; hay que repetir la comprobación de alta tensión). Con los dos, el peor caso baja a unos 354 g (est.): todavía por encima. Las varillas de acero ya no se pueden quitar: sujetan el paracaídas.<li>Si no llega a 300 g, lastre fijo hasta unos 310 g, cerca del eje y lejos de la alta tensión.</ol>
 <h2>Presupuesto de lo que vuela</h2>
 <p>Datos de <code>hardware/lista-de-materiales.md</code>, con precios consultados entre el 17 y el 24 de diciembre de 2026. El límite es 500 € (R14). La versión 2 de la especificación estimaba 110-130 €; ahora se usa la cifra de la lista, que incluye todas las piezas del esquema y lo que pide la guía de montaje.
 <table><thead><tr><th style="width:320pt">Grupo (solo lo que vuela)<th style="width:148pt">Subtotal</thead>
 <tr><td>Energía<td>18,80 €
 <tr><td>Módulos de vuelo<td>107,60 €
-<tr><td>Alta tensión y propulsor<td>85,34 €
+<tr><td>Alta tensión y propulsor<td>88,79 €
 <tr><td>Semiconductores y protección<td>8,77 €
 <tr><td>Resistencias y condensadores<td>6,59 €
 <tr><td>Montaje y cables<td>73,92 €
 <tr><td>Estructura<td>45,46 €
 <tr><td>Paracaídas<td>45,91 €
-<tr><td><b>Total</b><td><b>392,39 €</b></table>
-<p><b>Cuidado con esta cifra.</b> 16,00 € (el 4 %) son precios <b>estimados</b>, no ofertas de una tienda. Los envíos no están incluidos. Algunos precios venían en libras o en dólares y se pasaron a euros. El precio real se sabrá al comprar. Quedan 107,61 € hasta los 500 €.
-<p>No cuentan en los 500 € porque no vuelan: la estación de tierra (48,49 €) y el taller y los repuestos (497,90 €): generador de repuesto, balanzas, cargador y herramientas. Todo el proyecto suma 938,78 €. Lo regalado o prestado que vuela sí cuenta, a precio de mercado. Por ejemplo, el ESP32 que ya tenéis está contado a 7,42 €.
+<tr><td><b>Total</b><td><b>395,84 €</b></table>
+<p><b>Cuidado con esta cifra.</b> 16,00 € (el 4 %) son precios <b>estimados</b>, no ofertas de una tienda. Los envíos no están incluidos. Algunos precios venían en libras o en dólares y se pasaron a euros. El precio real se sabrá al comprar. Quedan 104,16 € hasta los 500 €.
+<p>No cuentan en los 500 € porque no vuelan: la estación de tierra (48,49 €) y el taller y los repuestos (501,35 €): generador de repuesto, balanzas, cargador y herramientas. Todo el proyecto suma 945,68 €. Lo regalado o prestado que vuela sí cuenta, a precio de mercado. Por ejemplo, el ESP32 que ya tenéis está contado a 7,42 €.
 <p>Antes de comprar, leed el apartado «Qué mirar antes de comprar» de la lista de materiales. Allí se explican los errores típicos, como comprar un BMP280 en vez de un BME280 o un generador de 3,7 V que da pulsos.
 <h1 id=a6>6. El programa</h1>
 <p><b>Estado a 18 de diciembre.</b> Ya están escritos el programa de vuelo, el del receptor de tierra, los nueve programas de prueba, la lógica común con sus pruebas en el ordenador y los programas del portátil. Según el registro de comprobación del proyecto (<code>tools/comprobar.py</code>, 18 de diciembre), todos compilan para el ESP32, pasan las 92 comprobaciones de la lógica en C++ y los 24 tests de Python. <b>Eso no significa que funcionen en la placa:</b> nada se ha probado aún con piezas reales. Cada módulo se da por bueno solo cuando pasa su prueba del apartado 7.
@@ -499,7 +499,8 @@
 <p><b>Compilar</b> es traducir el código a instrucciones de la placa. <b>Cargar</b> es copiarlas por USB. Todo se hace desde la carpeta del proyecto, con las herramientas instaladas dentro de ella. La guía paso a paso, con Windows, macOS y Linux, está en <code>docs/instalacion.md</code>. Resumen:
 <ol><li>Instalad Git y Python 3.10 o más nuevo.<li>En Windows, guardad el proyecto en una carpeta de ruta corta, de 50 caracteres como mucho, por ejemplo <code>C:\CanSat</code>. Con una ruta más larga, el compilador del ESP32 falla con <code>bits/c++config.h: No such file or directory</code>. Activar las rutas largas de Windows no lo arregla.<li><code>python tools/preparar.py</code> instala <code>arduino-cli</code>, la plataforma ESP32 y las librerías <b>con las versiones fijadas</b>. Ocupa unos 10 GB y tarda.<li><code>.venv\Scripts\python.exe tools/comprobar.py</code> (en Windows) comprueba versiones, tests, pines, enlaces y que todo compile. Debe terminar con <code>0 FALLO</code>.<li>Conectad la placa con un cable USB <b>de datos</b> y buscad su puerto, por ejemplo <code>COM5</code>. Si no aparece, falta el controlador CP210x o CH340.</ol>
 <p><b>Versiones fijadas.</b> Plataforma ESP32 4.0.0 y RadioLib 8.0.0, entre otras; la lista está en <code>tools/versiones.json</code>. No actualicéis nada por vuestra cuenta: RadioLib 8 cambió la forma de iniciar la radio, y con otra versión el programa puede no compilar o funcionar distinto.
-<table><tr><td class=r><b>Antes de cargar cualquier programa: tapón de armado quitado y generador desconectado.</b> Al cargar, la placa se reinicia y sus pines pasan por estados raros. El programa 09 enciende la alta tensión: solo se carga con el mentor delante.</table>
+<table><tr><td class=r><b>Antes de cargar cualquier programa: tapón de armado quitado y generador desenchufado (J2).</b> Al cargar, la placa se reinicia y sus pines pasan por estados raros. El programa 09 enciende la alta tensión: solo se carga con el mentor delante.</table>
+<p><b>El conector del generador (J2).</b> El cable de 12 V y su masa llevan en medio un conector de dos polos. Así se puede cargar un programa sin desoldar nada. J2 está desenchufado durante el montaje y cada vez que se carga un programa. <b>Se enchufa lo último:</b> con el mentor, sin batería, sin USB, con el tapón quitado y con dos personas mirando. No tiene pestillo: se sujeta por fricción y con una vuelta de cinta Kapton. Está explicado en los pasos 4.13 y 4.14 de la guía de montaje.
 <p>Órdenes en Windows (en macOS y Linux, el programa es <code>tools/descargas/arduino-cli/arduino-cli</code>). Cambiad <code>COM5</code> por vuestro puerto y <code>firmware/cansat</code> por la carpeta del programa que queráis:
 <pre>tools\descargas\arduino-cli\arduino-cli.exe --config-file tools/arduino-cli.yaml compile --fqbn esp32:esp32:esp32doit-devkit-v1 firmware/cansat
 tools\descargas\arduino-cli\arduino-cli.exe --config-file tools/arduino-cli.yaml upload -p COM5 --fqbn esp32:esp32:esp32doit-devkit-v1 firmware/cansat
@@ -536,7 +537,7 @@ tools\descargas\arduino-cli\arduino-cli.exe --config-file tools/arduino-cli.yaml
 <h2>Soldar las dos PCB</h2>
 <ol><li>Antes de pedirlas, haced la prueba de papel a escala 1:1. Al recibirlas, comprobad que ponen «v1.2 1.0 mm».<li>Soldad por etapas, en el orden de la guía de montaje. Sin zócalos: no caben.<li>Soldador a unos 330-350 °C con estaño sin plomo (orientativo; mirad el envase). Calentad pata y cobre a la vez unos 2 s y acercad el estaño a la unión, no a la punta.<li>Una buena soldadura es lisa y con forma de volcán. Una bola suelta o mate suele ser mala.<li>Marcad cada pieza soldada en la hoja de montaje.<li>Con el polímetro en continuidad, comprobad cada cable y que no haya puentes entre patas vecinas.</ol>
 <h2>Pruebas de cada módulo</h2>
-<p>Los programas 01 a 09 están escritos y compilan, pero nadie los ha probado aún con piezas reales. Todos apagan los transistores del propulsor nada más arrancar. Cada uno explica al principio de su archivo qué conectar, qué se debe ver y qué mirar si falla. Se leen en el monitor serie a 115200, con fin de línea «Nueva línea». <b>Del 01 al 08, el generador va desconectado</b>: el cable de 12 V que va a él, suelto y aislado. Antes de alimentar nada nuevo, pasad las comprobaciones con el polímetro de la guía de montaje.
+<p>Los programas 01 a 09 están escritos y compilan, pero nadie los ha probado aún con piezas reales. Todos apagan los transistores del propulsor nada más arrancar. Cada uno explica al principio de su archivo qué conectar, qué se debe ver y qué mirar si falla. Se leen en el monitor serie a 115200, con fin de línea «Nueva línea». <b>Del 01 al 08, el generador va desenchufado</b>: las dos mitades de su conector, J2, separadas. Antes de alimentar nada nuevo, pasad las comprobaciones con el polímetro de la guía de montaje.
 <h3>Alimentación</h3>
 <table><tr><td class=k style="width:84pt">Material<td style="width:384pt">Celda cargada, protección, fusibles, interruptor, elevadores y polímetro. Sin ESP32 y sin ionizador
 <tr><td class=k>Pasos<td>1. Medir la celda. 2. Conectar hasta el interruptor y medir. 3. Medir la salida de 5 V. 4. Con el tapón puesto, medir los 12 V (de 11,5 a 12,5). No se ajusta nada. 5. Quitar el tapón y comprobar que los 12 V desaparecen
@@ -894,7 +895,7 @@ fig.tight_layout(); fig.savefig("vuelo.png", dpi=150)</pre>
 <tr><td>30<td>¿Cómo calculasteis el paracaídas?<td>Igualando peso y resistencia del aire: <i>A</i> = 2<i>mg</i>/(<i>ρ</i>·<i>C</i><sub>d</sub>·<i>v</i>²). Para 350 g y 9 m/s salen 0,088 m², unos 34 cm. El <i>C</i><sub>d</sub> real sale de la prueba de caída
 <tr><td>31<td>¿Cómo demostráis los 50 N?<td>Colgando 5,1 kg de la unión completa. Está en vídeo
 <tr><td>32<td>¿Cuánto dura la batería?<td>Unas 13 h según el consumo estimado. La prueba de 4 horas lo demuestra. Si cuando os pregunten ya la habéis hecho, dad la tensión final medida
-<tr><td>33<td>¿Cuánto pesa y cuánto cuesta?<td>Dad el dato de la báscula y de la hoja de gastos. Hoy solo hay estimaciones: unos 322 g (calculado; lo probable, 314-332 g) y 392,39 € de lo que vuela, con el 4 % de los precios aún estimados</table>
+<tr><td>33<td>¿Cuánto pesa y cuánto cuesta?<td>Dad el dato de la báscula y de la hoja de gastos. Hoy solo hay estimaciones: unos 322 g (calculado; lo probable, 314-333 g) y 395,84 € de lo que vuela, con el 4 % de los precios aún estimados</table>
 <h2>Seguridad</h2>
 <table><thead><tr><th style="width:24pt">N.º<th style="width:150pt">Pregunta<th style="width:294pt">Respuesta razonada</thead>
 <tr><td>34<td>¿Es peligrosa la alta tensión?<td>La corriente es muy baja, pero una descarga duele y puede causar un movimiento brusco. Por eso: generador cerrado, tapón de armado, dos transistores, descarga antes de tocar y pruebas siempre con el mentor
@@ -974,8 +975,8 @@ fig.tight_layout(); fig.savefig("vuelo.png", dpi=150)</pre>
 <tr><td>Programas de prueba 01 a 09<td>Escritos y compilan<td>Usarlos con las piezas reales
 <tr><td>Programas del portátil<td>Escritos, con tests y simulador<td>Probarlos con el receptor real
 <tr><td>Guía de montaje<td>Hecha (<a href="https://docs.google.com/document/d/12dXXRpoJmgWVBdLTncR_B8_fUwuxU8_hQXnVXbVaIic/edit">enlace</a>)<td>Su apéndice B lista lo que falta: ver abajo
-<tr><td>Lista de materiales<td>Hecha: 392,39 € lo que vuela<td>Precios reales: 16,00 € (4 %) son estimados
-<tr><td>Masa<td>Calculada: 321,7 g; cambiará al pesar<td>Pesar cada pieza (P9)</table>
+<tr><td>Lista de materiales<td>Hecha: 395,84 € lo que vuela<td>Precios reales: 16,00 € (4 %) son estimados
+<tr><td>Masa<td>Calculada: 322,0 g; cambiará al pesar<td>Pesar cada pieza (P9)</table>
 <h2>Lo que sigue pendiente</h2>
 <table><thead><tr><th style="width:200pt">Pendiente<th style="width:268pt">Por qué importa</thead>
 <tr><td>Las 8 piezas impresas en 3D<td>Diseñadas; ninguna impresa todavía

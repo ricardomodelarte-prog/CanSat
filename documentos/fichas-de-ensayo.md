@@ -27,7 +27,7 @@ Newton_CanSat, IES Isaac Newton (Madrid). Versión del 23 de diciembre de 2026. 
 
 ## Seguridad para todas
 
-> En las fichas 1 a 9 y 15 el generador está **desconectado** y el tapón de armado, **fuera**. Nunca se carga un programa con el tapón puesto. La radio no se enciende sin antena. Las fichas 10 a 14 son de **alta tensión**: nada se enciende sin el mentor delante.
+> En las fichas 1 a 9 y 15 el generador está **desenchufado** (conector J2 separado) y el tapón de armado, **fuera**. Nunca se carga un programa con el tapón puesto. La radio no se enciende sin antena. Las fichas 10 a 14 son de **alta tensión**: nada se enciende sin el mentor delante.
 
 Los pasos salen de [pruebas y seguridad](https://github.com/ricardomodelarte-prog/CanSat/blob/master/docs/montaje-y-pruebas.md) y los requisitos (R1 a R15), de las [bases 2026-2027](https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf). Donde pone «meta del equipo», el límite lo proponemos nosotros, no las bases. Los apartados de la CDR son los del borrador del 23 de diciembre: si cambian, corregidlos aquí.
 

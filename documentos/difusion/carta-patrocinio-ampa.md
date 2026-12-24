@@ -20,9 +20,9 @@ Somos Newton_CanSat, seis alumnos de 1.º de Bachillerato (Ricardo, Jorge, Mikel
 
 | Concepto | Importe |
 |---|---:|
-| Piezas que vuelan en el CanSat (electrónica, estructura y paracaídas) | 384,97 € |
-| Estación de tierra, antena, repuestos y herramientas de taller | 156,39 € |
-| **Total a comprar** | **541,36 €** |
+| Piezas que vuelan en el CanSat (electrónica, estructura y paracaídas) | 388,42 € |
+| Estación de tierra, antena, repuestos y herramientas de taller | 159,84 € |
+| **Total a comprar** | **548,26 €** |
 
 Algunos precios son estimaciones y los envíos se suman aparte [PENDIENTE: importe de los envíos]. La balanza de precisión la pedimos prestada al instituto; si no, habría que comprar una (unos 30-60 €, precio supuesto). Si preferís dar material (filamento de impresora 3D, tela, herramientas), también nos sirve.
 

@@ -339,7 +339,7 @@ sl = base(10, "¿Y tú qué puedes hacer? Preguntar", (
     "[1 min + preguntas del público] CIERRE\n"
     "Mensaje final: los ingenieros y científicos son personas que preguntan y comprueban. Vosotros ya habéis hecho hoy un experimento con hipótesis, medidas repetidas y conclusiones.\n"
     "Invita a preguntar. Si no sabes una respuesta, dilo: «No lo sabemos todavía; lo vamos a medir.» No inventes.\n"
-    "Posibles preguntas: «¿Llega al espacio?» (no; se suelta de un dron o un cohete). «¿Duele la alta tensión?» (por eso solo con el profesor). «¿Cuánto cuesta?» (lo que vuela ronda los 390 €, precio estimado; el límite son 500 €). «¿Podemos participar?» (el año que viene, desde 1.º de Bachillerato; preguntad a vuestro profesor).\n"
+    "Posibles preguntas: «¿Llega al espacio?» (no; se suelta de un dron o un cohete). «¿Duele la alta tensión?» (por eso solo con el profesor). «¿Cuánto cuesta?» (lo que vuela ronda los 396 €, precio estimado; el límite son 500 €). «¿Podemos participar?» (el año que viene, desde 1.º de Bachillerato; preguntad a vuestro profesor).\n"
     "Redes: @newton_cansat en Instagram (decidlo solo si el centro ya ha revisado la cuenta).\n"
     "Si habéis recogido encuesta: reparte las preguntas anónimas antes de irte (guardad el recuento para el CDR). Fotos: solo con autorización de las familias y sin caras de alumnos de ESO."))
 rect(sl, 0.8, 1.8, 6.0, 4.95, S.BLANCO, S.LINEA)

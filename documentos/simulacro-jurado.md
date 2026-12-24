@@ -279,7 +279,7 @@ Calcula la densidad del aire en Madrid un día con 940 hPa y 20 °C.
 
 **PAB-5** · (C) Competencias profesionales
 
-En el PDR presupuestasteis 155 €. ¿Por qué ahora son 392,39 € y 541,36 €?
+En el PDR presupuestasteis 155 €. ¿Por qué ahora son 395,84 € y 548,26 €?
 
 **PAB-6** · (A) Logros técnicos
 
@@ -463,7 +463,7 @@ Para cada pregunta: la respuesta ideal, el error más frecuente y dónde repasar
 
 *¿Qué dicen las bases de tamaño, masa, descenso y resistencia, y dónde estáis ahora?*
 
-- **Respuesta ideal:** Lata de 115 × 66 mm (hasta 45 mm más de alto por arriba para antena, enganche y paracaídas plegado); 300-350 g con paracaídas; descenso de 8 a 12 m/s y vuelo de 120 s como máximo (recomendado); unión del paracaídas que aguante 50 N; estructura que aguante 20 g; 4 h encendido; 500 € como máximo en lo que vuela. Hoy todo es diseño y cálculo: 322 g calculados (probable 314-332 g; 369 g si todo saliese en su máximo; cambiará al pesar), 115 mm de alto en el modelo, 392,39 € de lo que vuela. [PENDIENTE: nada está pesado ni medido todavía].
+- **Respuesta ideal:** Lata de 115 × 66 mm (hasta 45 mm más de alto por arriba para antena, enganche y paracaídas plegado); 300-350 g con paracaídas; descenso de 8 a 12 m/s y vuelo de 120 s como máximo (recomendado); unión del paracaídas que aguante 50 N; estructura que aguante 20 g; 4 h encendido; 500 € como máximo en lo que vuela. Hoy todo es diseño y cálculo: 322 g calculados (probable 314-333 g; 369 g si todo saliese en su máximo; cambiará al pesar), 115 mm de alto en el modelo, 395,84 € de lo que vuela. [PENDIENTE: nada está pesado ni medido todavía].
 - **Error frecuente:** Dar los números como si estuvieran medidos, o no saber que el peor caso pasa de 350 g.
 - **Repasa:** Bases, apartado 4 (R1-R14). Especificación, «Requisitos oficiales» y «Reparto de masa».
 
@@ -471,8 +471,8 @@ Para cada pregunta: la respuesta ideal, el error más frecuente y dónde repasar
 
 *¿Cuánto cuesta el proyecto y cómo lo controláis?*
 
-- **Respuesta ideal:** Lo que vuela cuesta 392,39 € (límite R14: 500 €, solo cuenta lo que vuela). Lo que hay que comprar, sin la balanza de 0,001 g, suma 541,36 € más los envíos; una parte son precios estimados y varias líneas son paquetes mayores de lo que se usa. Lo que ya tenemos y vuela cuenta con su precio de mercado. Anotamos cada gasto en la hoja de gastos con enlace o factura.
-- **Error frecuente:** Mezclar «lo que vuela» (392,39 €) con «lo que hay que comprar» (541,36 €), o olvidar que los envíos no están incluidos.
+- **Respuesta ideal:** Lo que vuela cuesta 395,84 € (límite R14: 500 €, solo cuenta lo que vuela). Lo que hay que comprar, sin la balanza de 0,001 g, suma 548,26 € más los envíos; una parte son precios estimados y varias líneas son paquetes mayores de lo que se usa. Lo que ya tenemos y vuela cuenta con su precio de mercado. Anotamos cada gasto en la hoja de gastos con enlace o factura.
+- **Error frecuente:** Mezclar «lo que vuela» (395,84 €) con «lo que hay que comprar» (548,26 €), o olvidar que los envíos no están incluidos.
 - **Repasa:** Lista de la compra (hardware/lista-de-compra.md), «Resumen».
 
 **COM-12** · (A) Logros técnicos
@@ -537,7 +537,7 @@ Para cada pregunta: la respuesta ideal, el error más frecuente y dónde repasar
 
 *¿Cuánto pesa el CanSat y qué haréis si pasa de 350 g?*
 
-- **Respuesta ideal:** Calculado: 321,7 g (probable 314-332 g; 368,9 g si todas las piezas saliesen en su máximo). Cambiará cuando se pesen las piezas. Se pesa cada pieza al recibirla (P9). Recortes previstos: usar una celda 18500 (unos 13 g menos) y hacer más finas las paredes altas de la caja del generador (unos 2 g). Las varillas de acero ya no se pueden quitar: sujetan el paracaídas.
+- **Respuesta ideal:** Calculado: 322,0 g (probable 314-333 g; 369,4 g si todas las piezas saliesen en su máximo). Cambiará cuando se pesen las piezas. Se pesa cada pieza al recibirla (P9). Recortes previstos: usar una celda 18500 (unos 13 g menos) y hacer más finas las paredes altas de la caja del generador (unos 2 g). Las varillas de acero ya no se pueden quitar: sujetan el paracaídas.
 - **Error frecuente:** Decir «pesa 322 g» sin añadir que es una estimación y que el peor caso pasa de 350 g.
 - **Repasa:** Especificación, «Reparto de masa». hardware/masa.csv.
 
@@ -725,7 +725,7 @@ Para cada pregunta: la respuesta ideal, el error más frecuente y dónde repasar
 
 *Todavía no habéis volado ni probado nada en placa. ¿Por qué decís que el software funcionará?*
 
-- **Respuesta ideal:** No lo decimos aún. Compilar y pasar los tests en el ordenador no significa que funcione en la placa. Cada módulo se da por bueno solo cuando su prueba (01 a 09) sale bien con el hardware real, una a una y siempre con el generador desconectado salvo el programa 09 con el mentor. Además se puede ensayar los estados con el perfil bajo subiendo el CanSat en un edificio alto [PENDIENTE: resultados de cada prueba].
+- **Respuesta ideal:** No lo decimos aún. Compilar y pasar los tests en el ordenador no significa que funcione en la placa. Cada módulo se da por bueno solo cuando su prueba (01 a 09) sale bien con el hardware real, una a una y siempre con el generador desenchufado (conector J2) salvo el programa 09 con el mentor. Además se puede ensayar los estados con el perfil bajo subiendo el CanSat en un edificio alto [PENDIENTE: resultados de cada prueba].
 - **Error frecuente:** Decir «ya está probado» cuando solo está probado en el ordenador.
 - **Repasa:** Montaje y pruebas, introducción y «Pruebas módulo a módulo».
 
@@ -849,15 +849,15 @@ Para cada pregunta: la respuesta ideal, el error más frecuente y dónde repasar
 
 *¿Cuánto cuesta lo que vuela y qué parte es estimada?*
 
-- **Respuesta ideal:** 392,39 € según la lista de materiales (precios de tienda del 23 y el 24-12-2026, sin envíos), frente al máximo de 500 € (R14). Una parte son precios estimados, marcados «est.». Lo que ya tenemos y vuela cuenta con su precio de mercado (la placa ESP32, 7,42 €). La balanza, la estación de tierra y el taller no cuentan para R14.
-- **Error frecuente:** Decir «sobran 168 €» sin avisar de que los envíos no están incluidos y que algunos precios son estimados.
+- **Respuesta ideal:** 395,84 € según la lista de materiales (precios de tienda del 23 y el 24-12-2026, sin envíos), frente al máximo de 500 € (R14). Una parte son precios estimados, marcados «est.». Lo que ya tenemos y vuela cuenta con su precio de mercado (la placa ESP32, 7,42 €). La balanza, la estación de tierra y el taller no cuentan para R14.
+- **Error frecuente:** Decir «sobran 104 €» sin avisar de que los envíos no están incluidos y que algunos precios son estimados.
 - **Repasa:** hardware/lista-de-materiales.md. Especificación, R14.
 
 **PAB-5** · (C) Competencias profesionales
 
-*En el PDR presupuestasteis 155 €. ¿Por qué ahora son 392,39 € y 541,36 €?*
+*En el PDR presupuestasteis 155 €. ¿Por qué ahora son 395,84 € y 548,26 €?*
 
-- **Respuesta ideal:** Porque el PDR usaba precios aproximados y ahora son los de tienda, y porque varias piezas se venden en paquetes mayores de lo que se usa: tornillería de 280 piezas, celdas de 2 en 2, 14 telas, 50 giratorios, bolsa de 5 placas de protección. Además hay piezas nuevas (resistencias de alta tensión, ADS1115, elevadores, las dos PCB, cinta de cobre) y la estación de tierra. 392,39 € es lo que vuela; 541,36 € es lo que hay que comprar sin la balanza y sin envíos.
+- **Respuesta ideal:** Porque el PDR usaba precios aproximados y ahora son los de tienda, y porque varias piezas se venden en paquetes mayores de lo que se usa: tornillería de 280 piezas, celdas de 2 en 2, 14 telas, 50 giratorios, bolsa de 5 placas de protección. Además hay piezas nuevas (resistencias de alta tensión, ADS1115, elevadores, las dos PCB, cinta de cobre) y la estación de tierra. 395,84 € es lo que vuela; 548,26 € es lo que hay que comprar sin la balanza y sin envíos.
 - **Error frecuente:** Quitar importancia a la diferencia. El jurado valora que sepamos explicar cómo hemos gestionado el presupuesto.
 - **Repasa:** PDR, apartado 4.4. Especificación, «Cambios de la versión 3», punto 10. Lista de la compra.
 
@@ -915,7 +915,7 @@ Para cada pregunta: la respuesta ideal, el error más frecuente y dónde repasar
 
 *¿Qué pedís a la AMPA, por qué esa cantidad y qué ofrecéis a cambio?*
 
-- **Respuesta ideal:** Hay que comprar material por 541,36 € sin envíos ni balanza (384,97 € vuelan en el CanSat; el resto es estación de tierra, taller y repuestos). Pedimos una aportación para ese presupuesto [PENDIENTE: importe que decide el equipo]. A cambio ofrecemos el logo en el CanSat, en el informe y en las redes (como dijo el PDR), información de los avances y una charla para las familias [PENDIENTE: confirmar que la AMPA lo quiere].
+- **Respuesta ideal:** Hay que comprar material por 548,26 € sin envíos ni balanza (388,42 € vuelan en el CanSat; el resto es estación de tierra, taller y repuestos). Pedimos una aportación para ese presupuesto [PENDIENTE: importe que decide el equipo]. A cambio ofrecemos el logo en el CanSat, en el informe y en las redes (como dijo el PDR), información de los avances y una charla para las familias [PENDIENTE: confirmar que la AMPA lo quiere].
 - **Error frecuente:** Pedir una cifra sin poder justificarla con el presupuesto real.
 - **Repasa:** Lista de la compra, «Resumen». documentos/difusion/carta-patrocinio-ampa.md.
 
@@ -963,7 +963,7 @@ Para cada pregunta: la respuesta ideal, el error más frecuente y dónde repasar
 
 *Si nadie patrocina, ¿qué pasa con el proyecto?*
 
-- **Respuesta ideal:** Lo que vuela cuesta 392,39 € y el límite es 500 €. La balanza de 0,001 g (390 € en la lista) se puede pedir prestada en el laboratorio, y el cargador y la báscula quizá ya existan en el centro. La estrategia es una lista de entidades a las que pedir apoyo, con fechas y seguimiento, y alternativas (material prestado). El patrocinio no puntúa por sí mismo, pero sí la iniciativa y la planificación.
+- **Respuesta ideal:** Lo que vuela cuesta 395,84 € y el límite es 500 €. La balanza de 0,001 g (390 € en la lista) se puede pedir prestada en el laboratorio, y el cargador y la báscula quizá ya existan en el centro. La estrategia es una lista de entidades a las que pedir apoyo, con fechas y seguimiento, y alternativas (material prestado). El patrocinio no puntúa por sí mismo, pero sí la iniciativa y la planificación.
 - **Error frecuente:** Decir «sin patrocinio no podemos hacerlo» o no tener alternativa.
 - **Repasa:** Lista de la compra, «Antes de comprar: preguntar en el instituto». Bases, 8.2 D.
 

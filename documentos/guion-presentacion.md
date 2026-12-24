@@ -35,7 +35,7 @@ Contamos 2,3 palabras por segundo, 4 s para cambiar de persona y 2 s para cambia
 | 9 | El programa sabe en qué fase está | Mikel | 63 s | 18 s |
 | 10 | Resultados del vuelo | Mikel | 17 s | 17 s |
 | 11 | ¿Se cumple la hipótesis? | Agustín | 21 s | 21 s |
-| 12 | Lo que vuela cuesta 392,39 € | Pablo | 48 s | 9 s |
+| 12 | Lo que vuela cuesta 395,84 € | Pablo | 48 s | 9 s |
 | 13 | Un cálculo no es un resultado hasta que se mide | Jaime | 53 s | 13 s |
 | | Cambios de persona y de diapositiva | | 40 s | 40 s |
 | | **Total** | | **9:31** | **4:56** |
@@ -269,7 +269,7 @@ Los datos van por dos caminos: un resumen por radio cada segundo y cincuenta med
 
 **Paso:** «Pablo, ¿y cuánto cuesta responder a esto?»
 
-### 12. Lo que vuela cuesta 392,39 €
+### 12. Lo que vuela cuesta 395,84 €
 
 **Pablo · 48 s** (5 min: 9 s)
 
@@ -277,7 +277,7 @@ Los datos van por dos caminos: un resumen por radio cada segundo y cincuenta med
 
 *Señala:* La parte naranja de la barra y el hueco que queda hasta 500.
 
-Lo que vuela cuesta trescientos noventa y dos euros con treinta y nueve. El límite son quinientos.
+Lo que vuela cuesta trescientos noventa y cinco euros con ochenta y cuatro. El límite son quinientos.
 
 ✂ En el primer informe pusimos ciento cincuenta y cinco. Nos quedamos cortos: faltaban piezas, y muchas se venden en paquetes. Usamos un puñado de tornillos y la caja trae doscientos ochenta.
 
@@ -360,6 +360,6 @@ Hoy (24-12-2026) no hay nada medido. La masa es calculada y cambiará al pesar.
 | Masa | 322 g; 369 g si todo sale en su máximo | Calculado | CDR, 3.3, y [especificación](https://github.com/ricardomodelarte-prog/CanSat/blob/master/docs/especificacion.md) |
 | Placas | Antes, 57 mm en un hueco de 55,2 mm; ahora, PCB de 50,8 mm | Medida del diseño | [Mecánica](https://github.com/ricardomodelarte-prog/CanSat/blob/master/mecanica/README.md) y [PCB](https://github.com/ricardomodelarte-prog/CanSat/blob/master/mecanica/render/informe/solucion-pcb.md) |
 | Unión a 50 N | Factor 5,4; objetivo, 4 (el tirón va a las varillas; la tapa sola daba 1,5) | Calculado | [Especificación](https://github.com/ricardomodelarte-prog/CanSat/blob/master/docs/especificacion.md) y [resistencia](https://github.com/ricardomodelarte-prog/CanSat/blob/master/mecanica/resistencia.md) |
-| Coste de lo que vuela | 392,39 €, sin envíos | Precio de tienda; una parte, estimada | [Lista de la compra](https://github.com/ricardomodelarte-prog/CanSat/blob/master/hardware/lista-de-compra.md) |
+| Coste de lo que vuela | 395,84 €, sin envíos | Precio de tienda; una parte, estimada | [Lista de la compra](https://github.com/ricardomodelarte-prog/CanSat/blob/master/hardware/lista-de-compra.md) |
 
 **Antes de presentar, comprobad:** que hay campana de vacío y balanza, que la colocación interior ya es definitiva, y que las imágenes 3D son las del CanSat que lleváis.

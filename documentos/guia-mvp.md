@@ -43,7 +43,7 @@ Fuente: [bases 2026-2027](https://esero.es/wp-content/uploads/2026/09/bases-del-
 | R6, R7 y R8. Paracaídas; unión de 50 N; 8-12 m/s (recomendado) | 33 cm de diámetro para unos 9 m/s (calculado) | Vídeo con 5,1 kg y de la caída |
 | R9. Aguantar 20 g | Placas en carriles con silicona; lo demás, atornillado o embridado | Informe del ensayo |
 | R10 y R12. Frecuencia modificable; datos identificables | `freq 433.900` por USB; cada trama lleva nuestro identificador | Captura con dos frecuencias |
-| R14. Hasta 500 € lo que vuela | 392,39 € el CanSat completo; el mínimo cuesta menos | Hoja de gastos |
+| R14. Hasta 500 € lo que vuela | 395,84 € el CanSat completo; el mínimo cuesta menos | Hoja de gastos |
 | R15. Preparación rápida | Lista de comprobación | Tiempo del ensayo general |
 
 R13 (GPS o zumbador para encontrarlo) es una **recomendación**. El zumbador la cubre, así que el GPS puede esperar.
@@ -95,9 +95,9 @@ Precios con IVA y **sin envíos**, de la [lista de materiales](https://github.co
 |---|---|---|
 | GPS BN-220 (U9) | Recomendado, no obligatorio. Lo vende UpgradeRC | 31,99 € |
 | Antena Yagi y conectores | Sobra señal sin ella: 85 dB de pérdida a 1 km en línea recta dejan unos −77 dBm, y la radio oye hasta unos −123 dBm (calculado). En tierra vale otro hilo de 165 mm | 19,59 € |
-| Propulsor y su medida (U3, U10 y repuesto, R20, R23, R24, R30-R35, D7, F2, hilo, anillo, cables, varilla de descarga), más 20,68 € de repuestos y el MT3608 del taller | Nivel 3 | 146,71 € |
+| Propulsor y su medida (U3, U10 y repuesto, R20, R23, R24, R30-R35, D7, F2, hilo, anillo, cables, conector J2, varilla de descarga), más 24,13 € de repuestos y el MT3608 del taller | Nivel 3 | 153,61 € |
 | Balanza de 0,001 g | Pedirla prestada en Química | 390,00 € |
-| **Total que espera** | Con la compra mínima suman los 931,36 € de la lista | **588,29 €** |
+| **Total que espera** | Con la compra mínima suman los 938,26 € de la lista | **595,19 €** |
 
 **Cuidado con los envíos.** U2 se compra en Opencircuit (Países Bajos). U8, F1, la radio suelta y el latiguillo, en DigiKey, en un solo pedido. **No están en la lista** la placa de pruebas (protoboard), los cables para ella y el cable USB: pedidlos en el taller.
 

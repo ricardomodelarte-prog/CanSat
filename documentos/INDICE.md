@@ -23,5 +23,5 @@ Copias locales de los documentos del proyecto CanSat 2026-2027 que están en Goo
 
 - **El original de Drive es el que manda.** Estas copias son una instantánea de la fecha indicada. Si hay diferencias, vale lo que dice Drive.
 - **Lista de tareas:** desde el 24 de diciembre de 2026, Drive, `lista-de-tareas.md`, su PDF y el calendario llevan las tareas de las dos placas a medida.
-- **Cifras:** las de la versión con dos PCB se aplicaron el 24 de diciembre de 2026 (ver [`cifras-por-cambiar.md`](cifras-por-cambiar.md)). Queda pendiente el coste: después se añadió el conector J2 y la [lista de materiales](../hardware/lista-de-materiales.md) dice 395,84 € donde los documentos dicen 392,39 €.
+- **Cifras:** las de la versión con dos PCB y las del conector J2 se aplicaron el 24 de diciembre de 2026 (ver [`cifras-por-cambiar.md`](cifras-por-cambiar.md)). Queda a mano la hoja de Drive de seguimiento de patrocinios.
 - **`privado/`** contiene el PDR completo, tal como se entregó.

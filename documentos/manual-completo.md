@@ -91,8 +91,9 @@ Es normal y positivo que un diseño cambie. Las bases valoran explicar por qué.
 
 La versión 4 de la especificación cambia el montaje: dos placas de circuito impreso (PCB) a medida en vez de placas perforadas. Este manual se ha puesto al día con ella (24 de diciembre de 2026):
 
-* **Masa:** 321,7 g nominales (est.), calculados con las dos PCB; cambiarán al pesar las piezas. No se prevé lastre, pero en el peor caso se pasaría de 350 g (apartado 5).  
-* **Coste:** 392,39 € en lo que vuela, según la lista de materiales.  
+* **Masa:** 322,0 g nominales (est.), calculados con las dos PCB; cambiarán al pesar las piezas. No se prevé lastre, pero en el peor caso se pasaría de 350 g (apartado 5).  
+* **Coste:** 395,84 € en lo que vuela, según la lista de materiales.  
+* **Generador:** lleva un conector (J2). Se enchufa lo último y se desenchufa sin soldar.  
 * **Radio:** 8 dBm en el CanSat y 2 dBm en tierra; la frecuencia se cambia por USB dentro de 433 MHz.  
 * **Propulsor:** separación regulable de 8 a 12 mm; tres resistencias de 330 kΩ y fusibles rearmables, como en el esquema.  
 * **Seguridad:** temporizador de hombre muerto de 200 ms y orden de apagado repetida hasta que el CanSat la confirma.  
@@ -162,7 +163,7 @@ Solo si pasáis a la final. Refleja el estado final. Contenido mínimo: descripc
 | Requisito | Qué piden las bases | Cómo lo cumplimos | Cómo se demuestra |
 | :---- | :---- | :---- | :---- |
 | **R1** Dimensiones | 115 mm de alto y 66 mm de diámetro. Antenas de radio y GPS, arriba o abajo, nunca a los lados. Antenas, enganches y paracaídas plegado sobresalen como mucho 45 mm en altura y nada por los lados | Cuerpo de 66 mm por fuera, 63,6 mm por dentro. Antena plegada con el paracaídas | Foto con calibre y paso por una plantilla de 66 mm. Medir el diámetro en varios puntos: el PLA impreso puede quedar algo más grande |
-| **R2** Masa | 300-350 g con el sistema de recuperación. Si falta masa, se añade lastre | 322 g (est., cambiará al pesar); lo probable, 314-332 g. Si todo saliese en su máximo, 369 g: hay que pesar cada pieza y recortar si pasa de 340 g | Foto en la báscula, completo |
+| **R2** Masa | 300-350 g con el sistema de recuperación. Si falta masa, se añade lastre | 322 g (est., cambiará al pesar); lo probable, 314-333 g. Si todo saliese en su máximo, 369 g: hay que pesar cada pieza y recortar si pasa de 340 g | Foto en la báscula, completo |
 | **R3** Materiales | Prohibidos explosivos, detonadores, pirotecnia y materiales inflamables o peligrosos, incluidas las LiPo. Pueden pedir la ficha de seguridad (SDS) | Celda 18650 de ion-litio con cuerpo metálico, protección y fusibles rearmables. Alta tensión consultada por escrito (P1) | Fichas de la celda y respuesta de la organización |
 | **R4** Alimentación | Autónoma, 4 horas seguidas encendido, baterías fáciles de cambiar | 0,21 A y 3 Ah: unas 13 h (est.) | Registro de 4 h y vídeo del cambio de batería |
 | **R5** Encendido | Interruptor o sistema general accesible | Interruptor deslizante en la tapa superior | Foto y demostración |
@@ -174,7 +175,7 @@ Solo si pasáis a la final. Refleja el estado final. Contenido mínimo: descripc
 | **R11** Control de radio | Mando accesible para activar o desactivar la transmisión | Segundo interruptor en la tapa superior | Vídeo: se apaga y dejan de llegar tramas |
 | **R12** Identificación | Distinguir sin duda vuestros datos de los de otros equipos | Identificador del equipo y código de control en cada trama | Prueba con una trama de otro identificador, que se descarta |
 | **R13** Localización | Recomendado: GPS, zumbador o similar | GPS y zumbador | Búsqueda real en un parque |
-| **R14** Presupuesto | 500 € como máximo en lo que vuela, donaciones incluidas a precio de mercado. La estación de tierra y las herramientas no cuentan | 392,39 € según la lista de materiales; 16,00 € (4 %) son precios estimados | Hoja de gastos con facturas o enlaces |
+| **R14** Presupuesto | 500 € como máximo en lo que vuela, donaciones incluidas a precio de mercado. La estación de tierra y las herramientas no cuentan | 395,84 € según la lista de materiales; 16,00 € (4 %) son precios estimados | Hoja de gastos con facturas o enlaces |
 | **R15** Preparación | Quedar listo para volar, rápido y con seguridad, en el tiempo que dé la organización | Dos interruptores y tapón accesibles, y listas de comprobación | Ensayo cronometrado, dos veces seguidas |
 
 **Ojo con R10.** El módulo de radio elegido, el Ra-02, solo funciona entre 410 y 525 MHz. Dentro de la banda de 433 MHz basta con la orden freq. Si la organización asignase 868 MHz, haría falta: otro módulo de 868 MHz (por ejemplo, Ra-01H o RFM95W), con otras patillas, así que habría que volver a cablear y a dibujar el esquema; cambiar el tipo de radio y los límites de frecuencia en el código; una antena de unos 82 mm y otra Yagi. Además, en 868,0-868,6 MHz solo se puede emitir el 1 % del tiempo: una trama cada 10 s, o usar 869,4-869,65 MHz, que admite el 10 %. Preguntad la banda en la misma consulta que la altura.
@@ -670,7 +671,7 @@ El **conducto** son los 40 mm inferiores del propio cuerpo, con rejilla y salida
 
 **Tierra.** Yagi de 3 elementos: reflector detrás, elemento activo en el centro y director delante. Concentra la señal en una dirección, como un foco, y alguien tiene que apuntarla. Su ganancia es de unos 5 dB sobre un dipolo (est.). Se descartó una vertical: más cómoda, con menos señal.
 
-Medidas de partida para construirla (est.; hay que ajustarla con pruebas): reflector de 346 mm, activo de 328 mm, director de 311 mm y unos 138 mm entre elementos. Todos paralelos y en la misma orientación que la antena del CanSat.
+Medidas de partida para construirla (est.; hay que ajustarla con pruebas): reflector de 333 mm, activo de 327 mm, director de 293 mm y unos 138 mm entre elementos. Todos paralelos y en la misma orientación que la antena del CanSat.
 
 **Legal.** Una Yagi concentra también lo que se transmite. Para no pasar de 10 mW radiados, la estación emite a 2 dBm: con los 5-6 dB de la Yagi (est.) quedan unos 7-8 dBm. El límite exacto está pendiente de leer la nota UN-30 vigente (P11).
 
@@ -695,15 +696,15 @@ Suma del archivo hardware/masa.csv con tools/masa.py. Ninguna cifra es una medid
 | Parte | Masa nominal (est.) |
 | :---- | :---- |
 | Batería, protección, contactos y fusible | 48,8 g |
-| Electrónica, PCB, soldaduras y cables | 60,7 g |
+| Electrónica, PCB, soldaduras, cables y el conector J2 | 61,0 g |
 | Alta tensión, sin la caja | 47,4 g |
 | Propulsor | 5,0 g |
 | Las 8 piezas de PLA, con la caja del generador | 121,5 g |
 | Varillas, tuercas, silicona, barniz y pegamento | 23,3 g |
 | Paracaídas y enganche | 15,0 g |
-| **Total** | **321,7 g** |
+| **Total** | **322,0 g** |
 
-Todas las piezas en su mínimo: 287,9 g. Intervalo probable: 314-332 g. Todas en su máximo: **368,9 g**. **Conclusión:** lo más probable es que pese entre 314 y 332 g, dentro de los 300-350 g y sin lastre. Pero si todo saliese en su máximo a la vez, se pasaría de 350 g. Por eso:
+Todas las piezas en su mínimo: 288,0 g. Intervalo probable: 314-333 g. Todas en su máximo: **369,4 g**. **Conclusión:** lo más probable es que pese entre 314 y 333 g, dentro de los 300-350 g y sin lastre. Pero si todo saliese en su máximo a la vez, se pasaría de 350 g. Por eso:
 
 1. Pesad cada pieza al recibirla (P9) y anotadla en masa.csv, con el mismo número en mínimo, nominal y máximo.  
 2. Si el conjunto pasa de 340 g, recortad antes de seguir: usar una celda 18500 (unos 13 g menos) y hacer más finas las paredes altas de la caja del generador (unos 2 g; hay que repetir la comprobación de alta tensión). Con los dos, el peor caso baja a unos 354 g (est.): todavía por encima. Las varillas de acero ya no se pueden quitar: sujetan el paracaídas.  
@@ -717,17 +718,17 @@ Datos de hardware/lista-de-materiales.md, con precios consultados entre el 17 y 
 | :---- | :---- |
 | Energía | 18,80 € |
 | Módulos de vuelo | 107,60 € |
-| Alta tensión y propulsor | 85,34 € |
+| Alta tensión y propulsor | 88,79 € |
 | Semiconductores y protección | 8,77 € |
 | Resistencias y condensadores | 6,59 € |
 | Montaje y cables | 73,92 € |
 | Estructura | 45,46 € |
 | Paracaídas | 45,91 € |
-| **Total** | **392,39 €** |
+| **Total** | **395,84 €** |
 
-**Cuidado con esta cifra.** 16,00 € (el 4 %) son precios **estimados**, no ofertas de una tienda. Los envíos no están incluidos. Algunos precios venían en libras o en dólares y se pasaron a euros. El precio real se sabrá al comprar. Quedan 107,61 € hasta los 500 €.
+**Cuidado con esta cifra.** 16,00 € (el 4 %) son precios **estimados**, no ofertas de una tienda. Los envíos no están incluidos. Algunos precios venían en libras o en dólares y se pasaron a euros. El precio real se sabrá al comprar. Quedan 104,16 € hasta los 500 €.
 
-No cuentan en los 500 € porque no vuelan: la estación de tierra (48,49 €) y el taller y los repuestos (497,90 €): generador de repuesto, balanzas, cargador y herramientas. Todo el proyecto suma 938,78 €. Lo regalado o prestado que vuela sí cuenta, a precio de mercado. Por ejemplo, el ESP32 que ya tenéis está contado a 7,42 €.
+No cuentan en los 500 € porque no vuelan: la estación de tierra (48,49 €) y el taller y los repuestos (501,35 €): generador de repuesto, balanzas, cargador y herramientas. Todo el proyecto suma 945,68 €. Lo regalado o prestado que vuela sí cuenta, a precio de mercado. Por ejemplo, el ESP32 que ya tenéis está contado a 7,42 €.
 
 Antes de comprar, leed el apartado «Qué mirar antes de comprar» de la lista de materiales. Allí se explican los errores típicos, como comprar un BMP280 en vez de un BME280 o un generador de 3,7 V que da pulsos.
 
@@ -880,8 +881,10 @@ Se puede practicar sin placa: recepcion.py \--simular muestra un vuelo inventado
 
 **Versiones fijadas.** Plataforma ESP32 4.0.0 y RadioLib 8.0.0, entre otras; la lista está en tools/versiones.json. No actualicéis nada por vuestra cuenta: RadioLib 8 cambió la forma de iniciar la radio, y con otra versión el programa puede no compilar o funcionar distinto.
 
-| Antes de cargar cualquier programa: tapón de armado quitado y generador desconectado. Al cargar, la placa se reinicia y sus pines pasan por estados raros. El programa 09 enciende la alta tensión: solo se carga con el mentor delante. |
+| Antes de cargar cualquier programa: tapón de armado quitado y generador desenchufado (J2). Al cargar, la placa se reinicia y sus pines pasan por estados raros. El programa 09 enciende la alta tensión: solo se carga con el mentor delante. |
 | :---- |
+
+**El conector del generador (J2).** El cable de 12 V y su masa llevan en medio un conector de dos polos. Así se puede cargar un programa sin desoldar nada. J2 está desenchufado durante el montaje y cada vez que se carga un programa. Se enchufa lo último: con el mentor, sin batería, sin USB, con el tapón quitado y con dos personas mirando. No tiene pestillo: se sujeta por fricción y con una vuelta de cinta Kapton. Está explicado en los pasos 4.13 y 4.14 de la guía de montaje.
 
 Órdenes en Windows (en macOS y Linux, el programa es tools/descargas/arduino-cli/arduino-cli). Cambiad COM5 por vuestro puerto y firmware/cansat por la carpeta del programa que queráis:
 
@@ -950,7 +953,7 @@ Primero se prueba lo que puede obligar a cambiar el diseño.
 
 ## **Pruebas de cada módulo**
 
-Los programas 01 a 09 están escritos y compilan, pero nadie los ha probado aún con piezas reales. Todos apagan los transistores del propulsor nada más arrancar. Cada uno explica al principio de su archivo qué conectar, qué se debe ver y qué mirar si falla. Se leen en el monitor serie a 115200, con fin de línea «Nueva línea». **Del 01 al 08, el generador va desconectado**: el cable de 12 V que va a él, suelto y aislado. Antes de alimentar nada nuevo, pasad las comprobaciones con el polímetro de la guía de montaje.
+Los programas 01 a 09 están escritos y compilan, pero nadie los ha probado aún con piezas reales. Todos apagan los transistores del propulsor nada más arrancar. Cada uno explica al principio de su archivo qué conectar, qué se debe ver y qué mirar si falla. Se leen en el monitor serie a 115200, con fin de línea «Nueva línea». **Del 01 al 08, el generador va desenchufado**: las dos mitades de su conector, J2, separadas. Antes de alimentar nada nuevo, pasad las comprobaciones con el polímetro de la guía de montaje.
 
 ### **Alimentación**
 
@@ -1670,7 +1673,7 @@ Responded con vuestras palabras, en voz alta, cronometrando un minuto. Si no sab
 | 30 | ¿Cómo calculasteis el paracaídas? | Igualando peso y resistencia del aire: *A* \= 2*mg*/(*ρ*·*C*d·*v*²). Para 350 g y 9 m/s salen 0,088 m², unos 34 cm. El *C*d real sale de la prueba de caída |
 | 31 | ¿Cómo demostráis los 50 N? | Colgando 5,1 kg de la unión completa. Está en vídeo |
 | 32 | ¿Cuánto dura la batería? | Unas 13 h según el consumo estimado. La prueba de 4 horas lo demuestra. Si cuando os pregunten ya la habéis hecho, dad la tensión final medida |
-| 33 | ¿Cuánto pesa y cuánto cuesta? | Dad el dato de la báscula y de la hoja de gastos. Hoy solo hay estimaciones: unos 322 g (calculado; lo probable, 314-332 g) y 392,39 € de lo que vuela, con el 4 % de los precios aún estimados |
+| 33 | ¿Cuánto pesa y cuánto cuesta? | Dad el dato de la báscula y de la hoja de gastos. Hoy solo hay estimaciones: unos 322 g (calculado; lo probable, 314-333 g) y 395,84 € de lo que vuela, con el 4 % de los precios aún estimados |
 
 ## **Seguridad**
 
@@ -1794,8 +1797,8 @@ Desde la primera versión de este manual se han terminado los esquemas, los prog
 | Programas de prueba 01 a 09 | Escritos y compilan | Usarlos con las piezas reales |
 | Programas del portátil | Escritos, con tests y simulador | Probarlos con el receptor real |
 | Guía de montaje | Hecha ([enlace](https://docs.google.com/document/d/12dXXRpoJmgWVBdLTncR_B8_fUwuxU8_hQXnVXbVaIic/edit)) | Su apéndice B lista lo que falta: ver abajo |
-| Lista de materiales | Hecha: 392,39 € lo que vuela | Precios reales: 16,00 € (4 %) son estimados |
-| Masa | Calculada: 321,7 g; cambiará al pesar | Pesar cada pieza (P9) |
+| Lista de materiales | Hecha: 395,84 € lo que vuela | Precios reales: 16,00 € (4 %) son estimados |
+| Masa | Calculada: 322,0 g; cambiará al pesar | Pesar cada pieza (P9) |
 
 ## **Lo que sigue pendiente**
 

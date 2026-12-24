@@ -198,10 +198,10 @@ texto(sl, 8.8, 5.2, 4.0, 1.2, "Cálculo, no resultado", 26, S.NARANJA, True)
 
 # 5. Dentro
 sl = nueva()
-hueco(sl, 0.8, 1.6, 9.0, 5.06, "02b-corte.png", "Corte del CanSat en 3D: propulsor abajo, batería y placas arriba. Diseño en revisión")
+hueco(sl, 0.8, 1.6, 9.0, 5.06, "02b-corte.png", "Corte del CanSat en 3D: propulsor abajo, batería y placas arriba. Diseño elegido, sin fabricar ni medir")
 for y, a, b in ((1.7, "66 × 115 mm", "tamaño máximo"), (3.2, "322 g", "masa calculada, sin pesar"), (4.7, "350 g", "masa máxima")):
     texto(sl, 10.0, y, 2.95, 1.2, [(a, dict(size=30, bold=True, color=S.AZUL)), b], 20)
-texto(sl, 10.0, 6.15, 2.95, 0.5, "Diseño en revisión", 18, S.NARANJA, True)
+texto(sl, 10.0, 5.95, 2.95, 0.8, [("PCB v1.2 de 1,0 mm", dict(size=20, bold=True, color=S.NARANJA)), ("sin fabricar ni medir", dict(size=18, color=S.NARANJA))])
 
 # 6. Problema
 sl = nueva()
@@ -257,9 +257,9 @@ for y, a, b, col in ((1.7, "Se cumple", "si los puntos siguen la recta, dentro d
 sl = nueva()
 ANCHO = 11.9
 forma(sl, 0.8, 2.2, ANCHO, 1.3, S.BLANCO, S.GRIS)
-s = forma(sl, 0.8, 2.2, ANCHO * 392.39 / 500, 1.3, S.NARANJA)
-escribir(s.text_frame, "392,39 €", 36, S.MARINO, True, C, MSO_ANCHOR.MIDDLE)
-texto(sl, 0.8 + ANCHO * 0.785, 2.2, ANCHO * 0.215, 1.3, "quedan 107,61 €", 24, S.GRIS, True, C, MSO_ANCHOR.MIDDLE)
+s = forma(sl, 0.8, 2.2, ANCHO * 395.84 / 500, 1.3, S.NARANJA)
+escribir(s.text_frame, "395,84 €", 36, S.MARINO, True, C, MSO_ANCHOR.MIDDLE)
+texto(sl, 0.8 + ANCHO * 0.792, 2.2, ANCHO * 0.208, 1.3, "quedan 104,16 €", 24, S.GRIS, True, C, MSO_ANCHOR.MIDDLE)
 texto(sl, 8.7, 3.6, 4.0, 0.5, "Límite: 500 €", 22, S.MARINO, True, DER)
 for x, a, b in ((0.8, "Balanza: 390 €", "No vuela. Primero, pedirla prestada"), (6.95, "Plan B", "Sin permiso, volar con el propulsor desconectado")):
     forma(sl, x, 4.5, 5.75, 2.1, S.BLANCO, S.LINEA)

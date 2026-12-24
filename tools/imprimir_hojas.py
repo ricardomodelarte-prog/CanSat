@@ -29,7 +29,7 @@ COLOR = "#1565c0"
 MARGEN_INF = 14.0
 _M = masa.resumen(masa.leer(masa.CSV))
 MASA = f"{coma(_M['nominal'], 1)} g (provisional). Máximo: {coma(_M['maximo'], 1)} g, pasa de 350"
-AVISO_HV = "ALTA TENSIÓN: nada se enciende sin el mentor presente. En vuelo, solo con permiso escrito de la organización [PENDIENTE: P1]. El generador se conecta el último y esta hoja NO lo enciende."
+AVISO_HV = "ALTA TENSIÓN: nada se enciende sin el mentor presente. En vuelo, solo con permiso escrito de la organización [PENDIENTE: P1]. El generador se enchufa el último (J2) y esta hoja NO lo enciende."
 
 
 class Hoja:
@@ -512,7 +512,7 @@ def hoja10():
     h.seccion("Pasos: los módulos")
     h.casillas([
         ("BME280: puentes **M01** (U6.5 con U6.1) y **M02** (U6.6 con U6.2: dirección 0x76). Los cables W32 a W35 se sueldan al final (momento 5).", "5"),
-        ("Pasa los programas 01 a 08 **en la mesa**, con cables de prueba. Sin tapón y sin generador. Antes de enchufar el USB: **tapón quitado y generador desconectado**.", "15"),
+        ("Pasa los programas 01 a 08 **en la mesa**, con cables de prueba. Sin tapón y sin generador. Antes de enchufar el USB: **tapón quitado y generador desenchufado (J2)**.", "15"),
         ("**Cada cable:** pita de punta a punta y no pita con GND (salvo los de GND).", "5"),
     ], numerar=True)
     h.seccion("Comprobaciones")
@@ -563,12 +563,13 @@ def hoja11():
 def hoja12():
     h = H(12, "El núcleo y la caja de alta tensión, SIN encender (pasos 6 a 16)", "2 h + secado", "4.13, 10 y 11.2 (6-16)", hv=True, color="#b71c1c")
     h.seccion("Objetivo")
-    h.parrafo("Meter el generador y sus resistencias en el núcleo, cerrar la caja y unir las dos mitades. **El cable de 12 V (W42) se queda sin conectar, con la punta tapada.** Las pruebas con alta tensión se hacen aparte, con el mentor.")
+    h.parrafo("Meter el generador y sus resistencias en el núcleo, cerrar la caja y unir las dos mitades. **El generador se queda desenchufado: su conector, J2, separado.** Las pruebas con alta tensión se hacen aparte, con el mentor.")
     h.seccion("Antes de empezar (todos)")
     h.casillas(["Está el **mentor** presente. Como mucho tres alumnos en la zona; nadie trabaja solo.", "Mesa aislante, seca, sin metales sueltos, sin líquidos ni disolventes. Gafas puestas.", "No hay batería en la mesa. La **varilla de descarga** sí está.", "Nadie con marcapasos u otro implante en la sala."])
     h.seccion("Pasos")
     h.casillas([
-        ("Generador: cinta de cobre con **un solo cable de masa** (W47), sin cerrarla en espira, y Kapton encima. Suelda W42 y W43. **Tapa la punta de W42 con termorretráctil.**", "10"),
+        ("**J2:** mide el macho (máx. 8,0 × 5,1 × 3,9 mm). Anillo **violeta** en los dos extremos de W42. Corta 22 mm con la hembra y 45 mm con el macho. La hembra, para la placa B.", "4.13"),
+        ("Generador: cinta de cobre con **un solo cable de masa** (W47), sin cerrarla en espira, y Kapton encima. Suelda la mitad de J2 con el **macho** (W42 y W43) y ponle un capuchón de termorretráctil.", "4.13, 10"),
         ("**Paso 6.** Generador en su caja, desde arriba. **Paso 7.** R30 y R31, ya soldadas entre sí y con W45, por su canal. Se cogen **por las patillas**.", "11.2"),
         ("**Pasos 8 y 9.** Núcleo boca abajo: R33, R34, R35, W49 y W44. **Mide los 990 kΩ. El mentor mira las soldaduras.**", "11.2"),
         ("**Pasos 10 y 11.** U1 entre sus pestañas y la tira de níquel en el fondo del hueco de la batería, soldada a B−.", "11.2"),
@@ -589,7 +590,7 @@ def hoja12():
     h.parar(["**cualquier duda sobre qué se hace: para y pregunta al mentor**;",
              "la suma de R33, R34 y R35 no da unos 990 kΩ;",
              "la silicona se despega: se limpia, se pega con epoxi y se repite el ensayo;",
-             "la punta de W42 está al aire;",
+             "J2 está enchufado o el macho no lleva su capuchón;",
              "el mentor no está presente."])
     h.cierre("Anota en el cuaderno qué se hizo y que **no** se encendió.")
     return h
@@ -603,7 +604,7 @@ def hoja13():
     h.casillas([
         ("**Pasos 17 y 18.** Tapa boca abajo. Tuercas de la tapita en sus huecos, con una gota de pegamento.", "11.2"),
         ("**Pasos 19 a 21.** GPS de lado (antena al cielo), interruptores, LED y zumbador por debajo, y J1 por arriba.", "11.2"),
-        ("**Pasos 22 y 23.** Placas A y B en los topes de la tapa. Suelda los cables del **momento 2**: W05 a W08, W18 a W25 y las puntas de W26 a W31, W46, W50 y W51.", "5, 11.2"),
+        ("**Pasos 22 y 23.** Placas A y B en los topes de la tapa. Suelda los cables del **momento 2**: W05 a W08, W18 a W25 y las puntas de W26 a W31, W46, W50 y W51. En la B, también la mitad de J2 con la **hembra** (W42 en FB2.2 y W43 en C18.2).", "4.13, 5, 11.2"),
         ("Abre las placas **como un libro**. Suelda el **momento 4**: W09 a W17, rectos y en orden, y las puntas que faltan en las placas.", "5"),
         ("**Paso 24.** microSD con su tarjeta, de lado. Suelda W36 a W41 (**momento 3**).", "11.2"),
         ("Tacha cada cable en su etiqueta: pita de punta a punta y no pita con GND.", "5"),
@@ -620,13 +621,13 @@ def hoja13():
              ["A2 (HV_IN_MED)", "U7.9 y GND", "0 V", "0 V", ""]], [56, 46, 34, 30, 24], pt=9)
     h.seccion("Segunda sesión: cerrar (con el mentor)", color=ROJO)
     h.casillas([
-        ("**Paso 25.** Baja las dos placas **a la vez** por los carriles. Suelda desde fuera el **momento 5**, menos W42 y W43: W01, W03, W04, W32 a W35, W45, W47, W50, W51 y el empalme de W46.", "5, 11.2"),
+        ("**Paso 25.** Pega el macho de J2 sobre la tapa de la caja con Kapton. Baja las dos placas **a la vez** y saca el macho **por encima de la placa B**. Suelda desde fuera el **momento 5**: W01, W03, W04, W32 a W35, W45, W47, W50, W51 y el empalme de W46.", "5, 11.2"),
         ("Mete la celda un momento y repite las comprobaciones 3 a 8. Carga el **programa definitivo**. Saca la celda y quita el USB.", "4.14, 15"),
-        ("**Con el mentor, sin batería y con el tapón quitado:** suelda W43 y, la última de todas, **W42**. **No se enciende.**", "4.14"),
         ("Empuja las placas **hacia fuera** y pon en cada una **cuatro puntos de silicona neutra**, a 1 cm de las esquinas. Deja secar.", "11.2"),
+        ("**Lo último, con el mentor, sin batería, sin USB y con el tapón quitado: enchufa J2** (violeta con violeta) y dale una vuelta de Kapton. **Lo miran dos personas.** No se enciende.", "4.14"),
         ("**Pasos 26 a 29.** Funda desde arriba, sin pellizcar cables. Celda con el **negativo hacia abajo**, con S1 en OFF. Tapita y sus dos tornillos.", "11.2"),
         ("**Paso 30.** Tuercas de ojo con **una gota de fijador azul dentro de la tuerca** y una **marca de rotulador** de la tuerca a la varilla. Las de W50 y W51, sin fijador.", "11.3"),
-        ("**Paso 31.** Mira que entra el conector USB y quítalo. **Paso 32.** El tapón, solo justo antes del vuelo y con permiso.", "11.2"),
+        ("**Paso 31.** Mira que entra el conector USB (su otro extremo, sin enchufar a nada), quítalo y tapa la ventana con «GENERADOR CONECTADO». **Paso 32.** El tapón, solo justo antes del vuelo y con permiso.", "11.2"),
     ], numerar=True)
     h.seccion("Comprobaciones con el CanSat cerrado")
     h.tabla([["Qué", "Debe dar", "Medido"],
@@ -635,7 +636,7 @@ def hoja13():
              ["Diámetro, en varios puntos", "≤ 66 mm", ""],
              ["Agitado (R9): ruidos sueltos", "ninguno", ""]], [92, 62, 36], pt=9.5)
     h.parar(["algo falla con las placas abiertas: **no se cierra**;",
-             "alguien va a soldar W42 sin el mentor, con batería o sin haber cargado el programa;",
+             "alguien va a enchufar J2 sin el mentor, con batería, con USB o sin haber cargado el programa;",
              "una placa no baja por el carril o la funda pellizca un cable;",
              "supera 115 mm de alto o 66 mm de diámetro;",
              "algo suena suelto al agitar."])
@@ -685,8 +686,8 @@ def hoja15():
     h.seccion("Lista final (apartado 16)")
     h.casillas([
         "**Físico:** altura ≤ 115 mm, Ø ≤ 66 mm, nada por los lados (R1) · antena, enganche y paracaídas plegado ≤ 45 mm por arriba · peso 300-350 g · ensayo de 5,1 kg (50 N) aguantado · todo sujeto, nada suelto (R9) · **marcas de las tuercas de ojo sin mover** · batería fácil de cambiar (R4).",
-        "**Electrónica:** S1 (R5) y S2 (R11) accesibles y probados en las dos posiciones · tapón quitado: BAT_HV, +12V_HV y HV_IN = 0 V y LED rojo apagado · tapón puesto: LED rojo, 12 V, HV_IN 0 V · BAT_MED = VBAT/2; +5V de 4,6 a 5,1 V; +3V3 de 3,2 a 3,4 V; VBIAS = +3V3/2 · programas 01 a 08 OK con el CanSat cerrado · batería cargada (4,2 V) · microSD en FAT32 · frecuencia de radio asignada puesta en config.h (R10, P10) e igual en tierra.",
-        "**Alta tensión (con el mentor):** permiso de la organización (P1) **o** plan B: volar sin tapón (D10) · hilo tenso, nada metálico cerca, 20 mm de aire o 3 mm de PLA · programa definitivo cargado antes de soldar W42 · varillas de acero a GND, menos de 1 Ω · generador sujeto y conectado el último · varilla de descarga a mano. **[PENDIENTE: permiso escrito de la organización.]**",
+        "**Electrónica:** S1 (R5) y S2 (R11) accesibles y probados en las dos posiciones · tapón quitado: BAT_HV, +12V_HV y HV_IN = 0 V y LED rojo apagado · tapón puesto: LED rojo, 12 V, HV_IN 0 V · BAT_MED = VBAT/2; +5V de 4,6 a 5,1 V; +3V3 de 3,2 a 3,4 V; VBIAS = +3V3/2 · programas 01 a 08 OK, cerrado y sin J2 · batería cargada (4,2 V) · microSD en FAT32 · frecuencia de radio asignada puesta en config.h (R10, P10) e igual en tierra.",
+        "**Alta tensión (con el mentor):** permiso de la organización (P1) **o** plan B: volar sin tapón (D10) · hilo tenso, nada metálico cerca, 20 mm de aire o 3 mm de PLA · programa cargado con J2 desenchufado · **J2 lo último**, sin batería, USB ni tapón, visto por dos · varillas a GND (< 1 Ω) · generador sujeto · varilla de descarga a mano. **[PENDIENTE: permiso escrito.]**",
         "**Estación de tierra:** Yagi montada y con la antena **antes** de encender · recibe tramas y el botón de apagar el propulsor funciona.",
         "**Antes de despegar:** hoja «El día del lanzamiento» de montaje-y-pruebas.md repasada.",
     ])

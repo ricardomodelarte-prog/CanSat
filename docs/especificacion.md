@@ -235,7 +235,7 @@ Son del 24-12-2026. Salen de una sola decisión de Ricardo: **dos PCB a medida e
 12. **Tuercas de ojo:** gota de fijador de roscas desmontable y marca de rotulador. Las tuercas de los cables de masa W50 y W51 no llevan fijador.
 13. **Generador con conector (J2):** su entrada de 12 V se enchufa y se desenchufa sin soldar. Lo decidieron Ricardo y el mentor. Va desenchufado en todo el montaje y al cargar programas; se enchufa lo último ([paso 4.14](guia-de-montaje.md#paso-4-14)). El circuito y las PCB no cambian.
 
-**Lo que aún no coincide:** el manual, la guía de componentes, la guía MVP, el borrador de la CDR, la presentación y el material de difusión describen todavía el diseño anterior. El [esquema general](../hardware/cansat.pdf), el [de la PCB](../hardware/pcb/cansat_pcb.pdf), la [guía de montaje](guia-de-montaje.md) y la tabla de cables ya son los de la versión 4.
+**Lo que aún no coincide (24-12-2026):** el manual, la guía de componentes, la guía MVP, el borrador de la CDR, la presentación, el material de difusión, el [esquema general](../hardware/cansat.pdf), el [de la PCB](../hardware/pcb/cansat_pcb.pdf), la [guía de montaje](guia-de-montaje.md) y la tabla de cables ya describen la versión 4, con J2. Quedan tres excepciones: el PDR entregado describe el diseño anterior y no se cambia; el vídeo 2 de Instagram dice 312 g y ahora son 322 g; y la hoja de Drive de seguimiento de patrocinios tiene seis celdas atrasadas, que hay que cambiar a mano (son las del archivo [`seguimiento-patrocinios.csv`](../documentos/difusion/seguimiento-patrocinios.csv)).
 
 ## Cambios de la versión 3
 

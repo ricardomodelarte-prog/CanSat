@@ -177,7 +177,7 @@ def piezas_fuera_de_placas():
         "U6": "BME280, en el lado del núcleo, frente a los agujeros de aire de la funda",
         "U8": "Lector microSD, debajo de la tapa, en sus cuatro patas",
         "U9": "GPS BN-220, debajo de la tapa, con la antena hacia el cielo",
-        "U10": "Generador de alta tensión, en la caja del núcleo. SU CABLE DE 12 V SE SUELDA EL ÚLTIMO",
+        "U10": "Generador de alta tensión, en la caja del núcleo. SE ENCHUFA EL ÚLTIMO (conector J2)",
         "R30": "1 GΩ, en su canal del núcleo, con pared de 3 mm",
         "R31": "1 GΩ, en su canal del núcleo, con pared de 3 mm",
         "R33": "330 kΩ VR37, debajo de la caja de alta tensión",

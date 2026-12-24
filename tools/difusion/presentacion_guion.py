@@ -120,10 +120,10 @@ D = [
                    (NO, "En la campana, la densidad bajó un [PENDIENTE: dato] por ciento y el empuje por corriente cambió un [PENDIENTE: dato]. Los puntos no siguen la recta, ni contando el error. Nuestra hipótesis no se cumple. Pensamos que puede ser por [PENDIENTE: causa]."),
                    (AUN, "Este ensayo aún no está hecho. Si los puntos siguen la recta, la hipótesis aguanta. Si no, la descartamos y buscamos por qué. Lo decidimos antes de medir, para no hacernos trampas.")])],
          f="Pablo, ¿y cuánto cuesta responder a esto?"),
-    dict(t="Lo que vuela cuesta 392,39 €", q="Pablo",
+    dict(t="Lo que vuela cuesta 395,84 €", q="Pablo",
          ve="El precio y una barra hasta el límite de 500 €.",
          s="La parte naranja de la barra y el hueco que queda hasta 500.",
-         p=[("=", "Lo que vuela cuesta trescientos noventa y dos euros con treinta y nueve. El límite son quinientos."),
+         p=[("=", "Lo que vuela cuesta trescientos noventa y cinco euros con ochenta y cuatro. El límite son quinientos."),
             ("x", "En el primer informe pusimos ciento cincuenta y cinco. Nos quedamos cortos: faltaban piezas, y muchas se venden en paquetes. Usamos un puñado de tornillos y la caja trae doscientos ochenta."),
             ("x", "Lo más caro ni siquiera vuela. Es la balanza para medir el empuje: trescientos noventa euros. Así que lo primero es pedirla prestada."),
             ("x", "Para organizarnos, cada tarea tiene un responsable y una forma clara de saber si está terminada."),
@@ -275,7 +275,7 @@ def md():
     a(f"| Masa | 322 g; 369 g si todo sale en su máximo | Calculado | CDR, 3.3, y {f('especificación', 'docs/especificacion.md')} |")
     a(f"| Placas | Antes, 57 mm en un hueco de 55,2 mm; ahora, PCB de 50,8 mm | Medida del diseño | {f('Mecánica', 'mecanica/README.md')} y {f('PCB', 'mecanica/render/informe/solucion-pcb.md')} |")
     a(f"| Unión a 50 N | Factor 5,4; objetivo, 4 (el tirón va a las varillas; la tapa sola daba 1,5) | Calculado | {f('Especificación', 'docs/especificacion.md')} y {f('resistencia', 'mecanica/resistencia.md')} |")
-    a(f"| Coste de lo que vuela | 392,39 €, sin envíos | Precio de tienda; una parte, estimada | {f('Lista de la compra', 'hardware/lista-de-compra.md')} |\n")
+    a(f"| Coste de lo que vuela | 395,84 €, sin envíos | Precio de tienda; una parte, estimada | {f('Lista de la compra', 'hardware/lista-de-compra.md')} |\n")
     a("**Antes de presentar, comprobad:** que hay campana de vacío y balanza, que la colocación interior ya es definitiva, y que las imágenes 3D son las del CanSat que lleváis.")
     return "\n".join(L) + "\n"
 

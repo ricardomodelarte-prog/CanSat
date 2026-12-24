@@ -166,6 +166,7 @@ El CanSat pesará unos 322 g (calculado; cambiará al pesar las piezas), así qu
 | Componente | Qué hace | Cómo funciona |
 | :---- | :---- | :---- |
 | Tapón de armado | Seguro físico del propulsor | Es un conector que completa el circuito. Si no está puesto, el generador no recibe corriente aunque falle el programa |
+| Conector del generador (J2) | Permite desenchufar el generador sin soldar | Dos mitades que encajan en el cable de 12 V y en su masa. Se enchufa lo último: con el mentor, sin batería, sin USB, con el tapón quitado y con dos personas mirando. No tiene pestillo: se sujeta por fricción y con una vuelta de Kapton |
 | Dos transistores MOSFET (IRFU9024N) | Encienden y apagan el ionizador | Son interruptores sin piezas móviles: una tensión en la puerta deja pasar o corta la corriente. Van en serie, así que los dos deben estar encendidos. Cortan el cable positivo de 12 V, para que un contacto accidental con masa no pueda saltarse el seguro |
 | Resistencias de puerta | Mantienen el propulsor apagado al arrancar | Unen la puerta del transistor con su patilla fuente. Sin diferencia de tensión entre las dos, el transistor no conduce. Así queda cortado mientras el ESP32 no da órdenes |
 | Ionizador de 12 V | Convierte 12 V en unos −6 a −8 kV | Hace oscilar la corriente, la sube con un transformador pequeño y la multiplica con diodos y condensadores. Es un módulo comercial cerrado, de muy baja corriente |
@@ -225,7 +226,7 @@ Tienen que cumplirse todas estas condiciones:
 | Brida, tuercas de ojo y varillas | Unen el paracaídas al CanSat | Una cuerda en V tira de dos tuercas de ojo y de dos varillas M3 de acero, no del plástico. Debe aguantar 50 N, como un peso de 5,1 kg. Factor de seguridad de 5,4 (calculado) |
 | Estructura de PLA | Sujeta y protege las piezas | Se imprime por capas. Es más débil entre capas, así que hay que orientar la pieza pensando en el esfuerzo. Son 8 piezas: un esqueleto donde se monta todo y una funda que se baja al final |
 | Dos PCB de 1,0 mm (placas A y B) | Sujetan las piezas y las unen | Láminas de fibra de vidrio con las pistas de cobre ya dibujadas. Evitan los 185 puentes de cable a mano, que eran 185 ocasiones de equivocarse. En la A van el ESP32 y la radio; en la B, la alimentación y la medida. Entran en carriles y se fijan con cuatro puntos de silicona |
-| Cables de silicona de 30 AWG | Unen las placas con lo demás | Son finos y flexibles. El camino de la batería usa un cable más grueso (22 AWG) porque lleva más corriente |
+| Cables de silicona de 30 AWG | Unen las placas con lo demás | Son finos y flexibles. El camino de la batería usa un cable más grueso (22 AWG) porque lleva más corriente. Los dos del generador son de 28 AWG: son los que trae su conector, J2 |
 
 **Tamaño del paracaídas.** v \= √(2 · m · g / (ρ · Cd · A)). Con m \= 0,35 kg, v \= 9 m/s, ρ \= 1,2 kg/m³ y Cd \= 0,8, sale A ≈ 0,09 m², un círculo de unos 34 cm de diámetro. El valor de Cd es una estimación; lo corregirá la prueba de caída. El patrón que vamos a coser está calculado para 325 g: 32,6 cm de diámetro acabado (34,6 cm al cortar), con una abertura de 4 cm.
 
