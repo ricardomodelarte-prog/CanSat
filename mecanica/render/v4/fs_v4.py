@@ -2,6 +2,8 @@
 
     python fs_v4.py            pone al día los parámetros del .fs con los números de piezas_v4.py y después lo comprueba
     python fs_v4.py comprobar  solo lo comprueba
+    python fs_v4.py esperado   escribe lo que tiene que salir en Onshape (../../onshape-v4-*.csv). Necesita además el paquete
+                               cadquery-ocp, que no está en requisitos.txt: es un programa de CAD con curvas exactas (OpenCASCADE)
 
 NO es una compilación en Onshape. La comprobación traduce el .fs a JavaScript, lo ejecuta con Node (con unas pocas
 funciones de Onshape imitadas), rehace las piezas con manifold3d y las compara con las de piezas_v4.py, que son las que
@@ -74,6 +76,23 @@ def num(v):
     return "0" if s in ("-0", "") else s
 
 
+def componentes():
+    """Cada componente de las placas, como la caja que lo encierra (sin patillas), en los ejes de su placa.
+    U4 y U5 llevan una caja por cada parte: con una sola, las esquinas vacías se meterían en la pared del cuerpo."""
+    import csv
+    import componentes_v4 as cp
+    o = []
+    for q in csv.DictReader((AQUI / "posiciones-v4.csv").open(encoding="utf-8"), delimiter=";"):
+        l = [s for mat, s in cp.cuerpo(q["pieza"], int(q["forma"])) if mat not in ("estano", "oro")]
+        l = [x for s in l for x in s.decompose()] if q["pieza"] in ("U4", "U5") else [pz.une(l)]
+        cajas = []
+        for s in l:
+            b = s.rotate((0, 0, -90 * int(q["giro"]))).translate((pz.u_col(int(q["columna"]), P), pz.z_fila(int(q["fila"]), P) - P.zPl1, 0)).bounding_box()
+            cajas.append("[" + ", ".join(num(round(b[i], 3)) for i in (0, 3, 1, 4, 2, 5)) + "]")
+        o.append(f'    ["{q["pieza"]}", "{q["placa"]}", [' + ", ".join(cajas) + "]]")
+    return ",\n".join(o)
+
+
 def bloques():
     """Los tres trozos del .fs que salen de la tabla."""
     T = tabla()
@@ -100,13 +119,13 @@ def bloques():
                 pos = v < 0 or re.search(r"[XY]$|^x", k)
                 o.append(f"            isLength(definition.{k}, {{ (millimeter) : [{-100 if pos else 0}, {num(v)}, {100 if pos else 200}] }} as LengthBoundSpec);")
         o.append("        }")
-    return dict(DEFECTOS=d + ",\n" + '    "mostrarReferencias" : false', NUMEROS=",\n".join(n), INTERFAZ="\n".join(o))
+    return dict(DEFECTOS=d + ",\n" + '    "mostrarReferencias" : false,\n    "conComponentes" : true,\n    "conAgujeros" : false', BLOQUES=componentes(), NUMEROS=",\n".join(n), INTERFAZ="\n".join(o))
 
 
 def escribe():
     t = FS.read_text(encoding="utf-8")
     for k, b in bloques().items():
-        t, n = re.subn(rf"(// <{k}>[^\n]*\n).*?(\n *// </{k}>)", lambda m: m[1] + b + m[2], t, flags=re.S)
+        t, n = re.subn(rf"(// <{k}>[^\n]*\n).*?( *// </{k}>)", lambda m: m[1] + b + "\n" + m[2], t, flags=re.S)
         assert n == 1, k
     FS.write_text(t, encoding="utf-8", newline="\n")
 
@@ -114,6 +133,7 @@ def escribe():
 # ------------------------------------------------------------------------------------------------ imitación de Onshape
 IMITA = r"""
 const millimeter = 1, degree = Math.PI / 180, kilogram = 1, meter = 1000;
+const PropertyType = {};
 const {abs, sqrt, floor, cos, sin, tan, acos, atan2, min, max} = Math;
 const EntityType = {BODY: 'BODY'}, BooleanOperationType = {UNION: 'U', SUBTRACTION: 'S', INTERSECTION: 'I'}, BoundingType = {BLIND: 'BLIND'};
 const vivos = [], usados = new Set(), abiertos = []; let nOps = 0;
@@ -146,12 +166,19 @@ const rotationAround = (l, a) => { if (l.d[2] !== 1) throw Error('eje'); return 
 function fCuboid(c, id, d) { crea(id, ['caja', ...d.corner1, ...d.corner2]); for (let i = 0; i < 3; i++) if (!(d.corner1[i] < d.corner2[i])) throw Error('caja vacia ' + id); }
 function fCylinder(c, id, d) { if (!(d.radius > 0)) throw Error('radio ' + id); crea(id, ['cil', ...d.bottomCenter, ...d.topCenter, d.radius, d.radius]); }
 function fCone(c, id, d) { crea(id, ['cil', ...d.bottomCenter, ...d.topCenter, d.bottomRadius, d.topRadius]); }
-function newSketchOnPlane(c, id, d) { usa(id); return {id, z: d.sketchPlane.o[2], p: null}; }
+function newSketchOnPlane(c, id, d) { usa(id); return {id, z: d.sketchPlane.o[2], pl: d.sketchPlane, p: null, c: [], n: new Set()}; }
+function skCircle(s, n, d) { if (s.n.has(n)) throw Error('circulo repetido ' + n); s.n.add(n); s.c.push([d.center[0], d.center[1], d.radius]); }
+function skRectangle(s, n, d) { s.r = [...d.firstCorner, ...d.secondCorner]; }
+const qLargest = q => ({region: q.region, mayor: true});
+const transform = v => ({mueve: [...v]});
+function opPattern(c, id, d) { const l = d.entities.f(); if (l.length !== 1 || d.transforms.length !== 1) throw Error('copia ' + id); crea(id, ['mueve', ...d.transforms[0].mueve, l[0].e]); }
+function opRevolve(c, id, d) { const s = croquis[d.entities.region]; if (s.c.length !== 1 || s.r || d.axis.d[2] !== 1) throw Error('giro ' + id); crea(id, ['toro', s.z, s.c[0][0], s.c[0][2]]); }
 const croquis = {};
 function skPolyline(s, n, d) { s.p = d.points; const a = d.points[0], b = d.points.at(-1); if (a[0] !== b[0] || a[1] !== b[1]) throw Error('contorno abierto'); }
 function skSolve(s) { croquis[s.id] = s; vivos.push({id: s.id, e: ['croquis']}); }
 const qSketchRegion = id => ({region: id});
-function opExtrude(c, id, d) { const s = croquis[d.entities.region]; crea(id, ['prisma', s.z, d.endDepth, s.p.slice(0, -1).map(q => [q[0], q[1]])]); }
+function opExtrude(c, id, d) { const s = croquis[d.entities.region];
+  if (s.r) { if (!d.entities.mayor || s.pl.x[0] !== -1 || d.direction[1] !== 1) throw Error('placa ' + id); crea(id, ['placa', ...s.r, s.pl.o[1], d.endDepth, s.c.map(q => [-q[0], q[1], q[2]])]); return; } crea(id, ['prisma', s.z, d.endDepth, s.p.slice(0, -1).map(q => [q[0], q[1]])]); }
 function opDeleteBodies(c, id, d) { usa(id); const l = d.entities.f(); if (!l.length) throw Error('nada que borrar ' + id); quita(l); }
 function opTransform(c, id, d) { usa(id); const l = d.bodies.f(); if (!l.length) throw Error('nada que girar ' + id); for (const b of l) b.e = ['giro', d.transform.cx, d.transform.cy, d.transform.a, b.e]; }
 function opBoolean(c, id, d) {
@@ -210,6 +237,14 @@ def solido(e, g=0.0):
         p = np.array(e[3])
         a = np.sum(p[:, 0] * np.roll(p[:, 1], -1) - p[:, 1] * np.roll(p[:, 0], -1))
         return m3.Manifold.extrude(m3.CrossSection([p if a > 0 else p[::-1]]), e[2]).translate((0, 0, e[1]))
+    if k == "mueve":
+        return solido(e[4]).translate(e[1:4])
+    if k == "toro":
+        return m3.Manifold.revolve(m3.CrossSection.circle(e[3], 32).translate((e[2], 0)), 128).translate((0, 0, e[1]))
+    if k == "placa":
+        c = m3.CrossSection.batch_boolean([m3.CrossSection.circle(r, 12).translate((x, z)) for x, z, r in e[7]], m3.OpType.Add)
+        b = m3.CrossSection.square((e[3] - e[1], e[4] - e[2]), False).translate((e[1], e[2]))
+        return m3.Manifold.extrude(b - c, e[6]).rotate((90, 0, 0)).translate((0, e[5] + e[6], 0))
     if k == "giro":
         return solido(e[4]).translate((-e[1], -e[2], 0)).rotate((0, 0, float(np.degrees(e[3])))).translate((e[1], e[2], 0))
     h = [solido(x) for x in e[1:]]
@@ -221,10 +256,12 @@ def solido(e, g=0.0):
     return r
 
 
-def ejecuta(texto):
-    js = IMITA + a_js(texto) + """
-const P = aNumeros(DEFECTOS);
-crearPiezas(CTX, 'F', P, true);
+def ejecuta(texto, cambios=None, agujeros=True):
+    """Ejecuta el .fs con los valores por defecto (o con algunos cambiados) y devuelve las operaciones de cada cuerpo."""
+    js = IMITA + a_js(texto) + f"""
+const P = aNumeros(Object.assign({{}}, DEFECTOS, {json.dumps(cambios or {})}));
+crearPiezas(CTX, 'F', P, {{referencias: true, componentes: true, agujeros: {json.dumps(agujeros)}}});
+""" + """
 const saca = l => l.map(p => ({nombre: p.nombre, cuerpos: p.q.f().map(b => b.e)}));
 process.stdout.write(JSON.stringify({ops: nOps, piezas: saca(PIEZAS), refs: saca(REFS), avisos: AVISOS, sueltos: vivos.length}));
 """
@@ -267,10 +304,14 @@ def comprueba(texto=None, habla=True):
                     if x.volume() > .3:
                         di("      ", round(x.volume(), 2), np.round(x.bounding_box(), 1))
         hechas.append((p["nombre"], s))
+    lejos = lambda a, b: any(a[q] > b[q + 3] or b[q] > a[q + 3] for q in range(3))
+    hechas = [(n, m, m.bounding_box()) for n, m in hechas]
     for x in r["refs"]:
+        if len(x["cuerpos"]) != 1:
+            fallos.append(f"{x['nombre']} tiene {len(x['cuerpos'])} cuerpos")
         s = solido(x["cuerpos"][0])
-        for n, m in hechas:
-            if (v := (s ^ m).volume()) > .01:
+        for n, m, c in hechas:
+            if not lejos(s.bounding_box(), c) and (v := (s ^ m).volume()) > .01:
                 fallos.append(f"{x['nombre']} choca con {n} ({v:.2f} mm3)")
     if any("NO VALE" in a for a in r["avisos"]):
         fallos.append("una pared de alta tensión baja de 3 mm")
@@ -279,20 +320,179 @@ def comprueba(texto=None, habla=True):
     return fallos
 
 
+# ------------------------------------------------------------------------------------------------ valores para comparar con Onshape
+def exacto(e):
+    """Como solido(), pero con superficies curvas de verdad, que es como trabaja Onshape."""
+    from OCP.BRepAlgoAPI import BRepAlgoAPI_Common, BRepAlgoAPI_Cut, BRepAlgoAPI_Fuse
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeEdge, BRepBuilderAPI_MakeFace, BRepBuilderAPI_MakePolygon, BRepBuilderAPI_MakeWire, BRepBuilderAPI_Transform
+    from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox, BRepPrimAPI_MakeCone, BRepPrimAPI_MakeCylinder, BRepPrimAPI_MakePrism, BRepPrimAPI_MakeTorus
+    from OCP.gp import gp_Ax1, gp_Ax2, gp_Circ, gp_Dir, gp_Pnt, gp_Trsf, gp_Vec
+    from OCP.collections import List_TopoDS_Shape
+    k = e[0]
+    if k == "caja":
+        return BRepPrimAPI_MakeBox(gp_Pnt(*e[1:4]), gp_Pnt(*e[4:7])).Shape()
+    if k == "cil":
+        v = np.subtract(e[4:7], e[1:4])
+        eje, h = gp_Ax2(gp_Pnt(*e[1:4]), gp_Dir(*map(float, v))), float(np.linalg.norm(v))
+        return (BRepPrimAPI_MakeCylinder(eje, e[7], h) if e[7] == e[8] else BRepPrimAPI_MakeCone(eje, e[7], e[8], h)).Shape()
+    if k == "toro":
+        return BRepPrimAPI_MakeTorus(gp_Ax2(gp_Pnt(0, 0, e[1]), gp_Dir(0, 0, 1)), e[2], e[3]).Shape()
+    if k in ("prisma", "placa"):
+        q = [(x, y, e[1]) for x, y in e[3]] if k == "prisma" else [(x, e[5], z) for x, z in ((e[1], e[2]), (e[3], e[2]), (e[3], e[4]), (e[1], e[4]))]
+        w = BRepBuilderAPI_MakePolygon()
+        for p in q:
+            w.Add(gp_Pnt(*map(float, p)))
+        w.Close()
+        s = BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(w.Wire(), True).Face(), gp_Vec(0, 0, e[2]) if k == "prisma" else gp_Vec(0, e[6], 0)).Shape()
+        if k == "placa" and e[7]:
+            f = BRepBuilderAPI_MakeFace(w.Wire(), True)
+            for x, z, r in e[7]:
+                c = BRepBuilderAPI_MakeWire(BRepBuilderAPI_MakeEdge(gp_Circ(gp_Ax2(gp_Pnt(x, e[5], z), gp_Dir(0, 1, 0)), r)).Edge()).Wire()
+                f.Add(c)
+            from OCP.ShapeFix import ShapeFix_Face
+            a = ShapeFix_Face(f.Face())
+            a.FixOrientation()
+            s = BRepPrimAPI_MakePrism(a.Face(), gp_Vec(0, e[6], 0)).Shape()
+        return s
+    if k in ("giro", "mueve"):
+        t = gp_Trsf()
+        if k == "giro":
+            t.SetRotation(gp_Ax1(gp_Pnt(e[1], e[2], 0), gp_Dir(0, 0, 1)), e[3])
+        else:
+            t.SetTranslation(gp_Vec(*e[1:4]))
+        return BRepBuilderAPI_Transform(exacto(e[4]), t, True).Shape()
+    h = [exacto(x) for x in e[1:]]
+
+    def opera(clase, a, b):
+        o = clase()
+        for q, pon in ((a, o.SetArguments), (b, o.SetTools)):
+            l = List_TopoDS_Shape()
+            for x in q:
+                l.Append(x)
+            pon(l)
+        o.Build()
+        assert o.IsDone(), k
+        return o.Shape()
+    if k == "corta":
+        for x in h[1:]:
+            h[0] = opera(BRepAlgoAPI_Common, [h[0]], [x])
+        return h[0]
+    return opera(BRepAlgoAPI_Fuse if k == "une" else BRepAlgoAPI_Cut, h[:1], h[1:])
+
+
+def medidas(s):
+    """(volumen, caja envolvente, número de sólidos)"""
+    from OCP.Bnd import Bnd_Box
+    from OCP.BRepBndLib import BRepBndLib
+    from OCP.BRepGProp import BRepGProp
+    from OCP.GProp import GProp_GProps
+    from OCP.TopAbs import TopAbs_SOLID
+    from OCP.TopExp import TopExp_Explorer
+    g, b = GProp_GProps(), Bnd_Box()
+    BRepGProp.VolumeProperties_s(s, g)
+    BRepBndLib.AddOptimal_s(s, b, False, False)
+    b.SetGap(0)
+    x, n = TopExp_Explorer(s, TopAbs_SOLID), 0
+    while x.More():
+        n += 1
+        x.Next()
+    if b.IsVoid():
+        return 0.0, None, 0
+    a, z = b.CornerMin(), b.CornerMax()
+    return g.Mass(), (a.X(), a.Y(), a.Z(), z.X(), z.Y(), z.Z()), n
+
+
+VARIANTES = (      # nombre, parámetros cambiados, si tiene que haber choques
+    ("por defecto", {}, False),
+    ("U1 un milimetro mas ancha", dict(u1W=9), False),
+    ("placas de 1,6 mm", dict(gPl=1.6), False),
+    ("generador mas pequeno", dict(genL=41, genA=24, genF=20), False),
+    ("CHOQUE A PROPOSITO: generador de 22 mm de fondo", dict(genF=22), True))
+
+
+def variante(k):
+    """Hace todos los sólidos de una variante y busca choques y contactos entre todas las parejas."""
+    from OCP.BRepAlgoAPI import BRepAlgoAPI_Common
+    from OCP.BRepExtrema import BRepExtrema_DistShapeShape
+    nombre, cambios, _ = VARIANTES[k]
+    r = ejecuta(FS.read_text(encoding="utf-8"), cambios, False)
+    S = []
+    for tipo in ("piezas", "refs"):
+        for p in r[tipo]:
+            assert len(p["cuerpos"]) == 1, p["nombre"]
+            s = exacto(p["cuerpos"][0])
+            S.append((p["nombre"], tipo, s, *medidas(s), solido(p["cuerpos"][0])))
+    choques, contactos = [], []
+    for i, a in enumerate(S):
+        for b in S[i + 1:]:
+            if any(a[4][q] > b[4][q + 3] + 1e-4 or b[4][q] > a[4][q + 3] + 1e-4 for q in range(3)):
+                continue
+            if a[6].min_gap(b[6], .1) > .05:        # criba rápida con las mallas: solo se miran con curvas exactas las parejas a menos de 0,05 mm
+                continue
+            v = medidas(BRepAlgoAPI_Common(a[2], b[2]).Shape())[0]
+            if v > .001:
+                choques.append((a[0], b[0], v))
+            elif BRepExtrema_DistShapeShape(a[2], b[2]).Value() < 1e-5:
+                contactos.append((a[0], b[0]))
+    return nombre, cambios, [(n, t, v, c, m) for n, t, _, v, c, m, _ in S], choques, contactos
+
+
+def esperado():
+    import csv
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(5) as ej:
+        R = list(ej.map(variante, range(len(VARIANTES))))
+    mal = []
+    d2 = lambda x, n=2: f"{x:.{n}f}".replace(".", ",")
+
+    def guarda(fin, cab, filas):
+        with (FS.parent / f"onshape-v4-{fin}.csv").open("w", encoding="utf-8", newline="") as f:
+            csv.writer(f, delimiter=";", lineterminator="\n").writerows([cab, *filas])
+    _, _, S, _, contactos = R[0]
+    con = {p["nombre"]: medidas(exacto(p["cuerpos"][0])) for p in ejecuta(FS.read_text(encoding="utf-8"))["refs"] if "placa" in p["nombre"]}
+    filas = []
+    for n, t, v, c, m in S:
+        filas.append([n, "pieza impresa" if t == "piezas" else "referencia", d2(v), *(d2(x) for x in c)])
+        if n in con:
+            filas.append([n + " (con agujeros)", "referencia", d2(con[n][0]), *(d2(x) for x in con[n][1])])
+        if m != 1:
+            mal.append(f"{n}: {m} solidos")
+    guarda("esperado", ["nombre", "tipo", "volumen_mm3", "x_min", "y_min", "z_min", "x_max", "y_max", "z_max"], filas)
+    guarda("contactos", ["cuerpo_1", "cuerpo_2"], contactos)
+    filas = []
+    for (nombre, cambios, S, choques, _), (_, _, espera) in zip(R, VARIANTES):
+        q = ", ".join(f"{k} = {num(v)} mm" for k, v in cambios.items()) or "ninguno"
+        filas.append([nombre, q, *(d2(x[2]) for x in S[:8]), len(choques), " | ".join(f"{a} con {b} ({d2(v)} mm3)" for a, b, v in choques)])
+        print("  ", nombre, "-", len(choques), "choques", *choques[:4])
+        if bool(choques) != espera or any(x[4] != 1 for x in S):
+            mal.append(nombre)
+    guarda("variantes", ["variante", "parametros_cambiados", *(x[0] for x in R[0][2][:8]), "choques", "detalle"], filas)
+    print(f"  {len(R[0][2])} cuerpos, {len(contactos)} contactos;", "MAL: " + "; ".join(mal) if mal else "BIEN")
+    return mal
+
+
+def sabotea(texto):
+    try:
+        return comprueba(texto, False)
+    except SystemExit:
+        return ["no se ejecuta"]
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
+    if "esperado" in sys.argv:
+        sys.exit(bool(esperado()))
     if "comprobar" not in sys.argv:
         escribe()
     malo = comprueba()
     if not malo:
-        # la comprobación tiene que saltar si alguien toca el .fs
+        # la comprobación tiene que saltar si alguien toca el .fs; las tres pruebas van a la vez
+        from concurrent.futures import ProcessPoolExecutor
         t = FS.read_text(encoding="utf-8")
-        for que, a, b in (("un número cambiado", "P.Ri - 1.12", "P.Ri - 3.12"), ("un agujero que falta", 'h = append(h, cilZ(context, idp + "an"', 'var nada = append(h, cilZ(context, idp + "an"'), ("un parámetro distinto", '"yBox" : 13.8', '"yBox" : 13.5')):
-            assert t.count(a) == 1, a
-            try:
-                f = comprueba(t.replace(a, b), False)
-            except SystemExit:
-                f = ["no se ejecuta"]
-            print(f"  sabotaje «{que}»: {'detectado' if f else 'NO DETECTADO'}")
-            malo += [] if f else [que]
+        L = [("un número cambiado", "P.Ri - 1.12", "P.Ri - 3.12"), ("un agujero que falta", 'h = append(h, cilZ(context, idp + "an"', 'var nada = append(h, cilZ(context, idp + "an"'), ("un parámetro distinto", '"yBox" : 13.8', '"yBox" : 13.5')]
+        assert all(t.count(a) == 1 for _, a, _ in L)
+        with ProcessPoolExecutor(3) as ej:
+            for (que, *_), f in zip(L, ej.map(sabotea, [t.replace(a, b) for _, a, b in L])):
+                print(f"  sabotaje «{que}»: {'detectado' if f else 'NO DETECTADO'}")
+                malo += [] if f else [que]
     sys.exit(bool(malo))

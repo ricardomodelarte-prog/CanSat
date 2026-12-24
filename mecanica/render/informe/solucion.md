@@ -1,6 +1,6 @@
 # Solución v4: interior sin choques y con las dos varillas de acero
 
-**Estado: propuesta.** No cambia nada del diseño actual hasta que Ricardo la apruebe. No hay nada comprado, impreso ni ensayado. Las piezas nuevas están en [`cansat_piezas_v4.fs`](../../cansat_piezas_v4.fs), que **no está compilado en Onshape**.
+**Estado: propuesta.** No cambia nada del diseño actual hasta que Ricardo la apruebe. No hay nada comprado, impreso ni ensayado. Las piezas nuevas están en [`cansat_piezas_v4.fs`](../../cansat_piezas_v4.fs), la versión con **placas perforadas**. Compilación en Onshape: [PENDIENTE: resultado de Onshape]. Se prepara aparte una versión con placa a medida (PCB) y **falta elegir entre las dos**.
 
 Etiquetas: **calculado** (sale de un programa o de una cuenta), **supuesto** (lo hemos puesto nosotros), **[PENDIENTE: …]** (falta medirlo o decidirlo). No hay ningún dato medido.
 
@@ -324,7 +324,7 @@ Sin `--solo-comprobar` hace también las imágenes. Usa el mismo entorno de Pyth
 | `fs_v4.py` | Escribe los parámetros del `.fs`, lo ejecuta aquí y lo compara con el modelo |
 | `escena_v4.py`, `render_v4.py`, `vistas_v4.py`, `rotular_v4.py` | Las imágenes |
 
-**Sobre el archivo de Onshape.** Lo hemos ejecutado en el ordenador con una imitación de Onshape: las 8 piezas salen iguales que las del modelo, con menos de 0,2 mm³ de diferencia. **Eso no es compilarlo.** Onshape puede quejarse de algo que la imitación no ve. [PENDIENTE: compilarlo cuando Ricardo dé el visto bueno]
+**Sobre el archivo de Onshape.** Lo hemos ejecutado en el ordenador con una imitación de Onshape: las 8 piezas salen iguales que las del modelo, con menos de 0,2 mm³ de diferencia. **Eso no es compilarlo.** Onshape puede quejarse de algo que la imitación no ve. [PENDIENTE: resultado de Onshape]. Los valores que tienen que salir allí y los pasos para verlo están en el [README de mecánica](../../README.md#propuesta-v4-con-placas-perforadas).
 
 ## 15. Qué habría que actualizar si se aprueba
 
@@ -363,8 +363,9 @@ No las hemos resuelto. Hay que decidirlas:
 
 ## 17. Lo que falta
 
-- [PENDIENTE: visto bueno de Ricardo]
+- [PENDIENTE: visto bueno de Ricardo y elegir entre placas perforadas y PCB a medida]
 - [PENDIENTE: medir las piezas del apartado 10]
-- [PENDIENTE: compilar la v4 en Onshape e imprimir las pruebas]
+- [PENDIENTE: resultado de Onshape]
+- [PENDIENTE: imprimir las pruebas, después de medir]
 - [PENDIENTE: ensayo de la silicona con 3 kg, tirón de 50 N, caída y alcance de la radio]
 - [PENDIENTE: pesar cada pieza]

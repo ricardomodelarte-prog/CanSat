@@ -108,3 +108,38 @@ Los parámetros **[supuesto]** (posiciones de módulos, ventanas, rejilla, laber
 - **No hay Part Studio creada.** Las herramientas disponibles solo crean y editan Feature Studios. La geometría se ha comprobado en un documento temporal. Hay que insertar la operación a mano (pasos de arriba).
 - **No hay sujeción de lastre** (no hace falta con la masa nominal).
 - Las piezas no se han impreso: todo es diseño y cálculo. Los ajustes reales (holguras, encaje de las tapas, rosca de los tornillos) hay que probarlos con una pieza corta.
+
+## Propuesta v4 con placas perforadas
+
+**Es una propuesta: no sustituye al diseño de arriba.** Falta elegir entre esta versión y la de placa a medida (PCB). **No se imprime nada hasta medir las piezas reales** ([lista de medidas](render/informe/solucion.md#10-qué-hay-que-medir-antes-de-imprimir)).
+
+- **Explicación completa:** [`solucion.md`](render/informe/solucion.md)
+- **Operación:** [`cansat_piezas_v4.fs`](cansat_piezas_v4.fs), llamada «CanSatPiezasV4»
+- **Feature Studio «CanSat piezas v4 (perforada)»:** [PENDIENTE: enlace]
+- **Compilación y comprobaciones dentro de Onshape:** [PENDIENTE: resultado de Onshape]
+
+### Cómo verla
+
+1. En el documento «cansat», crea una Part Studio nueva.
+2. Pulsa **Insertar operación personalizada** y elige «CanSat piezas v4 (perforada)» → «CanSatPiezasV4». [PENDIENTE: confirmar los nombres del menú]
+3. Salen las 8 piezas impresas, cada una con su nombre y su color.
+4. Marca **«Mostrar componentes de referencia y comprobar interferencias»** para ver lo demás. Aparecen dos casillas más:
+   - **«Con los componentes de las placas»**, encendida: 74 componentes, como cajas sencillas.
+   - **«Con los 960 agujeros de las placas (mas lento)»**, apagada: 20 × 24 agujeros de Ø1 mm (diámetro **supuesto**) en cada placa. [PENDIENTE: cuánto tarda en Onshape]
+
+Los cuerpos «REF …» **no se imprimen**. No están las patillas, las soldaduras, los puentes, los cables (salvo el de alta tensión W44), los contactos de la celda ni el hilo caliente. Por eso los componentes parecen flotar un poco sobre la placa.
+
+### Qué se ha comprobado en el ordenador (calculado)
+
+- Con una imitación de Onshape, las 8 piezas salen iguales que las del modelo: menos de 0,2 mm³ de diferencia.
+- Con OpenCASCADE, un programa de CAD con curvas exactas, cada pieza es un solo sólido y no hay **ningún choque** entre los 120 cuerpos (8 piezas y 112 REF).
+- Hay 9 contactos previstos: piezas que se apoyan una en otra, y las tuercas de ojo sobre el cuerpo.
+- Cambiar el ancho de U1, el grosor de la placa o el tamaño del generador no rompe nada. Con un generador de 22 mm de fondo, puesto a propósito, la comprobación encuentra el choque con el núcleo.
+
+**Nada de esto demuestra que compile en Onshape.** Para compararlo allí están estos archivos, que escribe `python mecanica/render/v4/fs_v4.py esperado`:
+
+| Archivo | Qué contiene |
+|---|---|
+| [`onshape-v4-esperado.csv`](onshape-v4-esperado.csv) | Volumen y caja envolvente de cada pieza y de cada REF |
+| [`onshape-v4-contactos.csv`](onshape-v4-contactos.csv) | Las 9 parejas que se tocan sin chocar |
+| [`onshape-v4-variantes.csv`](onshape-v4-variantes.csv) | Volúmenes y choques al cambiar parámetros |

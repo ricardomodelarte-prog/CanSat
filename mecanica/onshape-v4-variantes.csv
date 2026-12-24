@@ -1,0 +1,6 @@
+variante;parametros_cambiados;Cuerpo (funda);Tapa superior;Tapita de la celda;Base del conducto;Soporte del hilo;Separador;Nucleo;Tapa de la caja de alta tension;choques;detalle
+por defecto;ninguno;27264,33;6220,74;1251,82;17442,03;2775,45;9796,24;31219,09;1752,42;0;
+U1 un milimetro mas ancha;u1W = 9 mm;27264,33;6220,74;1251,82;17442,03;2775,45;9796,24;31219,09;1752,42;0;
+placas de 1,6 mm;gPl = 1.6 mm;27264,33;6227,64;1251,82;17442,03;2775,45;9796,24;31188,55;1752,42;0;
+generador mas pequeno;genL = 41 mm, genA = 24 mm, genF = 20 mm;27264,33;6220,74;1251,82;17442,03;2775,45;9796,24;31219,09;1752,42;0;
+CHOQUE A PROPOSITO: generador de 22 mm de fondo;genF = 22 mm;27264,33;6220,74;1251,82;17442,03;2775,45;9796,24;31219,09;1752,42;1;Nucleo con REF generador de alta tension (420,00 mm3)

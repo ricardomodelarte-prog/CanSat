@@ -1,0 +1,10 @@
+cuerpo_1;cuerpo_2
+Cuerpo (funda);Tapa superior
+Cuerpo (funda);Base del conducto
+Cuerpo (funda);REF tuerca de ojo M3 -y
+Cuerpo (funda);REF tuerca de ojo M3 +y
+Tapa superior;Tapita de la celda
+Tapa superior;Nucleo
+Base del conducto;Separador
+Separador;Nucleo
+Nucleo;Tapa de la caja de alta tension

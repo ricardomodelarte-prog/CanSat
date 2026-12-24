@@ -10,6 +10,10 @@ import(path : "onshape/std/common.fs", version : "3149.0");
 //  Lo que se ha hecho: ejecutarlo en el ordenador con una imitación de Onshape
 //  (render/v4/fs_v4.py) y ver que da las mismas piezas que el modelo comprobado.
 //
+//  Los cuerpos «REF ...» no se imprimen: placas, componentes, varillas, tuercas, celda, generador y módulos. Se ven con
+//  «Mostrar componentes de referencia». No están las patillas, las soldaduras, los puentes, los cables finos,
+//  los contactos de la celda ni el hilo caliente.
+//
 //  Etiquetas de los parámetros:
 //    (sin etiqueta)         medida de la especificación o de la guía de montaje
 //    [supuesto]             valor puesto por nosotros en el diseño
@@ -25,6 +29,91 @@ import(path : "onshape/std/common.fs", version : "3149.0");
 
 // Un color por pieza impresa, en el orden en que se crean (rojo, verde, azul de 0 a 1).
 const COLORES = [[0.85, 0.85, 0.85], [0.95, 0.85, 0.2], [0.9, 0.4, 0.75], [0.95, 0.55, 0.1], [0.1, 0.7, 0.7], [0.55, 0.8, 0.2], [0.2, 0.5, 0.95], [0.9, 0.2, 0.2]];
+
+const PASO = 2.54;      // separacion de los agujeros de la placa perforada
+const AGUJERO = 1.0;    // diametro de esos agujeros [supuesto]
+
+// Componentes de las placas perforadas, como cajas: [nombre, placa, [[u0, u1, v0, v1, h0, h1], ...]] en mm. Solo son referencias.
+// u va a la derecha mirando la cara de los componentes, v sube desde el borde de arriba de la placa (negativo = hacia abajo)
+// y h sale de la cara. La escribe render/v4/fs_v4.py a partir de posiciones-v4.csv: no la cambies aqui a mano.
+const BLOQUES = [
+    // <BLOQUES>
+    ["C7", "A", [[-11.39, -6.39, -58.38, -53.38, 0.4, 11.45]]],
+    ["C8", "A", [[-20.2, -17.9, -41.57, -37.17, 1.8, 5.6]]],
+    ["C9", "A", [[-10.12, -5.12, -52.03, -47.03, 0.4, 11.45]]],
+    ["C10", "A", [[-18.71, -14.31, -55.76, -53.46, 1.8, 5.6]]],
+    ["C11", "A", [[-18.71, -14.31, -48.14, -45.84, 1.8, 5.6]]],
+    ["C13", "A", [[3.85, 8.85, -58.38, -53.38, 0.4, 11.45]]],
+    ["C14", "A", [[-3.47, 0.93, -58.3, -56, 1.8, 5.6]]],
+    ["Q5", "A", [[-15.22, -11.67, -44.21, -39.61, 3, 7.6]]],
+    ["R4", "A", [[13.26, 19.76, -58.39, -55.91, 0.11, 2.59]]],
+    ["R7", "A", [[-7.59, -5.11, -43.15, -40.67, 0.7, 7.2]]],
+    ["R8", "A", [[-10.13, -7.65, -45.69, -43.21, 0.7, 7.2]]],
+    ["R9", "A", [[13.26, 19.76, -55.85, -53.37, 0.11, 2.59]]],
+    ["R28", "A", [[-7.59, -5.11, -38.07, -35.59, 0.7, 7.2]]],
+    ["R29", "A", [[-12.67, -10.19, -38.07, -35.59, 0.7, 7.2]]],
+    ["U4", "A", [[-2.84, 23.16, -53.21, -5.21, 1.5, 3.1], [2.16, 18.16, -46.21, -28.71, 3.85, 6.2], [1.16, 19.16, -53.16, -27.71, 3.1, 3.9], [6.41, 13.91, -10.81, -4.71, 3.1, 5.8], [3.96, 8.96, -19.71, -14.71, 3.1, 4.1], [-0.54, 2.86, -10.21, -6.01, 3.1, 5], [12.16, 17.66, -19.01, -15.41, 3.1, 4.8], [17.46, 20.86, -10.21, -6.01, 3.1, 5]]],
+    ["U5", "A", [[-23.04, -4.34, -33.47, -7.17, 1.5, 3.1], [-20.19, -4.69, -28.72, -11.92, 3.1, 3.9], [-18.99, -6.59, -27.32, -14.12, 3.85, 6]]],
+    ["C1", "B", [[-9.5, -3.2, -31.09, -24.79, 0.4, 11.45]]],
+    ["C2", "B", [[-2.42, -0.12, -23.79, -19.39, 1.8, 5.6]]],
+    ["C3", "B", [[-9.5, -3.2, -38.71, -32.41, 0.4, 11.45]]],
+    ["C4", "B", [[0.12, 2.42, -23.79, -19.39, 1.8, 5.6]]],
+    ["C5", "B", [[-2.42, -0.12, -13.63, -9.23, 1.8, 5.6]]],
+    ["C6", "B", [[-18.71, -14.31, -15.12, -12.82, 1.8, 5.6]]],
+    ["C12", "B", [[-18.71, -14.31, -17.66, -15.36, 1.8, 5.6]]],
+    ["C15", "B", [[4.47, 10.77, -32.36, -26.06, 0.4, 11.45]]],
+    ["C16", "B", [[4.47, 10.77, -24.74, -18.44, 0.4, 11.45]]],
+    ["C17", "B", [[17.9, 20.2, -41.57, -37.17, 1.8, 5.6]]],
+    ["C18", "B", [[6.69, 11.09, -17.66, -15.36, 1.8, 5.6]]],
+    ["C19", "B", [[-7.58, -2.58, -13.93, -8.93, 0.4, 11.45]]],
+    ["C20", "B", [[17.9, 20.2, -49.19, -44.79, 1.8, 5.6]]],
+    ["C21", "B", [[-2.42, -0.12, -39.63, -34.03, 1.8, 5.6]]],
+    ["C22", "B", [[-20.2, -17.9, -11.09, -6.69, 1.8, 5.6]]],
+    ["C23", "B", [[-17.66, -15.36, -23.79, -19.39, 1.8, 5.6]]],
+    ["C24", "B", [[17.9, 20.2, -56.81, -52.41, 1.8, 5.6]]],
+    ["D1", "B", [[12.58, 15.36, -17.9, -15.12, 0.7, 5.4]]],
+    ["D4", "B", [[7.35, 10.43, -48.53, -45.45, 0.7, 7.1]]],
+    ["D5", "B", [[0.28, 2.26, -12.42, -10.44, 0.7, 4.3]]],
+    ["D6", "B", [[0.28, 2.26, -7.34, -5.36, 0.7, 4.3]]],
+    ["D7", "B", [[-2.81, 0.27, -18.05, -14.97, 0.7, 7.1]]],
+    ["D8", "B", [[-17.5, -15.52, -7.34, -5.36, 0.7, 4.3]]],
+    ["D9", "B", [[-14.96, -12.98, -20.04, -18.06, 0.7, 4.3]]],
+    ["F1", "B", [[-22.51, -10.51, -40.57, -28.57, 0.25, 3.25]]],
+    ["F2", "B", [[7.39, 10.39, -58.56, -50.66, 1.4, 9.3]]],
+    ["FB1", "B", [[12.12, 15.82, -56.46, -52.76, 0.7, 7.3]]],
+    ["FB2", "B", [[-8.2, -4.5, -18.36, -14.66, 0.7, 7.3]]],
+    ["Q1", "B", [[5.59, 12.19, -37.95, -35.68, 1.8, 8.9]]],
+    ["Q2", "B", [[12.85, 15.12, -40.13, -33.53, 1.8, 8.9]]],
+    ["Q3", "B", [[-8.65, -4.05, -23.89, -20.34, 3, 7.6]]],
+    ["Q4", "B", [[12.72, 16.27, -49.29, -44.69, 3, 7.6]]],
+    ["R1", "B", [[-2.51, -0.03, -7.59, -5.11, 0.7, 7.2]]],
+    ["R2", "B", [[-10.13, -7.65, -10.13, -7.65, 0.7, 7.2]]],
+    ["R3", "B", [[-7.59, -5.11, -7.59, -5.11, 0.7, 7.2]]],
+    ["R5", "B", [[-12.67, -10.19, -17.75, -15.27, 0.7, 7.2]]],
+    ["R6", "B", [[-15.21, -12.73, -7.59, -5.11, 0.7, 7.2]]],
+    ["R10", "B", [[0.03, 2.51, -40.61, -38.13, 0.7, 7.2]]],
+    ["R11", "B", [[-12.67, -10.19, -12.67, -10.19, 0.7, 7.2]]],
+    ["R12", "B", [[-15.21, -12.73, -10.13, -7.65, 0.7, 7.2]]],
+    ["R13", "B", [[7.65, 10.13, -43.15, -40.67, 0.7, 7.2]]],
+    ["R14", "B", [[2.57, 5.05, -38.07, -35.59, 0.7, 7.2]]],
+    ["R15", "B", [[2.57, 5.05, -7.59, -5.11, 0.7, 7.2]]],
+    ["R16", "B", [[2.57, 5.05, -35.53, -33.05, 0.7, 7.2]]],
+    ["R17", "B", [[20.35, 22.83, -45.16, -38.66, 0.11, 2.59]]],
+    ["R18", "B", [[0.03, 2.51, -30.45, -27.97, 0.7, 7.2]]],
+    ["R19", "B", [[12.73, 15.21, -43.15, -40.67, 0.7, 7.2]]],
+    ["R20", "B", [[2.57, 5.05, -17.75, -15.27, 0.7, 7.2]]],
+    ["R21", "B", [[2.57, 5.05, -12.67, -10.19, 0.7, 7.2]]],
+    ["R22", "B", [[-2.51, -0.03, -32.99, -30.51, 0.7, 7.2]]],
+    ["R23", "B", [[-12.67, -10.19, -25.37, -22.89, 0.7, 7.2]]],
+    ["R24", "B", [[20.35, 22.83, -24.84, -18.34, 0.11, 2.59]]],
+    ["R25", "B", [[-2.51, -0.03, -27.91, -25.43, 0.7, 7.2]]],
+    ["R26", "B", [[-12.67, -10.19, -20.29, -17.81, 0.7, 7.2]]],
+    ["R32", "B", [[-22.83, -20.35, -22.3, -15.8, 0.11, 2.59]]],
+    ["U2", "B", [[7.42, 20.52, -15.02, -6.92, 1.5, 4.45]]],
+    ["U3", "B", [[12, 20.1, -33.22, -20.12, 1.5, 4.45]]],
+    ["U7", "B", [[-21.62, 6.38, -58.5, -42.05, 1.5, 4.1]]]
+    // </BLOQUES>
+];
 
 // Valores por defecto. Los escribe render/v4/fs_v4.py a partir de piezas_v4.py: no los cambies aquí a mano.
 const DEFECTOS = {
@@ -159,7 +248,9 @@ const DEFECTOS = {
     "angTor2" : -105 * degree,
     "rTor" : 14.2 * millimeter,
     "dTor" : 3.4 * millimeter,
-    "mostrarReferencias" : false
+    "mostrarReferencias" : false,
+    "conComponentes" : true,
+    "conAgujeros" : false
     // </DEFECTOS>
 };
 
@@ -451,6 +542,50 @@ function trozoTubo(context is Context, id is Id, rExt is number, rInt is number,
     return captura(context, id);
 }
 
+// Tuerca hexagonal con su agujero.
+function tuerca(context is Context, id is Id, cx is number, cy is number, af is number, giroGrados is number, radio is number, z0 is number, z1 is number) returns Query
+{
+    hexagono(context, id + "h", cx, cy, af, giroGrados, z0, z1);
+    cilZ(context, id + "a", cx, cy, radio, z0 - 1, z1 + 1);
+    restar(context, id + "r", captura(context, id + "h"), captura(context, id + "a"));
+    return captura(context, id);
+}
+
+// Anillo de seccion redonda (toro) tumbado: se dibuja el circulo y se le da una vuelta entera alrededor del eje z.
+function toro(context is Context, id is Id, radioMedio is number, radioTubo is number, z is number) returns Query
+{
+    var croquis = newSketchOnPlane(context, id + "s", { "sketchPlane" : plane(V(0, 0, z), vector(0, -1, 0), vector(1, 0, 0)) });
+    skCircle(croquis, "c", { "center" : vector(radioMedio, 0) * millimeter, "radius" : radioTubo * millimeter });
+    skSolve(croquis);
+    opRevolve(context, id + "e", { "entities" : qSketchRegion(id + "s"), "axis" : line(V(0, 0, 0), vector(0, 0, 1)), "angleForward" : 360 * degree });
+    opDeleteBodies(context, id + "d", { "entities" : qCreatedBy(id + "s", EntityType.BODY) });
+    return captura(context, id);
+}
+
+// Placa perforada en y0..y1 con todos sus agujeros. Van dibujados en un solo croquis y salen de una sola extrusion:
+// cortar 480 cilindros uno a uno seria mucho mas lento.
+function placaPerforada(context is Context, id is Id, ancho is number, z0 is number, z1 is number, y0 is number, y1 is number) returns Query
+{
+    var croquis = newSketchOnPlane(context, id + "s", { "sketchPlane" : plane(V(0, y0, 0), vector(0, 1, 0), vector(-1, 0, 0)) });
+    skRectangle(croquis, "borde", { "firstCorner" : vector(-ancho / 2, z0) * millimeter, "secondCorner" : vector(ancho / 2, z1) * millimeter });
+    var columnas = floor(ancho / PASO + 0.001);
+    var filas = floor((z1 - z0) / PASO + 0.001);
+    for (var c = 0; c < columnas; c += 1)
+    {
+        var u = (c - (columnas - 1) / 2) * PASO;
+        for (var f = 0; f < filas; f += 1)
+        {
+            var v = z1 - (f + 0.5) * PASO;
+            skCircle(croquis, "a" ~ toString(c) ~ "_" ~ toString(f), { "center" : vector(u, v) * millimeter, "radius" : AGUJERO / 2 * millimeter });
+        }
+    }
+    skSolve(croquis);
+    // de todas las regiones del croquis, la mayor es la placa; las demas son los agujeros
+    opExtrude(context, id + "e", { "entities" : qLargest(qSketchRegion(id + "s")), "direction" : vector(0, 1, 0), "endBound" : BoundingType.BLIND, "endDepth" : (y1 - y0) * millimeter });
+    opDeleteBodies(context, id + "d", { "entities" : qCreatedBy(id + "s", EntityType.BODY) });
+    return captura(context, id);
+}
+
 function registrar(context is Context, piezas is array, nombre is string, idp is Id, esPieza is boolean) returns array
 {
     return append(piezas, { "nombre" : nombre, "q" : qCreatedBy(idp, EntityType.BODY), "esPieza" : esPieza });
@@ -509,30 +644,47 @@ function analizar(context is Context, piezas is array, refs is array, avisos is 
     }
     t = t ~ "TOTAL: V=" ~ n2(volTotal / 1000) ~ " cm3 | m=" ~ n2(volTotal * DENSIDAD) ~ " g (PLA macizo 1,24 g/cm3; la real depende del relleno) | semiancho max (x o y) = " ~ n2(radioMax) ~ " mm\n";
 
-    // Interferencias: cada pieza contra las siguientes y contra las referencias.
+    // Cada pieza contra las siguientes y contra las referencias. evCollision da un aviso por cada par de caras:
+    // aqui se apunta una sola vez cada pareja de cuerpos. Tocarse (contacto) no es chocar.
+    var todas = concatenateArrays([piezas, refs]);
     var nInt = 0;
+    var nCon = 0;
+    var contactos = "";
     for (var i = 0; i < size(piezas); i += 1)
     {
         var objetivos = [];
-        for (var j = i + 1; j < size(piezas); j += 1)
-            objetivos = append(objetivos, piezas[j].q);
-        for (var r in refs)
-            objetivos = append(objetivos, r.q);
+        for (var j = i + 1; j < size(todas); j += 1)
+            objetivos = append(objetivos, todas[j].q);
         if (size(objetivos) == 0)
             continue;
-        var cols = evCollision(context, { "tools" : piezas[i].q, "targets" : qUnion(objetivos) });
-        for (var c in cols)
+        var choca = {};
+        var toca = {};
+        for (var c in evCollision(context, { "tools" : piezas[i].q, "targets" : qUnion(objetivos) }))
         {
+            if (c["type"] == ClashType.NONE)
+                continue;
+            var otro = nombreDe(context, todas, c.targetBody);
             if (c["type"] == ClashType.INTERFERE || c["type"] == ClashType.TOOL_IN_TARGET || c["type"] == ClashType.TARGET_IN_TOOL)
+                choca[otro] = toString(c["type"]);
+            else
+                toca[otro] = true;
+        }
+        for (var k in choca)
+        {
+            t = t ~ "INTERFERENCIA: " ~ piezas[i].nombre ~ " <-> " ~ k.key ~ " | " ~ k.value ~ "\n";
+            nInt += 1;
+        }
+        for (var k in toca)
+        {
+            if (choca[k.key] == undefined)
             {
-                var nt = piezas[i].nombre;
-                var ng = nombreDe(context, concatenateArrays([piezas, refs]), c.targetBody);
-                t = t ~ "INTERFERENCIA: " ~ nt ~ " <-> " ~ ng ~ " | " ~ toString(c["type"]) ~ "\n";
-                nInt += 1;
+                contactos = contactos ~ "CONTACTO: " ~ piezas[i].nombre ~ " <-> " ~ k.key ~ "\n";
+                nCon += 1;
             }
         }
     }
     t = t ~ "INTERFERENCIAS: " ~ toString(nInt) ~ " (con " ~ toString(size(refs)) ~ " referencias)\n";
+    t = t ~ "CONTACTOS: " ~ toString(nCon) ~ " (se tocan sin meterse uno en otro)\n" ~ contactos;
     for (var a in avisos)
         t = t ~ "AVISO: " ~ a ~ "\n";
     return t;
@@ -542,7 +694,7 @@ function analizar(context is Context, piezas is array, refs is array, avisos is 
 //  Construcción de todas las piezas. Cada número de P es una cota de la interfaz.
 // ============================================================================
 
-function crearPiezas(context is Context, id is Id, P is map, mostrarReferencias is boolean) returns string
+function crearPiezas(context is Context, id is Id, P is map, ver is map) returns string
 {
     var piezas = [];
     var refs = [];
@@ -923,16 +1075,41 @@ function crearPiezas(context is Context, id is Id, P is map, mostrarReferencias 
     piezas = registrar(context, piezas, "Tapa de la caja de alta tension", idp, true);
 
     // ======================= Referencias: no se imprimen, solo sirven para ver si algo choca =======================
-    if (mostrarReferencias)
+    if (ver.referencias)
     {
+        // las dos placas: B es una copia de A, para no dibujar los agujeros dos veces
+        idp = id + "refpA";
+        if (ver.agujeros)
+            placaPerforada(context, idp, P.wPl, P.zPl0, zPl1, P.yIn, yOut);
+        else
+            caja(context, idp + "e", -P.wPl / 2, P.wPl / 2, P.yIn, yOut, P.zPl0, zPl1);
+        refs = registrar(context, refs, "REF placa A", idp, false);
+        idp = id + "refpB";
+        opPattern(context, idp, { "entities" : captura(context, id + "refpA"), "transforms" : [transform(V(0, -P.yIn - yOut, 0))], "instanceNames" : ["b"] });
+        refs = registrar(context, refs, "REF placa B", idp, false);
         for (var s = -1; s <= 1; s += 2)
         {
+            var y = s * P.rv;
+            var lado = s > 0 ? " +y" : " -y";
             idp = id + ("refv" ~ toString(s + 1));
-            cilZ(context, idp, 0, s * P.rv, P.dv / 2, P.zVar0, P.zVar1);
-            refs = registrar(context, refs, "REF varilla M3 de acero", idp, false);
-            idp = id + ("refp" ~ toString(s + 1));
-            caja(context, idp, -P.wPl / 2, P.wPl / 2, s * P.yIn, s * yOut, P.zPl0, zPl1);
-            refs = registrar(context, refs, s > 0 ? "REF placa A" : "REF placa B", idp, false);
+            cilZ(context, idp, 0, y, P.dv / 2, P.zVar0, P.zVar1);
+            refs = registrar(context, refs, "REF varilla M3 de acero" ~ lado, idp, false);
+            idp = id + ("refta" ~ toString(s + 1));
+            tuerca(context, idp, 0, y, P.afT, 30, P.dv / 2 + 0.01, P.zVar0, P.zVar0 + P.hT);
+            refs = registrar(context, refs, "REF tuerca M3 de abajo" ~ lado, idp, false);
+            idp = id + ("reftb" ~ toString(s + 1));
+            tuerca(context, idp, 0, y, P.afT, 30, P.dv / 2 + 0.01, P.zSep1 + 0.6, P.zSep1 + 0.6 + P.hT);
+            refs = registrar(context, refs, "REF tuerca M3 del separador" ~ lado, idp, false);
+            // tuerca de ojo: aro de 13 mm sobre una base de 7,5 mm
+            idp = id + ("refo" ~ toString(s + 1));
+            cilEje(context, idp + "a", 0, y - 1.5, P.zTot + 9.2, 0, y + 1.5, P.zTot + 9.2, 6.5);
+            base = captura(context, idp + "a");
+            h = [cilEje(context, idp + "b", 0, y - 4, P.zTot + 9.2, 0, y + 4, P.zTot + 9.2, 3.5)];
+            h = append(h, cilZ(context, idp + "c", 0, y, 1.6, P.zTot - 5, P.zVar1 + 0.4));
+            restar(context, idp + "d", base, qUnion(h));
+            anillo(context, idp + "e", 0, y, 3.75, P.dv / 2 + 0.01, P.zTot, P.zTot + 3);
+            unirTodo(context, idp + "u", idp);
+            refs = registrar(context, refs, "REF tuerca de ojo M3" ~ lado, idp, false);
         }
         idp = id + "refcelda";
         cilZ(context, idp, P.cx, 0, P.rCelda, P.zCelda0 + 0.3, P.zCelda1 - 0.3);
@@ -941,11 +1118,109 @@ function crearPiezas(context is Context, id is Id, P is map, mostrarReferencias 
         caja(context, idp, (P.xCam0 + P.xCam1) / 2 - P.genA / 2, (P.xCam0 + P.xCam1) / 2 + P.genA / 2, -P.genF / 2, P.genF / 2, P.zGen0 + 0.3, P.zGen0 + 0.3 + P.genL);
         refs = registrar(context, refs, "REF generador de alta tension", idp, false);
         idp = id + "refgps";
-        caja(context, idp, gx0, gx1, -gy, gy, t0 - P.gpsH - 0.1, t0 - 0.1);
+        caja(context, idp, gx0, gx1, -gy, gy, t0 - P.gpsH - 0.05, t0 - 0.1);
         refs = registrar(context, refs, "REF GPS", idp, false);
         idp = id + "refsd";
-        caja(context, idp, P.sdX - P.sdL / 2, xt, -ys, ys, P.zSd, P.zSd + 1.6);
-        refs = registrar(context, refs, "REF placa de la microSD", idp, false);
+        caja(context, idp + "a", P.sdX - P.sdL / 2, xt, -ys, ys, P.zSd, P.zSd + 1.6);
+        caja(context, idp + "b", P.sdX - P.sdL / 2 + 0.6, P.sdX + 3, -7.2, 7.2, P.zSd + 1.5, P.zSd + 3.45);
+        unirTodo(context, idp + "u", idp);
+        refs = registrar(context, refs, "REF lector microSD", idp, false);
+        idp = id + "refbme";
+        caja(context, idp, P.xPlaca1 + 0.05, P.xPlaca1 + 2.55, -P.bmeW / 2, P.bmeW / 2, P.zBme, P.zBme + P.bmeL);
+        refs = registrar(context, refs, "REF BME280", idp, false);
+        idp = id + "refu1";
+        caja(context, idp, P.xPlaca1 + 0.05, P.xPlaca1 + 2.45, -P.u1W / 2, P.u1W / 2, P.zU1, P.zU1 + 22);
+        refs = registrar(context, refs, "REF proteccion U1", idp, false);
+        // resistencias de alta tension: R30 y R31 de pie en su canal, R33 a R35 tumbadas debajo del generador
+        var xr = (P.xCanal1 - 28) / 2 - 0.02;
+        var zr = P.zSep1 + 2.35;
+        idp = id + "refr30";
+        caja(context, idp, xr - 1.27, xr + 1.27, -3, 5, P.zSep1 + 0.5, P.zSep1 + 27.93);
+        refs = registrar(context, refs, "REF R30", idp, false);
+        idp = id + "refr31";
+        caja(context, idp, xr - 1.27, xr + 1.27, -3, 5, P.zSep1 + 28.3, P.zSep1 + 55.73);
+        refs = registrar(context, refs, "REF R31", idp, false);
+        for (var k = 0; k < 3; k += 1)
+        {
+            idp = id + ("refrr" ~ toString(k));
+            cilEje(context, idp, -13.1, 7.2 * (1 - k), zr, -4.1, 7.2 * (1 - k), zr, 2);
+            refs = registrar(context, refs, "REF R" ~ toString(33 + k), idp, false);
+        }
+        idp = id + "refw44";
+        cilZ(context, idp, P.xHV, 0, 2, P.zHilo + 5.5, P.zSep1 + 0.3);
+        refs = registrar(context, refs, "REF cable de alta tension W44", idp, false);
+        idp = id + "refani";
+        toro(context, idp, P.rAnillo, P.dTuboAnillo / 2, P.zAnillo);
+        refs = registrar(context, refs, "REF anillo", idp, false);
+        for (var k = 0; k < 4; k += 1)
+        {
+            // varilla de nailon con sus dos tuercas, una por debajo y otra por encima del marco
+            var nx = P.rNylon * cos(P.angNylon[k] * degree);
+            var ny = P.rNylon * sin(P.angNylon[k] * degree);
+            var zM1 = P.zHilo - P.altoClavija / 2;
+            idp = id + ("refny" ~ toString(k));
+            cilZ(context, idp + "a", nx, ny, 1.5, 0.2, 21.5);
+            hexagono(context, idp + "b", nx, ny, 5.5, 30, zM1 - P.grosorMarco - 2.6, zM1 - P.grosorMarco - 0.1);
+            hexagono(context, idp + "c", nx, ny, 5.5, 30, zM1 + 0.1, zM1 + 2.5);
+            unirTodo(context, idp + "u", idp);
+            refs = registrar(context, refs, "REF varilla de nailon " ~ toString(k + 1), idp, false);
+        }
+        // lo que asoma por la tapa superior
+        for (var k = 0; k < 2; k += 1)
+        {
+            idp = id + ("refs" ~ toString(k));
+            var sx = k == 0 ? P.s1X : P.s2X;
+            var sy = k == 0 ? P.s1Y : P.s2Y;
+            caja(context, idp + "a", sx - P.swL / 2, sx + P.swL / 2, sy - P.swA / 2, sy + P.swA / 2, t1 - 6.2, t1 - 0.2);
+            caja(context, idp + "b", sx - 2.2, sx + 0.2, sy - 1, sy + 1, t1 - 0.3, P.zTot - 0.1);
+            unirTodo(context, idp + "u", idp);
+            if (k == 1)
+                girarZ(context, idp + "g", captura(context, idp), 90, sx, sy);
+            refs = registrar(context, refs, "REF interruptor S" ~ toString(k + 1), idp, false);
+        }
+        var leds = [["D2", P.d2X, P.d2Y], ["D3", P.d3X, P.d3Y], ["D10", P.d10X, P.d10Y]];
+        for (var k = 0; k < 3; k += 1)
+        {
+            idp = id + ("refl" ~ toString(k));
+            cilZ(context, idp + "a", leds[k][1], leds[k][2], P.rLed, t0 - 4, P.zTot - 0.3);
+            cilZ(context, idp + "b", leds[k][1], leds[k][2], P.rLed + 0.4, t0 - 4.8, t0 - 3.8);
+            unirTodo(context, idp + "u", idp);
+            refs = registrar(context, refs, "REF LED " ~ leds[k][0], idp, false);
+        }
+        idp = id + "refbz";
+        cilZ(context, idp, P.bzX, P.bzY, P.rBz, t0 - 6, P.zTot - 0.5);
+        refs = registrar(context, refs, "REF zumbador", idp, false);
+        idp = id + "refj1";
+        caja(context, idp + "a", P.j1X - 2.54, P.j1X + 2.54, P.j1Y - 1.25, P.j1Y + 1.25, t0 - 3.9, P.zTot - 0.1);
+        girarZ(context, idp + "g", captura(context, idp + "a"), P.j1ang, P.j1X, P.j1Y);
+        refs = registrar(context, refs, "REF tapon J1", idp, false);
+        for (var k = 0; k < 2; k += 1)
+        {
+            idp = id + ("refto" ~ toString(k));
+            cilZ(context, idp + "a", tor[k][0], tor[k][1], 1.5, t0 - 4, P.zTot - 1.6);
+            cono(context, idp + "b", tor[k][0], tor[k][1], P.zTot - 1.7, 1.5, P.zTot - 0.02, 3);
+            unirTodo(context, idp + "u", idp);
+            refs = registrar(context, refs, "REF tornillo de la tapita " ~ toString(k + 1), idp, false);
+            idp = id + ("reftt" ~ toString(k));
+            tuerca(context, idp, tor[k][0], tor[k][1], P.afT, 0, 1.51, t0 - 2.9, t0 - 0.5);
+            refs = registrar(context, refs, "REF tuerca de la tapita " ~ toString(k + 1), idp, false);
+        }
+        if (ver.componentes)
+        {
+            for (var k = 0; k < size(BLOQUES); k += 1)
+            {
+                var b = BLOQUES[k];
+                var m = b[1] == "A" ? 1 : -1;       // la placa A mira a +y y la B a -y
+                idp = id + ("refc" ~ toString(k));
+                for (var j = 0; j < size(b[2]); j += 1)
+                {
+                    var c = b[2][j];
+                    caja(context, idp + ("a" ~ toString(j)), -m * c[0], -m * c[1], m * (yOut + c[4]), m * (yOut + c[5]), zPl1 + c[2], zPl1 + c[3]);
+                }
+                unirTodo(context, idp + "u", idp);
+                refs = registrar(context, refs, "REF " ~ b[0], idp, false);
+            }
+        }
     }
 
     ponerPropiedades(context, concatenateArrays([piezas, refs]));
@@ -1245,8 +1520,16 @@ export const cansatPiezasV4 = defineFeature(function(context is Context, id is I
         // </INTERFAZ>
         annotation { "Name" : "Mostrar componentes de referencia y comprobar interferencias", "Default" : false }
         definition.mostrarReferencias is boolean;
+        if (definition.mostrarReferencias)
+        {
+            annotation { "Name" : "Con los componentes de las placas", "Default" : true }
+            definition.conComponentes is boolean;
+            annotation { "Name" : "Con los 960 agujeros de las placas (mas lento)", "Default" : false }
+            definition.conAgujeros is boolean;
+        }
     }
     {
-        var informe = crearPiezas(context, id, aNumeros(definition), definition.mostrarReferencias);
+        var ver = { "referencias" : definition.mostrarReferencias, "componentes" : definition.conComponentes, "agujeros" : definition.conAgujeros };
+        var informe = crearPiezas(context, id, aNumeros(definition), ver);
         reportFeatureInfo(context, id, informe);
     }, DEFECTOS);
