@@ -24,7 +24,7 @@ COMUNES = [
      "Cae en paracaídas a unos 9 m/s, mide temperatura y presión y las envía por radio cada segundo (misión primaria). "
      "Además lleva un propulsor iónico que se enciende y se apaga cada 2 s, y mide su corriente y su tensión. "
      "La pregunta es: ¿cómo cambia el funcionamiento de un propulsor iónico atmosférico cuando el aire es menos denso?",
-     "Decir que el propulsor «frena la caída» o «hace volar» al CanSat. No lo hace: empuja unas 2.500 veces menos que su peso.",
+     "Decir que el propulsor «frena la caída» o «hace volar» al CanSat. No lo hace: empuja unas 2.600 veces menos que su peso.",
      f"{G}, «El CanSat en un minuto». PDR, apartado 3.3."),
     ("COM-02", "B",
      "¿Cuál es vuestra hipótesis y qué valor numérico predice?",
@@ -38,7 +38,7 @@ COMUNES = [
      "Porque la corriente es de microamperios. T = I·d/μ. Con I = 20 µA, d = 12 mm = 0,012 m y μ = 2·10⁻⁴ m²/(V·s): "
      "T = 0,000020 · 0,012 / 0,0002 = 0,0012 N = 1,2 mN, el peso de unos 0,12 g (est.). "
      "La corriente es baja a propósito: el generador es comercial y de muy baja corriente por seguridad; uno más potente daría más empuje y más riesgo. "
-     "El CanSat pesa unos 312 g (≈ 3,1 N), así que el empuje es unas 2.500 veces menor. Es un experimento de medida, no de propulsión.",
+     "El CanSat pesa unos 322 g (≈ 3,2 N, masa calculada: cambiará al pesar), así que el empuje es unas 2.600 veces menor. Es un experimento de medida, no de propulsión.",
      "Prometer que el propulsor frena la caída, o presentar los 1,2 mN como un dato medido. Es una estimación hasta medirlo con la balanza.",
      f"{G}, «Propulsor iónico: cuánta fuerza es». {E}, tabla «Propulsor»."),
     ("COM-04", "C",
@@ -99,22 +99,22 @@ COMUNES = [
      "¿Qué dicen las bases de tamaño, masa, descenso y resistencia, y dónde estáis ahora?",
      "Lata de 115 × 66 mm (hasta 45 mm más de alto por arriba para antena, enganche y paracaídas plegado); 300-350 g con paracaídas; descenso de 8 a 12 m/s y vuelo de 120 s como máximo (recomendado); "
      "unión del paracaídas que aguante 50 N; estructura que aguante 20 g; 4 h encendido; 500 € como máximo en lo que vuela. "
-     "Hoy todo es diseño y cálculo: 312 g estimados (probable 300-326 g; 376 g si todo saliese en su máximo), 113 mm de alto en el modelo, 332,48 € de lo que vuela. "
+     "Hoy todo es diseño y cálculo: 322 g calculados (probable 314-332 g; 369 g si todo saliese en su máximo; cambiará al pesar), 115 mm de alto en el modelo, 392,39 € de lo que vuela. "
      "[PENDIENTE: nada está pesado ni medido todavía].",
      "Dar los números como si estuvieran medidos, o no saber que el peor caso pasa de 350 g.",
      "Bases, apartado 4 (R1-R14). " + E + ", «Requisitos oficiales» y «Reparto de masa»."),
     ("COM-11", "C",
      "¿Cuánto cuesta el proyecto y cómo lo controláis?",
-     "Lo que vuela cuesta 332,48 € (límite R14: 500 €, solo cuenta lo que vuela). Lo que hay que comprar, sin la balanza de 0,001 g, suma 450,08 € más los envíos; "
+     "Lo que vuela cuesta 392,39 € (límite R14: 500 €, solo cuenta lo que vuela). Lo que hay que comprar, sin la balanza de 0,001 g, suma 541,36 € más los envíos; "
      "una parte son precios estimados y varias líneas son paquetes mayores de lo que se usa. Lo que ya tenemos y vuela cuenta con su precio de mercado. "
      "Anotamos cada gasto en la hoja de gastos con enlace o factura.",
-     "Mezclar «lo que vuela» (332,48 €) con «lo que hay que comprar» (450,08 €), o olvidar que los envíos no están incluidos.",
+     "Mezclar «lo que vuela» (392,39 €) con «lo que hay que comprar» (541,36 €), o olvidar que los envíos no están incluidos.",
      "Lista de la compra (hardware/lista-de-compra.md), «Resumen»."),
     ("COM-12", "A",
      "DIFÍCIL. ¿Qué ha fallado hasta ahora?",
-     "A fecha de 23-12-2026 no hay nada comprado, montado ni ensayado, así que no hay fallos de pruebas. Sí hemos encontrado errores de diseño antes de construir: "
+     "A fecha de 24-12-2026 no hay nada comprado, montado ni ensayado, así que no hay fallos de pruebas. Sí hemos encontrado errores de diseño antes de construir: "
      "el PDR pedía 15-20 kV, que no caben; el generador de 3,7 V da pulsos; la balanza de 0,01 g no distingue el efecto; el presupuesto real es 2-3 veces el del PDR; "
-     "la masa en el peor caso es 376 g (pasa de 350 g); y en el modelo 3D las placas de 57 mm no caben entre la pared y la caja de alta tensión (decisión pendiente). "
+     "la masa en el peor caso es 369 g (pasa de 350 g); y en el modelo 3D las placas de 57 mm no cabían: ahora son dos PCB a medida de 50,8 mm. "
      "[PENDIENTE: sustituir por los fallos reales de las pruebas de enero-marzo: qué falló, por qué y qué cambiamos].",
      "Decir «nada ha fallado» o esconder los problemas. Las bases piden analizar los fallos y proponer mejoras.",
      "Bases, 8.2 A (último párrafo). Mecánica (mecanica/README.md), «Problemas que ha encontrado el diseño». " + E + ", «Reparto de masa»."),
@@ -136,7 +136,7 @@ COMUNES = [
      "¿Qué limitaciones tiene vuestro experimento y qué mejoraríais?",
      "El efecto buscado es pequeño (9-10 % a 1.000 m). Casi todas las cifras son estimaciones hasta medirlas. La tensión del hilo se da con ±1,5 % porque no hay sonda de alta tensión. "
      "El viento, la humedad y la temperatura pueden imitar el efecto. Y habrá un solo vuelo. "
-     "Mejoras: una sonda de alta tensión, una balanza más sensible, repetir en más vuelos y más ensayos en campana, y una placa de circuito propia.",
+     "Mejoras: una sonda de alta tensión, una balanza más sensible, y repetir en más vuelos y más ensayos en campana.",
      "Decir que no hay limitaciones. El jurado quiere que las conozcáis.",
      "Bases, 8.2 B (último párrafo). " + E + ", «Cambios de la versión 3», punto 4."),
 ]
@@ -146,7 +146,7 @@ RICARDO = [
     ("RIC-1", "A",
      "¿Qué límites de tamaño imponen las bases y cómo los cumplís?",
      "Lata de 115 mm de alto y 66 mm de diámetro. Antena, enganche y paracaídas plegado pueden sobresalir hasta 45 mm más, solo por arriba, nunca por los lados. "
-     "El cuerpo mide 66 mm por fuera y 63,6 mm por dentro (pared de 1,2 mm). En el modelo de Onshape, cuerpo y tapas suman 113 mm: 40 mm de conducto y 73 mm de electrónica.",
+     "El cuerpo mide 66 mm por fuera y 63,6 mm por dentro (pared de 1,2 mm). En el modelo de Onshape, cuerpo y tapas suman 115 mm: 40 mm de conducto, 3 de separador, 68 de electrónica y la tapa superior.",
      "Confundir el diámetro exterior (66 mm) con el interior (63,6 mm), o contar el enganche dentro de los 115 mm.",
      "Bases, R1. " + E + ", R1. mecanica/README.md, «Comprobaciones hechas»."),
     ("RIC-2", "A",
@@ -157,24 +157,23 @@ RICARDO = [
      f"{E}, «Propulsor», D4. {G}, «Conducto»."),
     ("RIC-3", "A",
      "¿Por qué 12 mm de separación y 20 mm libres sobre el hilo?",
-     "Los 12 mm se fijarán en la prueba P3: se acerca el anillo hasta que salta la chispa y se aleja un 25 %. Es regulable de 8 a 14 mm. "
-     "Los 20 mm libres sobre el hilo hacen que la corriente vaya al anillo y no a la electrónica. Con más de 14 mm de separación no cabrían los 20 mm libres dentro de los 40 mm de conducto: habría que alargarlo.",
+     "Los 12 mm se fijarán en la prueba P3: se acerca el anillo hasta que salta la chispa y se aleja un 25 %. Es regulable de 8 a 12 mm. "
+     "Los 20 mm libres sobre el hilo hacen que la corriente vaya al anillo y no a la electrónica. Con más de 12 mm no cabrían los 20 mm libres: habría que imprimir otra base, con el anillo a 6 mm.",
      "Presentar los 12 mm como definitivos. Son un valor de partida hasta P3.",
      f"{E}, «Propulsor», P3 y D20."),
     ("RIC-4", "A",
      "¿Cuánto pesa el CanSat y qué haréis si pasa de 350 g?",
-     "Estimado: 311,8 g (probable 300-326 g; 375,9 g si todas las piezas saliesen en su máximo). Con las piezas del modelo Onshape (PLA macizo) salen unos 13 g más, es decir, unos 325 g (cálculo aproximado). "
-     "Se pesa cada pieza al recibirla (P9). Recortes previstos: quitar una varilla de acero (6 g), adelgazar soportes (4-6 g), hacer la caja del generador solo donde falten 20 mm de aire (unos 7 g) o usar una celda 18500 (unos 13 g menos). "
-     "Primero se aligera la estructura impresa.",
-     "Decir «pesa 312 g» sin añadir que es una estimación y que el peor caso pasa de 350 g.",
-     f"{E}, «Reparto de masa». mecanica/README.md, «Piezas, volumen y masa»."),
+     "Calculado: 321,7 g (probable 314-332 g; 368,9 g si todas las piezas saliesen en su máximo). Cambiará cuando se pesen las piezas. "
+     "Se pesa cada pieza al recibirla (P9). Recortes previstos: usar una celda 18500 (unos 13 g menos) y hacer más finas las paredes altas de la caja del generador (unos 2 g). Las varillas de acero ya no se pueden quitar: sujetan el paracaídas.",
+     "Decir «pesa 322 g» sin añadir que es una estimación y que el peor caso pasa de 350 g.",
+     f"{E}, «Reparto de masa». hardware/masa.csv."),
     ("RIC-5", "A",
-     "DIFÍCIL. ¿Qué problema ha encontrado el diseño 3D y qué opciones hay?",
-     "Las placas de 57 mm no caben entre la pared y la caja de alta tensión. A ±15 mm chocan con el cuerpo (unos 0,9 mm por lado); a ±13,3 mm libran el cuerpo pero chocan 1,3 mm con la caja. "
-     "Opciones probadas: placas de 55 mm a ±14,7 mm (márgenes de 0,1 y 0,3 mm, muy justos) o placas de 57 mm con paredes de la caja de 1,6 mm (menos aislamiento). "
-     "Está sin decidir: antes hay que medir el generador y las placas reales [PENDIENTE]. También hay solo 1,5 mm entre la celda y la tapa superior.",
-     "Decir que «cabe todo» porque el montaje virtual no da error en las piezas impresas.",
-     "mecanica/README.md, «Problemas que ha encontrado el diseño». " + E + ", P8."),
+     "DIFÍCIL. ¿Qué problema encontró el diseño 3D y qué opciones había?",
+     "Las placas perforadas de 57 mm no cabían entre la pared y la caja de alta tensión: a ±15 mm chocaban con el cuerpo (unos 0,9 mm por lado) y a ±13,3 mm, 1,3 mm con la caja. "
+     "Se probaron placas de 55 mm, con márgenes de 0,1 mm, y paredes de la caja más finas, con menos aislamiento. Además, con las medidas reales de los módulos las placas perforadas no valen. "
+     "Ahora son dos PCB a medida de 50,8 mm y 1,0 mm de grosor, en carriles, y en el modelo no choca nada. Falta medir las piezas reales antes de pedirlas (P13) [PENDIENTE: medidas].",
+     "Decir que «cabe todo» porque el modelo no da choques: falta medir las piezas reales.",
+     "mecanica/render/informe/solucion-pcb.md. " + E + ", P8."),
     ("RIC-6", "A",
      "¿Por qué PLA y qué cuidados hay que tener al imprimir?",
      "El PLA es barato, fácil de imprimir y aislante. Es más débil entre capas, así que hay que orientar cada pieza según el tirón (ejes en vertical para los 20 g). "
@@ -184,7 +183,7 @@ RICARDO = [
      "Guía de montaje, apartado 11 (reglas de diseño). Guía de componentes, «Recuperación y estructura»."),
     ("RIC-7", "A",
      "¿Cómo comprobáis que aguanta 20 g (R9)?",
-     "Con placas atornilladas, cables atados con bridas y tornillos con una gota de barniz. 20 g sobre 0,312 kg son unos 61 N (20 · 0,312 kg · 9,81 m/s²). "
+     "Con placas en carriles y silicona, cables sujetos y tuercas de ojo con fijador. 20 g sobre 0,322 kg son unos 63 N (20 · 0,322 kg · 9,81 m/s²). El factor de seguridad más bajo calculado es 4,1. "
      "Se agita el CanSat cerrado y no debe sonar nada suelto, y se hace un ensayo con un método acordado con el mentor (10 de marzo) [PENDIENTE: método y resultado]. "
      "Queda documentado con informe y foto o vídeo.",
      "Decir «aguanta porque es de plástico» sin ensayo.",
@@ -208,7 +207,7 @@ JORGE = [
     ("JOR-1", "A",
      "¿Cómo calculasteis el tamaño del paracaídas?",
      "Con v = √(2·m·g / (ρ·Cd·A)). Con m = 0,35 kg, v = 9 m/s, ρ = 1,2 kg/m³ y Cd = 0,8 sale A ≈ 0,09 m², un círculo de unos 34 cm de diámetro. "
-     "Si el CanSat pesa 0,312 kg, la misma fórmula da unos 8,5 m/s (cálculo con el mismo paracaídas). Cd = 0,8 es una estimación: lo corregirá la prueba de caída.",
+     "Si el CanSat pesa 0,322 kg, la misma fórmula da unos 8,6 m/s (cálculo con el mismo paracaídas). El patrón que vamos a coser es para 325 g: 32,6 cm ya acabado. Cd = 0,8 es una estimación: lo corregirá la prueba de caída.",
      "Presentar Cd como un dato medido. También: olvidar que se calculó con 0,35 kg, que es más que la masa estimada.",
      f"{G}, «Tamaño del paracaídas». PDR, apartado 3.5."),
     ("JOR-2", "A",
@@ -230,7 +229,7 @@ JORGE = [
      f"{G}, «Recuperación y estructura»."),
     ("JOR-5", "A",
      "¿Cómo haréis la prueba de caída y cómo medís la velocidad?",
-     "Desde un lugar alto y seguro (una ventana del piso superior), con el mentor y con un peso igual al CanSat (unos 312 g). La velocidad es altura / tiempo, medida con vídeo y una cinta métrica. "
+     "Desde un lugar alto y seguro (una ventana del piso superior), con el mentor y con un peso igual al CanSat (unos 322 g). La velocidad es altura / tiempo, medida con vídeo y una cinta métrica. "
      "Ojo: desde pocos metros el paracaídas no llega a la velocidad límite, así que se mide el último tramo de la caída. El objetivo es entre 8 y 12 m/s [PENDIENTE: altura disponible y resultado].",
      "Medir el tiempo total de una caída corta con cronómetro a mano: el error es de décimas y la caída dura un segundo o poco más.",
      "Lista de tareas, «Febrero». PDR, apartado 4.3."),
@@ -238,9 +237,9 @@ JORGE = [
      "¿Cómo comprobáis que la unión del paracaídas aguanta 50 N (R7)?",
      "Se cuelga un peso de 5,1 kg del paracaídas sujeto al enganche: 5,1 kg · 9,81 m/s² = 50,0 N. No se debe soltar ni romper nada, y se graba el ensayo (20 de febrero) [PENDIENTE: resultado]. "
      "Datos de los vendedores (no medidos): el giratorio de talla 8 aguanta unos 107 N, el mosquetón 25 kg y el paracord 90 kg. El eslabón más débil que conocemos es el giratorio, con un margen de poco más del doble. "
-     "El enganche impreso en PLA no está calculado todavía.",
+     "El tirón no pasa por el PLA: va a dos tuercas de ojo y a dos varillas M3 de acero (factor de seguridad 5,4, calculado).",
      "Dar por buena la unión porque «el paracord aguanta 90 kg»: manda el eslabón más débil de toda la cadena.",
-     "Guía de montaje, apartado 12. mecanica/README.md, problema 5."),
+     "Guía de montaje, apartado 12. " + E + ", R7."),
     ("JOR-7", "A",
      "¿Por qué tela ripstop de nailon y de qué color?",
      "Es ligera (48 g/m²; la tela de un paracaídas de 0,09 m² pesa unos 4 g) y su trama se refuerza para que un desgarro no se extienda. "
@@ -393,8 +392,8 @@ AGUSTIN = [
      f"{P}, «Seguridad de alta tensión»."),
     ("AGU-10", "B",
      "¿Cómo decidís la separación entre hilo y anillo?",
-     "En la prueba P3: se empieza en 14 mm, se acerca el anillo 1 mm cada vez hasta que salta la chispa (el programa se apaga solo), y la separación definitiva es esa distancia más un 25 %. "
-     "Si el resultado pasa de 14 mm, el conducto actual no sirve y hay que alargarlo para mantener 20 mm libres sobre el hilo.",
+     "En la prueba P3: se empieza en 12 mm, se acerca el anillo 1 mm cada vez hasta que salta la chispa (el programa se apaga solo), y la separación definitiva es esa distancia más un 25 %. "
+     "Si el resultado pasa de 12 mm, hay que imprimir otra base, con el anillo a 6 mm, para mantener 20 mm libres sobre el hilo.",
      "Fijar la separación mirando las fórmulas, sin probar la chispa con el generador real.",
      f"{P}, «P3». {E}, P3."),
 ]
@@ -422,14 +421,14 @@ PABLO = [
      f"{G}, «De la presión a la densidad»."),
     ("PAB-4", "C",
      "¿Cuánto cuesta lo que vuela y qué parte es estimada?",
-     "332,48 € según la lista de materiales (precios de tienda del 23-12-2026, sin envíos), frente al máximo de 500 € (R14). Una parte son precios estimados, marcados «est.». "
+     "392,39 € según la lista de materiales (precios de tienda del 23 y el 24-12-2026, sin envíos), frente al máximo de 500 € (R14). Una parte son precios estimados, marcados «est.». "
      "Lo que ya tenemos y vuela cuenta con su precio de mercado (la placa ESP32, 7,42 €). La balanza, la estación de tierra y el taller no cuentan para R14.",
      "Decir «sobran 168 €» sin avisar de que los envíos no están incluidos y que algunos precios son estimados.",
      "hardware/lista-de-materiales.md. " + E + ", R14."),
     ("PAB-5", "C",
-     "En el PDR presupuestasteis 155 €. ¿Por qué ahora son 332,48 € y 450,08 €?",
+     "En el PDR presupuestasteis 155 €. ¿Por qué ahora son 392,39 € y 541,36 €?",
      "Porque el PDR usaba precios aproximados y ahora son los de tienda, y porque varias piezas se venden en paquetes mayores de lo que se usa: tornillería de 280 piezas, celdas de 2 en 2, 14 telas, 50 giratorios, bolsa de 5 placas de protección. "
-     "Además hay piezas nuevas (resistencias de alta tensión, ADS1115, elevadores, cinta de cobre) y la estación de tierra. 332,48 € es lo que vuela; 450,08 € es lo que hay que comprar sin la balanza y sin envíos.",
+     "Además hay piezas nuevas (resistencias de alta tensión, ADS1115, elevadores, las dos PCB, cinta de cobre) y la estación de tierra. 392,39 € es lo que vuela; 541,36 € es lo que hay que comprar sin la balanza y sin envíos.",
      "Quitar importancia a la diferencia. El jurado valora que sepamos explicar cómo hemos gestionado el presupuesto.",
      "PDR, apartado 4.4. " + E + ", «Cambios de la versión 3», punto 10. Lista de la compra."),
     ("PAB-6", "A",
@@ -476,7 +475,7 @@ JAIME = [
      "PDR, apartado 4.5. Lista de tareas, «Todo el curso». documentos/difusion/."),
     ("JAI-3", "D",
      "¿Qué pedís a la AMPA, por qué esa cantidad y qué ofrecéis a cambio?",
-     "Hay que comprar material por 450,08 € sin envíos ni balanza (325,06 € vuelan en el CanSat; el resto es estación de tierra, taller y repuestos). "
+     "Hay que comprar material por 541,36 € sin envíos ni balanza (384,97 € vuelan en el CanSat; el resto es estación de tierra, taller y repuestos). "
      "Pedimos una aportación para ese presupuesto [PENDIENTE: importe que decide el equipo]. A cambio ofrecemos el logo en el CanSat, en el informe y en las redes (como dijo el PDR), "
      "información de los avances y una charla para las familias [PENDIENTE: confirmar que la AMPA lo quiere].",
      "Pedir una cifra sin poder justificarla con el presupuesto real.",
@@ -513,7 +512,7 @@ JAIME = [
      "Bases, 6.2. Lista de tareas, «Pruebas que hay que guardar»."),
     ("JAI-9", "D",
      "Si nadie patrocina, ¿qué pasa con el proyecto?",
-     "Lo que vuela cuesta 332,48 € y el límite es 500 €. La balanza de 0,001 g (390 € en la lista) se puede pedir prestada en el laboratorio, y el cargador y la báscula quizá ya existan en el centro. "
+     "Lo que vuela cuesta 392,39 € y el límite es 500 €. La balanza de 0,001 g (390 € en la lista) se puede pedir prestada en el laboratorio, y el cargador y la báscula quizá ya existan en el centro. "
      "La estrategia es una lista de entidades a las que pedir apoyo, con fechas y seguimiento, y alternativas (material prestado). El patrocinio no puntúa por sí mismo, pero sí la iniciativa y la planificación.",
      "Decir «sin patrocinio no podemos hacerlo» o no tener alternativa.",
      "Lista de la compra, «Antes de comprar: preguntar en el instituto». Bases, 8.2 D."),

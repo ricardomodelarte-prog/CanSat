@@ -30,7 +30,7 @@ def generar():
     todas = [q for _, _, lista in partes() for q in lista]
     a("# CanSat: simulacro de jurado")
     a("")
-    a("Equipo Newton_CanSat · IES Isaac Newton (Madrid) · CanSat Spain 2026-2027 · Borrador del 23 de diciembre de 2026, para revisar por Jaime y el equipo.")
+    a("Equipo Newton_CanSat · IES Isaac Newton (Madrid) · CanSat Spain 2026-2027 · Borrador del 24 de diciembre de 2026, para revisar por Jaime y el equipo.")
     a("")
     a("## Cómo usarlo")
     a("")
@@ -40,8 +40,8 @@ def generar():
     a("4. Las preguntas marcadas **DIFÍCIL** son las que más cuesta contestar con honestidad. Practicadlas más.")
     a("5. Si la respuesta lleva **[PENDIENTE: …]**, hoy no hay dato: no lo inventéis. Cuando lo tengáis, actualizad el documento.")
     a("")
-    a("**Qué sabemos hoy (23-12-2026):** no hay nada comprado, montado ni ensayado. Todo lo que ponga *est.* es una estimación, no una medida. "
-      "Si el PDR y la especificación no coinciden, manda la especificación (versión 3, aprobada el 17-12-2026).")
+    a("**Qué sabemos hoy (24-12-2026):** no hay nada comprado, montado ni ensayado. Todo lo que ponga *est.* es una estimación, no una medida. "
+      "Si el PDR y la especificación no coinciden, manda la especificación (versión 4, del 24-12-2026).")
     a("")
     a("**Bloques de la evaluación** (bases oficiales, apartado 8.2). Cada pregunta lleva su letra:")
     a("")
