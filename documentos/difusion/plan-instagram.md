@@ -1,6 +1,6 @@
 # Instagram: un vídeo corto cada semana (borrador)
 
-Equipo Newton_CanSat · IES Isaac Newton (Madrid) · Borrador del 23 de diciembre de 2026. **No se ha publicado nada.** Es una propuesta para que Jaime y el equipo la revisen.
+Equipo Newton_CanSat · IES Isaac Newton (Madrid) · Borrador del 24 de diciembre de 2026. **No se ha publicado nada.** Es una propuesta para que Jaime y el equipo la revisen.
 
 ## Reglas del plan
 
@@ -8,7 +8,7 @@ Equipo Newton_CanSat · IES Isaac Newton (Madrid) · Borrador del 23 de diciembr
 2. **Estructura de cada reel:** gancho de 3 s (texto grande y una imagen que llame la atención), 15-30 s de guion con una sola idea, y un cierre de 3-5 s («cada semana, un vídeo»). Formato vertical 9:16, con subtítulos (mucha gente lo ve sin sonido) y música sin derechos.
 3. **Nada de resultados inventados.** Lo que depende de una prueba lleva el hueco **[PENDIENTE: …]**. No se publica ese reel hasta tener el dato. Si no hay dato, se usa la alternativa con animación y se cuenta el proceso.
 4. **Medido, calculado o supuesto.** En el pie de foto se dice cuál es. Todas las cifras que hoy tenemos de empuje, corriente o masa son estimaciones (*est.*).
-5. **No decir que el propulsor frena el CanSat**: empuja unas 2.500 veces menos que su peso.
+5. **No decir que el propulsor frena el CanSat**: empuja unas 2.600 veces menos que su peso.
 6. **Alta tensión:** no se graba ninguna prueba sin el mentor presente, y el mentor decide qué se puede publicar. En vuelo solo con permiso escrito de la organización.
 7. **Sin datos personales:** nada de teléfonos, correos, direcciones, matrículas ni paquetes con etiquetas. Nada de la ubicación exacta en directo.
 8. Cuenta del equipo: @newton_cansat. Cuentas que etiquetar (ESERO Spain, el instituto, patrocinadores): [PENDIENTE: confirmar el nombre exacto de cada cuenta y que quieren ser etiquetadas].
@@ -77,7 +77,7 @@ Posibles vacaciones de Semana Santa: semanas 11 y 12 (22 mar-4 abr). [PENDIENTE:
   - La lata de refresco real junto a una regla (115 mm).
   - Un compañero dibujando en la pizarra T = I·d/μ (sin explicarla aún).
   - Plano corto de las manos con el portátil abierto en Onshape.
-- **Alternativa con animación (si esta semana no hay material):** Zoom lento sobre `docs/img/corte-lateral.png` con rótulos que aparecen: «66 mm», «113 mm», «propulsor abajo».
+- **Alternativa con animación (si esta semana no hay material):** Zoom lento sobre `docs/img/corte-lateral.png` con rótulos que aparecen: «66 mm», «115 mm», «propulsor abajo».
 - **Pie de foto:** Empieza la cuenta atrás: un CanSat con propulsor iónico, hecho por 6 alumnos de 1.º de Bachillerato. Cada semana, un vídeo.
 - **Etiquetas:** #CanSat #CanSatSpain #ESERO #ESAEducation #STEM #Newton_CanSat
 - **Huecos de resultado:** Ninguno. Todo son datos del diseño (estimados).
@@ -90,12 +90,12 @@ Posibles vacaciones de Semana Santa: semanas 11 y 12 (22 mar-4 abr). [PENDIENTE:
 - **Guion breve (20-40 s):**
   - 0-3 s: gancho con el peso real de una pieza.
   - 3-20 s: tres piezas en la báscula, con su peso en pantalla.
-  - 20-35 s: «El CanSat tiene que pesar entre 300 y 350 g con paracaídas. Estimamos unos 312 g, pero hay que pesarlo todo.»
+  - 20-35 s: «El CanSat tiene que pesar entre 300 y 350 g con paracaídas. Calculamos unos 322 g, pero hay que pesarlo todo.»
 - **Qué hay que grabar:**
   - Báscula de 0,1 g con 3 piezas (BME280, radio, batería).
   - Plano de la hoja de gastos abierta (sin datos personales).
   - El paquete llegando (solo manos, sin direcciones ni etiquetas).
-- **Alternativa con animación (si esta semana no hay material):** Barra que se llena hasta 312 g con el reparto de `hardware/masa.csv` (batería 50 g, electrónica 85 g, alta tensión 65 g, estructura 90 g, resto 22 g).
+- **Alternativa con animación (si esta semana no hay material):** Barra que se llena hasta 322 g con el reparto de `hardware/masa.csv` (batería 49 g, electrónica 61 g, alta tensión 47 g, estructura 145 g, resto 20 g).
 - **Pie de foto:** Cada gramo cuenta: la lata debe pesar entre 300 y 350 g. [PENDIENTE: peso real de la pieza]
 - **Etiquetas:** #CanSat #CanSatSpain #ESERO #ESAEducation #STEM #Newton_CanSat
 - **Huecos de resultado:** [PENDIENTE: peso real de las piezas y qué ha llegado]. Si no ha llegado nada, usar la animación.
@@ -185,8 +185,8 @@ Posibles vacaciones de Semana Santa: semanas 11 y 12 (22 mar-4 abr). [PENDIENTE:
   - Caída desde una ventana segura, con el mentor, grabada en cámara lenta con una cinta métrica visible.
   - El peso de 5,1 kg colgado del enganche.
   - Nadie debajo ni asomado.
-- **Alternativa con animación (si esta semana no hay material):** Dibujo del paracaídas de 34 cm y la cuenta animada v = √(2·m·g / (ρ·Cd·A)).
-- **Pie de foto:** Paracaídas de 34 cm calculado para unos 9 m/s. Resultado medido: [PENDIENTE]. Resiste 50 N: [PENDIENTE].
+- **Alternativa con animación (si esta semana no hay material):** Dibujo del paracaídas de 32,6 cm y la cuenta animada v = √(2·m·g / (ρ·Cd·A)).
+- **Pie de foto:** Paracaídas de 32,6 cm calculado para unos 9 m/s. Resultado medido: [PENDIENTE]. Resiste 50 N: [PENDIENTE].
 - **Etiquetas:** #CanSat #CanSatSpain #ESERO #ESAEducation #STEM #Newton_CanSat
 - **Huecos de resultado:** [PENDIENTE: velocidad medida y si aguantó los 5,1 kg]. No decir «funciona» sin el dato.
 
@@ -221,7 +221,7 @@ Posibles vacaciones de Semana Santa: semanas 11 y 12 (22 mar-4 abr). [PENDIENTE:
   - La balanza de 0,001 g con la cabeza del propulsor y la caja de cartón.
   - La pantalla de la balanza en el momento de apagar y encender (vista desde lejos).
   - La gráfica con las barras de error.
-- **Alternativa con animación (si esta semana no hay material):** Animar el gramo: 0,12 g (est.) frente a 312 g del CanSat completo, en una balanza dibujada.
+- **Alternativa con animación (si esta semana no hay material):** Animar el gramo: 0,12 g (est.) frente a 322 g del CanSat completo, en una balanza dibujada.
 - **Pie de foto:** Empuje previsto: 0,12 g (estimado). Medido: [PENDIENTE]. Lo importante no es empujar mucho, sino saber cuánto.
 - **Etiquetas:** #CanSat #CanSatSpain #ESERO #ESAEducation #STEM #Newton_CanSat
 - **Huecos de resultado:** [PENDIENTE: empuje en mN con su error]. Si la balanza no es de 0,001 g, no publicar cifras.

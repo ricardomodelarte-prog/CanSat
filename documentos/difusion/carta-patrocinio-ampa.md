@@ -16,13 +16,13 @@ Somos Newton_CanSat, seis alumnos de 1.º de Bachillerato (Ricardo, Jorge, Mikel
 
 **Qué es el proyecto.** Nuestro CanSat cae en paracaídas, mide la temperatura y la presión y las envía por radio cada segundo. Además lleva un propulsor iónico, un motor sin piezas móviles que mueve el aire con electricidad. Queremos saber si funciona peor cuando hay menos aire, como a más altura. Lo diseñamos, lo imprimimos en 3D, lo programamos y lo ensayamos nosotros. El trabajo con alta tensión se hace solo con el profesor delante.
 
-**Qué pedimos.** Una aportación para comprar el material. Este es el presupuesto de compra, con precios de tienda del 23 de diciembre de 2026 y sin gastos de envío:
+**Qué pedimos.** Una aportación para comprar el material. Este es el presupuesto de compra, con precios de tienda del 23 y el 24 de diciembre de 2026 y sin gastos de envío:
 
 | Concepto | Importe |
 |---|---:|
-| Piezas que vuelan en el CanSat (electrónica, estructura y paracaídas) | 325,06 € |
-| Estación de tierra, antena, repuestos y herramientas de taller | 125,02 € |
-| **Total a comprar** | **450,08 €** |
+| Piezas que vuelan en el CanSat (electrónica, estructura y paracaídas) | 384,97 € |
+| Estación de tierra, antena, repuestos y herramientas de taller | 156,39 € |
+| **Total a comprar** | **541,36 €** |
 
 Algunos precios son estimaciones y los envíos se suman aparte [PENDIENTE: importe de los envíos]. La balanza de precisión la pedimos prestada al instituto; si no, habría que comprar una (unos 30-60 €, precio supuesto). Si preferís dar material (filamento de impresora 3D, tela, herramientas), también nos sirve.
 

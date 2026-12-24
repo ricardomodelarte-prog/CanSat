@@ -1,6 +1,6 @@
 # CanSat: correos a patrocinadores
 
-Equipo Newton_CanSat · IES Isaac Newton (Madrid) · CanSat Spain 2026-2027 · Borrador del 23 de diciembre de 2026
+Equipo Newton_CanSat · IES Isaac Newton (Madrid) · CanSat Spain 2026-2027 · Borrador del 24 de diciembre de 2026
 
 Versión en Google Docs: <https://docs.google.com/document/d/1o7g9nT9iH6fs4XLi09XGo4UThu_B9cV4l32ZNl-IPhE/edit> · Hoja de seguimiento en Google Sheets: <https://docs.google.com/spreadsheets/d/1bg1R1KVtyGqVPu6zBUclQm63cIu1eZvaeaqH2frzRjk/edit> (copia en [`seguimiento-patrocinios.csv`](seguimiento-patrocinios.csv)).
 
@@ -10,12 +10,12 @@ Versión en Google Docs: <https://docs.google.com/document/d/1o7g9nT9iH6fs4XLi09
 
 - **Quién:** Jaime (difusión y patrocinio) envía; quien tenga el contacto de la empresa lo avisa antes. Cada correo se firma con el nombre de quien lo envía.
 - **Qué pedimos:** siempre una cosa concreta de la [lista de la compra](../../hardware/lista-de-compra.md): una pieza, un descuento, imprimir una pieza o prestar un aparato. Priorizamos préstamos y materiales antes que dinero.
-- **Bases (R14):** lo donado que **vuele** cuenta en los 500 € por su **precio de mercado**, aunque sea gratis. Lo que se queda en tierra (balanza, campana, herramientas) no cuenta. Hoy la lista suma 308,61 € de lo que vuela. Cada donación hay que apuntarla con su valor en la hoja de seguimiento y en el presupuesto.
+- **Bases (R14):** lo donado que **vuele** cuenta en los 500 € por su **precio de mercado**, aunque sea gratis. Lo que se queda en tierra (balanza, campana, herramientas) no cuenta. Hoy la lista suma 392,39 € de lo que vuela. Cada donación hay que apuntarla con su valor en la hoja de seguimiento y en el presupuesto.
 - **Bases (apartado D):** conseguir dinero **no puntúa por sí mismo**. Puntúa la iniciativa, la planificación y la estrategia. Por eso hay una hoja de seguimiento ([`seguimiento-patrocinios.csv`](seguimiento-patrocinios.csv)): por qué elegimos cada empresa, qué pedimos, cuándo y qué nos respondió. Se actualiza en cada paso, también cuando nos dicen que no.
 - **Datos que faltan** están como `[PENDIENTE: …]` o entre corchetes. Las distancias son en línea recta desde el instituto (Calle de Joaquín Lorenzo, 2, 28035 Madrid) y algunas son estimadas.
 - **Antes de enviar cada correo:** comprobar otra vez la web y el contacto de la empresa (leídos el 23-12-2026), cambiar los corchetes y no adjuntar nada sin que la empresa lo pida.
 - **Una cosa por correo, sin presionar.** Si nos dicen que no, se agradece y se anota. No se insiste.
-- **Logo en el CanSat:** solo si cabe y pesa casi nada (una pegatina). La masa total sale hacia 325 g (cálculo aproximado) con un margen de 25 g hasta los 350 g, pero la decide el equipo cuando se pese el modelo real.
+- **Logo en el CanSat:** solo si cabe y pesa casi nada (una pegatina). La masa total sale hacia 322 g (calculado; cambiará al pesar) con un margen de 28 g hasta los 350 g, pero la decide el equipo cuando se pese el modelo real.
 
 ## Los correos
 
@@ -103,7 +103,7 @@ Hola:
 
 Somos seis alumnos de 1.º de Bachillerato del IES Isaac Newton (Madrid) y competimos en CanSat Spain 2026-2027. Construimos un CanSat del tamaño de una lata con piezas impresas en 3D, y la tornillería es lo que más nos cuesta comprar: un kit de 280 tornillos M3 vale 24,99 €, y solo necesitamos unos 20.
 
-Nos servirían: unos 20 tornillos y tuercas M3 de acero inoxidable, dos trozos de unos 120 mm de varilla roscada M3 de acero y un metro de varilla redonda de aluminio de 4 mm (para una antena que se queda en tierra). En nuestra lista son unos 8 € estimados más los tornillos.
+Nos servirían: unos 20 tornillos y tuercas M3 de acero inoxidable, dos trozos de unos 120 mm de varilla roscada M3 de acero y un metro de varilla redonda de aluminio de 4 mm (para una antena que se queda en tierra). En nuestra lista son unos 6 € más los tornillos.
 
 Os ofrecemos el logo en la presentación, en el CDR y en Instagram, y enseñaros el CanSat montado en la tienda un día de poca gente.
 
@@ -154,7 +154,7 @@ Hola:
 
 Somos el equipo Newton_CanSat, de 1.º de Bachillerato del IES Isaac Newton (Madrid). Vimos que vuestro Fab Lab está abierto a gente de fuera de la UPM y tiene tarifas públicas.
 
-El CanSat lleva 14 piezas impresas en 3D, que imprimiremos en el instituto con una sola impresora. Si falla cerca de la fecha límite, no tenemos plan B. Queremos saber si podríamos imprimir en vuestro Fab Lab una pieza de repuesto (unos [PENDIENTE: gramos de la pieza] g de PLA) y qué tarifa tendría. Iríamos con el archivo ya revisado y con nuestro profesor.
+El CanSat lleva 8 piezas impresas en 3D, que imprimiremos en el instituto con una sola impresora. Si falla cerca de la fecha límite, no tenemos plan B. Queremos saber si podríamos imprimir en vuestro Fab Lab una pieza de repuesto (unos [PENDIENTE: gramos de la pieza] g de PLA) y qué tarifa tendría. Iríamos con el archivo ya revisado y con nuestro profesor.
 
 Os ofrecemos el nombre del Fab Lab en la presentación, en el CDR y en Instagram. Y si queréis, os traemos el CanSat a una charla.
 
@@ -203,7 +203,7 @@ Gracias.
 
 Hola:
 
-Somos el equipo Newton_CanSat, de 1.º de Bachillerato del IES Isaac Newton (Madrid). Participamos en CanSat Spain 2026-2027 con un satélite del tamaño de una lata cuya estructura son 14 piezas impresas en PLA. El CanSat debe pesar entre 300 y 350 g, y cada pieza se pesa.
+Somos el equipo Newton_CanSat, de 1.º de Bachillerato del IES Isaac Newton (Madrid). Participamos en CanSat Spain 2026-2027 con un satélite del tamaño de una lata cuya estructura son 8 piezas impresas en PLA. El CanSat debe pesar entre 300 y 350 g, y cada pieza se pesa.
 
 Nos hace falta 1 kg de filamento PLA de 1,75 mm, color claro. En nuestra lista una bobina de otra marca cuesta 13,99 €. Preferimos una marca española. ¿Podríais regalarnos una bobina o hacernos un descuento?
 
@@ -216,11 +216,11 @@ Gracias por vuestro tiempo.
 ### 12. Recreus (filamentos)
 
 **Para:** `info@recreus.com` (correo público de su web).
-**Asunto:** Una muestra de filamento ligero para un CanSat que pesa 325 g
+**Asunto:** Una muestra de filamento ligero para un CanSat que pesa 322 g
 
 Hola:
 
-Somos seis alumnos de 1.º de Bachillerato del IES Isaac Newton (Madrid) y construimos un CanSat con un propulsor iónico. Según nuestro cálculo, con las piezas impresas en PLA macizo pesa unos 325 g (aproximado), y el máximo del concurso es 350 g. Cada gramo de estructura que ahorremos nos sirve de margen.
+Somos seis alumnos de 1.º de Bachillerato del IES Isaac Newton (Madrid) y construimos un CanSat con un propulsor iónico. Según nuestro cálculo, con las piezas impresas en PLA macizo pesa unos 322 g (calculado; cambiará al pesar), y el máximo del concurso es 350 g. Cada gramo de estructura que ahorremos nos sirve de margen.
 
 Vimos que tenéis un PLA ligero (PLA LW). Si tenéis una muestra o una bobina pequeña, nos gustaría imprimir con ella la carcasa, pesarla y comparar con PLA normal. No es una pieza de nuestra lista actual; es un cambio que probaríamos solo si la masa lo pide. [PENDIENTE: comprobar en su web que el PLA LW existe y su precio.]
 
@@ -237,11 +237,11 @@ Gracias por leernos.
 
 Hola:
 
-Somos el equipo Newton_CanSat, de 1.º de Bachillerato del IES Isaac Newton (Madrid). Vais a recibir un pedido pequeño y atípico: unas 40 líneas de resistencias, condensadores, transistores, diodos, la placa perforada y una celda 18650 para un CanSat. Suman 89,07 € con IVA, y se pagan con dinero del equipo.
+Somos el equipo Newton_CanSat, de 1.º de Bachillerato del IES Isaac Newton (Madrid). Vais a recibir un pedido pequeño y atípico: unas 40 líneas de resistencias, condensadores, transistores, diodos y una celda 18650 para un CanSat. Suman 79,76 € con IVA, y se pagan con dinero del equipo.
 
 ¿Tenéis algún programa o descuento para centros educativos o concursos escolares? Si no, ¿podríais eliminar el envío o añadir al pedido, como donación, las piezas más baratas (resistencias y condensadores, unos 4 € según la lista)?
 
-Os ofrecemos citar a Reichelt como proveedor de toda la electrónica en el CDR, en la presentación y en Instagram, con una foto de la placa montada. Si queréis, os mandamos la lista completa de componentes, que es pública.
+Os ofrecemos citar a Reichelt como proveedor de toda la electrónica en el CDR, en la presentación y en Instagram, con una foto de las placas montadas. Si queréis, os mandamos la lista completa de componentes, que es pública.
 
 Gracias por vuestro tiempo.
 
@@ -250,15 +250,15 @@ Gracias por vuestro tiempo.
 ### 14. Electrónica Embajadores (Madrid, a unos 8,6 km)
 
 **Para:** formulario o teléfono de su web (no se encontró un correo público). **[PENDIENTE: abrir electronicaembajadores.com y buscar «Contacto».]**
-**Asunto:** Varilla de nailon, funda y trenza para un CanSat (y un GPS que no encontramos)
+**Asunto:** Varilla de nailon y funda para un CanSat
 
 Hola:
 
-Somos el equipo Newton_CanSat, de 1.º de Bachillerato del IES Isaac Newton (Madrid). Estamos preparando un CanSat y hay cuatro piezas pequeñas que no encontramos en ninguna tienda en línea: un metro de varilla roscada M3 de nailon, un metro de funda gruesa de silicona o termorretráctil (para un cable de alta tensión), trenza desoldadora y termorretráctil de surtido. En nuestra lista valen unos 18 € (estimados).
+Somos el equipo Newton_CanSat, de 1.º de Bachillerato del IES Isaac Newton (Madrid). Estamos preparando un CanSat y hay dos piezas pequeñas para las que no tenemos una tienda fiable: un metro de varilla roscada M3 de nailon y un metro de funda gruesa de silicona o termorretráctil (para un cable de alta tensión). En nuestra lista valen unos 13 € (estimados).
 
-¿Podríais darnos o venderlas con descuento? Y una pregunta: ¿podéis conseguir un receptor GPS Beitian BN-220? No lo encontramos a la venta.
+¿Podríais dárnoslas o vendérnoslas con descuento?
 
-Os ofrecemos vuestro logo en la presentación, en el CDR y en Instagram, y una visita al taller del instituto para enseñaros cómo montamos la placa, con el mentor presente.
+Os ofrecemos vuestro logo en la presentación, en el CDR y en Instagram, y una visita al taller del instituto para enseñaros cómo montamos las placas, con el mentor presente.
 
 Gracias por vuestro tiempo.
 
@@ -273,7 +273,7 @@ Hello,
 
 We are the Newton_CanSat team, six first-year high-school (Bachillerato) students from IES Isaac Newton in Madrid, taking part in CanSat Spain 2026-2027. Our CanSat is the size of a soda can and carries a small ion thruster, which we test on the ground and while it falls.
 
-Our 5 V supply uses your U3V16F5 step-up regulator (item 4941, about 6.85 € in our list). Shipping and import VAT to Spain would cost us more than the part itself.
+Our 5 V supply uses your U3V16F5 step-up regulator (item 4941, about 14.25 € in our list, from a European shop). Buying it from you would add shipping and import VAT to Spain.
 
 Would you consider donating one unit, or sharing a discount for school teams? We know it is a small request.
 
