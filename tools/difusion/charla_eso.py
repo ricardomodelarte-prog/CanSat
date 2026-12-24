@@ -340,7 +340,7 @@ sl = base(10, "¿Y tú qué puedes hacer? Preguntar", (
     "Mensaje final: los ingenieros y científicos son personas que preguntan y comprueban. Vosotros ya habéis hecho hoy un experimento con hipótesis, medidas repetidas y conclusiones.\n"
     "Invita a preguntar. Si no sabes una respuesta, dilo: «No lo sabemos todavía; lo vamos a medir.» No inventes.\n"
     "Posibles preguntas: «¿Llega al espacio?» (no; se suelta de un dron o un cohete). «¿Duele la alta tensión?» (por eso solo con el profesor). «¿Cuánto cuesta?» (lo que vuela ronda los 330 €, precio estimado; el límite son 500 €). «¿Podemos participar?» (el año que viene, desde 1.º de Bachillerato; preguntad a vuestro profesor).\n"
-    "Redes: [PENDIENTE: nombre de la cuenta de Instagram del equipo; solo cuando esté creada y revisada por el centro].\n"
+    "Redes: @newton_cansat en Instagram (decidlo solo si el centro ya ha revisado la cuenta).\n"
     "Si habéis recogido encuesta: reparte las preguntas anónimas antes de irte (guardad el recuento para el CDR). Fotos: solo con autorización de las familias y sin caras de alumnos de ESO."))
 rect(sl, 0.8, 1.8, 6.0, 4.95, S.BLANCO, S.LINEA)
 text(sl, 1.05, 1.95, 5.5, 0.6, "El equipo Newton_CanSat", size=26, color=S.AZUL, bold=True)
@@ -348,7 +348,7 @@ text(sl, 1.05, 2.65, 5.6, 4.0, ["Ricardo: diseño 3D e integración", "Jorge: pa
                                 "Pablo: misión primaria y presupuesto", "Jaime: difusión y vídeo",
                                 ("Mentor: Andrés Cidoncha", dict(color=S.GRIS))], size=22, space=8)
 tarjeta(sl, 7.2, 1.8, 5.5, 2.3, "¿Preguntas?", "Preguntad lo que queráis. Si no lo sabemos, lo medimos.", S.NARANJA, tsize=36, bsize=22)
-tarjeta(sl, 7.2, 4.35, 5.5, 2.4, "Seguidnos", "[PENDIENTE: cuenta de Instagram del equipo]", S.AZUL, tsize=34, bsize=22)
+tarjeta(sl, 7.2, 4.35, 5.5, 2.4, "Seguidnos", "Instagram: @newton_cansat", S.AZUL, tsize=34, bsize=22)
 
 if __name__ == "__main__":
     destino = RAIZ / "documentos" / "difusion" / "charla-eso.pptx"

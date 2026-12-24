@@ -11,7 +11,7 @@ Equipo Newton_CanSat · IES Isaac Newton (Madrid) · Borrador del 23 de diciembr
 5. **No decir que el propulsor frena el CanSat**: empuja unas 2.500 veces menos que su peso.
 6. **Alta tensión:** no se graba ninguna prueba sin el mentor presente, y el mentor decide qué se puede publicar. En vuelo solo con permiso escrito de la organización.
 7. **Sin datos personales:** nada de teléfonos, correos, direcciones, matrículas ni paquetes con etiquetas. Nada de la ubicación exacta en directo.
-8. Cuenta del equipo: [PENDIENTE: nombre de la cuenta]. Cuentas que etiquetar (ESERO Spain, el instituto, patrocinadores): [PENDIENTE: confirmar el nombre exacto de cada cuenta y que quieren ser etiquetadas].
+8. Cuenta del equipo: @newton_cansat. Cuentas que etiquetar (ESERO Spain, el instituto, patrocinadores): [PENDIENTE: confirmar el nombre exacto de cada cuenta y que quieren ser etiquetadas].
 
 ## Permiso de imagen
 

@@ -22,7 +22,7 @@ Versión en Google Docs: <https://docs.google.com/document/d/1o7g9nT9iH6fs4XLi09
 Cada correo tiene entre 120 y 180 palabras. La firma es la misma en todos:
 
 > [nombre de quien lo envía], equipo Newton_CanSat · IES Isaac Newton, Madrid
-> Correo del equipo: [PENDIENTE: correo de contacto del equipo] · Instagram: [PENDIENTE: cuenta de Instagram del equipo]
+> Correo del equipo: [PENDIENTE: correo de contacto del equipo] · Instagram: @newton_cansat
 
 ---
 
@@ -295,7 +295,7 @@ Sabemos que tenéis mucho trabajo y que quizá el correo se perdió. Os dejamos 
 
 Gracias por vuestro tiempo.
 
-[nombre de quien lo envía], equipo Newton_CanSat · [PENDIENTE: correo de contacto del equipo] · Instagram: [PENDIENTE: cuenta de Instagram del equipo]
+[nombre de quien lo envía], equipo Newton_CanSat · [PENDIENTE: correo de contacto del equipo] · Instagram: @newton_cansat
 
 ---
 
@@ -311,7 +311,7 @@ Esto es lo que vamos a hacer, tal como os prometimos: [logo en la presentación 
 
 Gracias otra vez.
 
-[nombre de quien lo envía], equipo Newton_CanSat · [PENDIENTE: correo de contacto del equipo] · Instagram: [PENDIENTE: cuenta de Instagram del equipo]
+[nombre de quien lo envía], equipo Newton_CanSat · [PENDIENTE: correo de contacto del equipo] · Instagram: @newton_cansat
 
 ---
 
