@@ -1,6 +1,6 @@
 # CanSat: guía del producto mínimo viable
 
-Newton_CanSat, IES Isaac Newton (Madrid). 23 de diciembre de 2026. Hoy no hay nada comprado, montado ni ensayado, que sepamos.
+Newton_CanSat, IES Isaac Newton (Madrid). 24 de diciembre de 2026. Hoy no hay nada comprado, montado ni ensayado, que sepamos.
 
 ## 1. Lo importante en dos minutos
 
@@ -21,7 +21,7 @@ Newton_CanSat, IES Isaac Newton (Madrid). 23 de diciembre de 2026. Hoy no hay na
 | Pablo | Inventario del taller y pedido de la compra mínima (apartado 4) | El pedido está hecho y apuntado |
 | Agustín, con el mentor | Preguntar por escrito a la organización (lista en el apartado 7) | La consulta está enviada y guardada |
 | Mikel | Preparar los portátiles y cargar el programa en el ESP32 que ya tenemos (paso 1) | La placa contesta a `estado` |
-| Ricardo | Decidir con Jorge la anchura de las placas; imprimir una pieza de prueba | La prueba encaja con holgura |
+| Ricardo | Medir las piezas con Jorge para las PCB e imprimir la prueba de carril | En la prueba entra una broca de 1,2 mm y no una de 1,6 |
 | Jorge | Patrón de papel del paracaídas de 33 cm | El patrón está cortado y medido |
 | Jaime | Grabar el proceso y preparar la petición a la AMPA | Hay fotos fechadas y un texto listo |
 
@@ -35,15 +35,15 @@ Fuente: [bases 2026-2027](https://esero.es/wp-content/uploads/2026/09/bases-del-
 
 | Requisito | Cómo lo cumple el nivel 2 | Prueba que guardamos |
 |---|---|---|
-| R1. 115 × 66 mm; hasta 45 mm más solo en altura | Cuerpo de 66 × 113 mm (diseño) | Foto con calibre |
+| R1. 115 × 66 mm; hasta 45 mm más solo en altura | Cuerpo de 66 × 115 mm (diseño) | Foto con calibre |
 | R2. 300-350 g con paracaídas | Lastre fijo hasta unos 310-325 g | Foto en la balanza |
 | R3. Sin LiPo ni materiales peligrosos | Celda 18650 de ion-litio con placa de protección. Alta tensión desconectada | Ficha de la celda |
 | R4. 4 h encendido, batería accesible | Unas 12-13 h (calculado); celda en contactos, sin soldar | Tabla de 4 h y vídeo del cambio |
 | R5 y R11. Interruptor general y de radio | S1 y S2 en la tapa superior | Vídeo de los dos |
 | R6, R7 y R8. Paracaídas; unión de 50 N; 8-12 m/s (recomendado) | 33 cm de diámetro para unos 9 m/s (calculado) | Vídeo con 5,1 kg y de la caída |
-| R9. Aguantar 20 g | Todo atornillado o embridado | Informe del ensayo |
+| R9. Aguantar 20 g | Placas en carriles con silicona; lo demás, atornillado o embridado | Informe del ensayo |
 | R10 y R12. Frecuencia modificable; datos identificables | `freq 433.900` por USB; cada trama lleva nuestro identificador | Captura con dos frecuencias |
-| R14. Hasta 500 € lo que vuela | 308,61 € el CanSat completo; el mínimo cuesta menos | Hoja de gastos |
+| R14. Hasta 500 € lo que vuela | 392,39 € el CanSat completo; el mínimo cuesta menos | Hoja de gastos |
 | R15. Preparación rápida | Lista de comprobación | Tiempo del ensayo general |
 
 R13 (GPS o zumbador para encontrarlo) es una **recomendación**. El zumbador la cubre, así que el GPS puede esperar.
@@ -81,25 +81,25 @@ Otra cosa útil: en ESPERA graba 5 filas por segundo. Las 50 por segundo empieza
 
 ## 4. Qué comprar
 
-Precios con IVA y **sin envíos**, de la [lista de materiales](https://github.com/ricardomodelarte-prog/CanSat/blob/master/hardware/lista-de-materiales.md) del 23 de diciembre. Antes de pedir, mirad qué hay en el taller.
+Precios con IVA y **sin envíos**, de la [lista de materiales](https://github.com/ricardomodelarte-prog/CanSat/blob/master/hardware/lista-de-materiales.md) del 24 de diciembre. Antes de pedir, mirad qué hay en el taller.
 
 | Compra mínima | Piezas (referencia) | Precio |
 |---|---|---|
-| **A. Nivel 1.** Pedir ya | 2 radios Ra-02 (U5 y T-U2) 21,38 · ESP32 de tierra (T-U1) 7,42 · BME280 (U6) 6,00 · ADS1115 (U7) 5,27 · cable, también para las antenas 15,45 · tiras de pines 2,62 · estaño 16,29 | **74,43 €** |
-| **B. Electrónica del nivel 2** | 2 celdas 18650 (BT1 y repuesto) 16,88 · protección (U1) 10,36 · contactos 10,89 · elevador de 5 V (U2) 6,85 · fusible (F1) 0,62 · lector (U8) 3,00 y tarjeta microSD 8,08 · interruptores (S1, S2) 3,00 · zumbador (BZ1) 1,37 · placa perforada 8,03 · resistencias, condensadores, diodos, LED y transistores 6,95 | **76,03 €** |
-| **C. Estructura y paracaídas** | PLA 13,99 · tornillería M3 24,99 · varilla de acero 3,00 · pegamento, barniz y bridas 10,87 · tela 13,99 · cuerda 7,99 · giratorio 11,99 · mosquetón 11,94 | **98,76 €** |
+| **A. Nivel 1.** Pedir ya | 2 radios Ra-02 con adaptador (paquete T-U2: la de tierra y otra para la mesa) 21,38 · ESP32 de tierra (T-U1) 7,42 · BME280 (U6) 6,00 · ADS1115 (U7) 5,27 · cable, también para las antenas 15,45 · tiras de pines 2,62 · estaño 16,29 | **74,43 €** |
+| **B. Electrónica del nivel 2** | 2 celdas 18650 (BT1 y repuesto) 16,88 · protección (U1) 10,36 · contactos 12,49 · elevador de 5 V (U2) 14,25 · fusible (F1) 0,62 · lector (U8) 3,90 y tarjeta microSD 8,08 · interruptores (S1, S2) 3,00 · zumbador (BZ1) 1,37 · dos PCB 7,25 · radio suelta y latiguillo 15,07 · cable de 30 AWG 5,10 · resistencias, condensadores, diodos, LED y transistores 10,31 | **108,68 €** |
+| **C. Estructura y paracaídas** | PLA 13,99 · tornillería M3 24,99 · varilla de acero 1,06 · tuercas de ojo y terminales 3,16 · pegamento, barniz y bridas 10,87 · silicona 5,39 · fijador 10,99 · tela 13,99 · cuerda 7,99 · giratorio 11,99 · mosquetón 11,94 | **116,36 €** |
 | **D. Taller** | Cargador de 18650 22,95 · balanza de 500 g 8,65 · consumibles 12,00 (est.) | **43,60 €** |
-| **Total mínimo** | Si el instituto ya tiene estaño, PLA, tornillos, pegamento, cargador, balanza y consumibles, baja 109,74 € y queda en **183,08 €** | **292,82 €** |
+| **Total mínimo** | Si el instituto ya tiene estaño, PLA, tornillos, pegamento, cargador, balanza y consumibles, baja 109,74 € y queda en **233,33 €** | **343,07 €** |
 
 | Puede esperar | Por qué | Precio |
 |---|---|---|
-| GPS BN-220 (U9) | Recomendado, no obligatorio. Hoy no hay tienda con existencias | 13,18 € (est.) |
+| GPS BN-220 (U9) | Recomendado, no obligatorio. Lo vende UpgradeRC | 31,99 € |
 | Antena Yagi y conectores | Sobra señal sin ella: 85 dB de pérdida a 1 km en línea recta dejan unos −77 dBm, y la radio oye hasta unos −123 dBm (calculado). En tierra vale otro hilo de 165 mm | 19,59 € |
-| Propulsor y su medida (U3, U10 y repuesto, R20, R23, R24, R30-R35, D7, F2, hilo, anillo, cables, varilla de descarga) | Nivel 3 | 100,62 € |
+| Propulsor y su medida (U3, U10 y repuesto, R20, R23, R24, R30-R35, D7, F2, hilo, anillo, cables, varilla de descarga), más 20,68 € de repuestos y el MT3608 del taller | Nivel 3 | 146,71 € |
 | Balanza de 0,001 g | Pedirla prestada en Química | 390,00 € |
-| **Total que espera** | Con la compra mínima suman los 816,21 € de la lista | **523,39 €** |
+| **Total que espera** | Con la compra mínima suman los 931,36 € de la lista | **588,29 €** |
 
-**Cuidado con los envíos.** U2 viene de Pololu y U8 de Adafruit, las dos en EE. UU. Para U8 hay alternativa en la UE (Electrokit, unos 5,3 €). Para U2: **[PENDIENTE: buscar vendedor en la UE]**. F1 es la única pieza mínima de DigiKey. **No están en la lista** la placa de pruebas (protoboard), los cables para ella y el cable USB: pedidlos en el taller.
+**Cuidado con los envíos.** U2 se compra en Opencircuit (Países Bajos). U8, F1, la radio suelta y el latiguillo, en DigiKey, en un solo pedido. **No están en la lista** la placa de pruebas (protoboard), los cables para ella y el cable USB: pedidlos en el taller.
 
 ## 5. Los pasos, en orden
 
@@ -137,31 +137,31 @@ Los programas de prueba están en `firmware/tests/`; cómo cargarlos, en [instal
 | **Funciona si** | Tres `OK:`, peor retraso menor de 20 ms, y el archivo VUELO_000.CSV tiene unas 3.000 filas (5 por segundo) con «perdidos 0» en `estado` |
 | **Si falla** | Otra tarjeta de marca, cables más cortos. El lector va a 3,3 V, no a 5 V |
 
-### Paso 5. Medir las piezas y decidir la anchura de las placas
+### Paso 5. Medir las piezas y comprobar las PCB
 
 | **Quién, tiempo, piezas** | Ricardo y Jorge · 3 h (est.) · Calibre y balanza (8,65 €) |
 |---|---|
-| **Qué hacer** | Pesar y medir cada pieza al llegar. Apuntarlo en `hardware/medidas-componentes.csv` y `hardware/masa.csv`. **No cortar todavía la placa perforada:** las de 57 mm chocan con el cuerpo a 15 mm del eje y con la caja del generador a 13,3 mm (`mecanica/README.md`) |
-| **Funciona si** | La maqueta de cartón de las dos placas entra en el cuerpo de prueba y la decisión está escrita |
-| **Si falla** | Placas de 55 mm, o una caja más fina. Una caja más fina aísla menos: eso lo decide también el mentor |
+| **Qué hacer** | Pesar y medir cada pieza al llegar. Apuntarlo en `hardware/medidas-componentes.csv` y `hardware/masa.csv`. **No pedir las PCB hasta medir las piezas** (`docs/primera-compra.md`) |
+| **Funciona si** | La prueba de papel a escala 1:1 coincide con las piezas reales y las PCB se han pedido (como muy tarde, el 14 de enero) |
+| **Si falla** | Corregir la huella antes de pedir. Pedir sin medir puede obligar a repetir el pedido (unos 38 € y una semana) |
 
 ### Paso 6. Soldar la electrónica del nivel 2
 
-| **Quién, tiempo, piezas** | Ricardo y Mikel · 12 h (est.) · Grupo B: 76,03 € |
+| **Quién, tiempo, piezas** | Ricardo y Mikel · 12 h (est.) · Grupo B: 108,68 € |
 |---|---|
-| **Qué hacer** | `docs/guia-de-montaje.md`, apartado 4: etapa 1 (5 V); de la 3, solo la vigilancia (R1, R2, R5, R6, C5, C6); etapa 4; ADS1115 con R17 de A2 a GND; y etapa 6. **Se dejan sin montar** la rama de 12 V (etapa 2), los transistores del generador y la etapa 7, pero se guarda su hueco |
+| **Qué hacer** | `docs/guia-de-montaje.md`, apartado 4: etapa 1 (5 V); de la 3, solo la vigilancia (R1, R2, R5 y R6; C5 y C6 van ahora en la placa A); el ADS1115 con R17 de A2 a GND; etapa 4 y etapa 5 (cables). **Se dejan sin montar** la rama de 12 V (etapa 2), el mando del generador y la etapa 6 (propulsor), pero sus huecos quedan en las PCB |
 | **Funciona si** | Comprobaciones 1, 2, 3, 6 y 7 bien (sin VBIAS, que no se monta), un solo pitido al arrancar y radio funcionando a batería, sin USB. Al faltar piezas, algunas resistencias medidas saldrán distintas: calculadlas antes |
 | **Si falla** | Quitar la batería y volver a la comprobación 1. Nunca saltarse U1 ni F1 |
 
 ### Paso 7. Imprimir, coser, montar y pesar
 
-| **Quién, tiempo, piezas** | Ricardo (cuerpo) y Jorge (paracaídas) · 10 h de trabajo y unas 15 h de impresora (est.) · Grupo C: 98,76 € |
+| **Quién, tiempo, piezas** | Ricardo (cuerpo) y Jorge (paracaídas) · 10 h de trabajo y unas 15 h de impresora (est.) · Grupo C: 116,36 € |
 |---|---|
-| **Qué hacer** | Exportar las piezas de Onshape (`mecanica/cansat_piezas.fs`). No hacen falta el soporte del hilo ni el del anillo. Coser un paracaídas de 33 cm con un agujero central. Montar según el apartado 11.2 de la guía |
+| **Qué hacer** | Exportar las piezas de Onshape (`mecanica/cansat_piezas_v4.fs`). No hace falta el soporte del hilo. Coser un paracaídas de 33 cm con un agujero central. Montar según el apartado 11.2 de la guía |
 | **La cuenta del paracaídas** | A = 2mg/(ρ·Cd·v²) = 2 · 0,325 · 9,81 / (1,14 · 0,8 · 81) = 0,086 m², es decir, 33 cm. Cd = 0,8 es un supuesto: con 0,6 serían 38 cm y con 1,0, 30 cm. Por eso se ensaya |
-| **El lastre** | En el nivel 2 proponemos no llevar el generador a bordo. Sin él, sin propulsor y sin GPS faltarán unos **45-60 g** para llegar a 310 g (calculado con `tools/masa.py`). Van en el hueco del generador, que tiene 22 cm³; 60 g de tornillos de acero ocupan unos 8 cm³. Bien fijos: nada suelto |
+| **El lastre** | En el nivel 2 proponemos no llevar el generador a bordo. Sin él, sin propulsor y sin GPS faltarán unos **46 g** para llegar a 310 g (masa calculada con `tools/masa.py`: cambiará al pesar). Van en el hueco del generador, que tiene 22 cm³; 60 g de tornillos de acero ocupan unos 8 cm³. Bien fijos: nada suelto |
 | **Funciona si** | Mide como mucho 115 × 66 mm, pesa 305-345 g con paracaídas y no suena nada al agitarlo |
-| **Si falla** | Pesa de más: quitar lastre y luego una varilla (6 g). No cierra: buscar qué pieza choca, no forzar |
+| **Si falla** | Pesa de más: quitar lastre y, si aún pesa de más, usar una celda 18500 (13 g menos). Las varillas no se quitan: sujetan el paracaídas. No cierra: buscar qué pieza choca, no forzar |
 
 ### Paso 8. Ensayar lo que exigen las bases
 
@@ -190,7 +190,7 @@ Los programas de prueba están en `firmware/tests/`; cómo cargarlos, en [instal
 | 28 dic | ¿Está hecho el pedido A y quién lo paga? [PENDIENTE] | Pedir solo radios, ESP32 y BME280 (34,80 €) |
 | 8 ene | ¿Han llegado U2, U8 y las radios? | Comprar equivalentes en la UE antes del 11 |
 | **15 ene** | ¿Funciona el nivel 1? ¿Está enviada la consulta (P1 y P12)? | Hasta el 22 todos ayudan con la radio. Sin permiso escrito, se vuela sin tapón |
-| 29 ene | ¿Está decidida la anchura de las placas? | Volar el nivel 2 sin caja del generador, con un lastre más pequeño |
+| 28 ene | ¿Han llegado las PCB y caben las piezas reales? | Pedir ese mismo día una segunda tanda de PCB (unos 38 €) |
 | **12 feb** | ¿Está cerrado y pesa 300-350 g? | Parar el nivel 3 y pasar a todos al montaje |
 | **26 feb** | ¿Están aprobados todos los ensayos? | Solo se arreglan fallos. No se añade nada nuevo |
 | Una semana antes de la CDR [PENDIENTE: fecha de Madrid] | ¿Hay datos del propulsor? | Se presenta la secundaria mínima, sin inventar resultados |
@@ -201,7 +201,7 @@ Los programas de prueba están en `firmware/tests/`; cómo cargarlos, en [instal
 
 - **Mikel:** paso 1 entero y el programa de densidad con un vuelo **simulado** (`simulador.py --salida vuelo_SIMULADO.csv`). Los datos simulados nunca se presentan como medidas.
 - **Agustín:** repetir a mano las cuentas de densidad y de error; preparar la reunión de seguridad con el mentor.
-- **Ricardo y Jorge:** maqueta de cartón de las placas; prueba de impresión, si alguien tiene impresora; patrón y práctica de costura con tela vieja.
+- **Ricardo y Jorge:** prueba de papel de las PCB a escala 1:1 y prueba de carril, si alguien tiene impresora; patrón y práctica de costura con tela vieja.
 - **Pablo:** hoja de gastos y apartados de la CDR que no dependen de ensayos. **Jaime:** guion del vídeo y cartas de patrocinio.
 - **Todos:** explicar la parte de otro compañero. El jurado pregunta a los alumnos, no al mentor.
 
