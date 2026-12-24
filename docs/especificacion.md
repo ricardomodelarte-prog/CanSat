@@ -1,8 +1,10 @@
 # Especificación del CanSat con propulsor iónico (EHD)
 
-Estado: **visto bueno de Ricardo el 2026-12-17**, con la condición de comprobar el peso (hecho: ver «Reparto de masa») · Versión 3 (18-12-2026: correcciones sin cambiar lo aprobado, ver [Cambios de la versión 3](#cambios-de-la-versión-3))
+Estado: **visto bueno de Ricardo el 2026-12-17**, con la condición de comprobar el peso (hecho: ver «Reparto de masa») · Versión 4 (24-12-2026: Ricardo decide usar **dos PCB a medida** en vez de placas perforadas, ver [Cambios de la versión 4](#cambios-de-la-versión-4))
 
-Este documento recoge lo que se ha decidido, por qué y qué falta por medir. El esquema y el código salen de aquí. Las cifras marcadas con **(est.)** son cálculos o datos de vendedores, no medidas nuestras.
+Este documento recoge lo que se ha decidido, por qué y qué falta por medir. El esquema y el código salen de aquí. Las cifras marcadas con **(est.)** son cálculos o datos de vendedores, no medidas nuestras. **No hay nada comprado, montado ni ensayado.**
+
+> **⚠️ Cifras provisionales.** La PCB v1.0 **no se puede pedir**: las huellas de U2, U3, U4 y U5 no coinciden con las piezas reales. Se prepara la **v1.1**. La masa, el coste y las dimensiones de abajo salen de la v1.0 y pueden cambiar un poco. Van marcadas con **(prov.)**.
 
 ## Resumen
 
@@ -17,19 +19,19 @@ Fuente: [bases CanSat Spain 2026-2027](https://esero.es/wp-content/uploads/2026/
 
 | Requisito | Qué piden | Cómo se cumple |
 |---|---|---|
-| R1 | Lata de 115 × 66 mm. Antenas, enganches y paracaídas plegado: hasta 45 mm más de alto, nunca por los lados | Cuerpo de 66 mm por fuera y 63,6 mm por dentro (pared de 1,2 mm). La antena va plegada con el paracaídas |
-| R2 | 300-350 g con paracaídas | 312 g (est.), probable 300-326 g; 376 g si todo saliese en su máximo: hay que pesar y recortar (ver «Reparto de masa») |
+| R1 | Lata de 115 × 66 mm. Antenas, enganches y paracaídas plegado: hasta 45 mm más de alto, nunca por los lados | Cuerpo de 66 mm por fuera y 63,6 mm por dentro (pared de 1,2 mm), de 115 mm de alto. Por encima solo asoman la antena, las tuercas de ojo y el paracaídas: 159,5 mm en total (calculado, prov.), con un límite de 160. **Sobran solo 0,5 mm:** hay que medirlo montado |
+| R2 | 300-350 g con paracaídas | 332 g (calculado, prov.). **Si todo saliese en su máximo serían 381 g, y eso pasa de 350 g:** hay que pesar cada pieza (ver «Reparto de masa») |
 | R3 | Sin LiPo, explosivos ni materiales inflamables o peligrosos | Batería 18650 de ion-litio con cuerpo metálico, placa de protección y fusibles rearmables. La alta tensión se consulta por escrito (P1) |
 | R4 | 4 horas encendido, batería fácil de cambiar | Consumo de 0,21 A (est.); una 18650 de 3 Ah da unas 13 h (est.) |
 | R5 | Interruptor general accesible | Interruptor deslizante en la tapa superior |
-| R7 | La unión del paracaídas aguanta 50 N | Ensayo con un peso de 5,1 kg |
+| R7 | La unión del paracaídas aguanta 50 N | El tirón va del paracaídas a dos tuercas de ojo y de ahí a dos varillas M3 de acero, no al plástico. Factor de seguridad de 5,4 (calculado). Ensayo con un peso de 5,1 kg |
 | R8 | Entre 8 y 12 m/s, vuelo de 120 s como máximo (recomendado) | 9 m/s: entre 56 s (500 m) y 111 s (1.000 m) |
-| R9 | Aguantar 20 g | Placas atornilladas, cables sujetos y barniz en los ajustes |
+| R9 | Aguantar 20 g | Las placas van metidas en carriles, con topes en la tapa superior; ya no van atornilladas. Cables sujetos. Factor de seguridad más bajo: 4,1 (calculado). Falta el ensayo |
 | R10 | Frecuencia de radio modificable | Por USB, sin recompilar, dentro de 433,175-434,665 MHz. El Ra-02 solo funciona en 410-525 MHz: si la organización asignase 868 MHz habría que cambiar de módulo (ver [Radio](#radio)) |
 | R11 | Control accesible para activar o desactivar la radio | Segundo interruptor en la tapa superior |
 | R12 | Datos identificables | Cada trama lleva el identificador del equipo y un código de control |
 | R13 | Ayuda para encontrarlo (recomendado) | GPS y zumbador |
-| R14 | 500 € como máximo en lo que vuela | 332,48 € según la [lista de materiales](../hardware/lista-de-materiales.md) (precios de tienda leídos el 23-12-2026, sin envíos); de ellos, 13,00 € (4 %) son precios estimados. El nicrom ya no es un riesgo: hay bobina de 10 m a 8 € |
+| R14 | 500 € como máximo en lo que vuela | 380,98 € según la [lista de materiales](../hardware/lista-de-materiales.md) (prov., sin envíos, precios de tienda leídos el 23 y el 24-12-2026); de ellos, 16,00 € (4 %) son precios estimados. El [informe de la PCB](../mecanica/render/informe/solucion-pcb.md#7-coste-de-lo-que-vuela) da 358,85 €: la lista explica la diferencia. Que los envíos no cuentan lo suponemos nosotros. [PENDIENTE: preguntarlo a la organización] |
 
 ## Cambios respecto al PDR
 
@@ -48,7 +50,7 @@ Fuente: [bases CanSat Spain 2026-2027](https://esero.es/wp-content/uploads/2026/
 |---|---|---|
 | Hilo emisor | Nicrom de **0,05 mm**, en hexágono de unos 126 mm de perímetro | Con 0,1 mm el efecto corona empezaría hacia 6 kV (est.) y quizá no arrancase |
 | Colector | Anillo de 45 mm de diámetro, de tubo de aluminio de 4 mm, sin aristas | Las aristas favorecen las chispas |
-| Separación | **12 mm**, regulable de 8 a 14 mm con varillas de nailon | Se fija en P3 con un 25 % de margen frente a la chispa. Con más de 14 mm no quedarían los 20 mm libres sobre el hilo dentro de los 40 mm de conducto: si P3 pide más, hay que alargar el conducto |
+| Separación | **12 mm**, regulable de 8 a 14 mm con cuatro varillas de nailon | Se fija en P3 con un 25 % de margen frente a la chispa. **Ojo:** en la mecánica v4 el anillo está fijo a 8 mm del suelo. Con 12 mm de separación quedan 40 − 8 − 12 = 20 mm libres sobre el hilo; con 14 mm quedarían solo 18, y pedimos 20. [PENDIENTE: decidir el máximo. Si P3 pide más de 12 mm, hay que imprimir la base con el anillo más abajo] |
 | Posición | Hilo por dentro y anillo, a masa, en el lado de la tapa inferior | Lo que queda más cerca de los dedos no tiene tensión |
 | Espacio libre sobre el hilo | 20 mm como mínimo hasta la placa que lo separa de la electrónica | La corriente debe ir al anillo, no a la electrónica |
 | Conducto | Los 40 mm inferiores del propio cuerpo, con rejilla abajo y salidas laterales en laberinto | Un tubo abierto por los dos lados no frena el viento. Usar el cuerpo como conducto ahorra unos 12 g |
@@ -72,22 +74,24 @@ Fuente: [bases CanSat Spain 2026-2027](https://esero.es/wp-content/uploads/2026/
 
 Una 18650 → placa de protección → fusible rearmable F1 (1,85 A) → interruptor general. A partir de ahí hay dos ramas:
 
-1. **Electrónica:** elevador fijo a 5 V → regulador de la placa ESP32 → 3,3 V para todos los módulos.
-2. **Propulsor:** tapón de armado → fusible rearmable F2 (0,5 A) → elevador a 12 V → dos transistores en serie → módulo ionizador.
+1. **Electrónica:** elevador fijo a 5 V (U2, Pololu U3V16F5) → regulador de la placa ESP32 → 3,3 V para todos los módulos.
+2. **Propulsor:** tapón de armado → fusible rearmable F2 (0,5 A) → elevador fijo a 12 V (U3, Pololu U3V16F12) → dos transistores en serie → módulo ionizador.
 
-**El corte se hace en el lado positivo de los 12 V**, con dos transistores IRF9540N. La masa del ionizador queda siempre unida a la del CanSat. Si el corte se hiciera hacia masa, bastaría con que el apantallado o el retorno de alta tensión tocasen la masa para saltarse los dos transistores. Con el corte en el positivo, ese mismo contacto no enciende nada y un cortocircuito de los 12 V a masa hace saltar el fusible rearmable F2.
+**El corte se hace en el lado positivo de los 12 V**, con dos transistores IRFU9024N (canal P, −55 V, 11 A). Aquí trabajan a 12 V y a unos 0,1 A. La masa del ionizador queda siempre unida a la del CanSat. Si el corte se hiciera hacia masa, bastaría con que el apantallado o el retorno de alta tensión tocasen la masa para saltarse los dos transistores. Con el corte en el positivo, ese mismo contacto no enciende nada y un cortocircuito de los 12 V a masa hace saltar el fusible rearmable F2.
+
+U3 ya no se ajusta: siempre da 12 V. Para el ensayo P2, que pide de 9 a 12 V, se usa en el taller un elevador ajustable MT3608 que **no vuela**.
 
 La tensión regulada de 12 V es imprescindible. Si el módulo colgase de la batería, su tensión bajaría con la carga y taparía el efecto buscado.
 
 ### Radio
 
-- Módulo LoRa Ra-02 (SX1278), 433,5 MHz por defecto, SF7, 125 kHz. Potencia: 8 dBm (6,3 mW) a la antena, para quedar por debajo de 10 mW p.r.a. aunque la antena gane algo.
+- Módulo LoRa Ra-02 (SX1278), suelto y soldado a la PCB; el de tierra lleva placa adaptadora. 433,5 MHz por defecto, SF7, 125 kHz. Potencia: 8 dBm (6,3 mW) a la antena, para quedar por debajo de 10 mW p.r.a. aunque la antena gane algo.
 - Tramas de 40 bytes: 82 ms en el aire por segundo, un 8,2 %. El límite habitual en la banda es del 10 %.
 - La única orden que acepta el CanSat es **apagar el propulsor**. No existe ninguna orden para encenderlo.
 - Con la antena Yagi (unos 5-6 dB, est.) la potencia de tierra baja a 2 dBm, para no pasar de 10 mW p.r.a.
 - **Límite legal (P11):** la Orden ETD/625/2023 cita las notas UN-30 y UN-115 del CNAF como transposición de la decisión europea de dispositivos de corto alcance (2006/771/CE). En la banda de 433,05-434,79 MHz el límite europeo es 10 mW p.r.a. con un ciclo de trabajo de como mucho el 10 %; los 25 mW son de la banda de 868 MHz. Se diseña con el más estricto, 10 mW, hasta leer el texto vigente de la UN-30.
 - **Cambiar la frecuencia:** por USB (`freq 433.900`) dentro de 433,175-434,665 MHz, que es la banda menos medio canal. El Ra-02 no puede salir de 410-525 MHz. Si la organización asignase 868 MHz haría falta: cambiar el Ra-02 por un módulo SX1276 de 868 MHz (por ejemplo, Ra-01H o RFM95W; sus patillas no son iguales y habría que volver a cablear y a dibujar el esquema), cambiar `SX1278` por `SX1276` y los límites de frecuencia en el código, una antena de 82 mm y otra Yagi. Y en 868,0-868,6 MHz el ciclo de trabajo máximo es del 1 %: una trama cada 10 s, o usar 869,4-869,65 MHz (10 %).
-- Antena del CanSat: hilo flexible de 165 mm sujeto a una cuerda del paracaídas.
+- Antena del CanSat: hilo flexible de 165 mm sujeto a una cuerda del paracaídas. Se une a la Ra-02 con un latiguillo de conector IPEX MHF1 (U.FL) de unos 50 mm. Se suelda solo el alma; la malla se corta y se aísla.
 
 ### Estados del vuelo
 
@@ -144,46 +148,91 @@ Segundo ESP32 DevKit, otro Ra-02 y una antena Yagi de 3 elementos. Se conecta po
 
 ## Reparto de masa (est.)
 
-Detalle pieza a pieza en `hardware/masa.csv`. Se recalcula con `python tools/masa.py`.
+Es la suma de la versión con PCB a medida, calculada con el modelo 3D y con datos de fabricantes y vendedores. **No hay ninguna pieza pesada.** Detalle pieza a pieza en [`solucion-pcb-masa.csv`](../mecanica/render/informe/solucion-pcb-masa.csv). Es provisional hasta la PCB v1.1.
 
-| Parte | Masa nominal |
+| Parte | Masa nominal (prov.) |
 |---|---|
-| Batería, protección y fusible | 50,0 g |
-| Electrónica, placas perforadas y cables | 85,3 g |
-| Alta tensión, con la caja del generador | 65,5 g |
-| Propulsor | 6,0 g |
-| Estructura de PLA y tornillería | 90,0 g |
+| Batería, protección, contactos y fusible | 48,8 g |
+| Electrónica: módulos, componentes, dos PCB (21,9 g), soldaduras y cables | 70,9 g |
+| Alta tensión: generador, cable, resistencias y cinta de cobre | 47,4 g |
+| Propulsor | 5,0 g |
+| Las 8 piezas de PLA, con la caja del generador | 121,1 g |
+| Varillas y tuercas de acero, silicona, barniz y pegamento | 23,3 g |
 | Paracaídas y enganche | 15,0 g |
-| **Total** | **311,8 g** |
+| **Total** | **331,5 g** |
 
-| Caso | Masa |
+| Caso | Masa (prov.) | ¿Cumple 300-350 g? |
+|---|---|---|
+| Todas las piezas en su mínimo | 296,1 g | Faltan 3,9 g: haría falta un poco de lastre |
+| Lo normal (nominal) | **331,5 g** | Sí |
+| Lo peor razonable | 342,4 g | Sí, por 7,6 g |
+| Todas las piezas en su máximo | **380,9 g** | **No: sobran 30,9 g** |
+
+**¿Qué es «lo peor razonable»?** Es muy raro que todas las piezas salgan pesadas a la vez. Por eso los márgenes no se suman tal cual: se suma la raíz de la suma de sus cuadrados. Sale 331,5 + 10,9 = 342,4 g.
+
+**Conclusión (versión 4):** lo más probable es que cumpla, sin lastre. Pero el máximo pasa de 350 g, y la condición del visto bueno (que dé el peso) no se cumple en ese caso. Hay que **pesar cada pieza al recibirla (P9)** y rehacer la suma.
+
+Si sobra peso, estos son los recortes previstos (calculados):
+
+| Recorte | Quita | A cambio |
+|---|---|---|
+| Celda 18500 en vez de 18650 | Unos 13 g | Menos horas de batería |
+| PCB de 1,0 mm en vez de 1,6 | 7 g | Hay que volver a imprimir el núcleo, y las perforadas dejan de caber |
+| Paredes más finas en la parte alta de la caja del generador | Unos 2 g | Hay que repetir la comprobación de alta tensión |
+
+Los tres juntos quitan unos 22 g: **no bastan para el peor caso**, que quedaría en unos 359 g. Por eso importa pesar pronto. Quitar una varilla de acero **ya no es un recorte posible**: ahora las dos sujetan el paracaídas.
+
+`hardware/masa.csv` y `tools/masa.py` siguen con la versión anterior, de placas perforadas. Dan 313,3 g, y no los 311,8 que decía la versión 3, porque el tubo del anillo que se vende pesa 1,5 g más. Se cambiarán con la v1.1.
+
+**Altura.** El propulsor ocupa los 40 mm de abajo y el separador, 3 mm más. La electrónica va desde ahí hasta la tapa superior, a 111 mm: 68 mm. La batería mide 65 mm sin protección incorporada y va de pie en una cuna impresa. Por eso la protección va en una placa aparte.
+
+### Placas y mecánica (prov.)
+
+| Dato | Valor |
 |---|---|
-| Todas las piezas en su mínimo | 262,7 g |
-| Intervalo probable | 300-326 g |
-| Todas las piezas en su máximo | **375,9 g** |
+| Placas | Dos PCB de 2 caras, de 50,8 × 60,96 mm y **1,6 mm** de grueso |
+| ¿Por qué 1,6 mm? | Entran en los mismos carriles (1,8 mm) que las perforadas. Así el plan B no obliga a imprimir nada |
+| Piezas impresas | 8: un esqueleto donde se monta todo y una funda que se baja al final |
+| Varillas | Dos M3 de acero de 118,8 mm, de abajo a arriba y unidas a masa (cables W50 y W51) |
+| Montaje | 32 pasos. Los puentes hechos a mano pasan de 185 a **0** |
+| Comprobado con el ordenador | 0 choques y 0 diferencias con el circuito. **No vale para U2, U3, U4 y U5** hasta la v1.1 |
 
-**Conclusión (versión 3):** la guía de montaje necesita placas más grandes (76 cm² en vez de 48) y una caja de PLA de 3 mm para el generador. Con ellas, lo más probable es que el CanSat pese entre 300 y 326 g, dentro de los 300-350 g y sin lastre. Pero **si todas las piezas saliesen en su máximo a la vez, pasaría a 376 g**, y la condición del visto bueno (que dé el peso) ya no se cumple en ese peor caso. Hay que **pesar cada pieza al recibirla (P9)** y decidir pronto los recortes de abajo. Con la caja hecha solo donde falten 20 mm de aire (unos 7 g menos) y quitando una varilla de acero (6 g), el peor caso baja a unos 363 g; con la celda 18500, a unos 350 g.
-
-Si sobrase peso, los recortes previstos son: quitar una varilla de acero (6 g), adelgazar los soportes (4-6 g) o usar una celda 18500 (unos 13 g menos).
-
-Altura: 40 mm para el propulsor y 73 mm para la electrónica. La batería (65 mm sin protección incorporada) cabe de pie solo con un soporte impreso; los soportes comerciales miden unos 77 mm. Por eso la protección va en una placa aparte.
+Todo está en el [informe de la versión con PCB](../mecanica/render/informe/solucion-pcb.md). El plan B, en el de la [v4 perforada](../mecanica/render/informe/solucion.md).
 
 ## Pendiente de medir o consultar
 
 | ID | Qué falta | Prueba que lo resuelve | Fecha límite |
 |---|---|---|---|
 | P1 | Permiso de la organización para volar con alta tensión | Consulta por escrito del mentor. Plan B: volar sin tapón de armado | **15-01-2027** |
-| P2 | Tensión real y estabilidad del ionizador | Medir con el divisor durante 5 min a 9, 10, 11 y 12 V. Sirve si llega a 6 kV con carga y varía menos del 2 % | 20-01-2027 |
+| P2 | Tensión real y estabilidad del ionizador | Medir con el divisor durante 5 min a 9, 10, 11 y 12 V, con el elevador ajustable MT3608 en el taller. Sirve si llega a 6 kV con carga y varía menos del 2 % | 20-01-2027 |
 | P3 | Separación definitiva del hilo | Acercar hasta que salte la chispa y alejar un 25 % | 31-01-2027 |
 | P4 | Polaridad y masa del ionizador | Comprobar si el cable negativo de entrada es también el retorno de alta tensión | 20-01-2027 |
 | P5 | Influencia del viento y del conducto | Repetir la medida con un ventilador a 9 m/s, con y sin conducto | 28-02-2027 |
 | P6 | Empuje frente a densidad | Ensayo en campana de vacío desde la presión del día (930-950 hPa en Madrid) hasta unos 800 hPa: la presión baja un 14-16 %. Dentro de la campana la temperatura es la del taller y apenas cambia, así que la densidad (ρ = p / (287 · T)) baja lo mismo, un 14-16 %; si la temperatura variase ±2 °C, la densidad cambiaría un ±0,7 % más. Es más que en un vuelo de 1.000 m (9,0-9,6 %). **El intervalo exacto lo decide el equipo.** Antes, confirmar que el instituto tiene la campana y que cabe todo | 28-02-2027 |
 | P7 | Interferencias | Comparar tramas perdidas y ruido de los sensores con el propulsor encendido y apagado | 28-02-2027 |
-| P8 | Que todo quepa en la lata | Montaje virtual en Onshape con las medidas reales de los módulos | 31-01-2027 |
+| P8 | Que todo quepa en la lata | El montaje virtual de la v4 no tiene choques, pero usa medidas de catálogo. Repetirlo con las medidas reales de los módulos | 31-01-2027 |
 | P9 | Autonomía y masa reales | 4 h encendido y pesar cada parte | 28-02-2027 |
 | P10 | Frecuencia asignada | La comunica la organización | Antes del lanzamiento |
 | P11 | Límite legal vigente en 433 MHz | Leer el texto vigente de la nota UN-30 del CNAF (y la UN-115) en la web del Ministerio. Mientras tanto, 8 dBm en el CanSat y 2 dBm en tierra | 31-01-2027 |
 | P12 | Altura y medio del vuelo autonómico (dron, cohete, globo) y velocidad de bajada del dron | Preguntar junto con P1. Por debajo de unos 250 m se usa el perfil bajo | **15-01-2027** |
+| P13 | Que las huellas de la PCB sean las de las piezas reales | Medir U2, U3, U4, U5 (la Ra-02 suelta), U7, Q1, Q2, F1 y F2 con la [hoja de medidas](primera-compra.md#hoja-de-medidas) y hacer la prueba de papel a escala 1:1 | **13-01-2027** (las PCB se piden como muy tarde el 14) |
+
+## Cambios de la versión 4
+
+Son del 24-12-2026. Salen de una sola decisión de Ricardo: **dos PCB a medida en vez de placas perforadas** (D8). El circuito, los pines del ESP32 y el programa no cambian.
+
+1. **Placas:** dos PCB de 1,6 mm. Las perforadas quedan como plan B, con su diseño entero guardado.
+2. **Mecánica v4:** esqueleto y funda, 8 piezas impresas en vez de 14. El paracaídas tira de dos varillas de acero.
+3. **U3:** Pololu U3V16F12, de 12 V fijos. El MT3608 no cabe y se queda en el taller para P2.
+4. **Q1 y Q2:** IRFU9024N, más pequeños. Los IRF9540N no caben.
+5. **Batería:** contacto de lámina Keystone 209 en el positivo y tira de níquel en el negativo. Los de muelle no caben en altura.
+6. **Cables:** silicona de 30 AWG, menos el camino de la batería, que sigue en 22 AWG. El hilo Kynar solo haría falta con las perforadas.
+7. **Radio (U5):** Ra-02 suelta, soldada a la PCB, con un latiguillo hasta el hilo de antena. El módulo con adaptador de la v1.0 no tenía las patillas donde se había dibujado.
+8. **Masa:** 331,5 g nominales (antes 311,8) y 380,9 g en el máximo (antes 375,9). Calculado y provisional.
+9. **Coste:** 380,98 € (antes 332,48). Provisional.
+10. **R9:** las placas van en carriles, no atornilladas.
+
+**Lo que aún no coincide:** el esquema general, [`cansat.pdf`](../hardware/cansat.pdf), dibuja todavía el MT3608 y los IRF9540N. El [esquema de la PCB](../hardware/pcb/cansat_pcb.pdf) lleva los nuevos. La [guía de montaje](guia-de-montaje.md) y la tabla de cables describen las placas perforadas: se cambiarán con la v1.1.
 
 ## Cambios de la versión 3
 
@@ -218,7 +267,7 @@ Lo aprobado en la versión 2 no cambia. Estos son detalles que salieron al escri
 | D5 | Seguro físico | Tapón de armado y dos transistores | Visible e independiente del programa. Descartados: sensor en el paracaídas e interruptor deslizante | Interview | 2026-12-17 |
 | D6 | Órdenes por radio | Solo apagar el propulsor | Más seguridad sin coste. Descartados: solo bajada y cambio de ajustes | Interview | 2026-12-17 |
 | D7 | Antena de tierra | Yagi de 3 elementos | Más señal. Descartada: vertical | Interview | 2026-12-17 |
-| D8 | Montaje | Solo placa perforada | Barato y sin esperas. Descartada: PCB propia (era lo recomendado para febrero). Por eso todas las piezas son de patillas o módulos | Interview | 2026-12-17 |
+| D8 | Montaje | **Dos PCB a medida de 1,6 mm.** Plan B: placas perforadas ([v4 perforada](../mecanica/render/informe/solucion.md)) | Quita los 185 puentes a mano: son 185 ocasiones de equivocarse, y un fallo ahí cuesta mucho encontrarlo. Además, lo que vuela sale 30,86 € más barato que la v4 perforada, que necesita un carrete de hilo Kynar. En contra: pesa unos 4 g más y una huella mal dibujada obliga a repetir el pedido (unos 38 € y una semana). Por eso no se pide sin medir antes las piezas (P13). Se pasa al plan B si las piezas no están medidas a tiempo o si las placas llegan mal: caben en los mismos carriles. Sustituye a la decisión del 17-12-2026 («solo placa perforada», por barata y sin esperas). Se mantiene que todas las piezas sean de patillas o módulos; la única que se suelda por el borde es la radio | Ricardo | 2026-12-24 |
 | D9 | Ensayo a baja presión | Sí, con campana de vacío del instituto | En vuelo el empuje no se puede medir | Interview | 2026-12-17 |
 | D10 | Plan B | Volar sin el tapón de armado | No obliga a rediseñar nada | Interview | 2026-12-17 |
 | D11 | Programas | KiCad instalado; compilador y librerías dentro del proyecto | Autorizado por Ricardo | Interview | 2026-12-17 |
@@ -228,11 +277,12 @@ Lo aprobado en la versión 2 no cambia. Estos son detalles que salieron al escri
 | D15 | Balanza | 0,001 g en vez de 0,01 g | Decisión técnica propuesta: el empuje previsto es de 0,1-0,2 g. No cuenta en los 500 € | Interview | 2026-12-17 |
 | D16 | Corte del generador | Dos transistores en el lado positivo de los 12 V | Un contacto entre el retorno y masa no puede saltarse el seguro. Descartado: corte hacia masa | Red Team | 2026-12-17 |
 | D17 | Vuelo bajo | Perfil bajo con ciclos de 1 s, elegible por USB | Con 100-120 m solo habría 1-2 ciclos de 4 s y un 1 % de cambio de densidad | Red Team | 2026-12-17 |
-| D18 | Peso | Pared de 1,2 mm, GPS BN-220 y lastre hasta unos 310 g | Condición de Ricardo para el visto bueno: 348 g en el peor caso | Interview | 2026-12-17 |
+| D18 | Peso | Pared de 1,2 mm, GPS BN-220 y lastre hasta unos 310 g | Condición de Ricardo para el visto bueno: 348 g en el peor caso. **Hoy no se cumple:** el peor caso calculado es de 381 g y no hace falta lastre. [PENDIENTE: que Ricardo confirme o cambie la condición] | Interview | 2026-12-17 |
 | D19 | Hombre muerto | Temporizador aparte que apaga los transistores si el control se para 200 ms | El vigilante de tareas tarda 1,5 s; con el propulsor encendido es demasiado | Red Team | 2026-12-18 |
 | D20 | Separación máxima | 14 mm | Mantener 20 mm libres sobre el hilo en 40 mm de conducto. Descartado: reducir el hueco libre | Red Team | 2026-12-18 |
 | D21 | Potencia de radio | 8 dBm en el CanSat y 2 dBm en tierra | Quedar por debajo de 10 mW p.r.a. (433 MHz) con margen para la ganancia de las antenas, hasta confirmar P11 | Red Team | 2026-12-18 |
 | D22 | Ensayo de vacío | De la presión del día a unos 800 hPa, pendiente de confirmar por el equipo | En Madrid el suelo está a 930-950 hPa: 1.013 hPa no se puede reproducir sin compresor | Red Team | 2026-12-18 |
+| D23 | Piezas que cambian con las placas | U3 = Pololu U3V16F12, Q1 y Q2 = IRFU9024N, contactos Keystone 209 y tira de níquel, U5 = Ra-02 suelta con latiguillo, mecánica v4 | Con las piezas anteriores no cabe todo, y el adaptador de la radio no coincidía con la PCB. La función eléctrica es la misma | Consecuencia de D8 | 2026-12-24 |
 
 ## Dependency Graph & Implementation Order
 
@@ -241,6 +291,7 @@ Lo aprobado en la versión 2 no cambia. Estos son detalles que salieron al escri
 3. Lógica de vuelo sin hardware → tests en el ordenador.
 4. Programa de vuelo, receptor y programas de prueba → compilación.
 5. Programa del portátil y simulador → tests.
-6. Guía de montaje y pruebas.
+6. PCB v1.1 → medir las piezas y prueba de papel (P13) → pedido → revisión al llegar → soldadura.
+7. Guía de montaje y pruebas.
 
 En el taller, el orden es P2 y P4 → P3 → P5 y P6 → integración → P7 y P9.
