@@ -13,7 +13,7 @@ Copias locales de los documentos del proyecto CanSat 2026-2027 que están en Goo
 
 ## Para imprimir
 
-- [Hoja de medidas antes de pedir las PCB](imprimir/hoja-de-medidas-pcb.pdf) (4 páginas A4, con las piezas a tamaño real). Se explica en la [primera compra](../docs/primera-compra.md).
+- [Hoja de medidas antes de pedir las PCB](imprimir/hoja-de-medidas-pcb.pdf) (5 páginas A4, con las piezas a tamaño real). Se explica en la [primera compra](../docs/primera-compra.md).
 
 ## Notas
 

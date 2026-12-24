@@ -33,11 +33,17 @@ PIEZAS = [
     ("U3", "Pololu U3V16F12, 12 V (n.º 4945). Es igual por fuera que U2: mira la etiqueta de la bolsa y márcalo", "pololu", POLOLU),
     ("U4", "Joy-it SBC-NodeMCU-ESP32, 30 pines. Mide también la placa que ya tiene Ricardo", "esp32", [
         ("Orden de los pines, con el USB arriba y los componentes hacia ti", "El del dibujo (hoja de Joy-it)", "El mismo", "Exacto, los 30"),
-        ("Separación entre las dos filas", "[PENDIENTE: el fabricante no la da]", "22,86 mm", "±0,3 mm. Si sale 25,4, no vale"),
+        ("Separación entre las dos filas, de centro a centro", "25,25 mm (plano de Joy-it)", f"22,86 mm. {MAL}", "±0,3 mm. Si sale 22,86, no vale"),
         ("Del primer pin al 15, en una fila", "35,56 mm (14 pasos de 2,54)", "35,56 mm", "±0,2 mm"),
-        ("Ancho y largo de la placa", "26 × 48 mm (hoja de Joy-it)", "26 × 48 mm", "±0,3 mm"),
-        ("Del pin de arriba al borde del USB", "[PENDIENTE: el fabricante no la da]", "6,2 mm", "±0,5 mm"),
+        ("Ancho y largo de la placa, sin contar el USB", "28,17 × 51,31 mm (plano)", f"26 × 48 mm. {MAL}", "±0,3 mm"),
+        ("Del centro del pin más cercano al USB al borde de la placa, por el lado del USB", "9,55 mm (plano)", f"6,2 mm. {MAL}", "±0,3 mm"),
         ("Grosor del pin", "0,64 mm (típico)", "Agujero de 1,0 mm", "0,67 mm o menos"),
+    ]),
+    ("U5", "Ai-Thinker Ra-02 suelta, sin adaptador, y su latiguillo de antena", "ra02", [
+        ("Que ponga Ra-02 y no Ra-01, y que lleve el conector dorado redondo", "Ra-02, 433 MHz (410-525)", f"Con adaptador. {MAL}", "Exacto"),
+        ("Largo y ancho", "17 × 16 mm (ficha de Tinytronics)", "–", "±0,3 mm"),
+        ("Los 16 contactos del borde, encima del plano 1:1 de la v1.1", "Todos coinciden", "–", "Exacto"),
+        ("El latiguillo encaja a presión en el conector (sin soldar nada)", "Sí: IPEX MHF1, igual que U.FL (ficha de Tinytronics)", "–", "Exacto"),
     ]),
     ("U7", "Módulo ADS1115 de SATKIT", "ads", [
         ("Que ponga ADS1115, no ADS1015", "ADS1115", "–", "Exacto"),
@@ -50,6 +56,7 @@ PIEZAS = [
     ]),
     ("Q1 y Q2", "Infineon IRFU9024NPBF (IPAK)", "ipak", [
         ("Orden de las patas, con las letras hacia ti y las patas abajo", "G, D, S (hoja de Infineon)", "G, D, S", "Exacto"),
+        ("En qué cara está la aleta de metal", "En la de atrás, la contraria a las letras", f"En la cara contraria. {MAL}", "Exacto"),
         ("De la primera pata a la tercera", "4,57 mm (hoja)", "4,57 mm", "±0,2 mm"),
         ("Pata: ancho × grueso, cerca de la punta", "De 0,64 a 0,89 × de 0,46 a 0,61 mm (hoja)", "Agujero de 1,2 mm", "0,90 × 0,65 mm o menos"),
         ("Cuerpo: ancho × grueso", "6,73 × 2,39 mm como máximo (hoja)", "7,0 × 2,6 mm", "Lo dibujado o menos"),
@@ -90,17 +97,17 @@ def dibujo(ax, tipo, x, y):
         return 18, 21
     if tipo == "esp32":
         x += 9
-        caja(ax, x, y, 26, 48, fc="#eef0f6")
-        caja(ax, x + 9.2, y - 1, 7.6, 5.6, fc="white")
-        rotulo(ax, x + 13, y + 2.6, "USB", pt=6, ha="center")
-        caja(ax, x + 4, y + 22.5, 18, 25.4, fc="white", ec=GRIS)
-        rotulo(ax, x + 13, y + 34, "ESP32", pt=6, ha="center")
-        rotulo(ax, x + 13, y + 45, "antena", pt=6, ha="center", color=GRIS)
+        caja(ax, x, y, 28.17, 51.31, fc="#eef0f6")     # plano acotado de Joy-it, con el USB arriba
+        caja(ax, x + 10.28, y - 1, 7.62, 5.6, fc="white")
+        rotulo(ax, x + 14.1, y + 2.6, "USB", pt=6, ha="center")
+        caja(ax, x + 5.1, y + 25.71, 18, 25.5, fc="white", ec=GRIS)
+        rotulo(ax, x + 14.1, y + 37, "ESP32", pt=6, ha="center")
+        rotulo(ax, x + 14.1, y + 48.3, "antena", pt=6, ha="center", color=GRIS)
         for i in range(15):
-            for xx, n, ha, dx in ((x + 1.57, ESP_IZQ[i], "right", -2.2), (x + 1.57 + 22.86, ESP_DER[i], "left", 2.2)):
-                pin(ax, xx, y + 6.22 + i * G)
-                rotulo(ax, xx + dx, y + 6.22 + i * G + .75, n, pt=6, ha=ha)
-        return 44, 49
+            for xx, n, ha, dx in ((x + 1.46, ESP_IZQ[i], "right", -2.2), (x + 1.46 + 25.25, ESP_DER[i], "left", 2.2)):
+                pin(ax, xx, y + 9.55 + i * G)
+                rotulo(ax, xx + dx, y + 9.55 + i * G + .75, n, pt=6, ha=ha)
+        return 46, 52
     if tipo == "ads":
         caja(ax, x, y, 28, 17, fc="#eef4fb")
         for i, n in enumerate(ADS):
@@ -112,7 +119,19 @@ def dibujo(ax, tipo, x, y):
         for i, n in enumerate("GDS"):
             caja(ax, x + 3.35 + (i - 1) * 2.286 - .38, y + 6.2, .76, 9, fc="white", lw=.5)
             rotulo(ax, x + 3.35 + (i - 1) * 2.286, y + 18.2, n, pt=7, ha="center")
-        return 9, 19
+        # por detrás: la aleta, y las patas en orden contrario
+        x += 14
+        caja(ax, x, y, 6.7, 6.2, fc="#dddddd")
+        caja(ax, x + .7, y - 1, 5.3, 5.6, fc="#b9c4d0")
+        rotulo(ax, x + 3.35, y + 2.6, "aleta", pt=6, ha="center")
+        for i, n in enumerate("SDG"):
+            caja(ax, x + 3.35 + (i - 1) * 2.286 - .38, y + 6.2, .76, 9, fc="white", lw=.5)
+            rotulo(ax, x + 3.35 + (i - 1) * 2.286, y + 18.2, n, pt=7, ha="center")
+        return 23, 19
+    if tipo == "ra02":
+        caja(ax, x, y, 17, 16, fc="#e9e9e9")
+        rotulo(ax, x + 8.5, y + 8.6, "Ra-02", pt=7, ha="center")
+        return 17, 16
     d = 12.0 if tipo == "f1" else 7.9
     ax.add_patch(Circle((x + d / 2, y + d / 2), d / 2, fc="#f6e7b8", ec=NEGRO, lw=.7))
     for s in (-1, 1):
@@ -150,10 +169,10 @@ def hojas():
     figs = []
     # 1: instrucciones, U2 y U3
     fig, ax = nueva_pagina()
-    y = cabecera(ax, 1, 4)
+    y = cabecera(ax, 1, 5)
     y = texto(ax, X0, y, "**No hay nada medido todavía.** Con calibre, tres veces cada medida y entre dos personas. Apunta las tres: cuenta la que más se aleje del valor esperado. "
               "Entre dos patas, mide de borde izquierdo a borde izquierdo. Las piezas están dibujadas a tamaño real: pon encima la de verdad y mira si coincide.", 184, pt=9) + 1
-    y = texto(ax, X0, y, "**La PCB v1.0 no se puede pedir.** Los valores que valen son los de «Valor esperado» y «Se acepta». La radio U5 no está en la hoja: falta decidir qué modelo se compra.",
+    y = texto(ax, X0, y, "**La PCB v1.0 no se puede pedir.** Los valores que valen son los de «Valor esperado» y «Se acepta». U5 es la Ra-02 suelta, sin adaptador: no la sueldes hasta pasar toda la hoja.",
               184, pt=9, color=ROJO) + 5
     escala(ax, X0, y)
     y += 6
@@ -168,13 +187,13 @@ def hojas():
     figs.append(fig)
     # 2: U4
     fig, ax = nueva_pagina()
-    y = cabecera(ax, 2, 4) + 6
+    y = cabecera(ax, 2, 5) + 6
     escala(ax, X0, y)
     y += 9
     dibujo(ax, "esp32", X0 + 6, y)
-    texto(ax, X0 + 72, y + 2, "**U4 a tamaño real, con el USB arriba.** Vuela la placa que coincida con este dibujo. Hay placas de 30 pines que son más anchas: las suyas no entran en la PCB.", 110, pt=9)
+    texto(ax, X0 + 72, y + 2, "**U4 a tamaño real, con el USB arriba.** Está copiada del plano con cotas de Joy-it. Vuela la placa que coincida. Hay placas de 30 pines más estrechas, con las filas a 22,86 mm: esas no entran en la PCB v1.1.", 110, pt=9)
     texto(ax, X0 + 72, y + 22, "Marca cada pin al comprobar su nombre. En la placa, VIN también puede poner 5V.", 110, pt=9)
-    y = bloque(ax, y + 54, por["U4"])
+    y = bloque(ax, y + 57, por["U4"])
     a = list(por["U4"])
     a[0], a[1] = "U4 bis", "La placa ESP32 que ya tiene Ricardo. Marca y modelo: ______________________________"
     y = bloque(ax, y + 3, a)
@@ -183,7 +202,7 @@ def hojas():
     figs.append(fig)
     # 3: U7, Q1 y Q2
     fig, ax = nueva_pagina()
-    y = cabecera(ax, 3, 4) + 6
+    y = cabecera(ax, 3, 5) + 6
     escala(ax, X0, y)
     y += 6
     dibujo(ax, "ads", X0, y)
@@ -191,14 +210,14 @@ def hojas():
     y = bloque(ax, y + 27, por["U7"])
     y += 3
     dibujo(ax, "ipak", X0, y)
-    texto(ax, X0 + 42, y + 2, "**Q1 y Q2 a tamaño real,** con las letras hacia ti. La patilla se ensancha cerca del cuerpo: mide el grosor cerca de la punta.", 140, pt=9)
+    texto(ax, X0 + 42, y + 2, "**Q1 y Q2 a tamaño real.** A la izquierda, con las letras hacia ti. A la derecha, por detrás: se ve la aleta de metal, y las patas salen en orden contrario. La aleta está unida a la pata D (la del medio). La pata se ensancha cerca del cuerpo: mide el grosor cerca de la punta.", 140, pt=9)
     y = bloque(ax, y + 21, por["Q1 y Q2"])
     fin3 = y
     firma(ax, 285)
     figs.append(fig)
-    # 4: F1, F2 y prueba 1:1
+    # 4: F1 y F2; 5: U5 y prueba 1:1
     fig, ax = nueva_pagina()
-    y = cabecera(ax, 4, 4) + 6
+    y = cabecera(ax, 4, 5) + 6
     escala(ax, X0, y)
     y += 6
     dibujo(ax, "f1", X0, y), dibujo(ax, "f2", X0 + 22, y)
@@ -206,23 +225,35 @@ def hojas():
     texto(ax, X0 + 42, y + 2, "**F1 y F2 a tamaño real.** Las patas traen un doblez que hace de tope. Mide desde el doblez hasta lo alto del disco.", 140, pt=9)
     y = bloque(ax, y + 22, por["F1"])
     y = bloque(ax, y, por["F2"])
+    fin4 = y
+    firma(ax, 285)
+    figs.append(fig)
+    fig, ax = nueva_pagina()
+    y = cabecera(ax, 5, 5) + 6
+    escala(ax, X0, y)
+    y += 6
+    dibujo(ax, "ra02", X0, y)
+    texto(ax, X0 + 42, y + 2, "**U5 a tamaño real** (solo el contorno). El latiguillo se prueba una o dos veces: el conector es muy pequeño y se gasta.", 140, pt=9)
+    y = bloque(ax, y + 21, por["U5"])
     rotulo(ax, X0, y + 5, "Prueba con la placa de papel (solo con la PCB v1.1)", pt=11, negrita=True)
     y += 9
-    for t in ("Impresas las dos placas al 100 %. El borde mide 50,8 × 61,0 mm (±0,3).   A: ______ × ______   B: ______ × ______",
+    for t in ("Impresas las dos placas al 100 %. El borde mide lo que pone el plano (±0,3 mm).   A: ______ × ______   B: ______ × ______",
               "Pegadas en cartón, con los agujeros hechos con una aguja.",
-              "U2, U3, U4 y U7 entran sin forzar. Q1, Q2, F1 y F2, también. U5: cuando se decida.",
+              "U2, U3, U4 y U7 entran sin forzar. Q1, Q2, F1 y F2, también. Los 16 contactos de U5 caen sobre los suyos.",
+              "La aleta de Q1 y Q2 mira hacia donde dice el plano.",
               "Ninguna pieza monta sobre otra ni se sale del borde.",
               "El nombre de cada pin del módulo es el mismo que el del plano (leído en voz alta entre dos).",
               "Foto de cada placa guardada."):
         casilla(ax, X0, y)
         y = max(y + 6, texto(ax, X0 + 6.5, y - .2, t, 176, pt=9) + 1.5)
     y = texto(ax, X0, y + 2, "**¿Se pueden pedir las PCB?**   SÍ  /  NO        Qué hay que corregir: ____________________________________________", 184, pt=9.5)
-    fin4 = y
+    fin5 = y
     firma(ax, 285)
     figs.append(fig)
-    for i, f in enumerate((fin1, fin2, fin3, fin4), 1):
+    fines = (fin1, fin2, fin3, fin4, fin5)
+    for i, f in enumerate(fines, 1):
         assert f < 279, f"la hoja {i} se sale: acaba en {f:.0f} mm"
-    print("  las hojas acaban en", [round(f) for f in (fin1, fin2, fin3, fin4)], "mm de 279")
+    print("  las hojas acaban en", [round(f) for f in fines], "mm de 279")
     return figs
 
 

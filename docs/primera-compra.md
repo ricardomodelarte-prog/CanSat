@@ -2,9 +2,9 @@
 
 Hoja corta del 24 de diciembre de 2026. **No hay nada comprado ni medido.** Los precios, las existencias y los plazos están leídos hoy en cada tienda, salvo donde se dice otra cosa.
 
-> **⛔ La PCB v1.0 no se puede pedir.** Las huellas de U2, U3 y U5 no coinciden con las piezas reales. Se prepara la **v1.1**. Estas piezas se compran para medirlas y comprobar la v1.1 **antes** de encargarla.
->
-> **⛔ U5 (radio Ra-02): NO COMPRAR TODAVÍA.** Falta decidir entre el módulo con placa adaptadora y la Ra-02 soldada directamente a la PCB.
+> **⛔ La PCB v1.0 no se puede pedir.** Las huellas de U2, U3, U4 y U5 no coinciden con las piezas reales. Se prepara la **v1.1**. Estas piezas se compran para medirlas y comprobar la v1.1 **antes** de encargarla.
+
+**Corregido el mismo día 24:** U4 (las medidas de antes estaban mal), U5 (ya está decidida: se compra), el latiguillo de antena (faltaba) y la lista de DigiKey, para pagar un solo envío.
 
 **Fecha límite de esta compra: domingo 27 de diciembre de 2026.** Mejor, hoy. El porqué está en [Las fechas](#las-fechas).
 
@@ -17,30 +17,75 @@ Hace falta la cuenta y la tarjeta de un adulto. Prepara el pedido Pablo y lo rev
 | ☐ | **U2**, elevador de 5 V | Pololu **U3V16F5** (n.º 4941) | 1 | [Opencircuit](https://opencircuit.shop/product/5v-step-up-voltage-regulator-u3v16f5) (Países Bajos) | 14,25 € | 432, en almacén externo | «5 to 7 days» |
 | ☐ | **U3**, elevador de 12 V | Pololu **U3V16F12** (n.º 4945) | 1 | [Opencircuit](https://opencircuit.shop/product/12v-step-up-voltage-regulator-u3v16f12) | 14,25 € | 409, en almacén externo | «5 to 7 days» |
 | ☐ | **U4**, placa ESP32 | Joy-it **SBC-NodeMCU-ESP32**, 30 pines, **microUSB** (no la variante USB-C) | 1 (ver la nota) | [Reichelt](https://www.reichelt.com/es/es/shop/producto/modulo_wifi_y_bluetooth_nodemcu_esp32-219897) (Alemania) | 7,42 € | Disponible | 4-5 días laborables |
-| ⛔ | **U5**, radio | **NO COMPRAR TODAVÍA** | – | – | – | – | – |
+| ☐ | **U5**, radio (vuela una; la otra, de repuesto) | Ai-Thinker **RA-02** suelta: SX1278, 433 MHz, conector IPEX, **sin placa adaptadora** | 2 | [DigiKey](https://www.digikey.es/es/products/detail/ai-thinker/RA-02/16688840) (EE. UU.) | 10,13 € cada una | 1.835 | 48 h de viaje, más la aduana |
+| ☐ | **Latiguillo de U5** (uno, de repuesto) | Taoglas **CAB.011**: de U.FL (IPEX MHF1) a SMA, cable de 1,13 mm, 95 mm de largo | 2 | [DigiKey](https://www.digikey.es/es/products/detail/taoglas-limited/CAB-011/2332725) | 4,94 € cada uno | 36.638 | Igual |
 | ☐ | **U7**, conversor | Módulo **ADS1115** de 28 × 17 mm (SATKIT) | 1 | [Amazon.es](https://www.amazon.es/dp/B07DSXDS4C) | 5,27 € | En stock | Pedido hoy, 31 de diciembre |
 | ☐ | **Q1 y Q2**, transistores | Infineon **IRFU9024NPBF** (encapsulado IPAK, de patas) | 2 | [DigiKey](https://www.digikey.es/es/products/detail/infineon-technologies/IRFU9024NPBF/812405) (EE. UU.) | 2,47 € cada uno | 5.153 | 48 h de viaje, más la aduana |
 | ☐ | **F1**, fusible de 1,85 A | Bourns **MF-R185** | 1 | [DigiKey](https://www.digikey.es/es/products/detail/bourns-inc/MF-R185/259973) | 0,62 € | 3.965 | Igual |
 | ☐ | **F2**, fusible de 0,5 A | Bourns **MF-R050** | 1 | [DigiKey](https://www.digikey.es/es/products/detail/bourns-inc/MF-R050/259965) | 0,52 € | 13.496 | Igual |
 
-**Repuestos, si queréis:** un transistor, un F1 y un F2 más cuestan 3,61 € y van en el mismo envío.
+**Repuestos, si queréis:** un transistor, un F1 y un F2 más cuestan 3,61 € y van en el mismo envío. La Ra-02 y el latiguillo ya llevan uno de repuesto cada uno.
 
-**La nota de U4.** Ricardo ya tiene una placa ESP32. No sabemos si es la Joy-it: hay que mirarlo. La que se compra aquí es la segunda, la de la estación de tierra. Se miden las dos y **vuela la que coincida con la PCB**; la otra se queda en tierra, donde vale cualquiera de 30 pines.
+**La nota de U4.** Ricardo ya tiene una placa ESP32. No sabemos si es la Joy-it: hay que mirarlo. La que se compra aquí es la segunda, la de la estación de tierra. Se miden las dos y **vuela la que coincida con la PCB**; la otra se queda en tierra, donde vale cualquiera de 30 pines. Las medidas buenas son las del [plano con cotas de Joy-it](https://joy-it.net/files/files/Produkte/SBC-NodeMCU-ESP32/SBC-NodeMCU-ESP32_dimensions.png): 28,17 × 51,31 mm y filas de pines a 25,25 mm. La hoja de datos dice otra cosa, 26 × 48 mm: el fabricante se contradice, y por eso hay que medirla.
+
+**La nota de U5.** Va soldada a la PCB, así que tiene que ser la Ra-02 **sola**. La estación de tierra sigue con el [paquete de 2 con adaptador](https://www.amazon.es/dp/B07RD2JV7Y) de la lista general: no corre prisa y no va en esta compra.
+
+**La nota del latiguillo.** Es el cable que une la Ra-02 con el hilo de antena. No hemos encontrado en DigiKey uno acabado en cable suelto. Este acaba en un conector SMA, que **se corta**: quedan unos 50 mm. Al alma (el hilo del centro) se le suelda el hilo de antena de 165 mm. La malla se corta y se aísla: no toca nada. No sirven los MHF4 ni los IPEX de 3.ª o 4.ª generación: son más pequeños. El largo es una estimación sobre el modelo 3D.
+
+**¿Por qué la Ra-02 en DigiKey, si hay más baratas?** Porque su envío ya se paga por Q1 y Q2.
+
+| Tienda (fichas leídas el 24-12-2026) | Precio con IVA | Existencias | Lo que falta por saber |
+|---|---:|---|---|
+| **DigiKey** | 10,13 € | 1.835 | La aduana |
+| [Tinytronics](https://www.tinytronics.nl/en/communication-and-signals/wireless/lora/modules/ai-thinker-ra-02-lora-module-433mhz-sx1278) (Países Bajos) | 7,00 € | Más de 10 | [PENDIENTE: plazo a España; avisan de retrasos por Navidad]. Sería otro envío ahora |
+| [LaskaKit](https://www.laskakit.cz/en/ai-thinker-ra-02-sx1278-433mhz-lora-modul/) (Chequia) | 6,87 € | 12 | [PENDIENTE: si envía a España, precio y plazo]. La entrega que anuncia, el 29 de diciembre, no dice para qué país |
+| [Botnroll](https://www.botnroll.com/pt/rf-lora/3964-m-dulo-lora-433mhz-10km-sx1278-ra-02.html) (Portugal) | 7,90 € | [PENDIENTE: no las muestra] | Envío y plazo |
+| [OpenELAB](https://openelab.io/es/products/ai-thinker-ra-lora-sx1278) (Alemania) | 6,79 € | Agotada | No la vende por internet |
+
+Las dos cuestan 6,26 € más que en Tinytronics. Un envío más costaría unos 16 €.
 
 ### Cuánto cuesta
 
 | Tienda | Piezas | Envío | Total |
 |---|---:|---:|---:|
 | Opencircuit | 28,50 € | [12,50 €](https://opencircuit.shop/orderinginformation) | 41,00 € |
-| DigiKey | 6,08 € | [25,00 €](https://www.digikey.es/es/help-support/delivery-information/delivery-time-and-cost), gratis desde 75 € | 31,08 € |
+| DigiKey (Q1, Q2, F1, F2, U5 y latiguillos) | 36,22 € | [25,00 €](https://www.digikey.es/es/help-support/delivery-information/delivery-time-and-cost), gratis desde 75 € | 61,22 € |
 | Reichelt | 7,42 € | [9,95 €](https://www.reichelt.com/es/es/shop/servicio/-12_28) | 17,37 € |
 | Amazon.es | 5,27 € | 4,01 € | 9,28 € |
-| **Total** | **47,27 €** | **51,46 €** | **98,73 €** |
+| **Total** | **77,41 €** | **51,46 €** | **128,87 €** |
 
-El envío cuesta más que las piezas. Hay dos formas de ahorrar:
+**Otra forma de ahorrar: que compre el instituto en [Botland](https://botland.store/converters-step-up/22475-step-up-voltage-regulator-u3v16f5-5v-2a-pololu-4941.html)** (Polonia). Cada Pololu cuesta allí 7,13 €, hay existencias, sale en 24 horas y tarda 2-5 días; el envío, desde unos 8 €. Pero la página de envíos dice que solo atiende a empresas registradas. [PENDIENTE: preguntar al mentor si el instituto puede]
 
-1. **Pedir a la vez lo demás de DigiKey** de la [lista de la compra](../hardware/lista-de-compra.md): R20, R23, R24, R30-R35 y D7. Hacen falta con cualquier versión de la placa, y así solo se paga un envío.
-2. **Que compre el instituto en [Botland](https://botland.store/converters-step-up/22475-step-up-voltage-regulator-u3v16f5-5v-2a-pololu-4941.html)** (Polonia). Cada Pololu cuesta allí 7,13 €, hay existencias, sale en 24 horas y tarda 2-5 días; el envío, desde unos 8 €. Pero la página de envíos dice que solo atiende a empresas registradas. [PENDIENTE: preguntar al mentor si el instituto puede]
+### Lo demás de DigiKey, en el mismo pedido
+
+Cada pedido a DigiKey de menos de 75 € paga 25 € de envío. Estas piezas hacen falta de todas formas y **no cambian con la v1.1**. Si se piden ahora, no se paga otro envío.
+
+| ✔ | Referencia | Modelo y enlace | Uds. | Precio con IVA | Total | Existencias |
+|:--:|---|---|---:|---:|---:|---:|
+| ☐ | R30, R31 | [Ohmite SM104031007FE](https://www.digikey.es/es/products/detail/ohmite/SM104031007FE/824190), 1 GΩ | 2 | 6,01 € | 12,02 € | 1.319 |
+| ☐ | R33, R34, R35 | [Vishay VR37000003303JA100](https://www.digikey.es/es/products/detail/vishay-beyschlag-draloric-bc-components/VR37000003303JA100/7350821), 330 kΩ | 3 | 0,64 € | 1,92 € | 1.015 |
+| ☐ | R20, R23, R24 | [Yageo MFP-25BRD52-1K](https://www.digikey.es/es/products/detail/yageo/MFP-25BRD52-1K/2058804), 0,1 % | 3 | 0,70 € | 2,10 € | 6.044 |
+| ☐ | R32 | [Yageo MFP-25BRD52-100K](https://www.digikey.es/es/products/detail/yageo/MFP-25BRD52-100K/2058795), 0,1 % | 1 | 0,70 € | 0,70 € | 5.315 |
+| ☐ | D7 | [Vishay P6KE18CA-E3/54](https://www.digikey.es/es/products/detail/vishay-general-semiconductor-diodes-division/P6KE18CA-E3-54/2145187) | 1 | 1,23 € | 1,23 € | 12.409 |
+| ☐ | Contacto + de la batería | [Keystone 209](https://www.digikey.es/es/products/detail/keystone-electronics/209/151583) | 1 | 0,39 € | 0,39 € | 46.477 |
+| ☐ | U8 | [Adafruit 4682](https://www.digikey.es/es/products/detail/adafruit-industries-llc/4682/12822319), lector de microSD | 1 | 3,90 € | 3,90 € | 3.167 |
+| | **Suma** | | | | **22,26 €** | |
+
+**¿Se llega a los 75 € del envío gratis? No.**
+
+| | Con IVA |
+|---|---:|
+| Primera compra en DigiKey | 36,22 € |
+| Lo demás, de la tabla de arriba | 22,26 € |
+| Repuestos: un transistor, un F1 y un F2 | 3,61 € |
+| **Pedido entero** | **62,09 €** |
+| Falta hasta 75 € | 12,91 € |
+
+DigiKey no aclara si los 75 € se cuentan con IVA o sin él. Sin IVA el pedido son 51,31 € y faltarían 23,69 €. **No merece la pena rellenar** con cosas que no hacen falta. Si el equipo o el mentor necesitan algo más de allí, este es el momento: con el carrito en 75 € se ahorran los 25. [PENDIENTE: ver en el carrito cómo lo cuenta]
+
+El cable de 30 AWG **no** está en la tabla: de los seis colores de 2 m, hoy DigiKey solo tiene el blanco.
+
+**Todo junto,** la primera compra más esta tabla y los repuestos: 103,28 € de piezas y 51,46 € de envíos, **154,74 €**.
 
 ### Lo que no se ha podido comprobar
 
@@ -73,7 +118,6 @@ Se cuentan solo días laborables. En Madrid son fiesta el **25 de diciembre, el 
 
 **Los que mandan son los Pololu.** Con el 28 ya no queda ni un día libre. Si no llegan a tiempo, son las únicas piezas de las que hay [plano con cotas del fabricante](https://www.pololu.com/file/0J1921/step-up-voltage-regulator-u3v16fx-dimensions.pdf): el equipo y el mentor deciden si basta con él o si se usan las placas perforadas.
 
-- **U5** hay que decidirla pronto. La radio con adaptador que está en la lista tardaba hoy 3 días laborables en Amazon. Para medirla el 8 de enero hay que pedirla **como muy tarde el domingo 3 de enero**.
 - **Segunda tanda de PCB,** si la primera sale mal: como muy tarde, el **28 de enero**. Las cuentas están en el [informe de la PCB](../mecanica/render/informe/solucion-pcb.md#6-precio-y-plazo).
 - Con envío económico, la primera tanda habría que pedirla el 4 de enero. Con estas fechas **no llega**: hay que contar con el envío rápido.
 
@@ -103,11 +147,20 @@ Se cuentan solo días laborables. En Madrid son fiesta el **25 de diciembre, el 
 | Qué medir | Valor esperado | Dibujado en la PCB v1.0 | Se acepta | Medido |
 |---|---|---|---|---|
 | Orden de los pines, con el USB arriba y los componentes hacia ti | El del dibujo (hoja de Joy-it) | El mismo | Exacto, los 30 | |
-| Separación entre las dos filas | [PENDIENTE: el fabricante no la da] | 22,86 mm | ±0,3 mm. Si sale 25,4, no vale | |
+| Separación entre las dos filas, de centro a centro | 25,25 mm (plano de Joy-it) | 22,86 mm. Mal en la v1.0; lo corrige la v1.1 | ±0,3 mm. Si sale 22,86, no vale | |
 | Del primer pin al 15, en una fila | 35,56 mm (14 pasos de 2,54) | 35,56 mm | ±0,2 mm | |
-| Ancho y largo de la placa | 26 × 48 mm (hoja de Joy-it) | 26 × 48 mm | ±0,3 mm | |
-| Del pin de arriba al borde del USB | [PENDIENTE: el fabricante no la da] | 6,2 mm | ±0,5 mm | |
+| Ancho y largo de la placa, sin contar el USB | 28,17 × 51,31 mm (plano) | 26 × 48 mm. Mal en la v1.0; lo corrige la v1.1 | ±0,3 mm | |
+| Del centro del pin más cercano al USB al borde de la placa, por el lado del USB | 9,55 mm (plano) | 6,2 mm. Mal en la v1.0; lo corrige la v1.1 | ±0,3 mm | |
 | Grosor del pin | 0,64 mm (típico) | Agujero de 1,0 mm | 0,67 mm o menos | |
+
+**U5.** Ai-Thinker Ra-02 suelta, sin adaptador, y su latiguillo de antena.
+
+| Qué medir | Valor esperado | Dibujado en la PCB v1.0 | Se acepta | Medido |
+|---|---|---|---|---|
+| Que ponga Ra-02 y no Ra-01, y que lleve el conector dorado redondo | Ra-02, 433 MHz (410-525) | Con adaptador. Mal en la v1.0; lo corrige la v1.1 | Exacto | |
+| Largo y ancho | 17 × 16 mm (ficha de Tinytronics) | – | ±0,3 mm | |
+| Los 16 contactos del borde, encima del plano 1:1 de la v1.1 | Todos coinciden | – | Exacto | |
+| El latiguillo encaja a presión en el conector (sin soldar nada) | Sí: IPEX MHF1, igual que U.FL (ficha de Tinytronics) | – | Exacto | |
 
 **U7.** Módulo ADS1115 de SATKIT.
 
@@ -126,6 +179,7 @@ Se cuentan solo días laborables. En Madrid son fiesta el **25 de diciembre, el 
 | Qué medir | Valor esperado | Dibujado en la PCB v1.0 | Se acepta | Medido |
 |---|---|---|---|---|
 | Orden de las patas, con las letras hacia ti y las patas abajo | G, D, S (hoja de Infineon) | G, D, S | Exacto | |
+| En qué cara está la aleta de metal | En la de atrás, la contraria a las letras | En la cara contraria. Mal en la v1.0; lo corrige la v1.1 | Exacto | |
 | De la primera pata a la tercera | 4,57 mm (hoja) | 4,57 mm | ±0,2 mm | |
 | Pata: ancho × grueso, cerca de la punta | De 0,64 a 0,89 × de 0,46 a 0,61 mm (hoja) | Agujero de 1,2 mm | 0,90 × 0,65 mm o menos | |
 | Cuerpo: ancho × grueso | 6,73 × 2,39 mm como máximo (hoja) | 7,0 × 2,6 mm | Lo dibujado o menos | |
@@ -157,9 +211,9 @@ Se cuentan solo días laborables. En Madrid son fiesta el **25 de diciembre, el 
 Se hace con la **v1.1**, cuando todas las piezas estén medidas.
 
 1. Imprimir las placas A y B, cara de componentes, **al 100 %**, sin «ajustar a la página».
-2. Medir el borde en el papel: **50,8 × 61,0 mm, con ±0,3 mm**. Si no sale, la impresora ha cambiado la escala y la prueba no vale.
+2. Medir el borde en el papel: tiene que dar lo que pone el plano de la v1.1, con **±0,3 mm** (en la v1.0 eran 50,8 × 61,0 mm). Si no sale, la impresora ha cambiado la escala y la prueba no vale.
 3. Pegar el papel en un cartón y hacer los agujeros con una aguja.
-4. Pinchar U2, U3, U4 y U7, y las patas de Q1, Q2, F1 y F2. U5, cuando se decida.
+4. Pinchar U2, U3, U4 y U7, y las patas de Q1, Q2, F1 y F2. Poner U5 encima: sus 16 contactos tienen que caer sobre los del papel. Mirar que la **aleta** de Q1 y Q2 quede en la cara que dice el plano.
 5. Comprobar cuatro cosas: entran **sin forzar**; ninguna pieza monta sobre otra; ninguna se sale del borde; y **el nombre de cada pin del módulo es el mismo que el del plano**.
 6. Hacer una foto de cada placa y firmar la hoja dos personas.
 
