@@ -309,6 +309,8 @@ Las patillas de GND tardan un poco más en calentarse, porque están unidas al c
 
 ### Etapa 6. Propulsor y alta tensión (siempre lo último)
 
+<a id="paso-4-13"></a>
+
 **Paso 4.13.** El generador se mete en su caja con el resto de la alta tensión (pasos 6 a 13 del apartado 11), pero **su cable de 12 V se queda sin conectar**, con la punta tapada con termorretráctil. **No hay corriente en ningún momento.**
 
 **Paso 4.14. W42, la última soldadura.** Solo con el mentor delante, cuando todo lo demás ha pasado sus pruebas. **Sin batería, sin USB y con el tapón quitado.** Primero se suelda la masa (W43) y después el cable de 12 V (W42). **No se enciende.** Las pruebas con el generador están en [Ensayos del propulsor](montaje-y-pruebas.md#ensayos-del-propulsor-p2-a-p7).

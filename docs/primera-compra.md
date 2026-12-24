@@ -4,7 +4,7 @@ Hoja corta del 24 de diciembre de 2026. **No hay nada comprado ni medido.** Los 
 
 > **⛔ No se piden ni la PCB v1.0 ni la v1.1.** La v1.0 tenía mal las huellas de U2, U3, U4 y U5. La v1.1 las corrige, pero es de 1,6 mm, y Ricardo ha elegido placas más finas ([D8](especificacion.md#decisions-log)). La buena es la **v1.2**. Estas piezas se compran para medirlas **antes** de encargarla.
 
-**Corregido el mismo día 24:** U4 (las medidas de antes estaban mal), U5 (ya está decidida: se compra), el latiguillo de antena (faltaba) y la lista de DigiKey, para pagar un solo envío.
+**Corregido el mismo día 24:** U4 (las medidas de antes estaban mal), U5 (ya está decidida: se compra), el latiguillo de antena (faltaba), **J2, el conector del generador (nuevo)**, y la lista de DigiKey, para pagar un solo envío.
 
 **Fecha límite de esta compra: domingo 27 de diciembre de 2026.** Mejor, hoy. El porqué está en [Las fechas](#las-fechas).
 
@@ -23,6 +23,7 @@ Hace falta la cuenta y la tarjeta de un adulto. Prepara el pedido Pablo y lo rev
 | ☐ | **Q1 y Q2**, transistores | Infineon **IRFU9024NPBF** (encapsulado IPAK, de patas) | 2 | [DigiKey](https://www.digikey.es/es/products/detail/infineon-technologies/IRFU9024NPBF/812405) (EE. UU.) | 2,47 € cada uno | 5.153 | 48 h de viaje, más la aduana |
 | ☐ | **F1**, fusible de 1,85 A | Bourns **MF-R185** | 1 | [DigiKey](https://www.digikey.es/es/products/detail/bourns-inc/MF-R185/259973) | 0,62 € | 3.965 | Igual |
 | ☐ | **F2**, fusible de 0,5 A | Bourns **MF-R050** | 1 | [DigiKey](https://www.digikey.es/es/products/detail/bourns-inc/MF-R050/259965) | 0,52 € | 13.496 | Igual |
+| ☐ | **J2**, conector del generador (uno vuela; el otro, de repuesto) | Molex **2181130202**: cable PicoBlade de 2 polos, **hembra en una punta y macho en la otra**, ya engastado, 225 mm | 2 | [DigiKey](https://www.digikey.es/es/products/detail/molex/2181130202/14309339) | 3,45 € cada uno | 867 | Igual |
 
 **Repuestos, si queréis:** un transistor, un F1 y un F2 más cuestan 3,61 € y van en el mismo envío. La Ra-02 y el latiguillo ya llevan uno de repuesto cada uno.
 
@@ -31,6 +32,10 @@ Hace falta la cuenta y la tarjeta de un adulto. Prepara el pedido Pablo y lo rev
 **La nota de U5.** Va soldada a la PCB, así que tiene que ser la Ra-02 **sola**. La estación de tierra sigue con el [paquete de 2 con adaptador](https://www.amazon.es/dp/B07RD2JV7Y) de la lista general: no corre prisa y no va en esta compra.
 
 **La nota del latiguillo.** Es el cable que une la Ra-02 con el hilo de antena. No hemos encontrado en DigiKey uno acabado en cable suelto. Este acaba en un conector SMA, que **se corta**: quedan unos 50 mm. Al alma (el hilo del centro) se le suelda el hilo de antena de 165 mm. La malla se corta y se aísla: no toca nada. No sirven los MHF4 ni los IPEX de 3.ª o 4.ª generación: son más pequeños. El largo es una estimación sobre el modelo 3D.
+
+<a id="nota-j2"></a>
+
+**La nota de J2.** Es el conector que permite desenchufar el generador de alta tensión sin soldar. Se compra un cable corto que ya trae las dos mitades puestas y **se corta por la mitad**: la hembra va al lado de la placa y el macho, al del generador. Así no hace falta crimpadora. Está en esta compra para no pagar otro envío; **no afecta a las PCB** y no hay que medirlo antes de pedirlas. Los dos hilos son negros: al recibirlo se marcan con el polímetro (guía, [paso 4.13](guia-de-montaje.md#paso-4-13)). **No sirven** los que tienen la misma punta en los dos lados, como el Molex 0151340202 o el Adafruit 4922. El 2181130201 es igual, de 150 mm, pero hoy no quedan.
 
 **¿Por qué la Ra-02 en DigiKey, si hay más baratas?** Porque su envío ya se paga por Q1 y Q2.
 
@@ -49,10 +54,10 @@ Las dos cuestan 6,26 € más que en Tinytronics. Un envío más costaría unos 
 | Tienda | Piezas | Envío | Total |
 |---|---:|---:|---:|
 | Opencircuit | 28,50 € | [12,50 €](https://opencircuit.shop/orderinginformation) | 41,00 € |
-| DigiKey (Q1, Q2, F1, F2, U5 y latiguillos) | 36,22 € | [25,00 €](https://www.digikey.es/es/help-support/delivery-information/delivery-time-and-cost), gratis desde 75 € | 61,22 € |
+| DigiKey (Q1, Q2, F1, F2, U5, latiguillos y J2) | 43,12 € | [25,00 €](https://www.digikey.es/es/help-support/delivery-information/delivery-time-and-cost), gratis desde 75 € | 68,12 € |
 | Reichelt | 7,42 € | [9,95 €](https://www.reichelt.com/es/es/shop/servicio/-12_28) | 17,37 € |
 | Amazon.es | 5,27 € | 4,01 € | 9,28 € |
-| **Total** | **77,41 €** | **51,46 €** | **128,87 €** |
+| **Total** | **84,31 €** | **51,46 €** | **135,77 €** |
 
 **Otra forma de ahorrar: que compre el instituto en [Botland](https://botland.store/converters-step-up/22475-step-up-voltage-regulator-u3v16f5-5v-2a-pololu-4941.html)** (Polonia). Cada Pololu cuesta allí 7,13 €, hay existencias, sale en 24 horas y tarda 2-5 días; el envío, desde unos 8 €. Pero la página de envíos dice que solo atiende a empresas registradas. [PENDIENTE: preguntar al mentor si el instituto puede]
 
@@ -72,21 +77,24 @@ Cada pedido a DigiKey de menos de 75 € paga 25 € de envío. Estas piezas hac
 | ☐ | Kapton | [Olimex KAPTON-TAPE10MM](https://www.digikey.es/en/products/detail/olimex-ltd/KAPTON-TAPE10MM/19204468), 10 mm × 30 m | 1 | 3,16 € | 3,16 € | 3.118 |
 | | **Suma** | | | | **25,42 €** | |
 
-**¿Se llega a los 75 € del envío gratis? No.**
+**¿Se llega a los 75 € del envío gratis? Casi.**
 
 | | Con IVA |
 |---|---:|
-| Primera compra en DigiKey | 36,22 € |
+| Primera compra en DigiKey | 43,12 € |
 | Lo demás, de la tabla de arriba | 25,42 € |
 | Repuestos: un transistor, un F1 y un F2 | 3,61 € |
-| **Pedido entero** | **65,25 €** |
-| Falta hasta 75 € | 9,75 € |
+| **Pedido entero** | **72,15 €** |
+| Falta hasta 75 € | 2,85 € |
 
-DigiKey no aclara si los 75 € se cuentan con IVA o sin él. Sin IVA el pedido son 53,92 € y faltarían 21,08 €. **No merece la pena rellenar** con cosas que no hacen falta. Si el equipo o el mentor necesitan algo más de allí, este es el momento: con el carrito en 75 € se ahorran los 25. [PENDIENTE: ver en el carrito cómo lo cuenta]
+DigiKey no aclara si los 75 € se cuentan con IVA o sin él. **Hay que mirarlo en el carrito, antes de pagar:** [PENDIENTE: ver cómo lo cuenta]
+
+- **Si cuenta con IVA:** añadid **un tercer J2** (3,45 €). El pedido sube a 75,60 € y **se ahorran los 25 € del envío**. Además hace falta de verdad: es para el segundo generador, el de los ensayos en el taller.
+- **Si cuenta sin IVA:** el pedido son 59,62 € y faltan 15,38 €. **No merece la pena rellenar** con cosas que no hacen falta. Si el equipo o el mentor necesitan algo más de allí, este es el momento.
 
 El cable de 30 AWG **no** está en la tabla: de los seis colores de 2 m, hoy DigiKey solo tiene el blanco.
 
-**Todo junto,** la primera compra más esta tabla y los repuestos: 106,44 € de piezas y 51,46 € de envíos, **157,90 €**.
+**Todo junto,** la primera compra más esta tabla y los repuestos: 113,34 € de piezas y 51,46 € de envíos, **164,80 €**.
 
 ### Lo que no se ha podido comprobar
 

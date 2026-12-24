@@ -65,6 +65,7 @@ NOTAS = {
     "Hilo de antena de 165 mm": "Sale del kit de cable de silicona (sin coste aparte)",
     "Zumbador activo de 5 V": "Es ACTIVO (no necesita circuito de control)",
     "Generador ionizador de 12 V": "**Sin hoja de datos del fabricante: probarlo en P2 antes de fiarse.** 12 V, continua negativa de -6 a -8 kV, 42 x 25 x 21 mm. No el de 3,7 V y 400 kV",
+    "Conector del generador (J2)": "Hembra en una punta y macho en la otra: se corta por la mitad. No valen los de dos puntas iguales. Está en el mismo envío de DigiKey",
     "Generador ionizador de repuesto": "El mismo modelo que U10, con las mismas comprobaciones",
     "Resistencia de 1 GOhm y 10 kV": "Este modelo exacto (10 kV cada una). Plazo de 12 semanas si se agotan las existencias",
     "Resistencia de 330 kOhm y 3,5 kV": "Las VR37 de 3,5 kV; una de 0,25 W normal no vale",

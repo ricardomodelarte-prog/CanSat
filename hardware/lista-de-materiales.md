@@ -10,21 +10,21 @@ Para hacer los pedidos, usad la [lista de la compra](lista-de-compra.md): lo que
 
 | Cuenta | Total | ¿Cuenta para los 500 €? |
 |---|---:|---|
-| **1. Lo que vuela** (R14) | **392,39 €** | **Sí. Quedan 107,61 €** |
+| **1. Lo que vuela** (R14) | **395,84 €** | **Sí. Quedan 104,16 €** |
 | 2. Estación de tierra | 48,49 € | No |
-| 3. Repuestos y ensayos | 42,01 € | No |
+| 3. Repuestos y ensayos | 45,46 € | No |
 | 4. Herramientas y consumibles (con la balanza de 390 €) | 455,89 € | No |
-| Suma de las piezas | 938,78 € | |
+| Suma de las piezas | 945,68 € | |
 | 5. Envíos y aduanas | [Aparte](lista-de-compra.md#envíos-y-aduanas): no están en ningún precio | No (**supuesto**) |
 
 - El ESP32 de vuelo ya lo tienen, pero está contado a su precio de mercado (7,42 €).
 - Los paquetes cuentan enteros, aunque se use una parte: tornillería de 280 piezas, 14 telas, 50 giratorios, 10 PCB… Es lo más prudente.
-- **Parte estimada:** 6 de 96 líneas llevan «precio estimado» en la nota. Dentro de lo que vuela son 16,00 € (4 %); fuera de vuelo, 23,00 €. Un precio estimado es un valor razonable puesto por no haber encontrado uno fiable, no una oferta de una tienda.
+- **Parte estimada:** 6 de 98 líneas llevan «precio estimado» en la nota. Dentro de lo que vuela son 16,00 € (4 %); fuera de vuelo, 23,00 €. Un precio estimado es un valor razonable puesto por no haber encontrado uno fiable, no una oferta de una tienda.
 - **Sin enlace:** funda para el cable de alta tensión, enchufe del hilo, varilla de descarga. Tres enlaces son de ejemplo o no se pudieron abrir: la varilla M3 de nailon (eBay), la varilla de aluminio de la Yagi (Leroy Merlin) y la balanza de 0,001 g (RS).
 
 ### Qué ha cambiado en el coste
 
-El 23 de diciembre, con placas perforadas, lo que vuela costaba 332,48 €. El 24, con las PCB y los precios reales de los Pololu, los transistores y la radio, pasó a 380,98 €. Hoy hemos leído otra vez dos fichas dudosas y hemos puesto precio a tres piezas que faltaban:
+El 23 de diciembre, con placas perforadas, lo que vuela costaba 332,48 €. El 24, con las PCB y los precios reales de los Pololu, los transistores y la radio, pasó a 380,98 €. Hoy hemos leído otra vez dos fichas dudosas y hemos puesto precio a tres piezas que faltaban. Después se ha añadido el conector del generador:
 
 | Qué cambia | € | Cuenta |
 |---|---:|---|
@@ -34,9 +34,10 @@ El 23 de diciembre, con placas perforadas, lo que vuela costaba 332,48 €. El 2
 | Fijador de roscas | +10,99 | Pieza nueva: el frasco entero |
 | Cinta Kapton | +3,16 | Antes estaba dentro de «Consumibles de taller»: el rollo entero |
 | Dos terminales M3 | +0,30 | Pieza nueva, para W50 y W51 |
-| **Esta lista** | **392,39** | |
+| Conector del generador (J2) | +3,45 | Pieza nueva, para desenchufarlo sin soldar: 2,85 € más el 21 % de IVA. El de repuesto se cuenta aparte |
+| **Esta lista** | **395,84** | |
 
-El cambio es el del [Banco Central Europeo](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml) del 23-12-2026: 1 € son 1,0678 $ o 0,8367 £. El límite es de 500 €: sobran 107,61 €.
+El cambio es el del [Banco Central Europeo](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml) del 23-12-2026: 1 € son 1,0678 $ o 0,8367 £. El límite es de 500 €: sobran 104,16 €.
 
 ### Lo que ya no se usa
 
@@ -89,6 +90,7 @@ Subtotal del grupo: **107,60 €**
 | Referencias | Pieza y modelo | Cant. | €/ud | Subtotal | Vuela | Tienda | Nota |
 |---|---|---:|---:|---:|:--:|---|---|
 | U10 | Generador ionizador de 12 V. Módulo generador negativo de 12 V, -6 a -8 kV continua, 42 x 25 x 21 mm, 39-44 g (B0869Q6N6N) | 1 | 12,89 | 12,89 | si | [Amazon.es](https://www.amazon.es/dp/B0869Q6N6N) | Ficha de Amazon.es abierta el 23 de diciembre de 2026: 12,89 EUR, en stock, entrega gratis. La ficha del vendedor da 12 V, -6 a -8 kV continua, 42 x 25 x 21 mm: NO hay hoja de datos del fabricante. Alguna reseña dice que no arranca con poca corriente de entrada: hay que probarlo (prueba P2) antes de fiarse. Alternativa con hoja de datos: Mornsun HO5-N502D-C (12 V, -4 a -6 kV, 37 x 23 x 15 mm, 25 g), que da menos tensión. NO sirve el de 3,7 V y 400 kV (da pulsos). |
+| — | Conector del generador (J2). Molex 2181130202: cable PicoBlade de 2 polos, hembra a macho, ya engastado, 225 mm, 28 AWG | 1 | 3,45 | 3,45 | si | [DigiKey España](https://www.digikey.es/es/products/detail/molex/2181130202/14309339) | Primera compra. 867 en existencias el 24 de diciembre de 2026. Se corta por la mitad: la hembra, del lado de la placa B; el macho, del lado del generador. Hoja de Molex PS-51021-009: 1,5 A con 28 AWG, polarizado, cierre por fricción de 1,8 N como mínimo tras 30 usos, ensayado a 50 g. |
 | R30, R31 | Resistencia de 1 GOhm y 10 kV. Ohmite Slim-Mox SM104031007FE | 2 | 6,01 | 12,02 | si | [DigiKey España](https://www.digikey.es/en/products/detail/ohmite/SM104031007FE/824190) | 4,97 EUR sin IVA, 6,01 con IVA. Existencias 1.321-1.328, plazo de 12 semanas si se pide más, según un resumen de la ficha de DigiKey leído el 23 de diciembre de 2026. Cuerpo de 27,43 mm de largo y 2,54 mm de ancho, 8,64 mm de alto máx. Hoja de datos: https://www.ohmite.com/assets/images/res-slimmox.pdf. Los 10 kV por unidad salen de la hoja de datos de Ohmite, no de DigiKey. |
 | R33, R34, R35 | Resistencia de 330 kOhm y 3,5 kV. Vishay VR37000003303JA100 (0,5 W, 5 %, Ø 4,0 x 9,0 mm) | 3 | 0,64 | 1,92 | si | [DigiKey España](https://www.digikey.es/en/products/result?keywords=VR37000003303JA100) | 0,53 EUR sin IVA, 0,64 con IVA. Existencias 1.015 según un resumen de la ficha de DigiKey leído el 23 de diciembre de 2026 (la dirección es una búsqueda que lleva directa a la pieza). Hoja de datos: https://www.vishay.com/docs/28907/vr25vr37vr68.pdf. Son de 3,5 kV: una de 0,25 W normal no vale. |
 | X1 | Propulsor: hilo y anillo. Se monta en el taller con las tres líneas siguientes | 1 | 0,00 | 0,00 | si | Hecho en el taller | Sin coste propio: el coste está en el nicrom, el tubo y las varillas de nailon. La masa de 5 g (calculada) incluye el anillo, el hilo, su enchufe y las varillas de nailon. |
@@ -100,7 +102,7 @@ Subtotal del grupo: **107,60 €**
 | — | Cinta de cobre. Cinta de cobre adhesiva conductora de 10 mm x 20 m (Qrity) | 1 | 8,59 | 8,59 | si | [Amazon.es](https://www.amazon.es/dp/B0CQYK9ZMT) | Precio visible el 23 de diciembre de 2026: 8,59 EUR; no se comprobó el botón de compra. La masa de 4 g incluye el aislante. |
 | — | Cinta Kapton. Olimex KAPTON-TAPE10MM: poliimida de 10 mm x 30 m, 0,02 mm de grueso | 1 | 3,16 | 3,16 | si | [DigiKey España](https://www.digikey.es/en/products/detail/olimex-ltd/KAPTON-TAPE10MM/19204468) | 2,61 EUR sin IVA, 3,16 con IVA; existencias 3.118, leído el 24 de diciembre de 2026. Aísla la cinta de cobre del generador. Se cuenta el rollo entero. No sustituye a los 3 mm de PLA. La masa va dentro de «Cinta de cobre». Va en el mismo pedido de DigiKey. |
 
-Subtotal del grupo: **85,34 €**
+Subtotal del grupo: **88,79 €**
 
 ### Semiconductores y protección
 
@@ -210,11 +212,12 @@ Subtotal del grupo: **48,49 €**
 | — | Generador ionizador de repuesto. El mismo modelo que U10 | 1 | 12,89 | 12,89 | no | [Amazon.es](https://www.amazon.es/dp/B0869Q6N6N) | El mismo modelo que U10 (mismas dudas: sin hoja de datos del fabricante, probar en P2). Son 2 generadores en total. |
 | — | Radio de repuesto. El mismo modelo que U5 | 1 | 10,13 | 10,13 | no | [DigiKey España](https://www.digikey.es/es/products/detail/ai-thinker/RA-02/16688840) | Primera compra. Desoldar una radio de la PCB es difícil: conviene tener otra. |
 | — | Latiguillo de repuesto. El mismo modelo que el de U5 | 1 | 4,94 | 4,94 | no | [DigiKey España](https://www.digikey.es/es/products/detail/taoglas-limited/CAB-011/2332725) | Primera compra. El conector se gasta si se pone y se quita muchas veces. |
+| — | Conector del generador de repuesto. El mismo modelo que J2 | 1 | 3,45 | 3,45 | no | [DigiKey España](https://www.digikey.es/es/products/detail/molex/2181130202/14309339) | Primera compra. Aguanta 30 usos: si se afloja, se cambia. Sirve también para el generador de los ensayos. |
 | — | Transistor y fusibles de repuesto. 1 IRFU9024NPBF, 1 MF-R185 y 1 MF-R050 | 1 | 3,61 | 3,61 | no | [DigiKey España](https://www.digikey.es/es/products/detail/infineon-technologies/IRFU9024NPBF/812405) | Primera compra. Opcional. El enlace es el del transistor; los fusibles, los de F1 y F2. |
 | — | Celda 18650 de repuesto. Samsung INR18650-30Q (el segundo del paquete de 2) | 1 | 8,44 | 8,44 | no | [Reichelt (Alemania)](https://www.reichelt.com/es/es/shop/producto/celda_industrial_18650_3_6_v_3000_mah_sin_proteccion_-261045) | Es la segunda celda del mismo paquete de 2 que BT1 (16,88 EUR en total). |
 | — | Elevador ajustable para el ensayo P2. Módulo MT3608 de 2 A, ajustable (SKU 000939) | 1 | 2,00 | 2,00 | no | [Tinytronics (Países Bajos)](https://www.tinytronics.nl/en/power/voltage-converters/boost-(step-up)-converters/dc-dc-adjustable-step-up-boost-converter-mt3608-2a) | NO VUELA. Hace falta para probar el ionizador a 9, 10, 11 y 12 V: el elevador del CanSat es de 12 V fijos. 2,00 EUR con IVA, en almacén según un resumen de la ficha (no se pudo abrir con el navegador de pruebas), unos 37 x 17 mm. En Amazon.es casi todos los MT3608 figuran «No disponible». Ajustar a 12,0 V con el tornillo ANTES de conectar el generador (la ficha avisa de girar el potenciómetro a tope antes de dar tensión). Envío a España: unos 13,15 EUR sin IVA, compartido con el BME280. |
 
-Subtotal del grupo: **42,01 €**
+Subtotal del grupo: **45,46 €**
 
 ### Herramientas y consumibles
 

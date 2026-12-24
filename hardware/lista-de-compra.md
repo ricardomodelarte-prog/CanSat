@@ -8,27 +8,27 @@ Cinco cuentas que no hay que mezclar. Solo la primera tiene límite:
 
 | Cuenta | Total | ¿Cuenta para los 500 €? |
 |---|---:|---|
-| **1. Lo que vuela** (con lo que ya tenemos) | **392,39 €** | **Sí.** Quedan 107,61 € |
+| **1. Lo que vuela** (con lo que ya tenemos) | **395,84 €** | **Sí.** Quedan 104,16 € |
 | 2. Estación de tierra | 48,49 € | No |
-| 3. Repuestos y ensayos | 42,01 € | No |
+| 3. Repuestos y ensayos | 45,46 € | No |
 | 4. Herramientas y consumibles, con la balanza de 390,00 € | 455,89 € | No |
 | 5. Envíos y aduanas que hemos podido leer (faltan 9 tiendas) | 98,19 € | No (**supuesto**) |
 
 | Dinero que hay que gastar | Total |
 |---|---:|
-| Piezas, sin la balanza de 390,00 € | 541,36 € |
-| Piezas y envíos leídos, sin esa balanza | **639,55 €** |
-| Piezas y envíos leídos, con esa balanza | 1.029,55 € |
+| Piezas, sin la balanza de 390,00 € | 548,26 € |
+| Piezas y envíos leídos, sin esa balanza | **646,45 €** |
+| Piezas y envíos leídos, con esa balanza | 1.036,45 € |
 
 - **Son cifras calculadas:** no hay nada comprado.
 - Que los envíos no cuentan para los 500,00 € lo suponemos nosotros. [PENDIENTE: preguntarlo a la organización]
-- Si 500,00 € fueran **todo el dinero del equipo**, contando los envíos leídos: sin la balanza, **faltan 139,55 €**; con ella, **faltan 529,55 €**.
+- Si 500,00 € fueran **todo el dinero del equipo**, contando los envíos leídos: sin la balanza, **faltan 146,45 €**; con ella, **faltan 536,45 €**.
 
 **Ojo antes de fiarse de las cifras:**
 
 - Los **precios de las piezas no llevan envío** (ni el IVA de importación de lo que viene de fuera de la UE).
 - **39,00 € son precios estimados** (marcados con *est.*): un valor razonable, no la oferta de una tienda.
-- **3 de 96 líneas no tienen enlace de compra:** Funda para el cable de alta tensión, Enchufe del hilo, Varilla de descarga. Los motivos están en la nota de cada línea del CSV.
+- **3 de 98 líneas no tienen enlace de compra:** Funda para el cable de alta tensión, Enchufe del hilo, Varilla de descarga. Los motivos están en la nota de cada línea del CSV.
 - El **GPS BN-220** solo se encontró en UpgradeRC (31,99 €, «In stock at supplier»): ya no hay que cambiar de modelo, pero es caro y su envío no se vio.
 - Varias líneas son de un paquete mayor que lo que se usa (BMS ×5, Ra-02 ×2, celdas ×2, PCB ×10, tornillería ×280, giratorios ×50, tela ×14): el precio es el del paquete.
 - Datos leídos por resumen de un lector de páginas (no directamente): buena parte de DigiKey y Tinytronics. Las fichas de Mouser, Farnell, RS, eBay y Leroy Merlin no se pudieron abrir.
@@ -44,14 +44,16 @@ Hay que tener estas piezas en la mano **antes** de pedir las PCB, para medirlas.
 | U7 | Conversor analógico-digital de 16 bits. Módulo ADS1115 de 16 bits, dirección 0x48 (SATKIT) | Amazon.es | 5,27 € |
 | U2 | Elevador de 5 V. Pololu U3V16F5 (artículo 4941), 5 V fijos | Opencircuit (Países Bajos) | 14,25 € |
 | U3 | Elevador de 12 V. Pololu U3V16F12 (artículo 4945), 12 V fijos | Opencircuit (Países Bajos) | 14,25 € |
+| — | Conector del generador (J2). Molex 2181130202: cable PicoBlade de 2 polos, hembra a macho, ya engastado, 225 mm, 28 AWG | DigiKey | 3,45 € |
 | Q1, Q2 | Transistor MOSFET de canal P. Infineon IRFU9024NPBF (IPAK de patillas, -55 V, 11 A, canal P) | DigiKey | 4,94 € |
 | F1 | Fusible rearmable de 1,85 A. Bourns MF-R185 (30 V, disco de 12 x 3 mm) | DigiKey | 0,62 € |
 | F2 | Fusible rearmable de 0,5 A. Bourns MF-R050 (60 V, disco de 7,9 mm) | DigiKey | 0,52 € |
 | T-U1 | Placa ESP32 de 30 pines. Joy-it NodeMCU ESP32 de 30 pines (SBC-NODEMCU-ESP32) | Reichelt (Alemania) | 7,42 € |
 | — | Radio de repuesto. El mismo modelo que U5 | DigiKey | 10,13 € |
 | — | Latiguillo de repuesto. El mismo modelo que el de U5 | DigiKey | 4,94 € |
+| — | Conector del generador de repuesto. El mismo modelo que J2 | DigiKey | 3,45 € |
 | — | Transistor y fusibles de repuesto. 1 IRFU9024NPBF, 1 MF-R185 y 1 MF-R050 | DigiKey | 3,61 € |
-| | **Suma, sin envíos** | | **81,02 €** |
+| | **Suma, sin envíos** | | **87,92 €** |
 
 Los repuestos del transistor y los fusibles son opcionales. En las tablas de abajo, todas estas piezas van marcadas con **1.ª compra**: no las pidáis dos veces.
 
@@ -86,7 +88,7 @@ Subtotal: **421,60 €** (sin la balanza de 0,001 g: 31,60 €)
 
 ## Pedidos por tienda
 
-90 líneas en 14 tiendas, más las de «Tienda de electrónica cualquiera o taller». Suman **502,51 €**, con la primera compra dentro. Cada tienda cobra su envío aparte.
+92 líneas en 14 tiendas, más las de «Tienda de electrónica cualquiera o taller». Suman **509,41 €**, con la primera compra dentro. Cada tienda cobra su envío aparte.
 
 ### Amazon.es
 
@@ -166,6 +168,7 @@ Subtotal: **79,76 €** (39 líneas)
 | [ ] | U5 | Radio LoRa 433 MHz. Ai-Thinker RA-02 suelta (SX1278, 433 MHz, conector IPEX), sin placa adaptadora | 1 | 10,13 € | 10,13 € | sí | [ver](https://www.digikey.es/es/products/detail/ai-thinker/RA-02/16688840) | **1.ª compra.** **Suelta, sin adaptador:** va soldada a la PCB. Tiene que llevar conector IPEX |
 | [ ] | — | Latiguillo de la radio. Taoglas CAB.011: U.FL (IPEX MHF1) a SMA, cable de 1,13 mm, 95 mm | 1 | 4,94 € | 4,94 € | sí | [ver](https://www.digikey.es/es/products/detail/taoglas-limited/CAB-011/2332725) | **1.ª compra.** De la radio al hilo de antena. Se corta el SMA. No valen los MHF4 |
 | [ ] | U8 | Lector de tarjeta microSD de 3,3 V. Adafruit 4682 (3 V, sin regulador ni adaptador de nivel) | 1 | 3,90 € | 3,90 € | sí | [ver](https://www.digikey.es/es/products/detail/adafruit-industries-llc/4682/12822319) | De 3 V, sin regulador de 5 V. Va en el pedido de DigiKey, para no pagar un envío a Adafruit |
+| [ ] | — | Conector del generador (J2). Molex 2181130202: cable PicoBlade de 2 polos, hembra a macho, ya engastado, 225 mm, 28 AWG | 1 | 3,45 € | 3,45 € | sí | [ver](https://www.digikey.es/es/products/detail/molex/2181130202/14309339) | **1.ª compra.** Hembra en una punta y macho en la otra: se corta por la mitad. No valen los de dos puntas iguales. Está en el mismo envío de DigiKey |
 | [ ] | R30, R31 | Resistencia de 1 GOhm y 10 kV. Ohmite Slim-Mox SM104031007FE | 2 | 6,01 € | 12,02 € | sí | [ver](https://www.digikey.es/en/products/detail/ohmite/SM104031007FE/824190) | Este modelo exacto (10 kV cada una). Plazo de 12 semanas si se agotan las existencias |
 | [ ] | R33, R34, R35 | Resistencia de 330 kOhm y 3,5 kV. Vishay VR37000003303JA100 (0,5 W, 5 %, Ø 4,0 x 9,0 mm) | 3 | 0,64 € | 1,92 € | sí | [ver](https://www.digikey.es/en/products/result?keywords=VR37000003303JA100) | Las VR37 de 3,5 kV; una de 0,25 W normal no vale |
 | [ ] | — | Cinta Kapton. Olimex KAPTON-TAPE10MM: poliimida de 10 mm x 30 m, 0,02 mm de grueso | 1 | 3,16 € | 3,16 € | sí | [ver](https://www.digikey.es/en/products/detail/olimex-ltd/KAPTON-TAPE10MM/19204468) | Va en el mismo pedido que la primera compra de DigiKey: 10 mm x 30 m |
@@ -178,9 +181,10 @@ Subtotal: **79,76 €** (39 líneas)
 | [ ] | — | Contacto positivo de la 18650. Contacto de lámina Keystone 209 | 1 | 0,39 € | 0,39 € | sí | [ver](https://www.digikey.es/es/products/detail/keystone-electronics/209/151583) | Keystone **209**, de lámina |
 | [ ] | — | Radio de repuesto. El mismo modelo que U5 | 1 | 10,13 € | 10,13 € | no | [ver](https://www.digikey.es/es/products/detail/ai-thinker/RA-02/16688840) | **1.ª compra.** Desoldar una radio de la PCB es difícil: conviene tener otra. |
 | [ ] | — | Latiguillo de repuesto. El mismo modelo que el de U5 | 1 | 4,94 € | 4,94 € | no | [ver](https://www.digikey.es/es/products/detail/taoglas-limited/CAB-011/2332725) | **1.ª compra.** El conector se gasta si se pone y se quita muchas veces. |
+| [ ] | — | Conector del generador de repuesto. El mismo modelo que J2 | 1 | 3,45 € | 3,45 € | no | [ver](https://www.digikey.es/es/products/detail/molex/2181130202/14309339) | **1.ª compra.** Aguanta 30 usos: si se afloja, se cambia. Sirve también para el generador de los ensayos. |
 | [ ] | — | Transistor y fusibles de repuesto. 1 IRFU9024NPBF, 1 MF-R185 y 1 MF-R050 | 1 | 3,61 € | 3,61 € | no | [ver](https://www.digikey.es/es/products/detail/infineon-technologies/IRFU9024NPBF/812405) | **1.ª compra.** Opcional. El enlace es el del transistor; los fusibles, los de F1 y F2. |
 
-Subtotal: **65,25 €** (16 líneas)
+Subtotal: **72,15 €** (18 líneas)
 
 ### UpgradeRC (Bélgica)
 
