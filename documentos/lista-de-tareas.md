@@ -2,8 +2,6 @@
 
 Actualizada el 24 de diciembre de 2026\. El PDR ya está entregado. El diseño está aprobado. Ricardo ha decidido que el CanSat lleve **dos placas a medida (PCB)**. Lo siguiente es comprar y medir las piezas que hacen falta para encargarlas, resolver las dudas que podrían cambiar el diseño y probar el generador de alta tensión.
 
-**Esta copia del repositorio va por delante** del documento de Drive, que es del 18 de diciembre y no tiene las tareas de las placas.
-
 Los responsables salen del reparto del PDR. Las fechas son una propuesta, salvo las que se indican como oficiales. Cuando terminéis una tarea, cambiad ☐ por ☑.
 
 ## **Lo urgente: las dos placas a medida**
@@ -157,7 +155,7 @@ La organización puede pedir evidencias de los requisitos. Guardad la foto, el v
 | El ionizador no llega a 6 kV o su tensión varía demasiado | Probamos otro módulo comercial de tensión continua antes de seguir con la estructura |
 | La suelta es a unos 100 m | Usamos ciclos de 1 segundo. El vuelo demuestra que el propulsor funciona y la campana de vacío comprueba la hipótesis |
 | No hay campana de vacío | Preguntamos a una universidad o a otro instituto |
-| El CanSat pesa más de 350 g (calculamos 322 g, y 369 si todo sale en su máximo) | Batería 18500, que quita unos 13 g. No basta para el peor caso: por eso se pesa cada pieza al llegar |
+| El CanSat pesa más de 350 g (calculamos 322 g, y 369 si todo sale en su máximo; cambiará al pesar las piezas) | Batería 18500, que quita unos 13 g. No basta para el peor caso: por eso se pesa cada pieza al llegar |
 | Las piezas no están medidas el 12 de enero | No pedimos a ciegas: esperamos y soldamos más tarde |
 | Las placas llegan mal | Una pista se puentea con un cable. Si hay más fallos, segunda tanda, como muy tarde el 28 de enero: unos 38 € y una semana |
 
