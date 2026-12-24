@@ -1,0 +1,50 @@
+id;de;a;red;color;seccion;longitud_mm_est;nota
+W01;BT1.1 (portapilas +);U1.1 (protección B+);BAT+;rojo;22 AWG (0,33 mm2);60;"Del portapilas a la placa de protección; la celda NO se suelda."
+W02;BT1.2 (portapilas -);U1.2 (protección B-);BAT-;negro;22 AWG (0,33 mm2);60;
+W03;U1.3 (protección P+);F1.1 (placa B);BAT_PROT;rojo;22 AWG (0,33 mm2);70;F1 es el fusible rearmable de 1,85 A.
+W04;U1.4 (protección P-);C1.2 (placa B, GND);GND;negro;22 AWG (0,33 mm2);70;Aquí nace el GND de todo el CanSat.
+W05;F1.2 (placa B);S1.1 (interruptor general);BAT_FUS;rojo;22 AWG (0,33 mm2);90;S1 va en la tapa superior.
+W06;S1.2 (interruptor general);C1.1 (placa B);VBAT;rojo;22 AWG (0,33 mm2);90;
+W07;C1.1 (placa B, VBAT);J1.1 (tapón de armado);VBAT;rojo;22 AWG (0,33 mm2);90;J1 accesible desde fuera.
+W08;J1.2 (tapón de armado);F2.1 (placa B);BAT_HV;rojo;26 AWG (0,13 mm2);90;Rama del propulsor: sin tapón no hay corriente.
+W09;C3.1 (placa B, +5V);U4.15 (placa A, VIN);+5V;naranja;26 AWG (0,13 mm2);100;
+W10;C3.2 (placa B, GND);U4.14 (placa A, GND);GND;negro;26 AWG (0,13 mm2);100;
+W11;U4.30 (placa A, 3V3);C12.1 (placa B);+3V3;marrón;26 AWG (0,13 mm2);100;Alimenta ADS1115 y la referencia de 1,65 V.
+W12;U4.20 (placa A, GPIO21);U7.4 (placa B, SDA);SDA;amarillo;26 AWG (0,13 mm2);100;I2C: no mas largo de lo necesario.
+W13;U4.17 (placa A, GPIO22);U7.3 (placa B, SCL);SCL;verde;26 AWG (0,13 mm2);100;
+W14;U4.8 (placa A, GPIO25);R11.1 (placa B);HV_ARMAR;azul;26 AWG (0,13 mm2);100;Primera orden al transistor Q3/Q1.
+W15;U4.9 (placa A, GPIO26);R14.1 (placa B);HV_DISPARO;blanco;26 AWG (0,13 mm2);100;Segunda orden al transistor Q4/Q2.
+W16;R1.2 (placa B);U4.2 (placa A, GPIO36);BAT_MED;azul;26 AWG (0,13 mm2);100;Batería dividida entre 2.
+W17;R5.2 (placa B);U4.3 (placa A, GPIO39);TAPON_MED;azul;26 AWG (0,13 mm2);100;Detecta el tapón puesto.
+W18;R3.2 (placa B);D2.2 (LED rojo ARMADO, ánodo);LED_ARM;rojo;26 AWG (0,13 mm2);120;LED visible desde fuera.
+W19;D2.1 (LED rojo, cátodo);C1.2 (placa B, GND);GND;negro;26 AWG (0,13 mm2);120;
+W20;R21.2 (placa B);D3.2 (LED ambar GENERADOR, ánodo);LED_HV;naranja;26 AWG (0,13 mm2);120;
+W21;D3.1 (LED ambar, cátodo);C2.2 (placa B, GND);GND;negro;26 AWG (0,13 mm2);120;
+W22;R28.2 (placa A);D10.2 (LED verde estado, ánodo);LED_A;verde;26 AWG (0,13 mm2);120;
+W23;D10.1 (LED verde, cátodo);U4.14 (placa A, GND);GND;negro;26 AWG (0,13 mm2);120;
+W24;C13.1 (placa A, +5V);BZ1.1 (zumbador +);+5V;naranja;26 AWG (0,13 mm2);100;Zumbador ACTIVO de 5 V.
+W25;Q5.1 (placa A, colector);BZ1.2 (zumbador -);BZ_C;blanco;26 AWG (0,13 mm2);100;
+W26;U4.10 (placa A, GPIO27);S2.1 (interruptor de radio);RADIO_ACTIVA;azul;26 AWG (0,13 mm2);100;S2 va en la tapa superior.
+W27;S2.2 (interruptor de radio);U4.14 (placa A, GND);GND;negro;26 AWG (0,13 mm2);100;
+W28;C13.1 (placa A, +5V);U9.1 (GPS VCC);+5V;naranja;26 AWG (0,13 mm2);100;"El BN-220 trae su propio cable; si es corto, se alarga."
+W29;C13.2 (placa A, GND);U9.2 (GPS GND);GND;negro;26 AWG (0,13 mm2);100;
+W30;U4.25 (placa A, GPIO16);U9.3 (GPS TX);GPS_TX;verde;26 AWG (0,13 mm2);100;TX del GPS al RX del ESP32.
+W31;U4.24 (placa A, GPIO17);U9.4 (GPS RX);GPS_RX;azul;26 AWG (0,13 mm2);100;
+W32;C11.1 (placa A, +3V3);U6.1 (BME280 VCC);+3V3;marrón;26 AWG (0,13 mm2);80;También sirve para CSB: puente corto en el módulo U6.1-U6.5.
+W33;C11.2 (placa A, GND);U6.2 (BME280 GND);GND;negro;26 AWG (0,13 mm2);80;También para SDO: puente corto en el módulo U6.2-U6.6 (dirección 0x76).
+W34;R8.2 (placa A, SCL);U6.3 (BME280 SCL);SCL;verde;26 AWG (0,13 mm2);80;
+W35;R7.2 (placa A, SDA);U6.4 (BME280 SDA);SDA;amarillo;26 AWG (0,13 mm2);80;
+W36;C9.1 (placa A, +3V3);U8.1 (microSD 3V);+3V3;marrón;26 AWG (0,13 mm2);80;
+W37;C9.2 (placa A, GND);U8.2 (microSD GND);GND;negro;26 AWG (0,13 mm2);80;
+W38;U4.11 (placa A, GPIO14);U8.3 (microSD SCK);SD_SCK;verde;26 AWG (0,13 mm2);80;
+W39;U4.5 (placa A, GPIO35);U8.4 (microSD MISO);SD_MISO;amarillo;26 AWG (0,13 mm2);80;R9 (10 k a 3V3) ya esta en la placa A.
+W40;U4.13 (placa A, GPIO13);U8.5 (microSD MOSI);SD_MOSI;azul;26 AWG (0,13 mm2);80;
+W41;U4.28 (placa A, GPIO15);U8.6 (microSD CS);SD_CS;blanco;26 AWG (0,13 mm2);80;
+W42;FB2.2 (placa B);U10.1 (generador, +12V);HV_IN_F;violeta;26 AWG (0,13 mm2);130;El generador se conecta el ULTIMO. Hasta entonces, la punta aislada con termorretractil.
+W43;C18.2 (placa B, GND);U10.2 (generador, GND);GND;negro;26 AWG (0,13 mm2);130;También se conecta el ultimo.
+W44;R35.2 (caja de alta tensión);X1.1 (hilo);HILO;(cable de alta tensión);cable de al menos 15 kV + funda (ver lista de materiales);90;Atraviesa la placa separadora. Doble aislamiento.
+W45;R31.2 (caja de alta tensión);R32.1 (placa B);VDIV;gris;26 AWG (0,13 mm2);100;Aquí la tensión ya es de ~1,65 V (divisor de 20.001). La única R de alta tensión del tramo es R31.
+W46;X1.2 (anillo);R20.1 (placa B);ANILLO;marrón;26 AWG (0,13 mm2);140;"El anillo está a masa a través de R20 y VBIAS; D7 protege."
+W47;malla de cobre de U10 (apantallado);C18.2 (placa B, GND);GND;negro;26 AWG (0,13 mm2);130;De la nota del esquema (hoja 4): el apantallado se une a GND en UN SOLO punto, sin tocar el cable de -HV. No sale en la tabla de pines.
+W48;AE1.1 (antena, hilo flexible);U5.9 (placa A, Ra-02 ANT);ANT;(el propio hilo de la antena);hilo flexible de la antena (AE1, lista de materiales);165;Es la antena misma: 165 mm exactos (especificación) desde la soldadura hasta la punta, sin cable añadido (apartado 8.1). NUNCA encender la radio sin ella.
+W49;U10.3 (generador, salida −HV);R33.1 (caja de alta tensión);HV_OUT;(cable de alta tensión);cable de al menos 15 kV + funda (ver lista de materiales);50;Dentro de la caja de alta tensión. Si el generador trae su cable de salida, se usa ese, recortado. Lejos del cable de 12 V. Se conecta con el generador, antes que W42 (paso 4.14).

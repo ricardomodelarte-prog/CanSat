@@ -316,6 +316,14 @@ def coherencia():
     except Exception as e:  # noqa: BLE001
         anotar("FALLO", "dibujos de cableado", repr(e))
 
+    # La guia de montaje: posiciones de las piezas (de los archivos de KiCad de las PCB) y tabla de cables
+    c, txt = correr([VENV_PY, "tools/placas.py", "--comprobar"])
+    anotar("OK" if c == 0 else "FALLO", "guia de montaje: posiciones de las piezas = placas de KiCad",
+           "" if c == 0 else "ejecuta tools/placas.py. " + txt.strip()[-300:])
+    c, txt = correr([VENV_PY, "-c", "import sys; sys.path.insert(0, 'tools'); import dibujos; sys.exit(not dibujos.tabla_en_la_guia())"])
+    anotar("OK" if c == 0 else "FALLO", "guia de montaje: tabla de cables al dia",
+           "" if c == 0 else "ejecuta tools/dibujos.py. " + txt.strip()[-300:])
+
     c, txt = correr([sys.executable, "tools/masa.py"])
     linea = next((l for l in txt.splitlines() if "nominal" in l.lower()), txt.strip().splitlines()[-1] if txt.strip() else "")
     anotar("OK" if c == 0 else "FALLO", "masa (tools/masa.py)", linea.strip())

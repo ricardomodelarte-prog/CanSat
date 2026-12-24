@@ -9,7 +9,7 @@ Esta guía explica cómo montar el CanSat con propulsor iónico y la estación d
 0. [Cómo leer esta guía](#0-como-leer-esta-guia)
 1. [Herramientas y materiales](#1-herramientas-y-materiales)
 2. [Preparación de las piezas](#2-preparacion-de-las-piezas)
-3. [Distribución de las placas perforadas](#3-distribucion-de-las-placas-perforadas)
+3. [Las dos placas](#3-distribucion-de-las-placas)
 4. [Orden de soldadura](#4-orden-de-soldadura)
 - [Dibujo de cableado](#dibujo-de-cableado)
 5. [Tabla de cables](#5-tabla-de-cables)
@@ -31,21 +31,22 @@ Esta guía explica cómo montar el CanSat con propulsor iónico y la estación d
 
 ## 0. Cómo leer esta guía
 
+> **No hay nada comprado, montado ni ensayado.** Esta guía sale del diseño con dos PCB a medida: el modelo en 3D, los archivos de KiCad y las hojas de datos. Las placas son las de la **v1.2** ([decisión D8](especificacion.md#decisions-log)). **La v1.0 y la v1.1 no se piden.** Si al medir las piezas cambia algo, se vuelven a ejecutar `tools/placas.py` y `tools/dibujos.py`, que rehacen las tablas de esta guía.
+
 - Cada paso dice **qué se hace**, **cómo saber que está bien** (con el valor del polímetro cuando se puede) y **el error típico**.
-- **PENDIENTE DE MEDIR** significa que ese dato no está en la especificación ni en ninguna hoja de datos que hayamos leído: hay que medirlo con la pieza real. **est.** significa estimado: sale de un cálculo o de un vendedor, no de una medida nuestra.
+- **[PENDIENTE: …]** significa que ese dato falta: hay que medirlo con la pieza real o decidirlo. **est.** significa estimado: sale de un cálculo o de un vendedor, no de una medida nuestra.
 - Los nombres de las piezas (R1, Q1, U4...) son los del esquema ([`hardware/cansat.pdf`](../hardware/cansat.pdf) y [`hardware/tierra.pdf`](../hardware/tierra.pdf)). Qué patilla va a qué red está en la [tabla de pines](tabla-de-pines.md). **Si algo de esta guía no coincide con el esquema, manda el esquema** y se avisa a Ricardo.
-- Las **piezas impresas todavía no existen**: Ricardo y Jorge las diseñan en Onshape. Todo lo que dependa de ellas está marcado como «cuando estén las piezas» (apartado 11).
-- La distribución de las placas (apartado 3) y la posición de las piezas dentro del cuerpo son una **propuesta**. Hay que comprobarla con las piezas reales antes de cortar o soldar de verdad (es la tarea P8 de la [especificación](especificacion.md)).
+- El orden de montaje (apartado 11) son **32 pasos comprobados en el modelo 3D**: cada pieza entra sin chocar con las que ya están puestas. Con las piezas de verdad todavía no se ha probado.
 
 **Mapa de piezas.** El CanSat se monta con estas partes:
 
 | Parte | Qué lleva | Cómo se monta |
 |---|---|---|
-| **Placa A** (control y radio) | ESP32 (U4), radio Ra-02 (U5) y sus condensadores y resistencias | Placa perforada |
-| **Placa B** (alimentación y medida) | Elevadores de 5 V (U2) y 12 V (U3), fusibles, transistores de corte (Q1-Q4), ADS1115 (U7) y la referencia de 1,65 V | Placa perforada |
-| **Sueltos** | Batería, placa de protección (U1), interruptores S1 y S2, tapón J1, LED D2, D3 y D10, zumbador BZ1, BME280 (U6), microSD (U8), GPS (U9) | Fijados al cuerpo y unidos con cables |
-| **Zona de alta tensión** | Generador (U10), resistencias R30, R31, R33-R35 | Caja aislada. **Se conecta el último** |
-| **Propulsor** | Hilo y anillo (X1) | Abajo, dentro del conducto |
+| **Placa A** (control y radio) | ESP32 (U4), radio Ra-02 (U5), sus condensadores y resistencias, y los filtros C5 y C6 | PCB a medida, en un carril del núcleo |
+| **Placa B** (alimentación y medida) | Elevadores de 5 V (U2) y 12 V (U3), fusibles, transistores de corte (Q1-Q4), ADS1115 (U7) y la referencia de 1,65 V | PCB a medida, en el carril de enfrente |
+| **Tapa superior** | Interruptores S1 y S2, tapón J1, LED D2, D3 y D10, zumbador BZ1, GPS (U9) y microSD (U8) | Cada pieza en su hueco; cables cortos a las placas |
+| **Núcleo** | Batería 18650, protección (U1), BME280 (U6) y la caja de alta tensión: generador (U10), R30, R31 y R33-R35 | Una sola pieza impresa. **El cable de 12 V del generador (W42) se suelda el último** |
+| **Conducto** | Hilo y anillo (X1) | Abajo, debajo del separador |
 
 <a id="1-herramientas-y-materiales"></a>
 
@@ -55,7 +56,7 @@ Esta guía explica cómo montar el CanSat con propulsor iónico y la estación d
 
 | Qué | Para qué | Nota |
 |---|---|---|
-| Soldador con regulación de temperatura (o estación de soldadura) y punta fina | Soldar | Sin regulación se quema todo. Temperatura orientativa (mirad la ficha del estaño): unos 300-330 °C con estaño con plomo y unos 340-370 °C sin plomo (est.) |
+| Soldador con regulación de temperatura (o estación de soldadura) y punta fina (de 1 mm o menos) | Soldar. La radio tiene contactos cada 2 mm | Sin regulación se quema todo. Temperatura orientativa (mirad la ficha del estaño): unos 300-330 °C con estaño con plomo y unos 340-370 °C sin plomo (est.) |
 | Estaño de 0,8 mm con fundente (lista de materiales: 100 g) | Soldar | Con plomo o sin plomo. Con plomo: ventilación y lavarse las manos después. Sin plomo: necesita más temperatura y queda más mate |
 | Soporte del soldador con esponja o malla de latón | Limpiar la punta | Limpiar antes de cada soldadura |
 | Malla desoldadora (trenza) | Quitar estaño de más | |
@@ -72,12 +73,18 @@ Esta guía explica cómo montar el CanSat con propulsor iónico y la estación d
 | Qué | Para qué |
 |---|---|
 | **Polímetro** con modo de continuidad (pitido), tensión continua (DC) y resistencia | Todas las comprobaciones de este documento |
-| Calibre (pie de rey) y regla | Medir piezas y la separación de 12 mm |
+| Calibre (pie de rey) y regla | Medir los módulos antes de pedir las placas, el grosor de las placas y la separación de 12 mm |
 | **Balanza** (ver apartado 14) | Pesar piezas |
 | Lupa o cámara del móvil | Mirar las soldaduras de cerca |
 | Cuaderno | Apuntar los números |
 
-**Para el cable y los acabados**: cable de silicona de 26 AWG de varios colores, cable de silicona de 22 AWG rojo y negro para la batería, cinta Kapton, termorretráctil, bridas pequeñas, barniz, cianoacrilato y tornillería M3 (todo en la [lista de materiales](../hardware/lista-de-materiales.md)).
+**Para el cable y los acabados** (todo en la [lista de materiales](../hardware/lista-de-materiales.md)):
+
+- Cable de silicona de **30 AWG** en seis colores. Es muy fino: 0,8 mm con su funda.
+- Cable de silicona de **22 AWG** rojo y negro, para el camino de la batería.
+- Latiguillo de antena Taoglas CAB.011, cinta Kapton, termorretráctil fino y bridas.
+- Fijador de roscas **desmontable (azul)**, silicona **neutra**, cianoacrilato, barniz y tornillería M3.
+- Dos tiras de cartón o plástico: una de **0,8 mm** de grueso (para apoyar el ESP32) y otra de **12 mm** de ancho (para la separación del hilo). Se comprueban con el calibre.
 
 **Para la alta tensión**: la **varilla de descarga** y el material que pide [seguridad](montaje-y-pruebas.md#seguridad-de-alta-tension). Se cita aquí para que esté en la mesa, pero no se usa hasta el apartado 9 y siempre con el mentor.
 
@@ -106,7 +113,7 @@ Las resistencias de 1 GΩ (R30, R31) llevan el valor impreso y **no se miden con
 
 ### 2.2. Diodos, LED, condensadores y supresores: polaridad
 
-**Qué se hace.** Antes de soldar cualquier pieza con polaridad, mira el dibujo y marca en la placa o en el esquema hacia dónde va.
+**Qué se hace.** Antes de soldar cualquier pieza con polaridad, mira el dibujo y busca en la placa la marca que dice hacia dónde va: el +, la banda o la patilla 1.
 
 ![Patillas y polaridad](img/patillas.png)
 
@@ -125,7 +132,7 @@ Las resistencias de 1 GΩ (R30, R31) llevan el valor impreso y **no se miden con
 
 **Qué se hace.** Comprueba qué patilla es cuál **antes de soldar**, mirando la pieza **de frente** (la cara con las letras hacia ti, las patillas hacia abajo).
 
-- **IRF9540N** (Q1 y Q2), canal P, TO-220: de izquierda a derecha **G (puerta, patilla 1), D (drenador, patilla 2), S (fuente, patilla 3)**. La chapa metálica es D. Comprueba que pone **IRF9540N** y no IRF540N (ese es de canal N y no sirve).
+- **IRFU9024N** (Q1 y Q2), canal P, IPAK: de izquierda a derecha **G (puerta, patilla 1), D (drenador, patilla 2), S (fuente, patilla 3)**. La chapa de metal queda **detrás** y también es D: no puede tocar nada. Comprueba que pone **FU9024N** y no FU024N (ese es de canal N y no sirve).
 - **BC547B** (Q3, Q4 y Q5), TO-92: con la cara **plana** hacia ti, de izquierda a derecha **C (colector, 1), B (base, 2), E (emisor, 3)**.
 
 **Está bien si** el esquema (`Q1.1 = G`, `Q1.2 = D`, `Q1.3 = S`; `Q3.1 = C`, `Q3.2 = B`, `Q3.3 = E`) coincide con lo que has mirado. En el esquema, S de Q1 va a +12V_HV (viene del elevador) y D de Q1 va a la fuente de Q2.
@@ -134,82 +141,74 @@ Las resistencias de 1 GΩ (R30, R31) llevan el valor impreso y **no se miden con
 
 ### 2.4. Módulos: qué mirar al recibirlos
 
+Las PCB no se pueden cambiar a mano. **Por eso los módulos se miden antes de pedir las placas**, con la [hoja de medidas](../documentos/imprimir/hoja-de-medidas-pcb.pdf).
+
 | Módulo | Comprobar |
 |---|---|
-| **ESP32 (U4)** | De **30 pines** (no 38) y con los nombres impresos como los de la [tabla de pines](tabla-de-pines.md). Cuenta las patillas desde la antena. **Antes de soldar, comprobad que los nombres impresos en vuestra placa coinciden** |
-| **Ra-02 (U5)** | De **433 MHz** (hay versiones de 868 y 915 MHz iguales por fuera) y con adaptador de 2,54 mm |
+| **ESP32 (U4)** | Joy-it SBC-NodeMCU-ESP32, de **30 pines** (no 38), con los nombres impresos como los de la [tabla de pines](tabla-de-pines.md). **Distancia entre las dos filas de pines: 25,25 mm** según el plano. La hoja de datos dice otra cosa: [PENDIENTE: medirlo]. Si salen 22,86 mm, la placa no vale |
+| **Ra-02 (U5)** | Módulo **suelto**, sin adaptador, con 16 contactos en los bordes y conector de antena. De **433 MHz**: hay otros de 868 y 915 MHz iguales por fuera. Que los contactos caigan sobre el plano 1:1 |
 | **BME280 (U6)** | Que sea BME280 y no BMP280 (el BMP280 no mide humedad). La prueba `02_bme280` lo confirma |
-| **ADS1115 (U7)** | Que sea ADS1115 y no ADS1015. Dirección 0x48 con ADDR a GND |
+| **ADS1115 (U7)** | Que sea ADS1115 y no ADS1015. Placa de 28 × 17 mm (se vende otra de 30 × 20) y el orden de sus 10 pines |
 | **microSD (U8)** | De 3,3 V **sin** regulador de 5 V |
 | **GPS BN-220 (U9)** | Trae su cable. No el BN-220T ni el «Dual» |
-| **Pololu U3V16F5 (U2)** | El de 5 V fijo. El orden de sus tres patillas (VIN, GND, VOUT) **hay que comprobarlo con la serigrafía** de vuestro módulo |
+| **Pololu U3V16F5 (U2) y U3V16F12 (U3)** | Son iguales por fuera: márcalos con rotulador, «5 V» y «12 V». Con los componentes hacia ti y las patillas abajo, de izquierda a derecha: **VOUT, GND, VIN**. Mira el rótulo: fue el error de la v1.0 de las placas |
 | **Placa de protección (U1)** | Cuatro pads B+, B−, P+, P−; solo protección (no un cargador TP4056) |
-| **Generador (U10)** | Módulo comercial cerrado. **No se abre ni se modifica.** Se guarda aparte, con su cable de 12 V sin conectar |
+| **Generador (U10)** | Módulo comercial cerrado. **No se abre ni se modifica.** Se guarda aparte, sin conectar |
 
-**Está bien si** cada módulo es el de la lista y lo apuntas en el cuaderno (foto de la serigrafía incluida).
+**Está bien si** cada módulo es el de la lista y lo apuntas en el cuaderno (foto del rótulo incluida).
 
-**Error típico.** Soldar sin leer la serigrafía: dos módulos del mismo nombre pueden tener las patillas en otro orden.
+**Error típico.** Soldar sin leer el rótulo: dos módulos del mismo nombre pueden tener las patillas en otro orden.
 
-### 2.5. MT3608 (U3): ajustar a 12,0 V **antes de conectar nada**
+### 2.5. Elevador de 12 V (U3): no se ajusta, se comprueba
 
-El MT3608 viene sin ajustar: puede dar una tensión mucho mayor que 12 V. Si se suelda sin ajustar, puede romper C16 (25 V), los transistores o el generador. **Se ajusta primero, solo, sobre la mesa.**
+El **U3V16F12** da **12 V fijos**: no tiene tornillo. Aun así, se prueba **solo, sobre la mesa**, antes de soldarlo. Si estuviera cambiado por el de 5 V, o al revés, se vería aquí y no con la placa hecha.
 
-**Qué se hace.**
+1. Con el módulo suelto y **nada conectado a su salida**, alimenta VIN y GND con 3,7 a 5 V. Mira la polaridad dos veces.
+2. Polímetro en tensión continua, 20 V, entre **VOUT y GND**.
+3. Haz lo mismo con U2.
 
-1. Con el módulo suelto y **nada conectado a su salida** (ni generador, ni la placa), alimenta la entrada (IN+ e IN−) con la batería o con una fuente de 3,7 a 5 V. Mira la polaridad dos veces.
-2. Polímetro en tensión continua (DC), 20 V, en **OUT+ y OUT−**.
-3. Gira poco a poco el tornillo del ajuste con un destornillador pequeño de plástico. Si la tensión sube, sigue en ese sentido hasta 12,0 V; si baja, gira al revés.
-4. Quita la alimentación, espera unos segundos y vuelve a dar: tiene que volver a salir **12,0 V**.
-5. Fija el tornillo con una gota de **barniz** (el esquema lo pide) para que las vibraciones no lo muevan.
+**Está bien si** U3 da **12 V** (11,5 a 12,5 V, est.) y U2 da **5 V** (4,8 a 5,2 V, est.).
 
-**Está bien si** el polímetro marca **12,0 V** (entre 11,9 y 12,1 V) con la salida sin carga.
+**Error típico.** Alimentarlo por VOUT: se estropea.
 
-**Error típico.** Girar demasiado rápido y pasarse de tensión; o ajustar con la placa ya montada y el generador conectado.
+El elevador ajustable **MT3608 no vuela**, porque no cabe. Se queda en el taller para el [ensayo P2](montaje-y-pruebas.md#ensayos-del-propulsor-p2-a-p7), que necesita varias tensiones.
 
 ### 2.6. Cable y fusibles
 
-- Corta los cables a la longitud de la [tabla de cables](#5-tabla-de-cables) **más 20 mm de sobra** (las longitudes son estimadas), pela 3 mm y estaña la punta (se pone un poco de estaño en el cobre). Un cable estañado se suelda mucho mejor.
+- **Corta cada cable a la medida de la columna «Cortar a»** de la [tabla de cables](#5-tabla-de-cables). Ya incluye 5 mm de más para las dos puntas. **No dejes más sobra:** los cables van justos y un bucle de 20 mm no cabe.
+- Pela 2 mm en cada punta, retuerce los hilos y ponles estaño. El cable debe pasar por su agujero sin forzarlo.
+- El cable de 30 AWG se rompe si se dobla muchas veces en el mismo sitio. La silicona aguanta el calor del soldador; el cobre, tan fino, no aguanta los tirones.
 - F1 (1,85 A) y F2 (0,5 A) son **fusibles rearmables**: se parecen. Márcalos con rotulador y comprueba la referencia en la bolsa (Bourns MF-R185 y MF-R050). No tienen polaridad.
 
-<a id="3-distribucion-de-las-placas-perforadas"></a>
+<a id="3-distribucion-de-las-placas"></a>
 
-## 3. Distribución de las placas perforadas
+## 3. Las dos placas
 
-> **Es una propuesta.** Está calculada con piezas de las que solo conocemos algunas medidas. **Comprobadla con las piezas reales** colocándolas encima de la placa sin soldar antes de cortar nada. Si cambia algo, se vuelve a ejecutar `tools/dibujos.py` y se rehacen los dibujos.
-
-**Qué respeta la propuesta**
+Son dos PCB de **2 caras, de 50,8 × 60,96 mm**. El grosor está en la [decisión D8](especificacion.md#decisions-log) de la especificación. Las pistas ya unen las piezas: **no hay puentes que hacer a mano**. Solo se sueldan las piezas y los cables.
 
 | Condición | Cómo se cumple |
 |---|---|
-| **Zona de alta tensión separada** y con distancias de aislamiento | La alta tensión **no está en ninguna de las dos placas**: va en una caja aparte con paredes de 3 mm de PLA macizo (el esquema pide 20 mm de aire o 3 mm de PLA macizo hasta cualquier otra pieza) |
-| **ADS1115 y su referencia cerca** | U7 está en la parte baja de la placa B, junto a R23, R24, C19 y C20 (referencia de 1,65 V) y a las resistencias de medida |
-| **Radio lejos del elevador** | La Ra-02 (U5) está en la placa A y el MT3608 (U3) en la placa B, en lados opuestos del cuerpo, con la batería y la caja de alta tensión en medio (unos 30 mm entre placas según la planta) |
-| Superficie de placa del reparto de masa | Cada placa propuesta mide 22 × 26 agujeros, unos 57 × 67 mm (≈ 38 cm²), así que son ≈ 76 cm² en total (antes se suponían 48 cm²). `masa.csv` ya cuenta los 76 cm² (20-26 g, est.) y con ellos sale la masa nominal de 311,8 g: probablemente no hará falta lastre (apartado 14) |
-
-**Qué hay que comprobar**
-
-1. **Altura de las piezas.** Las piezas altas (ESP32 con sus zócalos, módulos, electrolíticos y los IRF9540N) tienen que ir en la franja central de cada placa (las rayas del dibujo): con el cuerpo de 63,6 mm por dentro y la placa a 15 mm del eje (suposición), hay sitio para unos 10 mm de altura (est.) y menos hacia los bordes. **La altura real del ESP32 con zócalos es PENDIENTE DE MEDIR**; si no cabe, se suelda la placa directamente, sin zócalo.
-2. **Tamaño de los módulos.** El ESP32 se dibujó de 51,5 × 28,3 mm (las fuentes difieren entre sí) y la separación entre sus dos filas de pines en 10 agujeros (25,4 mm): **PENDIENTE DE MEDIR con vuestra placa**. Ra-02 (10 × 7 agujeros), ADS1115 (11 × 7), MT3608 (15 × 7, de pie) y Pololu (5 × 3) son **estimados**.
-3. **Altura total.** Las placas de 67 mm caben en los 70,6 mm que quedan tras la placa separadora, con unos 3 mm de margen (est.).
+| **Alta tensión separada** | No está en ninguna de las dos placas: va en una caja aparte, con paredes de 3 mm de PLA macizo. A las placas solo llegan las dos medidas, ANILLO y VDIV |
+| **ADS1115 y su referencia cerca** | U7 está en la placa B, junto a la referencia de 1,65 V (R23, R24, C19 y C20) y a las resistencias de medida |
+| **Radio lejos del elevador** | La Ra-02 va en la placa A y el elevador de 12 V en la B: en lados opuestos, con la batería y la caja en medio |
+| **Filtros junto a quien mide** | C5 y C6 están en la placa A, al lado del ESP32, que es quien lee la batería y el tapón |
 
 ### 3.1. Vista desde arriba y de lado
 
-![Planta propuesta](img/planta.png)
+![Interior del CanSat en el modelo 3D](img/interior.jpg)
 
-![Corte lateral propuesto](img/corte-lateral.png)
+![Planta](img/planta.png)
+
+![Corte lateral](img/corte-lateral.png)
 
 ### 3.2. Placa A (control y radio)
-
-**Cuadrícula:** 22 columnas (letras A a V) × 26 filas (números 1 a 26), agujeros cada 2,54 mm. Las letras y números del dibujo son los de la **cara de componentes**; en la cara de soldadura se ven al revés (en espejo).
 
 ![Placa A, cara de componentes](img/placa-A-componentes.png)
 
 ![Placa A, cara de soldadura (espejo)](img/placa-A-soldadura.png)
 
-- **ESP32 (U4)** en el centro, con la antena a la izquierda y el USB a la derecha. Fila de arriba: patillas 16 a 30; fila de abajo: patillas 1 a 15 (contadas desde la antena).
-- **Ra-02 (U5)** arriba, con C7 y C8 pegados a ella.
-- Abajo, los condensadores y resistencias de los módulos que van sueltos (microSD, BME280, GPS).
-- **Cada cable que sale de la placa se suelda a la patilla de un componente de la misma red** (por ejemplo, el GPS_TX va a la patilla del ESP32 U4.25). Así no hacen falta regletas.
+- **ESP32 (U4):** la antena mira al borde de abajo y el USB, hacia los agujeros de los cables. Queda casi pegado a la placa, a **0,8 mm**.
+- **Ra-02 (U5):** suelta, soldada por los bordes. El conector de antena mira hacia C8.
 
 ### 3.3. Placa B (alimentación y medida)
 
@@ -217,73 +216,104 @@ El MT3608 viene sin ajustar: puede dar una tensión mucho mayor que 12 V. Si se 
 
 ![Placa B, cara de soldadura (espejo)](img/placa-B-soldadura.png)
 
-- Arriba: **alimentación de 5 V** (F1, U2, D1, C1-C4) y R3.
-- A la izquierda y en el centro: el **MT3608 (U3) de pie**, y a su derecha el **resto de la rama de 12 V** (F2, FB1, C15-C17, D4), la **vigilancia** (R1, R2, C5, R5, R6, C6) y el **mando de los transistores** (Q1-Q4 y sus resistencias).
-- Abajo: **ADS1115 (U7)** con la **referencia de 1,65 V** y las resistencias de medida (R20, R23-R26, R32, C19-C23, D5-D9).
+- **F1 y F2 van tumbados**, con las patas y su doblez a la vista. No los aprietes contra la placa: es su altura normal.
+- **U2 y U3 van de pie**, cada uno en su sitio. Son iguales por fuera y no se pueden cambiar.
+- Once piezas llevan el nombre **solo por detrás**, porque delante no cabe: Q1, R5, R10, R11, R14, R17, R18, R20, R21, R23 y R25. Para esas, usa el dibujo de arriba.
 
-La [tabla de posiciones](#apendice-a-posicion-de-cada-pieza-en-las-placas) dice en qué agujero va cada patilla.
+**Cómo se leen los dibujos.** Cada pieza está en su sitio y a escala. El **círculo rojo** es la patilla 1. El **número azul** es el agujero de ese cable: 09 es el W09. **Cada cable se suelda en el agujero que lleva su número**, no en la patilla de una pieza. La posición exacta de cada patilla está en el [Apéndice A](#apendice-a-posicion-de-cada-pieza-en-las-placas).
 
-**Está bien si** al colocar las piezas reales sin soldar no hay dos que se toquen y los módulos no sobresalen de la placa. **Error típico:** soldar sin probar que cabe el ESP32 y descubrir que sus filas están a otra distancia.
+### 3.4. Antes de pedir y al recibir las placas
+
+**Antes de pedir: la prueba de papel.** Imprime las [plantillas a tamaño real](../documentos/imprimir/plantillas-placas-1a1.pdf) al 100 %, sin ajustar a la página. Mide la regla dibujada: debe dar 50 mm. Pega la hoja en un cartón y pincha en ella los módulos y una pieza de cada clase.
+
+**Está bien si** todas las patillas caen en el centro de su agujero y ninguna pieza se sale del borde. **Si algo no coincide, no se pide la placa.** Se avisa a Ricardo.
+
+**Al recibirlas**, antes de soldar nada:
+
+1. Lee la versión escrita en la placa: tiene que poner **v1.2 1.0 mm**. No sirven la v1.0 ni la v1.1.
+2. Mide el grosor con el calibre: **entre 0,9 y 1,1 mm**. Pesa cada placa. Apúntalo.
+3. Métela en la **prueba de carril** (apartado 11.1). Tiene que bajar con la mano, sin forzar, y moverse menos de 0,7 mm. Si no entra, no lijes la placa: avisa a Ricardo.
+4. Con el polímetro en pitido, comprueba que **no hay corto** entre GND y cada una de estas redes: batería (VBAT), 5 V, 3,3 V y 12 V.
+
+**Error típico.** Soldar en la primera placa y descubrir después que tenía un corto de fábrica. Vienen cinco de cada una: aparta la que falle.
 
 <a id="4-orden-de-soldadura"></a>
 
 ## 4. Orden de soldadura
 
-**Regla general.** Se suelda **de lo bajo a lo alto**: primero las piezas planas (resistencias y diodos), luego las cerámicas pequeñas, los zócalos y regletas, los transistores y, al final, lo alto (electrolíticos, módulos). Así la placa se apoya plana al darle la vuelta.
+**Regla general.** Dentro de cada etapa se suelda **de lo bajo a lo alto**: resistencias y diodos, cerámicos pequeños, transistores y, al final, electrolíticos, fusibles y módulos. Así la placa se apoya plana al darle la vuelta.
 
-**Regla de oro del orden.** La **alimentación va primero** y **se comprueba antes de seguir**. Cada etapa termina con una comprobación del apartado 6; no se pasa a la siguiente hasta que da el valor esperado. El **generador va siempre el último**.
+**Regla de oro del orden.** La **alimentación va primero** y **se comprueba antes de seguir**. Cada etapa termina con una comprobación del apartado 6. No se pasa a la siguiente hasta que da el valor esperado. **El cable de 12 V del generador va siempre el último.**
+
+**Los módulos van soldados, sin zócalos:** con zócalo no caben. Por eso se prueban sueltos **antes** (apartado 2.4 y [pruebas módulo a módulo](montaje-y-pruebas.md#pruebas-modulo-a-modulo)). Desoldar un ESP32 es difícil y puede levantar las pistas.
 
 ![Cómo es una soldadura](img/soldaduras.png)
 
 **Cómo se suelda una pata (todas las veces igual)**
 
 1. Mete la pieza por la cara de componentes y dobla un poco las patas para que no se caiga.
-2. Calienta **a la vez** la pata y la isla de cobre con la punta, unos 2 s.
+2. Calienta **a la vez** la pata y el anillo de cobre con la punta, unos 2 s.
 3. Acerca el estaño al punto de contacto (**no a la punta**) hasta que fluya y forme un cono. Retira el estaño, luego el soldador.
-4. No muevas la pieza hasta que se enfríe (unos 3 s). Corta la pata sobrante.
-5. **Está bien si** la soldadura es brillante, con forma de volcán y cubre la isla. **Errores típicos:** soldadura fría (mate, en bola), demasiado estaño, puente entre dos islas.
+4. No muevas la pieza hasta que se enfríe (unos 3 s). Corta la pata sobrante: por detrás puede asomar **1 mm como mucho**. Las patas largas chocan con la batería o con la caja.
+5. **Está bien si** la soldadura es brillante, con forma de volcán y cubre el anillo. **Errores típicos:** soldadura fría (mate, en bola), demasiado estaño, puente entre dos anillos.
+
+Las patillas de GND tardan un poco más en calentarse, porque están unidas al cobre grande de la placa.
 
 ### Etapa 1. Alimentación de 5 V (placa B)
 
-**Paso 4.1. Cortar y preparar las placas.** Corta dos placas de 22 × 26 agujeros (con una sierra fina, tronzándolas con cuidado) y lija los bordes. Marca las columnas con letras y las filas con números con un rotulador permanente. **Está bien si** los agujeros de las esquinas están enteros. **Error típico:** cortar por una fila de agujeros y dejar la última sin isla.
+**Paso 4.1. Piezas de 5 V.** Suelda D1 (banda donde indica el apartado 2.2), C2 y C4; después C1 y C3 (pata larga en la patilla 1), F1 **tumbado** y U2 de pie. **Error típico:** D1 al revés, o poner U3 en el sitio de U2.
 
-**Paso 4.2. Piezas bajas de la placa B (5 V).** Suelda F1, D1 (banda donde indica el apartado 2.2), C2, C4. Después, los electrolíticos C1 y C3 (+ a VBAT y +5V respectivamente) y la tira de pines para U2. **Está bien si** al mirar la placa de soldadura (espejo) las patillas coinciden con el dibujo. **Error típico:** D1 al revés.
+**Paso 4.2. Comprobaciones 1 y 2** (apartado 6), sin batería. **No pases a la batería hasta que den bien.**
 
-**Paso 4.3. Comprobación 1 y 2** (apartado 6): sin batería, continuidad y no corto. **No pases a la batería hasta que den bien.**
-
-**Paso 4.4. Primer encendido de la rama de 5 V.** Con U2 pinchado en su sitio, conecta la batería (a través de U1, F1 y S1, apartado 7) y mide **VBAT y +5V**. Detalle en la Comprobación 3.
+**Paso 4.3. Primer encendido de 5 V.** Los cables definitivos aún no se ponen. Suelda **hilos provisionales**, largos y de color, en los agujeros 03 y 04 (batería, por U1) y un puente entre 05 y 06 en lugar de S1. **Comprobación 3.**
 
 ### Etapa 2. Rama de 12 V (placa B)
 
-**Paso 4.5. MT3608 ya ajustado** (apartado 2.5). Suelda D4 (banda a +12V), FB1, C17, F2, C15 y C16 y la tira de pines del U3. Conecta J1 con sus cables (cables W07 y W08) **con el tapón quitado**.
+**Paso 4.4.** Suelda R3, D4 (banda a +12V), FB1 y C17; después C15 y C16, F2 **tumbado** y U3 de pie. Pon dos hilos provisionales en los agujeros 07 y 08: unirlos es «poner el tapón».
 
-**Paso 4.6. Comprobación 4.** Con **J1 quitado**: 12 V debe valer 0 V. Con **J1 puesto** (y **sin generador**): 12,0 V y LED rojo D2 encendido. **No hay ningún cable ni generador conectado a la salida de 12 V del mando.**
+**Paso 4.5. Comprobación 4.** Sin unir 07 y 08, los 12 V valen 0 V. Unidos, 12 V.
 
-### Etapa 3. Vigilancia y mando del generador (placa B)
+### Etapa 3. Vigilancia, mando y medida (placa B)
 
-**Paso 4.7. Vigilancia.** Suelda R1, R2, C5, R5, R6, C6 y R3. **Comprobación 5.**
+**Paso 4.6. Vigilancia y mando.** Suelda R1, R2, R5, R6, R10 a R19, R21, R22, FB2, C18 y C24; luego Q3 y Q4 y, al final, Q1 y Q2. **Antes de soldar cada transistor, repasa el apartado 2.3.** Con el tapón provisional puesto y **sin el ESP32**, la salida del mando (HV_IN) debe valer 0 V. **Está bien si** el polímetro marca menos de 2 V (límite `HV_IN_APAGADO_MAX_V` del firmware). **Error típico:** un transistor al revés y HV_IN sube. **Comprobación 5.**
 
-**Paso 4.8. Mando.** Resistencias R10 a R19, R21, R22, FB2, C18, C24, los BC547 Q3 y Q4 y, al final, los IRF9540N Q1 y Q2. **Antes de soldar cada transistor, repasa el apartado 2.3.** Con el tapón puesto y el ESP32 **sin programar**, la salida del mando (HV_IN) debe valer 0 V. **Está bien si** el polímetro marca menos de 2 V (límite `HV_IN_APAGADO_MAX_V` del firmware) y el LED ámbar D3 está apagado. **Error típico:** un transistor al revés y HV_IN sube.
+**Paso 4.7. Medida.** Suelda R20, R23 a R26, R32, D5 a D9, C12 y C19 a C23. Después, U7. Repite la Comprobación 2 en los puntos de medida **antes** de soldar U7.
 
 ### Etapa 4. Placa A
 
-**Paso 4.9. Placa A.** Suelda R4, R7, R8, R9, R28, R29, Q5, C8, C10, C11, C14; luego C7, C9 y C13 (electrolíticos); por último los **zócalos** del ESP32 y de la Ra-02. **No pinches todavía los módulos.** **Comprobación 6** (antes de pinchar).
+**Paso 4.8. La radio (U5) se suelda la primera, siempre antes que el ESP32.** Sus contactos quedan a 0,4 mm del borde de U4: después, el soldador no entra.
 
-**Paso 4.10. Unir A y B con cables** W09 a W17 (apartado 5). **Comprobación 7** (3,3 V y 1,65 V) con el ESP32 pinchado y **sin USB**.
+1. Pon estaño en **una sola** almohadilla de una esquina.
+2. Coloca la radio con el conector de antena **hacia C8**. Funde ese estaño y centra los 16 contactos.
+3. Suelda la esquina contraria. Mira otra vez con la lupa.
+4. Suelda los demás, de uno en uno, con la punta fina y poco estaño.
+5. Con el polímetro, comprueba que no hay corto entre contactos vecinos. Dos vecinos que son GND sí deben pitar.
+6. Comprueba que cada señal llega a su agujero del ESP32, con la [tabla de pines](tabla-de-pines.md). **Es la última ocasión de corregirlo.**
 
-### Etapa 5. Medida (placa B)
+**Paso 4.9. Piezas pequeñas.** R4, R7, R8, R9, R28 y R29; C5, C6, C8, C10, C11 y C14; Q5; y los electrolíticos C7, C9 y C13. **Comprobación 6.**
 
-**Paso 4.11. ADS1115 y referencia.** Suelda R20, R23 a R26, R32, D5 a D9, C12, C19 a C23 y la tira de U7. **Los dos módulos pegados**: la referencia de 1,65 V y el ADS1115 están en la misma zona de la placa a propósito. **Comprobación 8:** con +3V3 puesto, VBIAS, A0 y A1 valen 1,65 V.
+**Paso 4.10. El ESP32 (U4).**
 
-### Etapa 6. Módulos sueltos y avisos
+1. Tiene que haber pasado ya sus pruebas, suelto y con el USB.
+2. Quita el plástico negro de sus dos tiras de pines, sin doblarlos.
+3. Mételo con la **antena hacia el borde de abajo**. Apóyalo en una tira de **0,8 mm** de grueso, para que quede a esa altura y paralelo a la placa.
+4. Suelda dos esquinas opuestas y mira que está plano. Suelda el resto y saca la tira.
 
-**Paso 4.12.** Suelda a cada módulo suelto (BME280 U6, microSD U8, GPS U9) sus cables de la tabla del apartado 5 y fíjalos a su sitio **cuando estén las piezas impresas** (apartado 11). Del mismo modo, los LED, el zumbador y los interruptores. **Está bien si** `01_i2c` y el resto de programas de [pruebas módulo a módulo](montaje-y-pruebas.md#pruebas-modulo-a-modulo) dan OK.
+**Está bien si** hay 0,8 mm por los dos lados y el metal del USB no toca ninguna soldadura. **Error típico:** dejarlo más alto. Entonces la funda no entra.
 
-### Etapa 7. Propulsor y alta tensión (siempre el último)
+**Paso 4.11. Pon ya la antena** en la Ra-02 (apartado 8.1). Se queda puesta. **Nunca se da corriente a la placa A sin antena.**
 
-**Paso 4.13.** Monta el propulsor (apartado 9), las resistencias de la zona de alta tensión (R33-R35, R30, R31) y los cables (apartado 10) **sin conectar nada al generador**.
+### Etapa 5. Cables
 
-**Paso 4.14. El generador, lo último.** Solo con el mentor y cuando todo lo demás pasa sus pruebas. Se conectan **primero** la masa (cable W43) y la salida de alta tensión a R33 (W49), y **después** el cable de 12 V (W42), **con el tapón quitado** y el interruptor general apagado. **No se enciende.** Las pruebas con el generador están en [Ensayos del propulsor](montaje-y-pruebas.md#ensayos-del-propulsor-p2-a-p7).
+**Paso 4.12.** Quita los hilos provisionales y limpia sus agujeros con la malla. Los cables definitivos se sueldan en cinco momentos, que van dentro de los 32 pasos del apartado 11. La columna «Se suelda» de la [tabla de cables](#5-tabla-de-cables) dice el momento de cada punta. **Comprobaciones 7 y 8** con las dos placas unidas y abiertas como un libro.
+
+### Etapa 6. Propulsor y alta tensión (siempre lo último)
+
+**Paso 4.13.** El generador se mete en su caja con el resto de la alta tensión (pasos 6 a 13 del apartado 11), pero **su cable de 12 V se queda sin conectar**, con la punta tapada con termorretráctil. **No hay corriente en ningún momento.**
+
+**Paso 4.14. W42, la última soldadura.** Solo con el mentor delante, cuando todo lo demás ha pasado sus pruebas. **Sin batería, sin USB y con el tapón quitado.** Primero se suelda la masa (W43) y después el cable de 12 V (W42). **No se enciende.** Las pruebas con el generador están en [Ensayos del propulsor](montaje-y-pruebas.md#ensayos-del-propulsor-p2-a-p7).
+
+> **Antes de soldar W42 hay que cargar el programa definitivo.** La regla de seguridad prohíbe cargar programas con el generador conectado, y W42 ya no se quita con facilidad: hay que sacar la funda y desoldarlo. Si después hace falta cambiar el programa, se desuelda W42 con el mentor delante. [PENDIENTE: el mentor decide si hace falta un conector en W42]
 
 <a id="dibujo-de-cableado"></a>
 
@@ -295,7 +325,7 @@ El dibujo no está hecho a mano: lo genera `tools/cableado.py` a partir del esqu
 
 | Dibujo | Qué tiene | Para imprimir |
 |---|---|---|
-| [Todo el CanSat](img/cableado-cansat.png) ([SVG](img/cableado-cansat.svg)) | Las dos placas, los módulos sueltos y la zona de alta tensión: 109 cables y puentes | A3 apaisado |
+| [Todo el CanSat](img/cableado-cansat.png) ([SVG](img/cableado-cansat.svg)) | Las dos placas, los módulos sueltos y la zona de alta tensión: 112 cables y conexiones | A3 apaisado |
 | [Alimentación](img/cableado-cansat-alimentacion.png) ([SVG](img/cableado-cansat-alimentacion.svg)) | Batería, protección, fusibles, 5 V, 12 V, interruptor y tapón | A4 apaisado |
 | [Control y sensores](img/cableado-cansat-control.png) ([SVG](img/cableado-cansat-control.svg)) | ESP32, microSD, BME280, GPS, LED, zumbador e interruptor de radio | A4 apaisado |
 | [Radio](img/cableado-cansat-radio.png) ([SVG](img/cableado-cansat-radio.svg)) | ESP32, Ra-02 y antena | A4 apaisado |
@@ -321,24 +351,24 @@ Las cuatro hojas parciales tienen **los mismos cables y los mismos números** qu
   | otros colores (azules, verdes…) | señales: el nombre de la red va escrito sobre la línea |
 
 - **Línea gruesa** = cable suelto. Su número **Wnn** es el de la [tabla de cables](#5-tabla-de-cables).
-- **Línea fina** = puente por debajo de la placa: **Ann** en la placa A, **Bnn** en la placa B. **Mnn** = puente corto soldado en el propio módulo (en el BME280, U6, une CSB con 3,3 V y SDO con GND).
-- **Rectángulo de rayas** = grupo de piezas pequeñas que van juntas en una placa (por ejemplo «Filtro de la radio: C7 C8»). Debajo del título están las piezas que tiene. Si al lado de la red aparece una pieza entre paréntesis, como «+5V (C14)», el cable se suelda **en la patilla de esa pieza** que está en esa red.
+- **Línea fina** = **pista de la placa**: **Ann** en la placa A, **Bnn** en la placa B. Ya viene hecha: **no se suelda nada**. Sirve para buscar un fallo con el polímetro. **Mnn** = puente corto que sí se suelda, en el propio módulo (en el BME280, U6, une CSB con 3,3 V y SDO con GND).
+- **Rectángulo de rayas** = grupo de piezas pequeñas que van juntas en una placa (por ejemplo «Filtro de la radio: C7 C8»). Debajo del título están las piezas que tiene. Si al lado de la red aparece una pieza entre paréntesis, como «+5V (C14)», el cable va a la red de esa pieza. **En la placa se suelda en el agujero que lleva su número**, no en la patilla.
 - **Punto gordo** = ahí se separan dos cables que van soldados **a la misma patilla**. Donde dos líneas se cruzan **sin punto, NO están unidas**.
 - Encima de cada rectángulo pone **dónde va**: «en la placa A», «en la placa B», «fuera de las placas» o «caja de alta tensión». «libre» = patilla sin conectar; «otra hoja» = esa patilla se usa, pero su cable está en otra hoja.
 - **Zona de alta tensión**: el recuadro **violeta de rayas** con el rótulo «⚠ ZONA DE ALTA TENSIÓN (−6 a −8 kV)». Lo que hay dentro se conecta **lo último**, con el interruptor general S1 apagado y el tapón quitado (apartados 4.13, 4.14 y 10).
-- **No se dibuja W47** (la malla de cobre que apantalla el generador, unida a GND en un solo punto) porque no es una patilla del esquema. Está en la tabla de cables y en el apartado 10.
+- **No se dibujan W47, W50 ni W51** (la malla de cobre del generador y las dos varillas de acero, unidas a GND) porque no son patillas del esquema. Están en la tabla de cables y en el apartado 10.
 
 ### Cómo se usa junto con los dibujos de las placas
 
 Los dibujos de las placas (apartado 3) dicen **dónde** va cada pieza; el de cableado dice **a qué** se une cada patilla. Se usan así:
 
 1. **Primero se sueldan las piezas** en su sitio con el [dibujo de la placa A](img/placa-A-componentes.png) o de la [placa B](img/placa-B-componentes.png) y el [Apéndice A](#apendice-a-posicion-de-cada-pieza-en-las-placas), siguiendo el orden del apartado 4.
-2. Para un **rectángulo de rayas**, se buscan sus piezas (las que pone debajo del título) en el dibujo de la placa. En ese dibujo **los puntos de color dicen a qué red va cada patilla**: todas las patillas de una misma red dentro de un grupo se unen por debajo de la placa, con estaño o con un trozo de hilo.
-3. Las **líneas finas** (Ann, Bnn) unen grupos y módulos de **la misma placa**: se hacen por la cara de soldadura. Ojo: el dibujo de la [cara de soldadura de la placa A](img/placa-A-soldadura.png) (y de la [placa B](img/placa-B-soldadura.png)) está **en espejo**.
-4. Las **líneas gruesas** (Wnn) son los cables que salen de la placa: se cortan, pelan y sueldan como dice el [apartado 2.6](#26-cable-y-fusibles), con la sección y el color de la tabla de cables.
-5. Al acabar cada cable o puente, se marca en una copia impresa del dibujo y se comprueba con el polímetro (apartado 6).
+2. Los **rectángulos de rayas** y las **líneas finas** ya están unidos por las pistas. En el dibujo de la placa, los puntos de color dicen a qué red va cada patilla.
+3. Las **líneas gruesas** (Wnn) son los cables: se cortan, pelan y sueldan como dice el [apartado 2.6](#26-cable-y-fusibles), con la sección, el color y el momento de la tabla de cables.
+4. Al acabar cada cable, se marca en una copia impresa del dibujo y se comprueba con el polímetro (apartado 6).
+5. **Si falla una pista**, el dibujo dice qué dos patillas unía: se corta la pista mala y se unen con un cable.
 
-**Está bien si** cada línea del dibujo está tachada en la copia impresa y pita con el polímetro, y no pita con GND salvo las negras. **Error típico**: fiarse del color del dibujo para elegir el cable. El dibujo va por redes (rojo = 5 V); el cable de verdad, por la tabla (rojo = batería).
+**Está bien si** cada línea gruesa está tachada en la copia impresa y pita con el polímetro, y no pita con GND salvo las negras. **Error típico**: fiarse del color del dibujo para elegir el cable. El dibujo va por redes (rojo = 5 V); el cable de verdad, por la tabla (rojo = batería).
 
 Si cambia el esquema o la tabla de cables, se vuelven a generar con `python tools/cableado.py`.
 
@@ -346,69 +376,91 @@ Si cambia el esquema o la tabla de cables, se vuelven a generar con `python tool
 
 ## 5. Tabla de cables
 
-Sale de la [tabla de pines, red a red](tabla-de-pines.md). Cada cable une dos patillas **de la misma red**. El script `tools/dibujos.py` comprueba que las patillas de cada fila están de verdad en la red indicada. Está también en [`hardware/tabla-de-cables.csv`](../hardware/tabla-de-cables.csv) (separador `;`).
+Son **50 cables**: del W01 al W51 sin contar tres que no son de este tipo, y los dos puentes M01 y M02. Los otros tres también están en la tabla: W02 es la tira de níquel de la batería, y W44 y W49 son de alta tensión.
 
-Se ve dibujada en el [dibujo de cableado](#dibujo-de-cableado), con los mismos números Wnn.
+La tabla sale de la [tabla de pines, red a red](tabla-de-pines.md) y de los largos medidos **en el modelo 3D**. `tools/dibujos.py` comprueba que las patillas de cada fila están de verdad en la red indicada, y la escribe aquí y en [`hardware/tabla-de-cables.csv`](../hardware/tabla-de-cables.csv) (separador `;`). Se ve dibujada en el [dibujo de cableado](#dibujo-de-cableado), con los mismos números.
 
-**Convenio de colores** (del cable de verdad; el dibujo de cableado usa otros, por redes): rojo = batería, naranja = +5V, marrón = +3V3, violeta = 12 V al generador, **negro = GND (siempre)**; amarillo y verde = I2C y reloj; azul y blanco = otras señales; gris = medida. Solo el camino de la batería (W01-W07, de 22 AWG), los cables de alta tensión (W44 y W49) y el hilo de la antena (W48) no son de 26 AWG.
+**Las columnas**
 
-**Sección**: casi todo va con cable de silicona de **26 AWG (0,13 mm²)**. El camino de la batería hasta el tapón (W01-W07, hasta 1,85 A del fusible F1) va con **22 AWG (0,33 mm²)**, que está en la lista de materiales. Las **longitudes son estimadas** (distancias entre puntos más la holgura): se rehacen con las piezas reales. La excepción es W48, la antena: mide **165 mm exactos**.
+- **Largo:** lo que mide el cable en el modelo, de soldadura a soldadura. Es calculado: ninguno se ha montado.
+- **Cortar a:** el largo más 5 mm, para pelar y meter las dos puntas.
+- **Se suelda:** el momento de cada punta, primero la de la columna «De» y después la de la columna «A».
 
-| N.º | De | A | Red | Color | Sección | Long. (mm, est.) | Nota |
-|---|---|---|---|---|---|---:|---|
-| W01 | BT1.1 (portapilas +) | U1.1 (protección B+) | `BAT+` | rojo | 22 AWG (0,33 mm2) | 60 | Del portapilas a la placa de protección; la celda NO se suelda. |
-| W02 | BT1.2 (portapilas -) | U1.2 (protección B-) | `BAT-` | negro | 22 AWG (0,33 mm2) | 60 |  |
-| W03 | U1.3 (protección P+) | F1.1 (placa B) | `BAT_PROT` | rojo | 22 AWG (0,33 mm2) | 70 | F1 es el fusible rearmable de 1,85 A. |
-| W04 | U1.4 (protección P-) | C1.2 (placa B, GND) | `GND` | negro | 22 AWG (0,33 mm2) | 70 | Aquí nace el GND de todo el CanSat. |
-| W05 | F1.2 (placa B) | S1.1 (interruptor general) | `BAT_FUS` | rojo | 22 AWG (0,33 mm2) | 90 | S1 va en la tapa superior. |
-| W06 | S1.2 (interruptor general) | C1.1 (placa B) | `VBAT` | rojo | 22 AWG (0,33 mm2) | 90 |  |
-| W07 | C1.1 (placa B, VBAT) | J1.1 (tapón de armado) | `VBAT` | rojo | 22 AWG (0,33 mm2) | 90 | J1 accesible desde fuera. |
-| W08 | J1.2 (tapón de armado) | F2.1 (placa B) | `BAT_HV` | rojo | 26 AWG (0,13 mm2) | 90 | Rama del propulsor: sin tapón no hay corriente. |
-| W09 | C3.1 (placa B, +5V) | U4.15 (placa A, VIN) | `+5V` | naranja | 26 AWG (0,13 mm2) | 100 |  |
-| W10 | C3.2 (placa B, GND) | U4.14 (placa A, GND) | `GND` | negro | 26 AWG (0,13 mm2) | 100 |  |
-| W11 | U4.30 (placa A, 3V3) | C12.1 (placa B) | `+3V3` | marrón | 26 AWG (0,13 mm2) | 100 | Alimenta ADS1115 y la referencia de 1,65 V. |
-| W12 | U4.20 (placa A, GPIO21) | U7.4 (placa B, SDA) | `SDA` | amarillo | 26 AWG (0,13 mm2) | 100 | I2C: no mas largo de lo necesario. |
-| W13 | U4.17 (placa A, GPIO22) | U7.3 (placa B, SCL) | `SCL` | verde | 26 AWG (0,13 mm2) | 100 |  |
-| W14 | U4.8 (placa A, GPIO25) | R11.1 (placa B) | `HV_ARMAR` | azul | 26 AWG (0,13 mm2) | 100 | Primera orden al transistor Q3/Q1. |
-| W15 | U4.9 (placa A, GPIO26) | R14.1 (placa B) | `HV_DISPARO` | blanco | 26 AWG (0,13 mm2) | 100 | Segunda orden al transistor Q4/Q2. |
-| W16 | R1.2 (placa B) | U4.2 (placa A, GPIO36) | `BAT_MED` | azul | 26 AWG (0,13 mm2) | 100 | Batería dividida entre 2. |
-| W17 | R5.2 (placa B) | U4.3 (placa A, GPIO39) | `TAPON_MED` | azul | 26 AWG (0,13 mm2) | 100 | Detecta el tapón puesto. |
-| W18 | R3.2 (placa B) | D2.2 (LED rojo ARMADO, ánodo) | `LED_ARM` | rojo | 26 AWG (0,13 mm2) | 120 | LED visible desde fuera. |
-| W19 | D2.1 (LED rojo, cátodo) | C1.2 (placa B, GND) | `GND` | negro | 26 AWG (0,13 mm2) | 120 |  |
-| W20 | R21.2 (placa B) | D3.2 (LED ambar GENERADOR, ánodo) | `LED_HV` | naranja | 26 AWG (0,13 mm2) | 120 |  |
-| W21 | D3.1 (LED ambar, cátodo) | C2.2 (placa B, GND) | `GND` | negro | 26 AWG (0,13 mm2) | 120 |  |
-| W22 | R28.2 (placa A) | D10.2 (LED verde estado, ánodo) | `LED_A` | verde | 26 AWG (0,13 mm2) | 120 |  |
-| W23 | D10.1 (LED verde, cátodo) | U4.14 (placa A, GND) | `GND` | negro | 26 AWG (0,13 mm2) | 120 |  |
-| W24 | C13.1 (placa A, +5V) | BZ1.1 (zumbador +) | `+5V` | naranja | 26 AWG (0,13 mm2) | 100 | Zumbador ACTIVO de 5 V. |
-| W25 | Q5.1 (placa A, colector) | BZ1.2 (zumbador -) | `BZ_C` | blanco | 26 AWG (0,13 mm2) | 100 |  |
-| W26 | U4.10 (placa A, GPIO27) | S2.1 (interruptor de radio) | `RADIO_ACTIVA` | azul | 26 AWG (0,13 mm2) | 100 | S2 va en la tapa superior. |
-| W27 | S2.2 (interruptor de radio) | U4.14 (placa A, GND) | `GND` | negro | 26 AWG (0,13 mm2) | 100 |  |
-| W28 | C13.1 (placa A, +5V) | U9.1 (GPS VCC) | `+5V` | naranja | 26 AWG (0,13 mm2) | 100 | El BN-220 trae su propio cable; si es corto, se alarga. |
-| W29 | C13.2 (placa A, GND) | U9.2 (GPS GND) | `GND` | negro | 26 AWG (0,13 mm2) | 100 |  |
-| W30 | U4.25 (placa A, GPIO16) | U9.3 (GPS TX) | `GPS_TX` | verde | 26 AWG (0,13 mm2) | 100 | TX del GPS al RX del ESP32. |
-| W31 | U4.24 (placa A, GPIO17) | U9.4 (GPS RX) | `GPS_RX` | azul | 26 AWG (0,13 mm2) | 100 |  |
-| W32 | C11.1 (placa A, +3V3) | U6.1 (BME280 VCC) | `+3V3` | marrón | 26 AWG (0,13 mm2) | 80 | También sirve para CSB: puente corto en el módulo U6.1-U6.5. |
-| W33 | C11.2 (placa A, GND) | U6.2 (BME280 GND) | `GND` | negro | 26 AWG (0,13 mm2) | 80 | También para SDO: puente corto en el módulo U6.2-U6.6 (dirección 0x76). |
-| W34 | R8.2 (placa A, SCL) | U6.3 (BME280 SCL) | `SCL` | verde | 26 AWG (0,13 mm2) | 80 |  |
-| W35 | R7.2 (placa A, SDA) | U6.4 (BME280 SDA) | `SDA` | amarillo | 26 AWG (0,13 mm2) | 80 |  |
-| W36 | C9.1 (placa A, +3V3) | U8.1 (microSD 3V) | `+3V3` | marrón | 26 AWG (0,13 mm2) | 80 |  |
-| W37 | C9.2 (placa A, GND) | U8.2 (microSD GND) | `GND` | negro | 26 AWG (0,13 mm2) | 80 |  |
-| W38 | U4.11 (placa A, GPIO14) | U8.3 (microSD SCK) | `SD_SCK` | verde | 26 AWG (0,13 mm2) | 80 |  |
-| W39 | U4.5 (placa A, GPIO35) | U8.4 (microSD MISO) | `SD_MISO` | amarillo | 26 AWG (0,13 mm2) | 80 | R9 (10 k a 3V3) ya esta en la placa A. |
-| W40 | U4.13 (placa A, GPIO13) | U8.5 (microSD MOSI) | `SD_MOSI` | azul | 26 AWG (0,13 mm2) | 80 |  |
-| W41 | U4.28 (placa A, GPIO15) | U8.6 (microSD CS) | `SD_CS` | blanco | 26 AWG (0,13 mm2) | 80 |  |
-| W42 | FB2.2 (placa B) | U10.1 (generador, +12V) | `HV_IN_F` | violeta | 26 AWG (0,13 mm2) | 130 | El generador se conecta el ULTIMO. Hasta entonces, la punta aislada con termorretractil. |
-| W43 | C18.2 (placa B, GND) | U10.2 (generador, GND) | `GND` | negro | 26 AWG (0,13 mm2) | 130 | También se conecta el ultimo. |
-| W44 | R35.2 (caja de alta tensión) | X1.1 (hilo) | `HILO` | (cable de alta tensión) | cable de al menos 15 kV + funda (ver lista de materiales) | 90 | Atraviesa la placa separadora. Doble aislamiento. |
-| W45 | R31.2 (caja de alta tensión) | R32.1 (placa B) | `VDIV` | gris | 26 AWG (0,13 mm2) | 100 | Aquí la tensión ya es de ~1,65 V (divisor de 20.001). La única R de alta tensión del tramo es R31. |
-| W46 | X1.2 (anillo) | R20.1 (placa B) | `ANILLO` | marrón | 26 AWG (0,13 mm2) | 140 | El anillo está a masa a través de R20 y VBIAS; D7 protege. |
-| W47 | malla de cobre de U10 (apantallado) | C18.2 (placa B, GND) | `GND` | negro | 26 AWG (0,13 mm2) | 130 | De la nota del esquema (hoja 4): el apantallado se une a GND en UN SOLO punto, sin tocar el cable de -HV. No sale en la tabla de pines. |
-| W48 | AE1.1 (antena, hilo flexible) | U5.9 (placa A, Ra-02 ANT) | `ANT` | (el propio hilo de la antena) | hilo flexible de la antena (AE1, lista de materiales) | 165 | Es la antena misma: 165 mm exactos (especificación) desde la soldadura hasta la punta, sin cable añadido (apartado 8.1). NUNCA encender la radio sin ella. |
-| W49 | U10.3 (generador, salida −HV) | R33.1 (caja de alta tensión) | `HV_OUT` | (cable de alta tensión) | cable de al menos 15 kV + funda (ver lista de materiales) | 50 | Dentro de la caja de alta tensión. Si el generador trae su cable de salida, se usa ese, recortado. Lejos del cable de 12 V. Se conecta con el generador, antes que W42 (paso 4.14). |
+| Momento | Cuándo es | Pasos del apartado 11 |
+|---|---|---|
+| **1** | Antes de montar, con la pieza suelta | 1 a 14 |
+| **2** | En la mesa, entre las placas y la tapa | 17 a 23 |
+| **3** | En la mesa, con la microSD puesta | 24 |
+| **4** | En la mesa, con las dos placas abiertas como un libro | 23 y 24 |
+| **5** | Con todo montado y sin la funda | 25 |
 
-**Antes de dar un cable por bueno**: con el polímetro en continuidad, un extremo en cada patilla: **tiene que pitar**. Después, un extremo en el cable y el otro en GND: **no debe pitar** (salvo los cables de GND).
+**Convenio de colores** (del cable de verdad; el dibujo de cableado usa otros, por redes): rojo = batería, naranja = +5V, marrón = +3V3, violeta = 12 V al generador, **negro = GND (siempre)**; amarillo y verde = I2C y reloj; azul y blanco = otras señales; gris = medida. El kit de 30 AWG solo trae seis colores. Si falta uno, usa otro que **no sea negro** y ponle una etiqueta con su número.
 
-**Error típico**: soldar dos cables en la misma patilla del ESP32 y que se toquen. Aíslalos con termorretráctil.
+**Sección.** El camino de la batería hasta el tapón (W01 y W03 a W07, hasta 1,85 A del fusible F1) va con **22 AWG (0,33 mm²)**. Los demás, con **30 AWG (0,05 mm²)**: por ellos pasa mucha menos corriente, y los de 26 AWG no caben.
+
+**Los cables W09 a W17** unen las dos placas. Salen rectos y en orden, uno al lado de otro. Suéldalos por orden y no los cruces.
+
+<!-- cables -->
+| N.º | De | A | Red | Color | Sección | Largo (mm) | Cortar a (mm) | Se suelda | Nota |
+|---|---|---|---|---|---|---:|---:|---|---|
+| W01 | BT1.1 (contacto + de la tapita) | U1.1 (protección B+) | `BAT+` | rojo | 22 AWG | 69,5 | 75 | 5 · 5 | Del contacto de la tapita a la placa de protección; la celda NO se suelda. |
+| W02 | BT1.2 (contacto - de la celda) | U1.2 (protección B-) | `BAT-` | (tira de níquel) | tira de níquel de 0,15 x 8 mm | a medida | — | 1 · 1 | No es un cable: es la cola de la propia tira de níquel, que se suelda a U1. |
+| W03 | U1.3 (protección P+) | F1.1 (placa B) | `BAT_PROT` | rojo | 22 AWG | 48,7 | 54 | 5 · 4 | F1 es el fusible rearmable de 1,85 A. |
+| W04 | U1.4 (protección P-) | C1.2 (placa B, GND) | `GND` | negro | 22 AWG | 48,0 | 53 | 5 · 4 | Aquí nace el GND de todo el CanSat. |
+| W05 | F1.2 (placa B) | S1.1 (interruptor general) | `BAT_FUS` | rojo | 22 AWG | 10,4 | 16 | 2 · 2 | S1 va en la tapa superior. |
+| W06 | S1.2 (interruptor general) | C1.1 (placa B) | `VBAT` | rojo | 22 AWG | 11,1 | 17 | 2 · 2 |  |
+| W07 | C1.1 (placa B, VBAT) | J1.1 (tapón de armado) | `VBAT` | rojo | 22 AWG | 6,7 | 12 | 2 · 2 | J1 va en la tapa superior. |
+| W08 | J1.2 (tapón de armado) | F2.1 (placa B) | `BAT_HV` | rojo | 30 AWG | 13,8 | 19 | 2 · 2 | Rama del propulsor: sin tapón no hay corriente. |
+| W09 | C3.1 (placa B, +5V) | U4.15 (placa A, VIN) | `+5V` | naranja | 30 AWG | 32,2 | 38 | 4 · 4 |  |
+| W10 | C3.2 (placa B, GND) | U4.14 (placa A, GND) | `GND` | negro | 30 AWG | 31,7 | 37 | 4 · 4 |  |
+| W11 | U4.30 (placa A, 3V3) | C12.1 (placa B) | `+3V3` | marrón | 30 AWG | 31,7 | 37 | 4 · 4 | Alimenta ADS1115 y la referencia de 1,65 V. |
+| W12 | U4.20 (placa A, GPIO21) | U7.4 (placa B, SDA) | `SDA` | amarillo | 30 AWG | 32,1 | 38 | 4 · 4 | I2C: no mas largo de lo necesario. |
+| W13 | U4.17 (placa A, GPIO22) | U7.3 (placa B, SCL) | `SCL` | verde | 30 AWG | 31,8 | 37 | 4 · 4 |  |
+| W14 | U4.8 (placa A, GPIO25) | R11.1 (placa B) | `HV_ARMAR` | azul | 30 AWG | 32,1 | 38 | 4 · 4 | Primera orden al transistor Q3/Q1. |
+| W15 | U4.9 (placa A, GPIO26) | R14.1 (placa B) | `HV_DISPARO` | blanco | 30 AWG | 31,8 | 37 | 4 · 4 | Segunda orden al transistor Q4/Q2. |
+| W16 | R1.2 (placa B) | U4.2 (placa A, GPIO36) | `BAT_MED` | azul | 30 AWG | 32,3 | 38 | 4 · 4 | Batería dividida entre 2. C5 está en la placa A. |
+| W17 | R5.2 (placa B) | U4.3 (placa A, GPIO39) | `TAPON_MED` | azul | 30 AWG | 31,9 | 37 | 4 · 4 | Detecta el tapón puesto. C6 está en la placa A. |
+| W18 | R3.2 (placa B) | D2.2 (LED rojo ARMADO, ánodo) | `LED_ARM` | rojo | 30 AWG | 7,5 | 13 | 2 · 2 | LED visible desde fuera. |
+| W19 | D2.1 (LED rojo, cátodo) | C1.2 (placa B, GND) | `GND` | negro | 30 AWG | 8,4 | 14 | 2 · 2 |  |
+| W20 | R21.2 (placa B) | D3.2 (LED ambar GENERADOR, ánodo) | `LED_HV` | naranja | 30 AWG | 4,8 | 10 | 2 · 2 |  |
+| W21 | D3.1 (LED ambar, cátodo) | C2.2 (placa B, GND) | `GND` | negro | 30 AWG | 6,1 | 12 | 2 · 2 |  |
+| W22 | R28.2 (placa A) | D10.2 (LED verde estado, ánodo) | `LED_A` | verde | 30 AWG | 3,6 | 9 | 2 · 2 |  |
+| W23 | D10.1 (LED verde, cátodo) | U4.14 (placa A, GND) | `GND` | negro | 30 AWG | 6,0 | 11 | 2 · 2 |  |
+| W24 | C13.1 (placa A, +5V) | BZ1.1 (zumbador +) | `+5V` | naranja | 30 AWG | 8,7 | 14 | 2 · 2 | Zumbador ACTIVO de 5 V. |
+| W25 | Q5.1 (placa A, colector) | BZ1.2 (zumbador -) | `BZ_C` | blanco | 30 AWG | 3,1 | 9 | 2 · 2 |  |
+| W26 | U4.10 (placa A, GPIO27) | S2.1 (interruptor de radio) | `RADIO_ACTIVA` | azul | 30 AWG | 18,6 | 24 | 4 · 2 | S2 va en la tapa superior. |
+| W27 | S2.2 (interruptor de radio) | U4.14 (placa A, GND) | `GND` | negro | 30 AWG | 15,8 | 21 | 2 · 4 |  |
+| W28 | C13.1 (placa A, +5V) | U9.1 (GPS VCC) | `+5V` | naranja | 30 AWG | 20,6 | 26 | 4 · 2 | El BN-220 trae su propio cable: se corta a este largo. |
+| W29 | C13.2 (placa A, GND) | U9.2 (GPS GND) | `GND` | negro | 30 AWG | 21,2 | 27 | 4 · 2 |  |
+| W30 | U4.25 (placa A, GPIO16) | U9.3 (GPS TX) | `GPS_TX` | verde | 30 AWG | 19,1 | 25 | 4 · 2 | TX del GPS al RX del ESP32. |
+| W31 | U4.24 (placa A, GPIO17) | U9.4 (GPS RX) | `GPS_RX` | azul | 30 AWG | 17,3 | 23 | 4 · 2 |  |
+| W32 | C11.1 (placa A, +3V3) | U6.1 (BME280 VCC) | `+3V3` | marrón | 30 AWG | 38,2 | 44 | 4 · 5 | El puente M01 lleva los 3,3 V a CSB. |
+| W33 | C11.2 (placa A, GND) | U6.2 (BME280 GND) | `GND` | negro | 30 AWG | 33,9 | 39 | 4 · 5 | El puente M02 lleva GND a SDO (dirección 0x76). |
+| W34 | R8.2 (placa A, SCL) | U6.3 (BME280 SCL) | `SCL` | verde | 30 AWG | 28,8 | 34 | 4 · 5 |  |
+| W35 | R7.2 (placa A, SDA) | U6.4 (BME280 SDA) | `SDA` | amarillo | 30 AWG | 28,7 | 34 | 4 · 5 |  |
+| W36 | C9.1 (placa A, +3V3) | U8.1 (microSD 3V) | `+3V3` | marrón | 30 AWG | 29,8 | 35 | 4 · 3 |  |
+| W37 | C9.2 (placa A, GND) | U8.2 (microSD GND) | `GND` | negro | 30 AWG | 28,5 | 34 | 4 · 3 |  |
+| W38 | U4.11 (placa A, GPIO14) | U8.3 (microSD SCK) | `SD_SCK` | verde | 30 AWG | 24,2 | 30 | 4 · 3 |  |
+| W39 | U4.5 (placa A, GPIO35) | U8.4 (microSD MISO) | `SD_MISO` | amarillo | 30 AWG | 21,4 | 27 | 4 · 3 | R9 (10 k a 3V3) está en la placa A. |
+| W40 | U4.13 (placa A, GPIO13) | U8.5 (microSD MOSI) | `SD_MOSI` | azul | 30 AWG | 17,1 | 23 | 4 · 3 |  |
+| W41 | U4.28 (placa A, GPIO15) | U8.6 (microSD CS) | `SD_CS` | blanco | 30 AWG | 15,8 | 21 | 4 · 3 |  |
+| W42 | FB2.2 (placa B) | U10.1 (generador, +12V) | `HV_IN_F` | violeta | 30 AWG | 27,5 | 33 | 5 · 1 | La punta del generador se suelda antes de montar. La de la placa, la ÚLTIMA: hasta entonces, aislada con termorretráctil. |
+| W43 | C18.2 (placa B, GND) | U10.2 (generador, GND) | `GND` | negro | 30 AWG | 27,7 | 33 | 5 · 1 | La punta de la placa se suelda al final, antes que W42. |
+| W44 | R35.2 (caja de alta tensión) | X1.1 (hilo) | `HILO` | (cable de alta tensión) | cable de al menos 15 kV + funda | a medida | — | 1 · 1 | A medida. Baja recto por el separador y se ENCHUFA al hilo con un pin torneado. Doble aislamiento. |
+| W45 | R31.2 (caja de alta tensión) | R32.1 (placa B) | `VDIV` | gris | 30 AWG | 25,5 | 31 | 1 · 5 | Aquí la tensión ya es de ~1,65 V (divisor de 20.001). La única R de alta tensión del tramo es R31. |
+| W46 | X1.2 (anillo) | R20.1 (placa B) | `ANILLO` | marrón | 30 AWG | 12,9 | 18 | 1 · 2 | Son dos trozos: uno sube del anillo por su canal y el otro sale de la placa B. Se empalman junto a la varilla de -y. El largo es el del trozo de la placa. |
+| W47 | malla de cobre de U10 (apantallado) | C18.2 (placa B, GND) | `GND` | negro | 30 AWG | 25,5 | 31 | 1 · 5 | El apantallado se une a GND en UN SOLO punto, sin tocar el cable de -HV. |
+| W48 | AE1.1 (antena, hilo flexible) | U5.9 (placa A, conector IPEX de la Ra-02) | `ANT` | (latiguillo de la antena) | coaxial de 1,13 mm | 34,3 | 50 | 1 · 1 | Se corta a unos 50 mm. El hilo de 165 mm se suelda al alma, donde acaba la malla (apartado 8.1). NUNCA encender la radio sin ella. |
+| W49 | U10.3 (generador, salida −HV) | R33.1 (caja de alta tensión) | `HV_OUT` | (cable de alta tensión) | cable de al menos 15 kV + funda | a medida | — | 1 · 1 | A medida. Dentro de la caja de alta tensión: es el propio cable de salida del generador, recortado. |
+| W50 | varilla de acero del lado de la placa B (MASA-y) | C2.2 (placa B, GND) | `GND` | negro | 30 AWG | 10,8 | 16 | 5 · 2 | Terminal de anillo M3 soldado. Va en la tuerca de en medio, SIN fijador de roscas. |
+| W51 | varilla de acero del lado de la placa A (MASA+y) | C7.2 (placa A, GND) | `GND` | negro | 30 AWG | 10,0 | 15 | 5 · 2 | Terminal de anillo M3 soldado. Va en la tuerca de en medio, SIN fijador de roscas. |
+| M01 | U6.5 (BME280 CSB) | U6.1 (BME280 VCC) | `+3V3` | marrón | 30 AWG | 12,7 | 18 | 1 · 1 | Puente en el propio módulo. |
+| M02 | U6.6 (BME280 SDO) | U6.2 (BME280 GND) | `GND` | negro | 30 AWG | 11,8 | 17 | 1 · 1 | Puente en el propio módulo: dirección 0x76. |
+<!-- fin cables -->
+
+**Antes de dar un cable por bueno**: con el polímetro en continuidad, un extremo en cada punta: **tiene que pitar**. Después, un extremo en el cable y el otro en GND: **no debe pitar** (salvo los cables de GND).
+
+**Error típico**: soldar el cable en el agujero de al lado. Los agujeros están juntos y llevan el número escrito: léelo antes de cada soldadura.
 
 <a id="6-comprobaciones-con-el-polimetro"></a>
 
@@ -424,7 +476,7 @@ Polímetro en modo de pitido. **Sin batería y sin USB.**
 
 | Entre | Debe |
 |---|---|
-| U1.4 (P−), U4.14, U4.29, U2.2, C1.2, C3.2 y U10.2 (cable al generador, extremo suelto) | **Pitar** entre sí: todo es GND |
+| C1.2, C3.2, U2.2 y el agujero 04 (placa B); U4.14, U4.29 y C7.2 (placa A) | **Pitar** entre sí los de la misma placa: todo es GND. Con W10 soldado, también los de una placa con los de la otra |
 | S1.1 y S1.2 con S1 en ON | Pitar (y no pitar en OFF) |
 | J1.1 y J1.2 con el tapón puesto | Pitar (y no pitar sin él) |
 | F1.1 y F1.2, F2.1 y F2.2, FB1.1 y FB1.2, FB2.1 y FB2.2 | Pitar |
@@ -434,39 +486,40 @@ Polímetro en modo de pitido. **Sin batería y sin USB.**
 
 ### Comprobación 2. Sin pilas: no hay corto
 
-Polímetro en **resistencia** (no en pitido). Punta negra en GND. Con los módulos **sin pinchar**:
+Polímetro en **resistencia** (no en pitido). Punta negra en GND. Mide cada punto cuando estén soldadas sus piezas y **antes de soldar U7 y U4**:
 
 | Punto (punta roja) | Valor esperado | Cómo sale |
 |---|---|---|
-| VBAT (S1.2 o C1.1), J1 quitado | ≈ 200 kΩ (sube despacio al cargarse C1) | R1 + R2 |
-| VBAT, J1 puesto | ≈ 100 kΩ | R1 + R2 en paralelo con R5 + R6 |
+| VBAT (C1.1), sin R1 y R2 | **Más de 100 kΩ** y subiendo | Solo condensadores y la entrada de U2 |
+| VBAT, con R1 y R2, tapón quitado | ≈ 200 kΩ (sube despacio al cargarse C1) | R1 + R2 |
+| VBAT, tapón puesto | ≈ 100 kΩ | R1 + R2 en paralelo con R5 + R6 |
 | BAT_HV (F2.1) | ≈ 200 kΩ | R5 + R6 |
 | +5V (C3.1) | **Más de 100 kΩ** y subiendo | Solo condensadores |
 | +12V_HV (C16.1) | **Más de 100 kΩ** y subiendo | Solo condensadores y transistores cerrados |
 | +3V3 (placa B sola, C12.1) | **2,0 kΩ** | R23 + R24 |
-| +3V3 (A y B unidas, S2 cerrado) | **1,7 kΩ** | (R23 + R24) en paralelo con R4 (10 kΩ) |
-| VBIAS (C19.1) | **≈ 1 kΩ** (0,9 a 1,0 kΩ) | R24, con R23 + el resto por el otro lado |
+| VBIAS (C19.1) | **≈ 1 kΩ** | R24 |
 | HV_IN (FB2.1) | **≈ 9,2 kΩ** | R22 (10 k) en paralelo con R16 + R17 (122 k) |
 | HV_IN_MED (C24.1) | **≈ 18,3 kΩ** | R17 (22 k) en paralelo con R16 + 10 k |
 | VDIV (R32.1) respecto a VBIAS | **100 kΩ** (±0,1 %) | R32 |
-| ANILLO (R20.1) respecto a VBIAS | **≈ 1 kΩ** (o algo menos) | R20, con el resto del circuito en paralelo |
-| HILO y ANILLO | **OL** (no pita): son 2 GΩ de por medio | R30 + R31 |
+| ANILLO (R20.1) respecto a VBIAS | **≈ 1 kΩ** | R20 |
 
-**Si alguno marca menos de 1 kΩ y no es R23/R24/R4/R20, hay un corto**: revisa puentes de estaño entre islas contiguas con la lupa y desuelda con la malla. **No pongas la batería.**
+Los elevadores U2 y U3 pueden bajar la lectura de VBAT, +5V y +12V. [PENDIENTE: medir los dos módulos sueltos y apuntar su valor]
+
+**Si algún punto marca menos de 100 Ω, hay un corto**: busca con la lupa puentes de estaño entre dos anillos vecinos y quítalos con la malla. **No pongas la batería.**
 
 ### Comprobación 3. Con batería: 5 V
 
-Conecta la batería (apartado 7). S1 en ON, **tapón quitado**, ESP32 sin pinchar.
+Conecta la batería por medio de U1 (apartado 7). S1 en ON, o su puente provisional. **Tapón quitado.** Sin el ESP32: la placa B va sola.
 
 | Qué | Entre | Esperado |
 |---|---|---|
 | Batería sola | BT1+ y BT− | Entre 3,3 y 4,2 V (4,2 V cargada). Si es menos de 3,3 V, **carga antes** |
 | Salida protegida | U1.3 (P+) y U1.4 (P−) | Lo mismo que la batería (±0,05 V) |
-| VBAT con S1 en ON | S1.2 y GND | Lo mismo que la batería. Con S1 en OFF: **0 V** |
+| VBAT con S1 en ON | C1.1 y GND | Lo mismo que la batería. Con S1 en OFF: **0 V** |
 | Salida del elevador | U2.3 y GND | **5,0 V** (hasta ±5 %, est.) |
 | +5V tras el diodo D1 | C3.1 y GND | **4,6 a 5,1 V**: el 1N5817 (D1) quita unas décimas (est.) |
 
-**Si no sale:** apaga, quita la batería y vuelve a la Comprobación 1. **Error típico:** S1 en OFF, o U2 con las patillas en otro orden (apartado 2.4).
+**Si no sale:** apaga, quita la batería y vuelve a la Comprobación 1. **Error típico:** S1 en OFF, D1 al revés, o la batería conectada sin U1.
 
 ### Comprobación 4. Con batería: 12 V
 
@@ -475,10 +528,10 @@ Conecta la batería (apartado 7). S1 en ON, **tapón quitado**, ESP32 sin pincha
 | BAT_HV (F2.1) | quitado | **0 V** y LED rojo D2 apagado |
 | BAT_HV | puesto | Lo mismo que VBAT y **LED rojo D2 encendido** |
 | BAT_HV_L (C15.1) | puesto | VBAT (menos unas centésimas por F2) |
-| +12V_HV (C16.1) | puesto | **12,0 V** (11,9 a 12,1) |
-| HV_IN (FB2.1) | puesto, ESP32 sin programa | **0 V** (menos de 2 V) y **LED ámbar D3 apagado** |
+| +12V_HV (C16.1) | puesto | **12 V** (11,5 a 12,5, est.). U3 no se ajusta |
+| HV_IN (FB2.1), desde el paso 4.6 | puesto, sin ESP32 | **0 V** (menos de 2 V) y **LED ámbar D3 apagado** |
 
-El nodo **HV_MEDIO** (entre Q1 y Q2) **no se mide**: queda flotando cuando los dos transistores están cerrados y el polímetro daría un valor sin sentido.
+En la mesa aún no están los LED: se miran cuando estén soldados W18 a W21. El nodo **HV_MEDIO** (entre Q1 y Q2) **no se mide**: queda flotando cuando los dos transistores están cerrados y el polímetro daría un valor sin sentido.
 
 **Error típico:** medir con el generador conectado. **Aquí no hay generador.**
 
@@ -490,11 +543,13 @@ El nodo **HV_MEDIO** (entre Q1 y Q2) **no se mide**: queda flotando cuando los d
 | TAPON_MED (R5.2) con tapón | **VBAT / 2** (igual que arriba) |
 | TAPON_MED sin tapón | **0 V** |
 
-### Comprobación 6. Placa A sin módulos pinchados
+### Comprobación 6. Placa A, antes de soldar el ESP32
 
-Sin batería: **+3V3 a GND ≈ 1,7 kΩ o más** (R4 en paralelo con lo de la placa B si ya está unida) y +5V a GND: **más de 100 kΩ**. No debe pitar nada entre +5V, +3V3 y GND.
+Sin batería y con la placa A sola: **más de 100 kΩ** y subiendo entre +3V3 (C7.1) y GND, y entre +5V (C13.1) y GND. La Ra-02 puede bajar la lectura de +3V3 [PENDIENTE: medirla suelta]. No debe pitar nada entre +5V, +3V3 y GND.
 
-### Comprobación 7. Con ESP32 pinchado y **sin USB** (batería + S1)
+### Comprobación 7. Las dos placas unidas, **sin USB** (batería + S1)
+
+Con el ESP32 soldado, la **antena puesta** y los cables W09 a W17 soldados:
 
 | Qué | Esperado |
 |---|---|
@@ -504,9 +559,19 @@ Sin batería: **+3V3 a GND ≈ 1,7 kΩ o más** (R4 en paralelo con lo de la pla
 
 ### Comprobación 8. Medida: ADS1115
 
-Con U7 pinchado, +3V3 puesto y **sin generador**: AIN0 (U7.7), AIN1 (U7.8) y A3 (U7.10) valen **1,65 V**; A2 (HV_IN_MED, U7.9) vale **0 V**. Lo que mide el ADS1115 se prueba con los programas `01` y `03` de [pruebas módulo a módulo](montaje-y-pruebas.md#pruebas-modulo-a-modulo); las constantes de medida se ajustan en [calibración](montaje-y-pruebas.md#calibracion).
+Con U7 soldado, +3V3 puesto y **sin generador**: AIN0 (U7.7), AIN1 (U7.8) y A3 (U7.10) valen **1,65 V**; A2 (HV_IN_MED, U7.9) vale **0 V**. Lo que mide el ADS1115 se prueba con los programas `01` y `03` de [pruebas módulo a módulo](montaje-y-pruebas.md#pruebas-modulo-a-modulo); las constantes de medida se ajustan en [calibración](montaje-y-pruebas.md#calibracion).
 
 **Error típico:** olvidar que el ADS1115 mide las entradas respecto a GND y esperar 0 V en vez de 1,65 V.
+
+### Comprobación 9. Masa de las varillas y alta tensión, **sin batería**
+
+| Entre | Esperado |
+|---|---|
+| Cada varilla de acero y GND, con W50 y W51 puestos | **Menos de 1 Ω** |
+| Cada tuerca de ojo y GND, con el fijador ya seco | **Menos de 1 Ω** |
+| HV_OUT (W49) y HILO (W44), antes de cerrar la caja | **990 kΩ** (±5 %): R33, R34 y R35 en serie |
+| HILO y ANILLO | **OL** (no pita) |
+| HILO y GND | **OL**: hay 2 GΩ de por medio (R30 y R31) |
 
 <a id="7-bateria-proteccion-fusibles-interruptores-y-tapon"></a>
 
@@ -521,13 +586,13 @@ Con U7 pinchado, +3V3 puesto y **sin generador**: AIN0 (U7.7), AIN1 (U7.8) y A3 
 **Reglas de la batería 18650 (R3, seguridad)**
 
 1. **No se cortocircuita.** Los extremos se tapan con cinta al guardarla y se transporta en una caja aislante.
-2. **No se suelda directamente sobre la celda.** El calor la daña. Se usan los **contactos de muelle o de lámina** de la lista de materiales, montados en el soporte impreso.
+2. **No se suelda directamente sobre la celda.** El calor la daña. El contacto positivo es una **lámina** (Keystone 209) en la tapita. El negativo es una **tira de níquel** en el fondo del hueco, que se suelda a U1 **sin la celda puesta** (es el W02).
 3. La celda es **sin protección incorporada**: la protección es U1. Sin U1, no se conecta.
 4. **Se carga fuera del CanSat**, con un cargador de Li-ion de 4,2 V (el de la lista de materiales) y **vigilada**, nunca de noche ni sin alguien en la sala.
 5. **Última cosa que se conecta** de la electrónica de bajo voltaje. **Primera cosa que se desconecta.**
 6. Batería caliente, hinchada o con olor: se desconecta y se lleva a un recipiente no inflamable (arena), fuera del alcance de la gente (esto también está en [seguridad](montaje-y-pruebas.md#seguridad-de-alta-tension)).
 
-**Placa de protección (U1)**: cuatro pads. B+ y B− a la celda; P+ a F1 y P− a GND. Se sueldan los cables a los pads **rápido** (menos de 3 s por pad) y sin tocar el chip.
+**Placa de protección (U1)**: cuatro pads. B+ al contacto de la tapita (W01), B− a la tira de níquel (W02), P+ a F1 (W03) y P− a GND (W04). Se sueldan los cables a los pads **rápido** (menos de 3 s por pad) y sin tocar el chip.
 
 **Fusibles F1 y F2**: son rearmables (Bourns MF-R185 y MF-R050): si saltan, se enfrían y vuelven a conducir. **Si saltan, no «apañes»: busca el motivo.**
 
@@ -547,11 +612,19 @@ Con U7 pinchado, +3V3 puesto y **sin generador**: AIN0 (U7.7), AIN1 (U7.8) y A3 
 
 ![Antena del CanSat](img/antena-cansat.png)
 
-- Es un **hilo flexible de 165 mm** (especificación) soldado a la patilla ANT de la Ra-02 (U5, patilla 9; es el W48 de la tabla de cables) y sujeto a una cuerda del paracaídas.
+- La antena es un **hilo flexible de 165 mm**, sujeto a una cuerda del paracaídas. Se une a la radio (U5) con un **latiguillo**: un cable coaxial muy fino con un conector que entra a presión en la Ra-02. En la tabla de cables es el W48.
 - **λ = 299.792.458 / 433,5 MHz = 691,6 mm**; un cuarto de onda son **172,9 mm**. Los 165 mm son un 95 % (los hilos reales se acortan un poco; el valor 165 mm es el de la especificación, la reducción es nuestra explicación).
 - Si la organización asigna otra frecuencia (P10), se recalcula con la misma fórmula.
 
-**Está bien si** el hilo mide 165 mm desde la soldadura hasta la punta y no hay cable de más enrollado. **Error típico:** **encender la radio sin antena**. Nunca se enciende el Ra-02 sin antena: se estropea.
+**Qué se hace.**
+
+1. Corta el latiguillo a unos **50 mm desde el conector pequeño** (U.FL). El conector grande (SMA) no se usa.
+2. Pela la punta: quita 8 mm de funda, corta la malla y deja 4 mm de alma al aire. **La malla no puede tocar el alma.** Mira con el polímetro que no pitan entre sí.
+3. Suelda el hilo de la antena **al alma**. Tapa la unión con termorretráctil. La malla queda sin conectar en esa punta.
+4. Corta el hilo a **165 mm, medidos desde donde acaba la malla**.
+5. Encaja el conector en la Ra-02 apretando recto con el dedo: hace «clic». Aguanta pocas puestas: no lo quites sin motivo.
+
+**Está bien si** el hilo mide 165 mm desde donde acaba la malla hasta la punta, y el conector no se suelta al moverlo con suavidad. **Error típico:** **encender la radio sin antena**. Nunca se enciende la Ra-02 sin antena: se estropea.
 
 ### 8.2. Yagi de tres elementos (estación de tierra)
 
@@ -593,46 +666,52 @@ El diámetro de la tabla es 0,0085 L = 5,9 mm; la lista de materiales prevé 4 a
 |---|---|
 | Hilo emisor | Nicrom (Ni80Cr20) **desnudo** de **0,05 mm** (no esmaltado), en **hexágono de unos 126 mm** de perímetro (lado 21 mm, radio 21 mm) |
 | Anillo (colector) | **45 mm** de diámetro, de **tubo de aluminio de 4 mm** de diámetro exterior, **sin aristas**, a masa |
-| Separación hilo-anillo | **12 mm** inicial, regulable de **8 a 14 mm** con varillas de nailon (con más de 14 mm no quedarían los 20 mm libres sobre el hilo dentro de los 40 mm de conducto: si P3 pide más, hay que alargar el conducto) |
-| Espacio libre sobre el hilo | **20 mm como mínimo** hasta la placa separadora |
-| Posición | Hilo por dentro, anillo hacia la tapa inferior |
+| Separación hilo-anillo | **12 mm** al empezar. Se regula de **8 a 12 mm** con cuatro varillas de nailon |
+| Espacio libre sobre el hilo | **20 mm como mínimo** hasta el separador |
+| Posición | Anillo abajo, a 8 mm del suelo del conducto; el hilo, por encima |
 
-**Cómo se interpreta.** La separación de 12 mm es la **distancia a lo largo del eje** (el hilo, 12 mm por encima del anillo): en el plano, el hexágono (radio 21 mm) queda dentro del anillo (45 mm). La especificación no dice «hacia arriba» ni «hacia abajo»; lo dibujado es nuestra interpretación y **hay que confirmarla con Ricardo**.
+**¿Por qué 12 mm es el máximo?** El conducto mide 40 mm por dentro y el anillo está a 8 mm:
+
+- Con 12 mm: 40 − 8 − 12 = **20 mm libres**. Cumple.
+- Con 14 mm: 40 − 8 − 14 = **18 mm libres**. No cumple.
+
+Si el ensayo P3 pide más de 12 mm, hay que imprimir otra base del conducto, con el anillo a 6 mm. Es una sola pieza y no cambia la electrónica.
 
 ### Paso 9.1. Anillo
 
-**Qué se hace.** Dobla el tubo de aluminio de 4 mm en círculo de 45 mm (usa un cilindro de ese diámetro como molde) **sin aplastarlo**. Une los extremos y lima las rebabas. El ancho necesario son unos 141 mm de tubo. Pasa un trapo por la superficie para quitar el polvo.
+**Qué se hace.** Dobla el tubo de aluminio de 4 mm en círculo de 45 mm (usa un cilindro de ese diámetro como molde) **sin aplastarlo**. Une los extremos y lima las rebabas. Hacen falta unos 141 mm de tubo. Pasa un trapo por la superficie para quitar el polvo. Une al anillo **el primer trozo de W46** antes de montarlo: dentro del conducto ya no llega el soldador. El aluminio casi no admite el estaño normal: [PENDIENTE: decidir si se aprieta con un tornillo sin aristas o se usa estaño para aluminio].
 
-**Está bien si** el anillo es redondo, **sin aristas ni puntas** (las aristas favorecen las chispas) y mide 45 mm medidos al centro del tubo. **Error típico:** doblar el tubo con un ángulo y que se aplaste: una arista es una chispa asegurada.
+**Está bien si** el anillo es redondo, **sin aristas ni puntas** (las aristas favorecen las chispas), mide 45 mm medidos al centro del tubo y W46 da **menos de 1 Ω** con el anillo. **Error típico:** doblar el tubo con un ángulo y que se aplaste: ahí saltará la chispa.
 
-### Paso 9.2. Soporte del hilo (cuando estén las piezas)
+### Paso 9.2. Soporte del hilo
 
-Hace falta una pieza impresa que sujete el hilo en un hexágono de 21 mm de lado y se pueda subir o bajar entre 8 y 14 mm sobre el anillo con **varillas M3 de nailon y tuercas**. Esta pieza **aún no existe** (apartado 11).
+Es una pieza impresa con **seis clavijas**, en un hexágono de 21 mm de lado, y una columnita con un **enchufe torneado** hembra. Va en **cuatro varillas M3 de nailon**, con tuercas de nailon por arriba y por abajo: girándolas, sube o baja. El cable de alta tensión (W44) acaba en un pin que entra en ese enchufe al cerrar el CanSat.
 
-### Paso 9.3. Tensar el hilo
+### Paso 9.3. Tensar el hilo (fuera del conducto)
 
 **Qué se hace (propuesta, a probar).**
 
-1. Corta unos 130 mm de nicrom (la lista de materiales dice «unos 130 mm»).
-2. Pásalo alrededor de los seis soportes, **sin pinchar el hilo con los dedos** (se rompe con facilidad y se dobla).
-3. Un extremo se **sujeta mecánicamente**: el nicrom casi no acepta estaño con fundente normal, así que no cuentes con soldarlo. Una opción es un tornillo M3 con arandela y tuerca **sin puntas ni aristas** (cubiertas con un poco de pegamento o termorretráctil). **La unión del hilo con el cable de alta tensión está PENDIENTE DE DECIDIR con el mentor.**
-4. Tensa hasta que no cuelgue, **sin estirar el hilo**. Un hilo flojo vibra y se acerca al anillo; uno demasiado tenso se rompe. **La tensión correcta es PENDIENTE DE MEDIR.**
+1. Corta unos 150 mm de nicrom: 126 del hexágono y el resto para las puntas.
+2. Pásalo por las seis clavijas. No lo dobles ni lo pellizques: se rompe con facilidad.
+3. Lleva los dos extremos al enchufe. El nicrom casi no admite el estaño con fundente normal. Por eso se **sujeta apretado** al terminal y después se suelda encima, para que no se mueva. **[PENDIENTE: probar esta unión en la mesa y que el mentor la dé por buena]**
+4. Tensa hasta que no cuelgue, **sin estirar el hilo**. Uno flojo vibra y se acerca al anillo; uno demasiado tenso se rompe. **[PENDIENTE: medir la tensión correcta]**
+5. Cubre las puntas y el nudo: una punta al aire también hace efecto corona.
 
-**Está bien si** el hilo forma un hexágono tenso en un solo plano, sin nudos que sobresalgan, y no toca nada.
+**Está bien si** el hilo forma un hexágono tenso en un solo plano, sin nudos que sobresalgan, no toca nada más que las clavijas y da **continuidad con el enchufe**.
 
 ### Paso 9.4. Separación inicial de 12 mm
 
-**Qué se hace.** Con una galga de 12 mm (un trozo de plástico o madera cortado a esa medida, comprobado con el calibre) entre hilo y anillo, aprieta las tuercas de las varillas. Repite la medida en tres puntos (cada 120°).
+**Qué se hace.** Con una galga de 12 mm (un trozo de plástico cortado a esa medida y comprobado con el calibre) entre hilo y anillo, gira las tuercas de nailon. Repite la medida en tres puntos (cada 120°).
 
-**Está bien si** la galga de 12 mm entra justa en los tres puntos y el hilo no toca la galga al moverla.
+**Está bien si** la galga entra justa en los tres puntos y el hilo no se mueve al sacarla.
 
-**Error típico:** medir con el hilo flojo. La separación definitiva se decide en la tarea P3 (acercar hasta que salte la chispa y alejar un 25 %), siempre con el mentor.
+**Error típico:** medir con el hilo flojo. La separación definitiva se decide en el ensayo P3 (acercar hasta que salte la chispa y alejar un 25 %), siempre con el mentor.
 
 ### Paso 9.5. Comprobar con el polímetro (sin generador)
 
 - **HILO ↔ ANILLO:** sin pitido y **OL** (no hay corto).
-- **ANILLO ↔ GND:** entre **1 y 2 kΩ** (R20 en serie con R24; R23 y el resto del circuito quedan en paralelo y bajan la lectura).
-- **ANILLO ↔ VBIAS:** **1 kΩ o algo menos** (R20, con el resto del circuito en paralelo).
+- **ANILLO ↔ GND**, con W46 ya soldado a la placa B: entre **1 y 2 kΩ** (R20 en serie con R24; el resto del circuito queda en paralelo y baja la lectura).
+- **ANILLO ↔ VBIAS:** **1 kΩ o algo menos** (R20).
 
 **Está bien si** salen valores de ese orden y no 0 Ω ni OL. Son lecturas sin alimentación: no esperes la cifra exacta. **Error típico:** hilo y anillo en contacto (pitido): hay que separar y repetir.
 
@@ -644,15 +723,15 @@ Hace falta una pieza impresa que sujete el hilo en un hexágono de 21 mm de lado
 
 | Elemento | Cómo |
 |---|---|
-| **Caja de alta tensión** | El generador (42 × 25 × 21 mm) va **de pie** en una caja impresa de paredes de **3 mm de PLA macizo** (propuesta; ver apartados 3 y 11). Solo dentro de la caja van R30, R31 y R33-R35 (**3 × 330 kΩ VR37 = 990 kΩ** en serie en el cable de alta tensión: limitan la corriente si salta una chispa) |
-| **Placa separadora** | Separa el conducto (hilo y anillo) de la electrónica. **PLA macizo, de 3 mm como mínimo** (el esquema pide 3 mm; la tabla de masas supone 2,4 mm: **hay una contradicción**, ver apéndice B). Con 20 mm de espacio libre sobre el hilo |
+| **Caja de alta tensión** | Forma parte del **núcleo**, con paredes de **3 mm de PLA macizo** y su propia tapa. Dentro va el generador (42 × 25 × 21 mm) **de pie**. R30 y R31 van en un canal aparte, con pared de 3 mm; R33, R34 y R35, por debajo (**3 × 330 kΩ VR37 = 990 kΩ** en serie: limitan la corriente si salta una chispa) |
+| **Separador** | Es el techo del conducto. **3 mm de PLA macizo.** Se pega al núcleo con un cordón de **silicona neutra**, que también tapa la junta por donde podría colarse una chispa |
+| **Varillas de acero** | Son metal y pasan cerca del hilo. Por eso van **unidas a GND** con W50 y W51, y en el conducto las cubren dos **columnas de PLA** de la base. Por encima del separador llevan **termorretráctil fino**: pasan a 1 mm de algunas patillas de la placa B |
 | **Cinta de cobre** | Envuelve el generador. **Un solo cable de masa**, soldado a la cinta (W47), a GND de la placa B. **No cierres la cinta en una espira** y no la unas a nada más |
-| **Cinta Kapton** | Entre la cinta de cobre y todo lo demás; en los bordes de la caja; en las uniones donde dos metales podrían tocarse. Resiste el calor de soldar |
-| **Cable de alta tensión** | Aislamiento de **15 kV o más** más una funda (silicona o termorretráctil gordo). **No es de 26 AWG** (lista de materiales) |
-| **Paso del cable por la placa** | Un agujero para el cable de alta tensión (R35 → hilo) y otro, aparte, para el del anillo; sin que se toquen. **Medidas PENDIENTES** (dependen del cable) |
-| **Distancias a respetar** | Entre el cable o las resistencias de alta tensión y **cualquier otra pieza o cable**: 20 mm de aire **o** 3 mm de PLA macizo de por medio |
+| **Cinta Kapton** | Entre la cinta de cobre y todo lo demás, y donde dos metales podrían tocarse. Resiste el calor de soldar |
+| **Cable de alta tensión** | Aislamiento de **15 kV o más** más una funda (silicona o termorretráctil gordo). Solo en W44 y W49 |
+| **Paso por el separador** | W44 baja recto por su agujero y se enchufa al hilo. W46, el del anillo, sube por **otro** canal, junto a la varilla del lado de la placa B |
 
-**Está bien si** el cable no hace curvas cerradas, no cuelga cerca de una pieza metálica y, **con la regla**, mide ≥ 20 mm o hay 3 mm de PLA. **Error típico:** apretar el cable de alta tensión contra la placa B para ahorrar sitio.
+**Está bien si** las paredes se ven macizas al trasluz, el cable no hace curvas cerradas y, **con la regla**, hay 20 mm de aire o 3 mm de PLA. En el modelo 3D, lo más justo son 3,0 mm de PLA. **Error típico:** imprimir el núcleo con relleno del 20 %: con huecos, los 3 mm no aíslan. Va al **100 %**.
 
 **Lo que no se hace:** abrir o modificar el generador; **puentear** el tapón o los transistores; dejar cables de 12 V sueltos y sin aislar cerca de la alta tensión.
 
@@ -660,50 +739,127 @@ Hace falta una pieza impresa que sujete el hilo en un hexágono de 21 mm de lado
 
 ## 11. Piezas impresas y montaje en el cuerpo
 
-> **Las piezas impresas aún no existen (están diseñadas, no impresas).** Hay un primer diseño en Onshape, con sus volúmenes, masas y medidas pendientes, en [`mecanica/README.md`](../mecanica/README.md). Las diseñan Ricardo y Jorge en Onshape. Esta lista es **lo que necesita el montaje**: las medidas de la columna «Se sabe» salen de la especificación o de la lista de materiales; las de «Falta» hay que medirlas. No se da por hecha ninguna pieza.
+> **Las piezas están diseñadas, pero no impresas.** El diseño es la versión 4 (v4), en Onshape y en [`mecanica/README.md`](../mecanica/README.md). **No se imprime nada hasta medir los componentes** y hacer la prueba de carril: la ranura del núcleo depende del grosor de las placas.
 
-**Reglas de diseño que valen para todas (est.).** Dejad holgura: unos **0,2 mm** en ajustes deslizantes y **0,3-0,4 mm** en alojamientos de piezas (valor habitual de impresión FDM; **se comprueba con una pieza de prueba corta de la vuestra impresora**). Paredes de **1,2 mm** (la del cuerpo) y **3 mm macizos** donde haya alta tensión. Todos los agujeros de tornillo M3: **3,2 mm** (est.). Imprimid con los ejes de las piezas en vertical cuando haya que resistir los 20 g (R9).
+![Despiece](img/despiece.jpg)
 
-### 11.1. Lista de piezas a diseñar
+<a id="111-lista-de-piezas-a-diseñar"></a>
 
-| Pieza | Se sabe | Falta |
+### 11.1. Las ocho piezas impresas
+
+| Pieza | Para qué sirve | Impresión |
 |---|---|---|
-| **Cuerpo** | Ø exterior 66 mm, interior 63,6 mm (pared 1,2 mm). Altura de la parte impresa: 113 mm en total (40 mm de conducto + 73 mm de electrónica; el límite es 115 mm) | Cómo se unen cuerpo y tapas (rosca, tornillos); dónde van las ventanas |
-| **Tapa superior** | 2 mm (est. de `masa.py`). Lleva **S1** y **S2** (R5 y R11), los **tres LED** (D2, D3, D10) y el enganche | Tamaño de los agujeros de los interruptores y de los LED (3 o 5 mm: se decide); posición del enganche; paso de la antena (hilo de 0,5 mm² aprox.) |
-| **Tapa inferior con rejilla** | 2 mm, 50 % de abertura (`masa.py`) | Dibujo de la rejilla; cómo se fija |
-| **Placa separadora** | PLA macizo; 3 mm (esquema) o 2,4 mm (`masa.py`) | **Grosor definitivo**; paso para el cable de alta tensión (Ø según el cable) y para el del anillo; cómo se fija al cuerpo |
-| **Conducto: salidas en laberinto** | Los 40 mm inferiores del cuerpo; rejilla abajo y **salidas laterales en laberinto** | Altura y forma de las salidas (en `masa.py`, 4 g de laberinto) |
-| **Soporte del hilo (marco hexagonal)** | Hexágono de 21 mm de lado (126 mm de perímetro), a 20 mm bajo la placa separadora; regulable de 8 a 14 mm con **varillas M3 de nailon** | Número y forma de los soportes del hilo; agujeros para las varillas (3,2 mm) |
-| **Soporte del anillo** | Anillo de 45 mm de diámetro, tubo de 4 mm, a 12 mm bajo el hilo (est. posición exacta) | Forma del encaje del tubo (Ø 4 mm + 0,3 mm de holgura) |
-| **Alojamiento de la 18650** | Celda **18 mm × 65 mm** sin protección, de pie; hay 70,6 mm entre la placa separadora y la tapa (est.) | Diámetro real de la celda (**PENDIENTE DE MEDIR**); contactos de los dos extremos (muelle y chapa) que caben en los ~5,6 mm de margen; salida de los cables |
-| **Ranuras o soportes de las dos placas** | Placa de FR4 de 1,6 mm (`masa.py`); placas propuestas de 22 × 26 agujeros (≈ 57 × 67 mm) a 15 mm del eje (suposición) | Ancho de la ranura (1,6 mm + holgura, est. 2 mm); si se atornillan con las varillas M3 de acero |
-| **Caja de alta tensión** | Generador de **42 × 25 × 21 mm**; paredes de **3 mm macizas**; exterior propuesto 31 × 27 mm, 48 mm de alto | Qué lado del generador es el largo y por dónde salen sus cables; **medida real del generador (PENDIENTE: la ficha no se ha abierto)**; paso de los cables |
-| **Soporte del GPS** | BN-220: 22 × 20 × 6 mm, con vista al cielo (arriba, bajo la tapa) | Cómo sale su cable |
-| **Soporte del BME280** | Módulo pequeño; necesita **entrada de aire** (agujeros en la pared) y estar lejos del calor del elevador | Medidas del módulo |
-| **Soporte de la microSD** | Módulo de 3 V; hay que poder **sacar la tarjeta** | Medidas del módulo y posición del acceso |
-| **Soporte de la placa de protección U1** | 4 pads; pequeña | Medidas |
-| **Alojamiento del zumbador** | Zumbador activo de 12 mm | Agujero para el sonido |
-| **Ventana del USB del ESP32** | Hay que poder programar y leer sin desmontar todo | Tipo de conector (PENDIENTE DE MEDIR) y posición |
-| **Tapa o ventana del tapón J1** | **Accesible desde fuera**, fácil de ver y de quitar | Medidas del puente (jumper) y de la cabecera de 2 pines |
-| **Pasos para la antena y la cuerda** | Antena de 165 mm sujeta a una cuerda del paracaídas (especificación) | Agujeros y anclaje de la cuerda en el cuerpo (**PENDIENTE**) |
-| **Sujeción del lastre** | Solo si el CanSat pesa menos de 300 g (con la masa nominal no hace falta); lejos de la alta tensión | Forma y lugar, si hace falta (apartado 14) |
+| **Funda** (cuerpo) | Cierra el CanSat. Ø exterior 66 mm, interior 63,6 mm. Entra desde arriba, como una camisa | Pared de 1,2 mm |
+| **Tapa superior** | Lleva S1, S2, J1, los tres LED, el zumbador, el GPS y la microSD. Sujeta las placas por arriba | Normal |
+| **Tapita de la celda** | Tapa la batería y lleva su contacto positivo. Dos tornillos M3 × 8 | Normal |
+| **Base del conducto** | Rejilla, salidas de aire en laberinto, soporte del anillo y columnas que aíslan las varillas | **Maciza, 100 %** |
+| **Soporte del hilo** | Seis clavijas y el enchufe de alta tensión | Normal |
+| **Separador** | Techo del conducto, de 3 mm | **Macizo, 100 %** |
+| **Núcleo** | Caja de alta tensión, cuna de la batería, carriles de las placas y sitio de U1 y del BME280 | **Macizo, 100 %** |
+| **Tapa de la caja** | Cierra la caja de alta tensión | **Maciza, 100 %** |
 
-### 11.2. Pasos de montaje: «cuando estén las piezas»
+**Antes de las piezas buenas**, imprime tres pruebas pequeñas, con los mismos ajustes que llevarán las piezas:
 
-Estos pasos **no se pueden hacer todavía**. Quedan escritos como guion; se rehacen con las piezas reales.
+1. **La [prueba de carril](../mecanica/render/v4-pcb/prueba-de-carril.stl):** una rebanada de 6 mm del núcleo. Tarda una media hora (calculado). Está bien si entra el mango liso de una broca de **1,2 mm** y no entra el de **1,6**. Si no entra el de 1,2, **no imprimas el núcleo** ([qué hacer](../mecanica/render/informe/solucion-pcb.md#la-prueba-de-carril-antes-de-imprimir-el-núcleo)).
+2. **Un anillo de funda** con un disco dentro.
+3. **Una pared de 3 mm maciza,** para cortarla y ver que no tiene huecos.
 
-1. **Cuando estén las piezas:** comprobar cada pieza impresa con el calibre contra la lista de arriba y anotar las diferencias.
-2. **Cuando estén las piezas:** montar la **tapa inferior** y la **placa separadora** y comprobar que el conducto mide 40 mm por dentro y que entran hilo, anillo y los 20 mm libres.
-3. **Cuando estén las piezas:** fijar el anillo y el soporte del hilo, ajustar los 12 mm (apartado 9). **Todavía sin cables de alta tensión.**
-4. **Cuando estén las piezas:** meter la **batería** con su soporte y comprobar que se saca y se mete con facilidad (R4: batería fácil de cambiar).
-5. **Cuando estén las piezas:** deslizar las placas A y B en sus ranuras o atornillarlas. Comprobar que **no se tocan** con la batería ni con la pared.
-6. **Cuando estén las piezas:** instalar los módulos sueltos (GPS arriba, BME280 con aire, microSD con acceso, U1) y atar los cables con bridas **sin tirar de ellos**.
-7. **Cuando estén las piezas:** montar S1, S2, los tres LED, el zumbador y J1 en la tapa o la ventana, y soldar sus cables.
-8. **Cuando estén las piezas:** montar la **caja de alta tensión** con el generador **desconectado**, y los cables de alta tensión (apartado 10).
-9. **Cuando estén las piezas:** cerrar el cuerpo, comprobar la altura total (**≤ 115 mm**, sin contar antena, enganche ni paracaídas) y repetir **todas** las comprobaciones del apartado 6 con el CanSat cerrado.
-10. **R9 (aguantar 20 g):** todo sujeto, tornillos con una gota de barniz, cables atados con bridas. Se agita el CanSat cerrado: **no debe sonar nada suelto**.
+**Por dónde va el tirón del paracaídas.** Paracaídas → brida en V → dos tuercas de ojo → dos varillas de acero → dos tuercas hundidas en la base. El plástico queda apretado entre tuercas: no cuelga de una capa impresa.
 
-**Está bien si** cada paso se puede repetir sin herramientas especiales. **Error típico:** cerrar el cuerpo antes de hacer las pruebas del apartado 6.
+![Corte por las dos varillas](img/corte-varillas.jpg)
+
+### 11.2. Los 32 pasos de montaje
+
+El orden está comprobado en el modelo 3D: en los 32 pasos la pieza entra, y el soldador llega a todas las soldaduras ([tabla](../mecanica/render/informe/solucion-pcb-montaje.csv)). **Falta hacerlo con piezas de verdad.** Haced antes un ensayo **en seco**, sin pegamento, sin silicona y sin soldar.
+
+**Bloque 1. El conducto**
+
+| Paso | Pieza | Cómo | Está bien si |
+|---:|---|---|---|
+| 1 | Base del conducto | Boca arriba, sobre la mesa | Es maciza y la rejilla está limpia |
+| 2 | Anillo | Con W46 ya puesto. Entra **inclinado unos 15°**: primero el lado contrario al canal y luego se tumba. W46 se enhebra por su canal | Apoya en todo el soporte y no baila |
+| 3 | Cuatro varillas de nailon | Desde arriba, con una gota de pegamento | Quedan rectas. Se espera a que seque |
+| 4 | Soporte del hilo y sus tuercas | Con el hilo ya tenso y unido a su enchufe (apartado 9) | La galga de 12 mm entra justa en tres puntos |
+| 5 | Dos varillas de acero | Desde abajo. La tuerca de abajo lleva **fijador de roscas** y queda hundida en la base | La base se apoya plana en la mesa |
+
+**Bloque 2. El núcleo** (sin corriente en ningún momento)
+
+| Paso | Pieza | Cómo | Está bien si |
+|---:|---|---|---|
+| 6 | Generador con su cinta de cobre | Desde arriba. Lleva ya W42, W43 y W47 soldados. El cable de alta tensión sale por la ranura del suelo | **W42 tiene la punta tapada** con termorretráctil |
+| 7 | R30 y R31 | Ya soldadas entre sí. Desde arriba, por su canal, con W45 puesto | No se tocan con los dedos: la grasa facilita las fugas |
+| 8 | R33, R34 y R35 | Por debajo, con el núcleo boca abajo | Suman **990 kΩ** |
+| 9 | W44 y el nudo HILO | Por debajo. Última soldadura de alta tensión antes de cerrar | Comprobación 9, filas de alta tensión. **Lo mira el mentor** |
+| 10 | U1, la protección | De lado, entre sus pestañas | Se leen los nombres de sus pads |
+| 11 | Contacto negativo de níquel (W02) | En el fondo del hueco de la batería; la cola se suelda a B− de U1 | La tira está plana |
+| 12 | Separador | Por debajo, con un cordón de **silicona neutra** en la ranura | El cordón es continuo y W44 asoma recto |
+| 13 | Tapa de la caja | Con silicona neutra. Los tres cables del generador salen por la muesca | Los cables no quedan pellizcados |
+| 14 | BME280 | De lado, con los puentes M01 y M02 ya hechos | Los agujeros del sensor miran hacia fuera |
+
+> **Ensayo de la silicona, antes de seguir.** Cuando esté seca, sujeta el núcleo y cuelga **3 kg** del separador durante un minuto. Es 1,5 veces la carga a 20 g. Si se suelta, se limpia y se pega con epoxi. Entonces ya no se desmonta.
+
+**Bloque 3. Unir las dos mitades**
+
+| Paso | Pieza | Cómo | Está bien si |
+|---:|---|---|---|
+| 15 | Núcleo sobre la base | Baja guiado por las dos varillas. El pin de W44 **entra solo** en el enchufe del hilo | HILO da continuidad y la galga de 12 mm sigue entrando por el lado |
+| 16 | Tuercas de en medio | Aprietan el separador. Debajo de cada una va el terminal de W50 o de W51. **Sin fijador de roscas:** tiene que haber metal contra metal. Encima, termorretráctil fino en las varillas | Cada varilla da **menos de 1 Ω** con su cable |
+
+**Bloque 4. La tapa y las placas, en la mesa**
+
+| Paso | Pieza | Cómo | Está bien si |
+|---:|---|---|---|
+| 17 | Tapa superior | Boca abajo | |
+| 18 | Tuercas de la tapita | En sus dos huecos, con una gota de pegamento | El tornillo entra a mano |
+| 19 | GPS | De lado, por el lado abierto de su marco, con sus cuatro cables | La antena (la parte cerámica) mira hacia arriba, al cielo |
+| 20 | Interruptores, LED y zumbador | Por debajo de la tapa | Los LED: rojo, ámbar y verde en su sitio |
+| 21 | J1 | Por arriba, en su pozo | El tapón entra y sale con los dedos |
+| 22 | Placa A | Se apoya en el tope de la tapa. Ya con la antena puesta | |
+| 23 | Placa B | Igual, enfrente. Se sueldan los cables del momento 2. Después se abren como un libro y se sueldan W09 a W17 y el resto del momento 4 | Los nueve cables salen rectos y en orden |
+| 24 | microSD con su tarjeta | De lado, por las ranuras de las cuatro patas (momento 3) | **Comprobaciones 1 a 8** y pruebas `01` a `08` |
+
+**No pases al bloque 5 hasta que todo funcione.** Después cuesta mucho llegar a una soldadura.
+
+**Bloque 5. Cerrar**
+
+| Paso | Pieza | Cómo | Está bien si |
+|---:|---|---|---|
+| 25 | Tapa y placas sobre el núcleo | Las dos placas bajan **a la vez** por sus carriles. Se sueldan desde fuera los cables del momento 5: los del BME280, W01, W03, W04, W45, W47, W50, W51 y el empalme de W46, junto a la varilla de la placa B. Luego se mete la celda un momento, se repiten las comprobaciones y se carga el **programa definitivo**. Se saca la celda y se sueldan **W43 y, la última, W42** (paso 4.14). Al final se **fijan las placas** (debajo de esta tabla) | Todo pasa antes de soldar W42. **El mentor está delante** |
+| 26 | Funda | Desde arriba, como una camisa | Baja sin pellizcar ningún cable. Las ventanas coinciden |
+| 27 | Batería 18650 | Por el agujero de la tapa, con el **polo negativo hacia abajo** | S1 en OFF y tapón quitado |
+| 28 | Tapita con el contacto positivo | Con W01 pasado por su ranura | El cable no queda pellizcado |
+| 29 | Dos tornillos M3 × 8 | Avellanados, a ras | Nada sobresale de los 115 mm |
+| 30 | Dos tuercas de ojo | Cierran la funda y la tapa a la vez. **Una gota de fijador azul y una marca de rotulador** que cruce de la tuerca a la varilla (apartado 11.3) | Con el fijador seco, **menos de 1 Ω** con GND |
+| 31 | Conector USB | Solo en tierra: es para comprobar que entra. **Se quita antes de volar** | Entra sin forzar |
+| 32 | Tapón de armado | Lo último, justo antes del vuelo, con el mentor y con el permiso de la organización | LED rojo encendido |
+
+**Cómo se fijan las placas (final del paso 25).** La ranura tiene 0,4 mm de juego para que la placa entre. Si no se fija, vibra.
+
+1. Empuja cada placa **hacia fuera**, contra el labio del carril del lado de los componentes. Hacia dentro no: el conector USB rozaría con la tapa.
+2. Pon **cuatro puntos de silicona neutra** por placa, en el rincón entre la placa y ese labio, a 1 cm de cada esquina.
+3. Deja secar lo que diga el bote antes de poner la funda.
+
+**Error típico:** cerrar antes de hacer las pruebas del apartado 6.
+
+**R9 (aguantar 20 g).** Con todo cerrado, agita el CanSat: **no debe sonar nada suelto**.
+
+### 11.3. Fijador de roscas: dónde sí y dónde no
+
+| Tuerca | ¿Fijador? | Por qué |
+|---|---|---|
+| Las dos de abajo, hundidas en la base | **Sí** | Si se aflojan, el cuerpo queda suelto |
+| Las dos **de en medio** (terminales de W50 y W51) | **No** | El fijador se mete entre los metales y podría estropear el contacto a GND |
+| Las dos de ojo | **Sí**, y con marca | Aguantan el tirón del paracaídas |
+
+- Usa el **desmontable, el azul**. Una gota **dentro de la tuerca**, sin que chorree: algunos fijadores agrietan los plásticos. [PENDIENTE: probarlo antes en un trozo de PLA]
+- **La marca de rotulador** cruza de la tuerca a la varilla. Si sus dos mitades no coinciden, la tuerca se ha movido. Se mira antes de cada vuelo.
+
+### 11.4. Abrirlo otra vez
+
+- **Para cambiar la batería:** los dos tornillos de la tapita. El paracaídas no se toca.
+- **Para sacar una placa:** corta sus cuatro puntos de silicona con un cúter, sin tocar los cables. Al volver a montar, silicona nueva.
+- **Para sacar la microSD:** se aflojan las dos tuercas de ojo y se sube la funda. Al cerrar, **fijador y marca nuevos**.
+- **Siempre antes:** tapón quitado, S1 en OFF y, si se ha encendido el generador, descarga con la varilla y el mentor delante.
 
 <a id="12-paracaidas-y-enganche"></a>
 
@@ -720,11 +876,13 @@ Estos pasos **no se pueden hacer todavía**. Quedan escritos como guion; se reha
 
 **Materiales (lista de materiales):** ripstop de poliamida de **40 g/m²** (1 m × 1,35 m), cuerda de **1,5 a 2 mm** con carga de rotura de **100 N o más**, giratorio de pesca de **50 N o más** y mosquetón pequeño de **50 N o más**.
 
-**Cálculo orientativo (est.).** Para bajar a 9 m/s con una masa de unos 0,31 kg, el área necesaria es `A = 2·m·g / (ρ·Cd·v²)`. Con ρ = 1,225 kg/m³ y un coeficiente de arrastre Cd de 0,75 a 1,0 **(supuesto, no medido)** sale un círculo de unos **28 a 32 cm**. `masa.csv` supone 4,4 g de tela a 48 g/m² (0,092 m², círculo de unos 34 cm). **El diámetro definitivo, el número de cuerdas y la forma se deciden con un ensayo de caída: PENDIENTE.**
+**Cálculo orientativo (est.).** Para bajar a 9 m/s con una masa de unos 0,33 kg, el área necesaria es `A = 2·m·g / (ρ·Cd·v²)`. Con ρ = 1,225 kg/m³ y un coeficiente de arrastre Cd de 0,75 a 1,0 **(supuesto, no medido)** sale un círculo de unos **29 a 33 cm**. `masa.csv` supone 4,4 g de tela a 48 g/m² (0,092 m², círculo de unos 34 cm). **El diámetro definitivo, el número de cuerdas y la forma se deciden con un ensayo de caída: PENDIENTE.**
 
-**Qué se hace.** Cose o une (con cinta adhesiva para velas) las cuerdas al paño; sujétalas al giratorio y este al mosquetón; engancha el mosquetón al **enganche del CanSat**. **Dónde y cómo va el enganche en el cuerpo: PENDIENTE (apartado 11).** La antena de 165 mm se sujeta a una de las cuerdas.
+**Qué se hace.** Cose o une (con cinta adhesiva para velas) las cuerdas al paño; sujétalas al giratorio y este al mosquetón; engancha el mosquetón a la **brida del CanSat**. La antena de 165 mm se sujeta a una de las cuerdas.
 
-**Ensayo de R7.** Cuelga un peso de **5,1 kg** del paracaídas sujeto al enganche del CanSat y comprueba que **no se suelta ni se rompe nada**.
+**El enganche.** Son las dos **tuercas de ojo** de las varillas de acero, unidas por una **brida en V**: una cuerda con dos ramas de **150 mm como mínimo** cada una. Con ramas más cortas, la cuerda tira de lado y dobla las varillas. La brida va plegada con el paracaídas. Antes de colgar nada, mira que las marcas de rotulador de las tuercas coinciden (apartado 11.3).
+
+**Ensayo de R7.** Cuelga un peso de **5,1 kg** del paracaídas sujeto a la brida del CanSat y comprueba que **no se suelta ni se rompe nada**.
 
 **Está bien si** el peso se queda colgado un minuto sin que ceda nada. **Error típico:** un nudo que se desliza, o cuerdas con carga de rotura menor que 100 N (comprueba la etiqueta).
 
@@ -773,29 +931,29 @@ Esquema: [`hardware/tierra.pdf`](../hardware/tierra.pdf).
 
 **Datos de masa**
 
-| Caso | Masa |
-|---|---|
-| Nominal | **311,8 g** (`python tools/masa.py`, con las placas de esta guía y la caja del generador) |
-| Intervalo probable | 300 a 326 g |
-| Todas las piezas en su mínimo / su máximo | 262,7 g / **375,9 g: pasa de 350 g** |
+| Caso | Masa calculada |
+|---|---:|
+| Todas las piezas en su mínimo | 287,9 g |
+| **Nominal** | **321,7 g** |
+| Lo peor razonable (no todas salen a la vez en su máximo) | 332,3 g |
+| Todas las piezas en su máximo | **368,9 g: pasa de 350 g** |
 | **Exigido por R2** | **300 a 350 g con paracaídas** |
-| Lastre previsto | Probablemente ninguno. Lo que hay que vigilar es **no pasar de 350 g** (ver la [especificación](especificacion.md#reparto-de-masa-est)) |
+
+Son cifras **calculadas y provisionales**: no hay ninguna pieza pesada. Lastre: probablemente ninguno. Lo que hay que vigilar es **no pasar de 350 g** ([reparto de masa](especificacion.md#reparto-de-masa-est)).
 
 **Qué se hace.**
 
-1. **Pesa cada pieza al recibirla** (P9) y escribe el valor en [`hardware/masa.csv`](../hardware/masa.csv): pon **el mismo número** en `min`, `nominal` y `max` cuando es medida real.
+1. **Pesa cada pieza al recibirla** (P9) y escribe el valor en [`hardware/masa.csv`](../hardware/masa.csv): pon **el mismo número** en `min`, `nominal` y `max` cuando es medida real. Cambia también el origen a «Pesada (antes, solucion-pcb-masa.csv)».
 2. Ejecuta `.venv/Scripts/python.exe tools/masa.py` (en Windows, desde la carpeta del proyecto): da el nominal, los intervalos y «Lastre necesario si sale nominal».
 3. Con el CanSat **completo y con paracaídas**, pésalo.
-4. Si pesa menos de 300 g, añade lastre hasta unos **310 g**. Si pesa más de 340 g, recortad antes de seguir: hacer la caja del generador con paredes de 3 mm solo donde falten 20 mm de aire (unos 7 g menos), quitar una varilla de acero (6 g), adelgazar los soportes (4-6 g) o usar una celda 18500 (unos 13 g menos).
+4. Si pesa menos de 300 g, añade lastre hasta unos **310 g**. Si pesa más de 340 g, recortad antes de seguir. Lo primero es mirar qué pieza pesa más de lo previsto. Otras dos ideas: una celda 18500 (unos 13 g menos, pero un tercio menos de batería) y paredes más finas en la parte alta de la caja (unos 2 g menos). Las dos obligan a repetir comprobaciones: **lo decide Ricardo**.
 
 **Balanza.** Para las piezas pequeñas está la balanza de **0,001 g** de la lista de materiales. **Aguanta 200 g**: no sirve para el CanSat entero (300-350 g). Para el CanSat entero está la **balanza de 500 g y 0,1 g** de la lista de materiales (preguntad antes si el instituto ya tiene una).
 
 **Dónde poner el lastre (propuesta).**
 - **Sujeto con tornillo o pegamento**: nada suelto (R9: 20 g).
-- **Cerca del eje y de la placa separadora**, en la zona de la batería, **nunca en el conducto ni cerca del hilo**, y **a 20 mm de aire o 3 mm de PLA** de cualquier pieza de alta tensión (es metal).
-- Se comprueba que el CanSat cuelga **recto** colgado del enganche (si cuelga torcido, se corrige el lugar del lastre). **El centro de masas real: PENDIENTE DE MEDIR.**
-
-**Nota.** La caja de alta tensión propuesta (paredes de 3 mm macizas) pesaría **unos 19 g si es toda maciza** (volumen de las paredes de 31 × 27 × 45 mm menos el interior de 25 × 21 × 42 mm, PLA a 1,24 g/cm³: cálculo nuestro). Ya está en `masa.csv` (12-19 g).
+- **Cerca del eje y del separador**, en la zona de la batería, **nunca en el conducto ni cerca del hilo**, y **a 20 mm de aire o 3 mm de PLA** de cualquier pieza de alta tensión (es metal).
+- Se comprueba que el CanSat cuelga **recto** de su brida (si cuelga torcido, se cambia de sitio el lastre). **[PENDIENTE: medir el centro de masas real]**
 
 **Está bien si** el CanSat completo pesa **entre 300 y 350 g** (mejor unos 310 g, para dejar margen) en la balanza. **Error típico:** pesarlo sin el paracaídas, o con la batería a medias montada.
 
@@ -805,7 +963,7 @@ Esquema: [`hardware/tierra.pdf`](../hardware/tierra.pdf).
 
 La instalación de herramientas y la carga de programas están en [instalación](instalacion.md). **No se repite aquí.**
 
-> **NUNCA cargues un programa con el tapón de armado puesto ni con el generador conectado.** Al cargar, la placa se reinicia y sus pines pasan por estados raros. Antes de conectar el USB: **tapón quitado** y **generador desconectado**.
+> **NUNCA cargues un programa con el tapón de armado puesto ni con el generador conectado.** Al cargar, la placa se reinicia y sus pines pasan por estados raros. Antes de conectar el USB: **tapón quitado** y **generador desconectado**. Por eso el programa definitivo se carga **antes** de soldar W42 (paso 4.14).
 
 **Está bien si** el LED rojo D2 está **apagado** antes de enchufar el USB. Si luce, **para**: el tapón está puesto.
 
@@ -818,6 +976,8 @@ Marcad cada casilla. Si algo falla, **no se lanza**.
 **Físico**
 
 - [ ] Altura total ≤ 115 mm; diámetro ≤ 66 mm. Nada sobresale por los lados (R1).
+- [ ] **Tuercas de ojo:** las dos mitades de la marca de rotulador coinciden.
+- [ ] Brida en V con dos ramas de 150 mm o más, sin cortes ni nudos flojos.
 - [ ] Antena (165 mm), enganche y paracaídas plegado no pasan de 45 mm por arriba.
 - [ ] Peso entre **300 y 350 g con paracaídas** (R2), pesado en una balanza adecuada.
 - [ ] El peso de 5,1 kg del ensayo de R7 se aguantó (50 N).
@@ -828,7 +988,7 @@ Marcad cada casilla. Si algo falla, **no se lanza**.
 
 - [ ] S1 (general, R5) y S2 (radio, R11) accesibles desde fuera y comprobados en las dos posiciones.
 - [ ] Con el **tapón quitado**: BAT_HV, +12V_HV y HV_IN valen 0 V; LED rojo apagado.
-- [ ] Con el tapón puesto: LED rojo encendido; 12,0 V; HV_IN 0 V.
+- [ ] Con el tapón puesto: LED rojo encendido; 12 V; HV_IN 0 V. **Se comprueba antes de poner la funda.**
 - [ ] BAT_MED = VBAT/2; +5V entre 4,6 y 5,1 V; +3V3 de 3,2 a 3,4 V; VBIAS = +3V3/2.
 - [ ] Las pruebas `01` a `08` de [pruebas módulo a módulo](montaje-y-pruebas.md#pruebas-modulo-a-modulo) dan OK **con el CanSat cerrado**.
 - [ ] Batería cargada (4,2 V).
@@ -839,7 +999,8 @@ Marcad cada casilla. Si algo falla, **no se lanza**.
 
 - [ ] Permiso de la organización para volar con alta tensión (P1) **o** Plan B: volar **sin el tapón** (D10).
 - [ ] Hilo tenso, separación según la tarea P3, nada metálico cerca, cable sin cortes, 20 mm de aire o 3 mm de PLA.
-- [ ] Generador **bien sujeto**, conectado **el último**.
+- [ ] Generador **bien sujeto**, conectado **el último**, con el programa definitivo ya cargado.
+- [ ] Varillas de acero y tuercas de ojo a GND: menos de 1 Ω.
 - [ ] Varilla de descarga a mano; descarga hecha tras cada prueba.
 
 **Estación de tierra**
@@ -855,91 +1016,95 @@ Marcad cada casilla. Si algo falla, **no se lanza**.
 
 ## Apéndice A. Posición de cada pieza en las placas
 
-La posición es **la de la propuesta de este documento**; las letras y números son los de la cara de componentes (columna A a V, fila 1 a 26). «Todas las patillas» van en el orden de las patillas 1, 2, 3...
+Son milímetros desde la **esquina de arriba a la izquierda de la cara de componentes**: primero hacia la derecha y después hacia abajo. Salen de los archivos de KiCad; las escribe `tools/placas.py`. Las placas ya llevan el nombre de cada pieza: esta tabla sirve para comprobar dudas.
 
 ### Placa A
 
-| Pieza | Valor | Patilla 1 en el agujero | Todas las patillas |
-|---|---|---|---|
-| C7 | 47 uF 16 V | P2 | P2, Q2 |
-| C8 | 100 nF | O4 | O4, Q4 |
-| C9 | 47 uF 16 V | E25 | E25, F25 |
-| C10 | 100 nF | A24 | A24, C24 |
-| C11 | 100 nF | L24 | L24, N24 |
-| C13 | 47 uF 16 V | I25 | I25, J25 |
-| C14 | 100 nF | R4 | R4, T4 |
-| Q5 | BC547B | S2 | S2, T2, U2 |
-| R4 | 10 k | U4 | U4, U5 |
-| R7 | 4,7 k | O24 | O24, O25 |
-| R8 | 4,7 k | P24 | P24, P25 |
-| R9 | 10 k | V23 | V23, V24 |
-| R28 | 330 | V4 | V4, V5 |
-| R29 | 4,7 k | O5 | O5, O6 |
-| U4 | ESP32 DevKit 30 pines | E22 | fila de arriba (patillas 16 a 30): E12 a S12; fila de abajo (patillas 1 a 15): E22 a S22 |
-| U5 | Ra-02 (SX1278) | E8 | E8, F8, G8, H8, I8, J8, K8, L8 |
+<!-- placa A -->
+| Pieza | Valor | Patilla 1 (mm) | Las demás patillas (mm) | Hacia dónde va |
+|---|---|---|---|---|
+| C5 | 100 nF | 15,9; 47,6 | 10,8; 47,6 | No tiene |
+| C6 | 100 nF | 19,1; 47,0 | 19,1; 52,1 | No tiene |
+| C7 | 47 uF 16 V | 8,2; 43,9 | 5,7; 43,9 | Pata larga (+) en la patilla 1. Franja blanca = − |
+| C8 | 100 nF | 8,9; 22,6 | 14,0; 22,6 | No tiene |
+| C9 | 47 uF 16 V | 17,8; 15,3 | 17,8; 17,8 | Pata larga (+) en la patilla 1. Franja blanca = − |
+| C10 | 100 nF | 19,0; 7,6 | 19,0; 12,7 | No tiene |
+| C11 | 100 nF | 11,6; 7,6 | 11,6; 12,7 | No tiene |
+| C13 | 47 uF 16 V | 8,3; 7,4 | 5,8; 7,4 | Pata larga (+) en la patilla 1. Franja blanca = − |
+| C14 | 100 nF | 15,2; 7,6 | 15,2; 12,7 | No tiene |
+| Q5 | BC547B | 15,9; 54,6 | 13,4; 54,6 · 10,8; 54,6 | Cara plana de frente, patas abajo: C, B, E = 1, 2, 3 |
+| R4 | 10 k | 16,5; 21,0 | 19,1; 21,0 | No tiene |
+| R7 | 4,7 k | 13,3; 15,2 | 13,3; 17,8 | No tiene |
+| R8 | 4,7 k | 12,1; 44,4 | 14,6; 44,4 | No tiene |
+| R9 | 10 k | 17,2; 44,4 | 19,7; 44,4 | No tiene |
+| R28 | 330 | 2,9; 20,3 | 2,9; 10,2 | No tiene |
+| R29 | 4,7 k | 15,8; 50,9 | 13,3; 50,9 | No tiene |
+| U4 | ESP32 DevKit 30 pines | 47,8; 50,3 | 15 en 47,8; 14,8; 16 en 22,6; 50,3; 30 en 22,6; 14,8 | Antena hacia el borde de abajo; USB hacia los agujeros de cables |
+| U5 | Ra-02 (SX1278) | 2,7; 31,0 | 8 en 2,7; 35,0 | Conector de antena hacia C8 |
+<!-- fin placa A -->
 
 ### Placa B
 
-| Pieza | Valor | Patilla 1 en el agujero | Todas las patillas |
-|---|---|---|---|
-| C1 | 100 uF 16 V | E2 | E2, F2 |
-| C2 | 100 nF | R1 | R1, T1 |
-| C3 | 100 uF 16 V | I2 | I2, J2 |
-| C4 | 100 nF | R2 | R2, T2 |
-| C5 | 100 nF | P15 | P15, R15 |
-| C6 | 100 nF | K16 | K16, M16 |
-| C12 | 100 nF | D20 | D20, F20 |
-| C15 | 100 uF 16 V | L6 | L6, M6 |
-| C16 | 100 uF 25 V | P6 | P6, Q6 |
-| C17 | 100 nF 50 V | T10 | T10, V10 |
-| C18 | 100 nF 50 V | T11 | T11, V11 |
-| C19 | 10 uF 16 V | E22 | E22, F22 |
-| C20 | 100 nF | A20 | A20, C20 |
-| C21 | 1 uF | A21 | A21, C21 |
-| C22 | 10 nF | A22 | A22, C22 |
-| C23 | 100 nF | A23 | A23, C23 |
-| C24 | 100 nF | P12 | P12, R12 |
-| D1 | 1N5817 | U1 | U1, U2 |
-| D4 | P6KE15A | T12 | T12, T13 |
-| D5 | 1N4148 | T18 | T18, T19 |
-| D6 | 1N4148 | U18 | U18, U19 |
-| D7 | P6KE18CA | V18 | V18, V19 |
-| D8 | 1N4148 | T20 | T20, T21 |
-| D9 | 1N4148 | U20 | U20, U21 |
-| F1 | Rearmable 1,85 A | A1 | A1, C1 |
-| F2 | Rearmable 0,5 A | P10 | P10, R10 |
-| FB1 | Ferrita | S12 | S12, S13 |
-| FB2 | Ferrita | U14 | U14, U15 |
-| Q1 | IRF9540N | L9 | L9, M9, N9 |
-| Q2 | IRF9540N | L12 | L12, M12, N12 |
-| Q3 | BC547B | S6 | S6, T6, U6 |
-| Q4 | BC547B | S8 | S8, T8, U8 |
-| R1 | 100 k | V14 | V14, V15 |
-| R2 | 100 k | N16 | N16, N17 |
-| R3 | 1 k | V1 | V1, V2 |
-| R5 | 100 k | O16 | O16, O17 |
-| R6 | 100 k | P16 | P16, P17 |
-| R10 | 10 k | U12 | U12, U13 |
-| R11 | 4,7 k | V12 | V12, V13 |
-| R12 | 47 k | P13 | P13, P14 |
-| R13 | 10 k | Q13 | Q13, Q14 |
-| R14 | 4,7 k | R13 | R13, R14 |
-| R15 | 47 k | K14 | K14, K15 |
-| R16 | 100 k | S14 | S14, S15 |
-| R17 | 22 k | T14 | T14, T15 |
-| R18 | 1 k | L14 | L14, L15 |
-| R19 | 1 k | M14 | M14, M15 |
-| R20 | 1 k 0,1 % | C24 | C24, C25 |
-| R21 | 4,7 k | N14 | N14, N15 |
-| R22 | 10 k | O14 | O14, O15 |
-| R23 | 1 k 0,1 % | A24 | A24, A25 |
-| R24 | 1 k 0,1 % | B24 | B24, B25 |
-| R25 | 1 k | D24 | D24, D25 |
-| R26 | 1 k | E24 | E24, E25 |
-| R32 | 100 k 0,1 % | F24 | F24, F25 |
-| U2 | U3V16F5 | M4 | M4, N4, O4 |
-| U3 | MT3608 a 12,0 V | D5 | D5, J5, D19, J19 |
-| U7 | ADS1115 (0x48) | H26 | H26, I26, J26, K26, L26, M26, N26, O26, P26, Q26 |
+<!-- placa B -->
+| Pieza | Valor | Patilla 1 (mm) | Las demás patillas (mm) | Hacia dónde va |
+|---|---|---|---|---|
+| C1 | 100 uF 16 V | 16,6; 10,1 | 19,1; 10,1 | Pata larga (+) en la patilla 1. Franja blanca = − |
+| C2 | 100 nF | 8,4; 8,2 | 13,4; 8,2 | No tiene |
+| C3 | 100 uF 16 V | 21,0; 26,7 | 18,5; 26,7 | Pata larga (+) en la patilla 1. Franja blanca = − |
+| C4 | 100 nF | 14,6; 24,8 | 14,6; 29,8 | No tiene |
+| C12 | 100 nF | 28,5; 7,4 | 28,5; 12,5 | No tiene |
+| C15 | 100 uF 16 V | 18,5; 36,7 | 21,0; 36,7 | Pata larga (+) en la patilla 1. Franja blanca = − |
+| C16 | 100 uF 25 V | 19,6; 43,4 | 17,0; 43,4 | Pata larga (+) en la patilla 1. Franja blanca = − |
+| C17 | 100 nF 50 V | 14,6; 37,5 | 14,6; 32,4 | No tiene |
+| C18 | 100 nF 50 V | 20,1; 15,2 | 15,0; 15,2 | No tiene |
+| C19 | 10 uF 16 V | 17,8; 53,3 | 20,3; 53,3 | Pata larga (+) en la patilla 1. Franja blanca = − |
+| C20 | 100 nF | 35,0; 36,2 | 35,0; 41,3 | No tiene |
+| C21 | 1 uF | 31,1; 36,7 | 31,1; 41,7 | No tiene |
+| C22 | 10 nF | 24,9; 24,1 | 24,9; 29,2 | No tiene |
+| C23 | 100 nF | 28,4; 27,1 | 28,4; 32,2 | No tiene |
+| C24 | 100 nF | 28,4; 24,8 | 28,4; 19,8 | No tiene |
+| D1 | 1N5817 | 18,2; 21,6 | 15,7; 21,6 | Banda (cátodo) en la patilla 1 |
+| D4 | P6KE15A | 19,0; 48,7 | 16,5; 48,7 | Banda (cátodo) en la patilla 1 |
+| D5 | 1N4148 | 43,8; 57,2 | 41,3; 57,2 | Banda (cátodo) en la patilla 1 |
+| D6 | 1N4148 | 43,8; 52,1 | 43,8; 54,6 | Banda (cátodo) en la patilla 1 |
+| D7 | P6KE18CA | 29,1; 52,8 | 29,1; 50,2 | No tiene sentido (bidireccional) |
+| D8 | 1N4148 | 3,2; 20,3 | 3,2; 27,9 | Banda (cátodo) en la patilla 1 |
+| D9 | 1N4148 | 22,9; 57,2 | 25,4; 57,2 | Banda (cátodo) en la patilla 1 |
+| F1 | Rearmable 1,85 A | 11,2; 40,0 | 6,2; 40,0 | No tiene |
+| F2 | Rearmable 0,5 A | 46,5; 36,2 | 41,5; 36,2 | No tiene |
+| FB1 | Ferrita | 26,7; 38,1 | 24,2; 38,1 | No tiene |
+| FB2 | Ferrita | 21,8; 19,1 | 21,8; 21,6 | No tiene |
+| Q1 | IRFU9024N | 32,7; 47,4 | 30,4; 47,4 · 28,1; 47,4 | Letras de frente, patas abajo: G, D, S = 1, 2, 3 |
+| Q2 | IRFU9024N | 38,3; 41,0 | 38,3; 38,7 · 38,3; 36,5 | Letras de frente, patas abajo: G, D, S = 1, 2, 3 |
+| Q3 | BC547B | 22,8; 43,0 | 25,3; 43,0 · 27,8; 43,0 | Cara plana de frente, patas abajo: C, B, E = 1, 2, 3 |
+| Q4 | BC547B | 38,1; 55,9 | 35,6; 55,9 · 33,0; 55,9 | Cara plana de frente, patas abajo: C, B, E = 1, 2, 3 |
+| R1 | 100 k | 22,5; 10,2 | 22,5; 7,6 | No tiene |
+| R2 | 100 k | 25,3; 10,2 | 25,3; 7,6 | No tiene |
+| R3 | 1 k | 4,0; 17,8 | 4,0; 7,6 | No tiene |
+| R5 | 100 k | 28,6; 17,3 | 28,6; 14,7 | No tiene |
+| R6 | 100 k | 25,3; 15,2 | 25,3; 12,7 | No tiene |
+| R10 | 10 k | 22,9; 49,1 | 25,4; 49,1 | No tiene |
+| R11 | 4,7 k | 25,4; 46,3 | 22,8; 46,3 | No tiene |
+| R12 | 47 k | 17,8; 31,8 | 20,4; 31,8 | No tiene |
+| R13 | 10 k | 38,3; 48,9 | 38,3; 46,4 | No tiene |
+| R14 | 4,7 k | 35,5; 48,9 | 35,5; 46,4 | No tiene |
+| R15 | 47 k | 38,1; 43,8 | 35,6; 43,8 | No tiene |
+| R16 | 100 k | 25,3; 19,0 | 25,3; 21,6 | No tiene |
+| R17 | 22 k | 27,3; 34,7 | 24,8; 34,7 | No tiene |
+| R18 | 1 k | 25,4; 51,9 | 22,9; 51,9 | No tiene |
+| R19 | 1 k | 40,6; 52,1 | 40,6; 54,6 | No tiene |
+| R20 | 1 k 0,1 % | 37,5; 52,1 | 35,0; 52,1 | No tiene |
+| R21 | 4,7 k | 22,5; 15,2 | 22,5; 12,7 | No tiene |
+| R22 | 10 k | 32,5; 52,6 | 32,5; 50,0 | No tiene |
+| R23 | 1 k 0,1 % | 16,1; 18,4 | 18,7; 18,4 | No tiene |
+| R24 | 1 k 0,1 % | 17,8; 57,4 | 20,3; 57,4 | No tiene |
+| R25 | 1 k | 30,4; 44,6 | 33,0; 44,6 | No tiene |
+| R26 | 1 k | 25,2; 31,8 | 22,7; 31,8 | No tiene |
+| R32 | 100 k 0,1 % | 23,5; 54,6 | 26,0; 54,6 | No tiene |
+| U2 | U3V16F5 | 7,1; 11,5 | 9,7; 11,5 · 12,2; 11,5 | Patilla 1 = VIN, 2 = GND, 3 = VOUT. Mirar el rótulo del módulo |
+| U3 | U3V16F12 (12 V) | 11,1; 36,8 | 8,6; 36,8 · 6,0; 36,8 | Patilla 1 = VIN, 2 = GND, 3 = VOUT. Mirar el rótulo del módulo |
+| U7 | ADS1115 (0x48) | 32,2; 9,5 | 10 en 32,2; 32,4 | VDD en la patilla 1. Mirar el rótulo del módulo |
+<!-- fin placa B -->
 
 <a id="apendice-b-que-falta-por-decidir-o-medir"></a>
 
@@ -947,16 +1112,17 @@ La posición es **la de la propuesta de este documento**; las letras y números 
 
 | Qué | Dónde se menciona |
 |---|---|
-| Separación entre las dos filas de pines del ESP32 y altura real con zócalos | 3 |
-| Tamaño real de Ra-02, ADS1115, MT3608, microSD, BME280, U1 | 3, 11 |
-| Orden de patillas del Pololu U3V16F5 en vuestro módulo | 2.4 |
-| Modelo concreto de los contactos de la 18650 (en la lista, sin tienda) | 7, 11 |
-| Diámetro real de la celda | 11 |
-| Unión del hilo de nicrom con el cable de alta tensión; tensión del hilo | 9 |
+| Ancho real de la ranura del núcleo (prueba de carril) | 3.4, 11.1 |
+| Separación entre las dos filas de pines del ESP32 (25,25 mm en el plano) | 2.4 |
+| Tamaño real de ADS1115, U1, BME280, GPS y generador | 2.4, 11 |
+| Orden de patillas de los dos Pololu | 2.4 |
+| Resistencia de entrada de U2, U3 y la Ra-02 sin corriente | 6 |
+| Unión del hilo de nicrom con su enchufe; tensión del hilo | 9.3 |
+| Unión de W46 con el anillo de aluminio | 9.1 |
+| Si hace falta un conector en W42 | 4.14 |
+| Fijador de roscas sobre PLA; ensayo de la silicona con 3 kg | 11 |
+| Alcance de la radio con las varillas de acero puestas | 8.1 |
 | Adaptación de la Yagi a 50 Ω; método de ajuste; dipolo estimado | 8.2 |
-| Grosor de la placa separadora (3 mm esquema, 2,4 mm masa) | 10, 11 |
 | Piezas impresas (todas) | 11 |
-| Posición y forma del enganche; diámetro del paracaídas | 12 |
-| Centro de masas real | 14 |
-| Medida real del generador y orientación | 11 |
-| Posición del anillo sobre la rejilla (unos 8 mm de sobra); sentido del hilo respecto al anillo | 9 |
+| Diámetro del paracaídas | 12 |
+| Masa y centro de masas reales | 14 |

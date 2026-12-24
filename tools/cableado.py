@@ -135,7 +135,7 @@ LED = [(2, "=A (+, pata larga)"), (1, "=K (−, pata corta)")]
 
 CANSAT = [
     # --- fuera de las placas: batería, interruptores, tapón, avisos y módulos con cable
-    M("BT1", "BT1 Batería 18650", [], [(1, "+"), (2, "−")], "F", "3 Ah, en su portapilas"),
+    M("BT1", "BT1 Batería 18650", [], [(1, "+"), (2, "−")], "F", "3 Ah, en su cuna"),
     M("U1", "U1 Protección 1S", [(1, "B+"), (2, "B−")], [(3, "P+"), (4, "P−")], "F", "placa de la batería"),
     M("S1", "S1 Interruptor general", [(1, "")], [(2, "")], "F", "en la tapa"),
     M("J1", "J1 Tapón de armado", [(1, "BAT")], [(2, "GEN")], "F", "enchufe, se ve desde fuera"),
@@ -154,27 +154,28 @@ CANSAT = [
     G("gAT", "Caja de alta tensión", "R33 R34 R35 R30 R31", ["HV_OUT"], ["HILO", "VDIV"], "AT", "caja AT"),
     # --- placa A
     M("U4", "U4 ESP32 DevKit 30 pines", ESP_I, ESP_D, "A", "ANTENA arriba, USB abajo", internas=[(14, 29)]),
-    M("U5", "U5 Radio Ra-02", RA02, [(9, "ANT")], "A", "con adaptador, 433 MHz"),
+    M("U5", "U5 Radio Ra-02", RA02, [(9, "ANT")], "A", "suelta, 433 MHz"),
     G("gArad", "Filtro de la radio", "C7 C8", ["+3V3", "GND"], [], "A", "C7 C8"),
     G("gAfilSD", "Filtro de la microSD", "C9 C10", [], ["+3V3@C9", "GND@C9"], "A", "C9 C10"),
     G("gAfil", "Filtros de 5 V y del BME280", "C11 C13 C14", ["+5V@C14", "GND@C14"], ["+5V@C13", "GND@C13", "+3V3@C11", "GND@C11"], "A", "C11 C13 C14"),
     G("gApull", "Resistencias de subida", "R4 R7 R8 R9", [], ["+3V3", "RADIO_ACTIVA", "SDA", "SCL", "SD_MISO"], "A", "R4 R7 R8 R9"),
+    G("gAmed", "Filtros de medida", "C5 C6", [], ["BAT_MED", "TAPON_MED", "GND"], "A", "C5 C6"),
     G("gAavi", "LED y zumbador", "R28 R29 Q5", ["LED_A", "BZ_C"], ["LED_ESTADO", "ZUMBADOR", "GND"], "A", "R28 R29 Q5"),
     # --- placa B: batería, 5 V y 12 V
     M("F1", "F1 Fusible 1,85 A", [(1, "")], [(2, "")], "B", "rearmable"),
     G("gBvbat", "Filtro de VBAT", "C1 C2", ["VBAT"], ["GND@C1", "GND@C2"], "B", "C1 C2"),
     M("U2", "U2 Elevador 5 V", [], [(1, "VIN"), (2, "GND"), (3, "VOUT")], "B", "U3V16F5"),
     G("gB5v", "Salida de 5 V", "D1 C3 C4", ["5V_ELEV"], ["+5V", "GND"], "B", "D1 C3 C4"),
-    G("gBmed", "Medida batería y tapón", "R1 R2 C5 R5 R6 C6 R3", ["VBAT", "BAT_HV", "GND"], ["BAT_MED", "TAPON_MED", "LED_ARM"], "B", "medida bat."),
+    G("gBmed", "Medida batería y tapón", "R1 R2 R5 R6 R3", ["VBAT", "BAT_HV", "GND"], ["BAT_MED", "TAPON_MED", "LED_ARM"], "B", "medida bat."),
     M("F2", "F2 Fusible 0,5 A", [(1, "")], [(2, "")], "B", "rearmable"),
     G("gB12e", "Filtro entrada 12 V", "FB1 C15", ["BAT_HV_F"], ["BAT_HV_L", "GND"], "B", "FB1 C15"),
-    M("U3", "U3 Elevador 12 V", [(1, "IN+"), (2, "IN−")], [(3, "OUT+"), (4, "OUT−")], "B", "MT3608 a 12,0 V", internas=[(2, 4)]),
+    M("U3", "U3 Elevador 12 V", [(1, "VIN"), (2, "GND")], [(3, "VOUT")], "B", "U3V16F12, fijo"),
     G("gB12s", "Salida de 12 V", "C16 C17 D4", ["+12V_HV", "GND"], [], "B", "C16 C17 D4"),
     # --- placa B: corte del generador (MOSFET y su mando)
     G("gBq1", "Mando de Q1", "R10 R11 R12 R18 Q3", ["HV_ARMAR", "GND"], ["+12V_HV", "Q1_G"], "B", "mando Q1"),
-    M("Q1", "Q1 MOSFET armar", [], [(1, "G"), (2, "D"), (3, "S")], "B", "IRF9540N"),
+    M("Q1", "Q1 MOSFET armar", [], [(1, "G"), (2, "D"), (3, "S")], "B", "IRFU9024N"),
     G("gBq2", "Mando de Q2", "R13 R14 R15 R19 Q4", ["HV_DISPARO", "GND"], ["HV_MEDIO", "Q2_G"], "B", "mando Q2"),
-    M("Q2", "Q2 MOSFET disparo", [], [(1, "G"), (2, "D"), (3, "S")], "B", "IRF9540N"),
+    M("Q2", "Q2 MOSFET disparo", [], [(1, "G"), (2, "D"), (3, "S")], "B", "IRFU9024N"),
     G("gBgen", "Salida al generador", "FB2 C18 R16 R17 C24 R21 R22", ["HV_IN", "GND"], ["HV_IN_F", "HV_IN_MED", "LED_HV"], "B", "salida gen."),
     # --- placa B: medida
     M("U7", "U7 ADS1115", list(enumerate(["VDD", "GND", "SCL", "SDA", "ADDR", "ALRT", "A0", "A1", "A2", "A3"], 1)), [], "B", "medida, 0x48"),
@@ -196,7 +197,7 @@ POS_CANSAT = {
     # fuera, arriba a la izquierda: avisos, interruptor de radio y microSD
     "D10": (6, 8, "e"), "BZ1": (6, 18, "e"), "S2": (6, 28, "e"), "U8": (6, 39, "e"),
     # placa A
-    "gAavi": (36, 12), "gAfilSD": (36, 34), "U4": (64, 10), "U5": (106, 10), "gArad": (106, 33), "gApull": (106, 44, "e"),
+    "gAavi": (36, 12), "gAfilSD": (36, 40), "gAmed": (36, 24), "U4": (64, 10), "U5": (106, 10), "gArad": (106, 33), "gApull": (106, 44, "e"),
     "gAfil": (129, 44),
     # fuera, arriba a la derecha
     "AE1": (158, 6), "U6": (158, 14), "U9": (158, 38),
@@ -234,7 +235,7 @@ HOJAS = {
     "control": dict(
         titulo="Control y sensores: ESP32, sensores, microSD, GPS y avisos",
         pos={"D10": (2, 4, "e"), "BZ1": (2, 17, "e"), "S2": (2, 30, "e"), "U8": (2, 46, "e"),
-             "gAavi": (30, 6), "gAfilSD": (30, 44), "U4": (56, 4), "gApull": (91, 4, "e"), "gAfil": (91, 27),
+             "gAavi": (30, 6), "gAfilSD": (30, 48), "gAmed": (30, 30), "U4": (56, 4), "gApull": (91, 4, "e"), "gAfil": (91, 27),
              "U6": (91, 50), "U9": (113, 50)},
         visita=set()),
     "radio": dict(
@@ -828,7 +829,7 @@ def leyenda(ax, s, x, y, ancho, general=True):
     ax.text(x + 3.6, y2, "línea gruesa: cable suelto (Wnn = número en la tabla de cables)", va="center", fontsize=pt(0.85, s))
     x3 = x + 36
     ax.plot([x3, x3 + 3], [y2, y2], color="#444444", lw=pt(0.12, s))
-    ax.text(x3 + 3.6, y2, "línea fina: puente por debajo de la misma placa", va="center", fontsize=pt(0.85, s))
+    ax.text(x3 + 3.6, y2, "línea fina: pista de la placa (ya hecha)", va="center", fontsize=pt(0.85, s))
     x4 = x3 + 28
     ax.add_patch(FancyBboxPatch((x4, y2 - 0.7), 3, 1.4, boxstyle="round,pad=0,rounding_size=0.3", fc="#fffdf5", ec="#333333",
                                 ls=(0, (4, 2)), lw=pt(0.05, s)))
@@ -1056,8 +1057,8 @@ def main():
     print("Lista de cables en", CSV_CABLES.relative_to(RAIZ).as_posix())
 
 
-NOTA_W47 = ("No dibujado (no es una patilla del esquema): W47, la malla de cobre del generador U10 a GND en un solo punto "
-            "(C18, placa B). Ver tabla de cables.")
+NOTA_W47 = ("No dibujados (un extremo no es una patilla del esquema): W47, la malla de cobre del generador U10 a GND en un solo "
+            "punto, y W50 y W51, las dos varillas de acero a GND. Ver tabla de cables.")
 
 
 def ext_sub(hoja):

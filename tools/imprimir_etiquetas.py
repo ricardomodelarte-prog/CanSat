@@ -3,12 +3,13 @@
 Uso:  .venv/Scripts/python.exe tools/imprimir_etiquetas.py
 
 Lee hardware/tabla-de-cables.csv (separador ';') y saca DOS etiquetas por cable, una por extremo. Cada etiqueta lleva
-el número (W01...), el color del cable, la sección, la longitud (estimada), el extremo en el que va («AQUÍ») y el otro («VA A»).
+el número (W01...), el color del cable, la sección, a cuánto se corta, el momento en que se suelda, el extremo en el que va («AQUÍ») y el otro («VA A»).
 Tamaño de cada etiqueta: 45,7 x 25,4 mm, 4 columnas x 10 filas por hoja A4 (un tamaño típico de hoja adhesiva A4;
 también sirve para recortar a mano: cada etiqueta lleva su marco fino).
 
-Cómo se usa: se pega o se dobla la etiqueta alrededor del cable, a unos 15 mm del extremo, de forma que se vea el número
-por los dos lados (como una banderita). El color de la banda de la izquierda es el del cable que se debe usar.
+Cómo se usa: casi todos los cables miden menos de 50 mm, así que la etiqueta no se queda puesta. Se corta el cable y se
+pega con cinta a su primera etiqueta. La segunda sirve para tacharla al soldar el otro extremo. La etiqueta no vuela.
+El color de la banda de la izquierda es el del cable que se debe usar.
 """
 import csv
 import sys
@@ -53,8 +54,10 @@ def _color(c):
         return COLORES[nom], nom, False
     if "alta tensi" in nom:
         return "#f3e0ff", "cable de alta tensión", True
+    if "níquel" in nom:
+        return "#cfd8dc", "tira de níquel", False
     if "antena" in nom:
-        return "#e0e0e0", "hilo de la antena", False
+        return "#e0e0e0", "latiguillo", False
     return "#ffffff", nom.strip("()"), False
 
 
@@ -66,16 +69,20 @@ def dibujar_etiqueta(ax, x, y, c, extremo):
     xt = x + BANDA + 1.4
     w = ETQ_W - BANDA - 2.6
     rotulo(ax, xt, y + 5.4, c["id"], pt=14, negrita=True)
-    rotulo(ax, x + ETQ_W - 1.2, y + 4.6, f"extremo {extremo} de 2", pt=6.2, ha="right", color=GRIS)
+    rotulo(ax, x + ETQ_W - 1.2, y + 2.9, f"extremo {extremo} de 2", pt=6.2, ha="right", color=GRIS)
     red = c["red"].strip()
     sec = c["seccion"].split("(")[0].strip()
     if len(sec) > 12:
-        sec = "alta tensión" if "kV" in sec else "hilo antena"
-    info = f"{nom} · {sec} · {c['longitud_mm_est']} mm" if not hv else f"⚠ ALTA TENSIÓN · {c['longitud_mm_est']} mm"
+        sec = "alta tensión" if "kV" in sec else "0,15 x 8 mm" if "níquel" in sec else "coaxial"
+    corta = f"cortar a {c['cortar_mm']} mm" if c["cortar_mm"] else "a medida"
+    info = f"{nom} · {sec}" if not hv else "⚠ ALTA TENSIÓN"
+    rotulo(ax, x + ETQ_W - 1.2, y + 6.3, corta, pt=7.4, ha="right", negrita=True)
+    momento = c["se_suelda_de"] if extremo == 1 else c["se_suelda_a"]
     y1 = texto(ax, xt, y + 7.2, info, w, pt=6.8, color=ROJO if hv else NEGRO, negrita=hv, interlineado=1.15)
     y1 = texto(ax, xt, y1 + 0.3, "**AQUÍ:** " + aqui, w, pt=7.0, interlineado=1.1, maxlineas=2)
     y1 = texto(ax, xt, y1 + 0.2, "**VA A:** " + va_a, w, pt=7.0, interlineado=1.1, maxlineas=2)
     rotulo(ax, xt, y + ETQ_H - 1.3, f"red {red}", pt=6.2, color=GRIS)
+    rotulo(ax, x + ETQ_W - 1.2, y + ETQ_H - 1.3, f"momento {momento}", pt=6.2, ha="right", color=GRIS)
 
 
 def hojas():
@@ -88,8 +95,8 @@ def hojas():
     for h in range(total):
         fig, ax = nueva_pagina()
         rotulo(ax, x0, 9.0, f"Etiquetas de cables · hoja {h + 1} de {total} · {len(cables)} cables, 2 etiquetas por cable", pt=10, negrita=True)
-        rotulo(ax, x0, 14.0, "Imprimir al 100 %. Pegar o doblar la etiqueta alrededor del cable, a unos 15 mm del extremo (como una banderita).", pt=7.2)
-        rotulo(ax, x0, 18.0, "La banda de color es el color del cable (negro = GND, siempre). Longitudes estimadas: se rehacen con las piezas reales.", pt=7.2, color=GRIS)
+        rotulo(ax, x0, 14.0, "Imprimir al 100 %. Corta el cable y pégalo con cinta a su primera etiqueta. Tacha cada etiqueta al soldar ese extremo. Las etiquetas no vuelan.", pt=7.2)
+        rotulo(ax, x0, 18.0, "Negro = GND, siempre. «Cortar a» ya incluye 5 mm de sobra. Momento: 1 antes de montar, 2 mesa, 3 con la microSD, 4 como un libro, 5 sin la funda.", pt=7.2, color=GRIS)
         for i, (c, e) in enumerate(todas[h * POR_HOJA:(h + 1) * POR_HOJA]):
             col, fila = i % COLUMNAS, i // COLUMNAS
             dibujar_etiqueta(ax, x0 + col * (ETQ_W + HGAP), y0 + fila * ETQ_H, c, e)

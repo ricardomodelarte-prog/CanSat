@@ -256,7 +256,7 @@ def cables(P, pos, W):
     filas = [f for f in csv.DictReader((cp.RAIZ / "hardware/tabla-de-cables.csv").open(encoding="utf-8-sig"), delimiter=";")]
     L = []
     for f in filas:
-        if f["id"] in ("W02", "W44", "W48", "W49"):
+        if f["id"] in ("W02", "W44", "W48", "W49", "W50", "W51", "M01", "M02"):      # los cuatro últimos se añaden abajo
             continue
         a, b = f["de"].split(" ")[0], f["a"].split(" ")[0]
         if f["id"] == "W47":

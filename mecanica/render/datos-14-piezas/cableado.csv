@@ -1,0 +1,122 @@
+dibujo;cable;de;a;red;tipo;rectangulo_de;rectangulo_a
+cansat;A01;C7.1;R4.1;+3V3;puente;Filtro de la radio;Resistencias de subida
+cansat;A02;U5.1;C7.1;+3V3;puente;U5 Radio Ra-02;Filtro de la radio
+cansat;A03;U4.30;C7.1;+3V3;puente;U4 ESP32 DevKit 30 pines;Filtro de la radio
+cansat;A04;U4.30;C9.1;+3V3;puente;U4 ESP32 DevKit 30 pines;Filtro de la microSD
+cansat;A05;C11.1;R4.1;+3V3;puente;Filtros de 5 V y del BME280;Resistencias de subida
+cansat;A06;U4.15;C14.1;+5V;puente;U4 ESP32 DevKit 30 pines;Filtros de 5 V y del BME280
+cansat;A07;U4.29;C7.2;GND;puente;U4 ESP32 DevKit 30 pines;Filtro de la radio
+cansat;A08;U5.2;C7.2;GND;puente;U5 Radio Ra-02;Filtro de la radio
+cansat;A09;C9.2;Q5.3;GND;puente;Filtro de la microSD;LED y zumbador
+cansat;A10;U4.29;C9.2;GND;puente;U4 ESP32 DevKit 30 pines;Filtro de la microSD
+cansat;A11;C7.2;C14.2;GND;puente;Filtro de la radio;Filtros de 5 V y del BME280
+cansat;A12;U4.7;R28.1;LED_ESTADO;puente;U4 ESP32 DevKit 30 pines;LED y zumbador
+cansat;A13;U4.4;U5.8;LORA_DIO0;puente;U4 ESP32 DevKit 30 pines;U5 Radio Ra-02
+cansat;A14;U4.21;U5.4;LORA_MISO;puente;U4 ESP32 DevKit 30 pines;U5 Radio Ra-02
+cansat;A15;U4.16;U5.5;LORA_MOSI;puente;U4 ESP32 DevKit 30 pines;U5 Radio Ra-02
+cansat;A16;U4.23;U5.6;LORA_NSS;puente;U4 ESP32 DevKit 30 pines;U5 Radio Ra-02
+cansat;A17;U4.26;U5.7;LORA_RST;puente;U4 ESP32 DevKit 30 pines;U5 Radio Ra-02
+cansat;A18;U4.22;U5.3;LORA_SCK;puente;U4 ESP32 DevKit 30 pines;U5 Radio Ra-02
+cansat;A19;U4.10;R4.2;RADIO_ACTIVA;puente;U4 ESP32 DevKit 30 pines;Resistencias de subida
+cansat;A20;U4.17;R8.2;SCL;puente;U4 ESP32 DevKit 30 pines;Resistencias de subida
+cansat;A21;U4.20;R7.2;SDA;puente;U4 ESP32 DevKit 30 pines;Resistencias de subida
+cansat;A22;U4.5;R9.2;SD_MISO;puente;U4 ESP32 DevKit 30 pines;Resistencias de subida
+cansat;A23;U4.6;R29.1;ZUMBADOR;puente;U4 ESP32 DevKit 30 pines;LED y zumbador
+cansat;B01;R10.1;Q1.3;+12V_HV;puente;Mando de Q1;Q1 MOSFET armar
+cansat;B02;U3.3;C16.1;+12V_HV;puente;U3 Elevador 12 V;Salida de 12 V
+cansat;B03;U3.3;Q1.3;+12V_HV;puente;U3 Elevador 12 V;Q1 MOSFET armar
+cansat;B04;U7.1;C12.1;+3V3;puente;U7 ADS1115;Referencia 1,65 V
+cansat;B05;C12.1;D8.1;+3V3;puente;Referencia 1,65 V;Divisor (parte baja)
+cansat;B06;U2.3;D1.2;5V_ELEV;puente;U2 Elevador 5 V;Salida de 5 V
+cansat;B07;U7.7;C21.1;AIN0;puente;U7 ADS1115;Shunt del anillo
+cansat;B08;U7.8;C23.1;AIN1;puente;U7 ADS1115;Divisor (parte baja)
+cansat;B09;R3.1;F2.1;BAT_HV;puente;Medida batería y tapón;F2 Fusible 0,5 A
+cansat;B10;F2.2;FB1.1;BAT_HV_F;puente;F2 Fusible 0,5 A;Filtro entrada 12 V
+cansat;B11;C15.1;U3.1;BAT_HV_L;puente;Filtro entrada 12 V;U3 Elevador 12 V
+cansat;B12;U7.2;U7.5;GND;puente;U7 ADS1115;U7 ADS1115
+cansat;B13;C15.2;U3.2;GND;puente;Filtro entrada 12 V;U3 Elevador 12 V
+cansat;B14;U7.2;C12.2;GND;puente;U7 ADS1115;Referencia 1,65 V
+cansat;B15;Q3.3;Q4.3;GND;puente;Mando de Q1;Mando de Q2
+cansat;B16;C12.2;D7.2;GND;puente;Referencia 1,65 V;Shunt del anillo
+cansat;B17;U3.4;C16.2;GND;puente;U3 Elevador 12 V;Salida de 12 V
+cansat;B18;D7.2;D9.2;GND;puente;Shunt del anillo;Divisor (parte baja)
+cansat;B19;C16.2;C18.2;GND;puente;Salida de 12 V;Salida al generador
+cansat;B20;C15.2;Q4.3;GND;puente;Filtro entrada 12 V;Mando de Q2
+cansat;B21;U2.2;C3.2;GND;puente;U2 Elevador 5 V;Salida de 5 V
+cansat;B22;C3.2;U7.2;GND;puente;Salida de 5 V;U7 ADS1115
+cansat;B23;C2.2;Q3.3;GND;puente;Filtro de VBAT;Mando de Q1
+cansat;B24;C2.2;C5.2;GND;puente;Filtro de VBAT;Medida batería y tapón
+cansat;B25;C1.2;U2.2;GND;puente;Filtro de VBAT;U2 Elevador 5 V
+cansat;B26;Q2.2;C18.1;HV_IN;puente;Q2 MOSFET disparo;Salida al generador
+cansat;B27;C24.1;U7.9;HV_IN_MED;puente;Salida al generador;U7 ADS1115
+cansat;B28;R13.1;Q2.3;HV_MEDIO;puente;Mando de Q2;Q2 MOSFET disparo
+cansat;B29;Q1.2;Q2.3;HV_MEDIO;puente;Q1 MOSFET armar;Q2 MOSFET disparo
+cansat;B30;R10.2;Q1.1;Q1_G;puente;Mando de Q1;Q1 MOSFET armar
+cansat;B31;R13.2;Q2.1;Q2_G;puente;Mando de Q2;Q2 MOSFET disparo
+cansat;B32;C1.1;R1.1;VBAT;puente;Filtro de VBAT;Medida batería y tapón
+cansat;B33;U2.1;R1.1;VBAT;puente;U2 Elevador 5 V;Medida batería y tapón
+cansat;B34;C19.1;C21.2;VBIAS;puente;Referencia 1,65 V;Shunt del anillo
+cansat;B35;C21.2;C22.2;VBIAS;puente;Shunt del anillo;Divisor (parte baja)
+cansat;B36;U7.10;C21.2;VBIAS;puente;U7 ADS1115;Shunt del anillo
+cansat;M01;U6.1;U6.5;+3V3;puente;U6 BME280 (presión);U6 BME280 (presión)
+cansat;M02;U6.2;U6.6;GND;puente;U6 BME280 (presión);U6 BME280 (presión)
+cansat;W01;BT1.1;U1.1;BAT+;cable;BT1 Batería 18650;U1 Protección 1S
+cansat;W02;BT1.2;U1.2;BAT-;cable;BT1 Batería 18650;U1 Protección 1S
+cansat;W03;U1.3;F1.1;BAT_PROT;cable;U1 Protección 1S;F1 Fusible 1,85 A
+cansat;W04;U1.4;C1.2;GND;cable;U1 Protección 1S;Filtro de VBAT
+cansat;W05;F1.2;S1.1;BAT_FUS;cable;F1 Fusible 1,85 A;S1 Interruptor general
+cansat;W06;S1.2;C1.1;VBAT;cable;S1 Interruptor general;Filtro de VBAT
+cansat;W07;C1.1;J1.1;VBAT;cable;Filtro de VBAT;J1 Tapón de armado
+cansat;W08;J1.2;F2.1;BAT_HV;cable;J1 Tapón de armado;F2 Fusible 0,5 A
+cansat;W09;C3.1;U4.15;+5V;cable;Salida de 5 V;U4 ESP32 DevKit 30 pines
+cansat;W10;C3.2;U4.14;GND;cable;Salida de 5 V;U4 ESP32 DevKit 30 pines
+cansat;W11;U4.30;C12.1;+3V3;cable;U4 ESP32 DevKit 30 pines;Referencia 1,65 V
+cansat;W12;U4.20;U7.4;SDA;cable;U4 ESP32 DevKit 30 pines;U7 ADS1115
+cansat;W13;U4.17;U7.3;SCL;cable;U4 ESP32 DevKit 30 pines;U7 ADS1115
+cansat;W14;U4.8;R11.1;HV_ARMAR;cable;U4 ESP32 DevKit 30 pines;Mando de Q1
+cansat;W15;U4.9;R14.1;HV_DISPARO;cable;U4 ESP32 DevKit 30 pines;Mando de Q2
+cansat;W16;R1.2;U4.2;BAT_MED;cable;Medida batería y tapón;U4 ESP32 DevKit 30 pines
+cansat;W17;R5.2;U4.3;TAPON_MED;cable;Medida batería y tapón;U4 ESP32 DevKit 30 pines
+cansat;W18;R3.2;D2.2;LED_ARM;cable;Medida batería y tapón;D2 LED rojo ARMADO
+cansat;W19;D2.1;C1.2;GND;cable;D2 LED rojo ARMADO;Filtro de VBAT
+cansat;W20;R21.2;D3.2;LED_HV;cable;Salida al generador;D3 LED ámbar GENERADOR
+cansat;W21;D3.1;C2.2;GND;cable;D3 LED ámbar GENERADOR;Filtro de VBAT
+cansat;W22;R28.2;D10.2;LED_A;cable;LED y zumbador;D10 LED verde ESTADO
+cansat;W23;D10.1;U4.14;GND;cable;D10 LED verde ESTADO;U4 ESP32 DevKit 30 pines
+cansat;W24;C13.1;BZ1.1;+5V;cable;Filtros de 5 V y del BME280;BZ1 Zumbador activo
+cansat;W25;Q5.1;BZ1.2;BZ_C;cable;LED y zumbador;BZ1 Zumbador activo
+cansat;W26;U4.10;S2.1;RADIO_ACTIVA;cable;U4 ESP32 DevKit 30 pines;S2 Interruptor de radio
+cansat;W27;S2.2;U4.14;GND;cable;S2 Interruptor de radio;U4 ESP32 DevKit 30 pines
+cansat;W28;C13.1;U9.1;+5V;cable;Filtros de 5 V y del BME280;U9 GPS BN-220
+cansat;W29;C13.2;U9.2;GND;cable;Filtros de 5 V y del BME280;U9 GPS BN-220
+cansat;W30;U4.25;U9.3;GPS_TX;cable;U4 ESP32 DevKit 30 pines;U9 GPS BN-220
+cansat;W31;U4.24;U9.4;GPS_RX;cable;U4 ESP32 DevKit 30 pines;U9 GPS BN-220
+cansat;W32;C11.1;U6.1;+3V3;cable;Filtros de 5 V y del BME280;U6 BME280 (presión)
+cansat;W33;C11.2;U6.2;GND;cable;Filtros de 5 V y del BME280;U6 BME280 (presión)
+cansat;W34;R8.2;U6.3;SCL;cable;Resistencias de subida;U6 BME280 (presión)
+cansat;W35;R7.2;U6.4;SDA;cable;Resistencias de subida;U6 BME280 (presión)
+cansat;W36;C9.1;U8.1;+3V3;cable;Filtro de la microSD;U8 Lector microSD
+cansat;W37;C9.2;U8.2;GND;cable;Filtro de la microSD;U8 Lector microSD
+cansat;W38;U4.11;U8.3;SD_SCK;cable;U4 ESP32 DevKit 30 pines;U8 Lector microSD
+cansat;W39;U4.5;U8.4;SD_MISO;cable;U4 ESP32 DevKit 30 pines;U8 Lector microSD
+cansat;W40;U4.13;U8.5;SD_MOSI;cable;U4 ESP32 DevKit 30 pines;U8 Lector microSD
+cansat;W41;U4.28;U8.6;SD_CS;cable;U4 ESP32 DevKit 30 pines;U8 Lector microSD
+cansat;W42;FB2.2;U10.1;HV_IN_F;cable;Salida al generador;U10 Generador AT
+cansat;W43;C18.2;U10.2;GND;cable;Salida al generador;U10 Generador AT
+cansat;W44;R35.2;X1.1;HILO;cable;Caja de alta tensión;X1 Propulsor
+cansat;W45;R31.2;R32.1;VDIV;cable;Caja de alta tensión;Divisor (parte baja)
+cansat;W46;X1.2;R20.1;ANILLO;cable;X1 Propulsor;Shunt del anillo
+cansat;W48;AE1.1;U5.9;ANT;cable;AE1 Antena;U5 Radio Ra-02
+cansat;W49;U10.3;R33.1;HV_OUT;cable;U10 Generador AT;Caja de alta tensión
+tierra;T01;U1.30;C1.1;+3V3;cable;U1 ESP32 DevKit 30 pines;Filtro de la radio
+tierra;T02;U2.1;C1.1;+3V3;cable;U2 Radio Ra-02;Filtro de la radio
+tierra;T03;U2.9;J1.1;ANT;cable;U2 Radio Ra-02;J1 Conector SMA
+tierra;T04;U1.29;C1.2;GND;cable;U1 ESP32 DevKit 30 pines;Filtro de la radio
+tierra;T05;U2.2;C1.2;GND;cable;U2 Radio Ra-02;Filtro de la radio
+tierra;T06;U2.2;J1.2;GND;cable;U2 Radio Ra-02;J1 Conector SMA
+tierra;T07;U1.4;U2.8;LORA_DIO0;cable;U1 ESP32 DevKit 30 pines;U2 Radio Ra-02
+tierra;T08;U1.21;U2.4;LORA_MISO;cable;U1 ESP32 DevKit 30 pines;U2 Radio Ra-02
+tierra;T09;U1.16;U2.5;LORA_MOSI;cable;U1 ESP32 DevKit 30 pines;U2 Radio Ra-02
+tierra;T10;U1.23;U2.6;LORA_NSS;cable;U1 ESP32 DevKit 30 pines;U2 Radio Ra-02
+tierra;T11;U1.26;U2.7;LORA_RST;cable;U1 ESP32 DevKit 30 pines;U2 Radio Ra-02
+tierra;T12;U1.22;U2.3;LORA_SCK;cable;U1 ESP32 DevKit 30 pines;U2 Radio Ra-02

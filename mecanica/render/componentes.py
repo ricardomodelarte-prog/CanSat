@@ -1,7 +1,7 @@
 """Componentes comprados, modelados aquí con formas simples (sin modelos de terceros).
 
 `construir(P, m)` devuelve las piezas (con material) y los terminales de cada patilla.
-Las posiciones en las placas A y B salen del apéndice A de docs/guia-de-montaje.md.
+Las posiciones en las placas A y B salen de datos-14-piezas/apendice-a.md, copia del que tenía la guía de montaje.
 """
 import csv
 import math
@@ -49,7 +49,7 @@ def leer_medidas():
     m = {}
     for f in csv.DictReader((pz.AQUI / "medidas.csv").open(encoding="utf-8"), delimiter=";"):
         m[f["clave"]] = float(f["valor"])
-    f = RAIZ / "hardware/medidas-componentes.csv"   # si está, manda sobre las supuestas de aquí
+    f = pz.AQUI / "datos-14-piezas/medidas-componentes.csv"   # si está, manda sobre las supuestas de aquí
     if f.exists():
         for l in csv.DictReader(f.open(encoding="utf-8-sig"), delimiter=";"):
             if l["donde_va"] == "alternativa":
@@ -61,8 +61,8 @@ def leer_medidas():
 
 
 def leer_posiciones():
-    """{ref: ('A'|'B', [(col, fila), ...])} del apéndice A de la guía."""
-    txt = (RAIZ / "docs/guia-de-montaje.md").read_text(encoding="utf-8").split("## Apéndice A.")[-1].split("## Apéndice B")[0]
+    """{ref: ('A'|'B', [(col, fila), ...])} del apéndice A que tenía la guía con las placas perforadas (datos-14-piezas/apendice-a.md)."""
+    txt = (pz.AQUI / "datos-14-piezas/apendice-a.md").read_text(encoding="utf-8").split("## Apéndice A.")[-1]
     pos = {}
     ag = lambda s: (ord(s[0]) - 65, int(s[1:]) - 1)
     for placa in "AB":

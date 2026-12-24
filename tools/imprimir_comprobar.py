@@ -4,16 +4,17 @@ Uso:  .venv/Scripts/python.exe tools/imprimir_comprobar.py     (después de tool
 
 Qué comprueba
   1. Que cada página es A4 (210 x 297 mm, o 297 x 210 en el patrón del paracaídas).
-  2. La ESCALA 1:1 midiendo en el PDF: la regla de 50 mm de cada dibujo de placa, el paso de 2,54 mm entre agujeros, el
-     contorno de 57 x 67 mm, la raya de 100 mm del patrón del paracaídas y el tamaño de las etiquetas (45,7 x 25,4 mm).
+  2. La ESCALA 1:1 midiendo en el PDF: la regla de 50 mm de cada dibujo de placa, el contorno de 50,8 x 60,96 mm, el sitio
+     de cada agujero (comparado con el archivo de KiCad), la raya de 100 mm del patrón del paracaídas y el tamaño de las etiquetas (45,7 x 25,4 mm).
   3. Que TODOS los cables de hardware/tabla-de-cables.csv salen dos veces (una por extremo) con sus extremos y su color.
   4. Que TODAS las piezas de docs/tabla-de-pines.md salen en las plantillas (en A, en B o en «fuera de las placas») y
      que cada referencia de hardware/lista-de-materiales.csv está en alguna.
-  5. Que la posición de cada pieza coincide con el Apéndice A de docs/guia-de-montaje.md.
+  5. Que las tablas del Apéndice A y de cables de docs/guia-de-montaje.md están al día.
   6. Que las 15 hojas de montaje están, cada una con su «PARA AQUÍ SI…», y que el paracaídas cumple 8-12 m/s con 300-350 g.
 Sale con código 1 si algo falla.
 """
 import csv
+import math
 import re
 import sys
 from pathlib import Path
@@ -28,6 +29,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
+
+import placas as K  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 CARPETA = RAIZ / "documentos" / "imprimir"
@@ -84,34 +87,30 @@ def comprobar_plantillas():
     if doc is None:
         return
     a4(doc, "plantillas")
-    paginas_dibujo = [p for p in doc if "Regla de 50 mm" in p.get_text()]
+    paginas_dibujo = [p for p in doc if "tamaño real 1:1 · imprimir" in p.get_text()]
     anotar(len(paginas_dibujo) == 4, "4 hojas de dibujo con regla de 50 mm", f"hay {len(paginas_dibujo)}")
     for p in paginas_dibujo:
         n = p.number + 1
         largos = [l / MM for l, _ in lineas_horizontales(p)]
         reglas = [l for l in largos if abs(l - 50.0) < 0.05]
         anotar(len(reglas) >= 1, f"página {n}: regla de 50 mm mide 50,00 mm en el PDF", f"mejor candidato {min(largos, key=lambda l: abs(l - 50)):.3f} mm")
-        # contorno de la placa y paso de los agujeros
-        rects = [d["rect"] for d in p.get_drawings() if d.get("rect") and abs(d["rect"].width / MM - 57.0) < 0.05 and abs(d["rect"].height / MM - 67.0) < 0.05]
-        anotar(bool(rects), f"página {n}: contorno de la placa de 57 x 67 mm")
-        centros = []
-        for d in p.get_drawings():
-            r = d["rect"]
-            if abs(r.width / MM - 1.0) < 0.06 and abs(r.height / MM - 1.0) < 0.06 and d.get("fill") == (1.0, 1.0, 1.0):
-                centros.append(((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2))
-        if centros:
-            filas = {}
-            for x, y in centros:
-                filas.setdefault(round(y, 1), []).append(x)
-            fila = max(filas.values(), key=len)
-            fila.sort()
-            pasos = [(b - a) / MM for a, b in zip(fila, fila[1:])]
-            peque = [s for s in pasos if s < 3.0]
-            ok = len(peque) >= 15 and all(abs(s - 2.54) < 0.02 for s in peque)
-            anotar(ok, f"página {n}: agujeros a 2,54 mm", f"{len(peque)} pasos, de {min(peque):.3f} a {max(peque):.3f} mm" if peque else "no se encontraron")
-            # 11 agujeros seguidos = 25,4 mm
-        else:
-            anotar(False, f"página {n}: agujeros encontrados en el PDF")
+        # contorno de la placa y sitio de cada agujero, comparado con el archivo de KiCad
+        rects = [d["rect"] for d in p.get_drawings() if d.get("rect") and abs(d["rect"].width / MM - 50.8) < 0.05 and abs(d["rect"].height / MM - 60.96) < 0.05]
+        anotar(bool(rects), f"página {n}: contorno de la placa de 50,8 x 60,96 mm")
+        if not rects:
+            continue
+        r0, cab = rects[0], p.get_text()[:200]
+        placa, espejo = ("A" if "Placa A" in cab else "B"), "SOLDADURA" in cab
+        centros = [((d["rect"].x0 + d["rect"].x1) / 2 / MM, (d["rect"].y0 + d["rect"].y1) / 2 / MM) for d in p.get_drawings()
+                   if d.get("fill") == (1.0, 1.0, 1.0) and abs(d["rect"].width - d["rect"].height) < 0.01 and d["rect"].width / MM < 1.6]
+        peor, total = 0.0, 0
+        for pieza in K.leer(placa)[2]:
+            for _, x, y, _, (tw, th) in pieza.patillas:
+                if abs(tw - th) > 0.05:
+                    continue  # la radio no lleva agujeros
+                q = (r0.x0 / MM + (50.8 - x if espejo else x), r0.y0 / MM + y)
+                peor, total = max(peor, min((math.dist(q, c) for c in centros), default=99)), total + 1
+        anotar(peor < 0.05 and total > 50, f"página {n}: los {total} agujeros de la placa {placa} están donde dice KiCad", f"el que más se aparta, {peor:.3f} mm")
     # datos: todas las piezas
     import imprimir_placas as P
     import dibujos as D
@@ -133,32 +132,10 @@ def comprobar_plantillas():
                     refs_lm.add(r)
     falta = sorted(r for r in refs_lm if r not in pal)
     anotar(not falta, f"las {len(refs_lm)} referencias de la lista de materiales aparecen", f"faltan {falta}")
-    # avisos de la zona
     txt = texto_plano(doc)
-    anotar("PROVISIONAL" in txt and "no cortar todavía" in txt, "la línea de corte dice «provisional: no cortar todavía»")
-    anotar("0,4 mm" in txt and "AVISO" in txt, "se señala la zona de 0,4 mm frente a la caja y se avisa de las piezas que caen")
-    # posiciones frente al Apéndice A de la guía
-    guia = (RAIZ / "docs/guia-de-montaje.md").read_text(encoding="utf-8")
-    apx = guia.split("## Apéndice A")[1].split("## Apéndice B")[0]
-    en_guia = {}
-    placa = None
-    for linea in apx.splitlines():
-        if linea.startswith("### Placa"):
-            placa = linea.split()[-1]
-        m = re.match(r"\| ([A-Z]+\d+) \| .*? \| ([A-Z]\d+) \|", linea)
-        if m and placa:
-            en_guia[(placa, m.group(1))] = m.group(2)
-    dif = []
-    for nombre, piezas in pl.items():
-        for p in piezas:
-            pines = p.pines()
-            mio = D.nombre_agujero(*pines[0])
-            if en_guia.get((nombre, p.ref)) != mio:
-                dif.append((nombre, p.ref, en_guia.get((nombre, p.ref)), mio))
-    if dif:
-        aviso("el Apéndice A de la guía no coincide con tools/dibujos.py (las plantillas siguen a dibujos.py)", str(dif[:6]))
-    else:
-        anotar(True, f"las {len(en_guia)} posiciones coinciden con el Apéndice A de la guía")
+    anotar("No se piden ni la v1.0 ni la v1.1" in txt, "avisa de que no se piden ni la v1.0 ni la v1.1")
+    anotar(K.al_dia(), "las posiciones del Apéndice A de la guía son las de las placas", "" if K.al_dia() else "ejecuta tools/placas.py")
+    anotar(D.tabla_en_la_guia(), "la tabla de cables de la guía es la de tools/dibujos.py", "" if D.tabla_en_la_guia() else "ejecuta tools/dibujos.py --cables")
 
 
 def comprobar_etiquetas():
@@ -182,10 +159,12 @@ def comprobar_etiquetas():
             m = re.match(r"([A-Z]+\d+\.\d+)", extremo)
             if m and pal.count(m.group(1)) < 2:
                 mal.append((c["id"], m.group(1)))
+        if c["cortar_mm"] and f"cortar a {c['cortar_mm']} mm" not in texto:
+            mal.append((c["id"], c["cortar_mm"]))
         col = c["color"].strip().lower()
         if not col.startswith("(") and col not in texto.lower():
             mal.append((c["id"], col))
-    anotar(not mal, "origen, destino y color de cada cable aparecen en sus etiquetas", str(mal[:8]))
+    anotar(not mal, "origen, destino, color y medida de corte de cada cable aparecen en sus etiquetas", str(mal[:8]))
     # tamaño de las etiquetas
     tam = [d["rect"] for d in doc[0].get_drawings() if d.get("rect") and abs(d["rect"].width / MM - 45.7) < 0.05 and abs(d["rect"].height / MM - 25.4) < 0.05]
     anotar(len(tam) == 40, "40 etiquetas de 45,7 x 25,4 mm en la primera hoja", f"{len(tam)}")

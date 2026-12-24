@@ -1,6 +1,6 @@
 # Imágenes 3D del CanSat completo
 
-Las 14 piezas impresas, los componentes comprados, los 49 cables de la [tabla de cables](../../hardware/tabla-de-cables.csv) y los 61 puentes de las placas de [`cableado.csv`](../../hardware/cableado.csv), dibujados a su tamaño. Sirven para ver el montaje y para encontrar lo que no cabe **antes** de imprimir y soldar.
+Las 14 piezas impresas, los componentes comprados, los 49 cables de la [tabla de cables de entonces](datos-14-piezas/tabla-de-cables.csv) y los 61 puentes de las placas de [`cableado.csv`](datos-14-piezas/cableado.csv), dibujados a su tamaño. Sirven para ver el montaje y para encontrar lo que no cabe **antes** de imprimir y soldar.
 
 > **Enseñan el diseño actual, con sus fallos.** Lo que en las imágenes atraviesa la pared o choca no es un error del dibujo: no cabe. La lista está en [informe/comprobacion.md](informe/comprobacion.md) y una colocación que evita los choques, en [informe/propuesta.md](informe/propuesta.md).
 
@@ -39,9 +39,9 @@ Hace falta [Blender](https://www.blender.org/) 5.3 (`winget install BlenderFound
 |---|---|
 | Forma de las piezas impresas | [`cansat_piezas.fs`](../cansat_piezas.fs) (se leen sus parámetros) |
 | Nombres y volúmenes de referencia | [README de mecánica](../README.md) |
-| Medidas de los componentes | [`medidas-componentes.csv`](../../hardware/medidas-componentes.csv); lo que falta ahí, en [`medidas.csv`](medidas.csv) |
-| Sitio de cada pieza en las placas | [Apéndice A de la guía de montaje](../../docs/guia-de-montaje.md) |
-| Cables y puentes | [`tabla-de-cables.csv`](../../hardware/tabla-de-cables.csv) y [`cableado.csv`](../../hardware/cableado.csv) |
+| Medidas de los componentes | [`medidas-componentes.csv`](datos-14-piezas/medidas-componentes.csv); lo que falta ahí, en [`medidas.csv`](medidas.csv) |
+| Sitio de cada pieza en las placas | [Copia del Apéndice A antiguo](datos-14-piezas/apendice-a.md) |
+| Cables y puentes | [`tabla-de-cables.csv`](datos-14-piezas/tabla-de-cables.csv) y [`cableado.csv`](datos-14-piezas/cableado.csv) |
 
 Los programas: `piezas.py` (impresas), `componentes.py` (compradas), `cables.py` (recorrido de los cables), `escena.py` (lo junta), `comprobar.py`, `render.py` y `vistas.py` (Blender), `rotular.py` (rótulos) y `propuesta.py` (recolocación). Si cambia la **forma** de una pieza en el `.fs`, y no solo un número, hay que cambiarla también en `piezas.py`; la comprobación de volúmenes avisa.
 

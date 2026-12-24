@@ -28,11 +28,11 @@ PESO = 3.0   # >1: A* más rápido a cambio de caminos algo menos cortos
 
 
 def leer_tabla_cables():
-    return list(csv.DictReader((RAIZ / "hardware/tabla-de-cables.csv").open(encoding="utf-8-sig"), delimiter=";"))
+    return list(csv.DictReader((pz.AQUI / "datos-14-piezas/tabla-de-cables.csv").open(encoding="utf-8-sig"), delimiter=";"))
 
 
 def leer_puentes():
-    return [f for f in csv.DictReader((RAIZ / "hardware/cableado.csv").open(encoding="utf-8-sig"), delimiter=";")
+    return [f for f in csv.DictReader((pz.AQUI / "datos-14-piezas/cableado.csv").open(encoding="utf-8-sig"), delimiter=";")
             if f["dibujo"] == "cansat" and f["tipo"] == "puente"]
 
 
@@ -348,7 +348,7 @@ def trazar(P, m, E, impresas, vueltas=4, log=print):
     solidos = [x for x in impresas] + [(p["m"] if p["mat"] != "fr4" else E.marcos[p["ref"][-1]].m(pz.caja(-m["anchoPlaca"] / 2, m["anchoPlaca"] / 2, 0, m["altoPlaca"], -m["grosorPlaca"], 0))) for p in E.partes if p["ref"] not in ("Cuerda del paracaídas", "Mosquetón", "Giratorio")]
     # la rejilla tarda: se guarda y se reutiliza si no ha cambiado nada de lo que la produce
     ficha = hashlib.sha1(repr(sorted(m.items())).encode() + b"".join((pz.AQUI / f).read_bytes() for f in ("piezas.py", "componentes.py", "../cansat_piezas.fs"))
-                         + (RAIZ / "docs/guia-de-montaje.md").read_bytes()).hexdigest()
+                         + (pz.AQUI / "datos-14-piezas/apendice-a.md").read_bytes()).hexdigest()
     cache = pz.AQUI / "salida" / "rejilla.npz"
     cache.parent.mkdir(exist_ok=True)
     vol = None
