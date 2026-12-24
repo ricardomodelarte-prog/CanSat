@@ -8,7 +8,7 @@ Los responsables salen del reparto del PDR. Las fechas son una propuesta, salvo 
 
 ## **Lo urgente: las dos placas a medida**
 
-Una placa a medida es barata, pero si un agujero está mal hay que encargarla otra vez: unos 38 € y una semana. Por eso **primero se miden las piezas y después se pide**. La versión 1.0 de las placas **no se puede pedir**; se prepara la 1.1. Los modelos, precios y pasos están en la [primera compra](../docs/primera-compra.md).
+Una placa a medida es barata, pero si un agujero está mal hay que encargarla otra vez: unos 38 € y una semana. Por eso **primero se miden las piezas y después se pide**. **No se piden ni la versión 1.0 ni la 1.1**: Ricardo ha elegido placas más finas, que pesan menos, y se prepara la 1.2 ([decisión D8](../docs/especificacion.md#decisions-log)). Los modelos, precios y pasos están en la [primera compra](../docs/primera-compra.md).
 
 |  | Tarea | Quién | Fecha buena | Como muy tarde | Está terminada cuando |
 | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -16,15 +16,15 @@ Una placa a medida es barata, pero si un agujero está mal hay que encargarla ot
 | ☐ | Mirar qué placa ESP32 hay en casa: marca, modelo y conector USB | Ricardo | 27 dic | 8 ene | Sabemos si es la Joy-it de 30 pines |
 | ☐ | Recibir las piezas: comprobar el modelo, marcar U2 y U3 y pesar cada una | Pablo | 8 ene | 11 ene | Están todas y su masa está apuntada |
 | ☐ | Medir las piezas con la [hoja de medidas](imprimir/hoja-de-medidas-pcb.pdf), tres veces cada una | Ricardo y Mikel | 8 ene | **12 ene** | La hoja está rellena y firmada por los dos |
-| ☐ | Corregir la versión 1.1 si algo no cuadra y repetir las comprobaciones | Ricardo | 9 ene | 13 ene | El programa acaba en «BIEN» |
+| ☐ | Corregir la versión 1.2 si algo no cuadra y repetir las comprobaciones | Ricardo | 9 ene | 13 ene | El programa acaba en «BIEN» |
 | ☐ | Hacer la prueba de papel a escala 1:1: pinchar las piezas en las placas impresas | Ricardo y Jorge | 10 ene | **13 ene** | Todas las piezas entran sin forzar y coinciden los nombres de los pines. Hay fotos |
-| ☐ | Decidir si se piden las placas o se pasa al plan B, las placas perforadas | Ricardo y mentor | 11 ene | **14 ene** | La decisión está escrita. Si falta una medida, no se pide |
+| ☐ | Decidir si se piden las placas | Ricardo y mentor | 11 ene | **14 ene** | La decisión está escrita. Si falta una medida, no se pide |
 | ☐ | Pedir las placas con envío rápido (unos 38 €) | Ricardo prepara el pedido y Pablo lo apunta en el presupuesto; paga un adulto, con permiso del mentor | 11 ene | **14 ene** | Hay número de pedido y fecha de entrega |
-| ☐ | Revisar las placas al llegar, **antes de soldar**: grosor, masa, que entren en el carril y que no haya cortos | Ricardo y Mikel | 20 ene | 22 ene | El polímetro no pita entre GND y la batería, 5 V, 3,3 V y 12 V. El grosor está entre 1,44 y 1,76 mm |
+| ☐ | Revisar las placas al llegar, **antes de soldar**: grosor, masa, que entren en el carril y que no haya cortos | Ricardo y Mikel | 20 ene | 22 ene | El polímetro no pita entre GND y la batería, 5 V, 3,3 V y 12 V. El grosor es el de la especificación, con un 10 % de margen |
 | ☐ | Soldar una placa de prueba y encender los módulos **sin el generador de alta tensión** | Ricardo y Mikel | 25 ene | 27 ene | Salen 5 V, 3,3 V y 12 V, y cada módulo responde |
-| ☐ | Si algo está mal, pedir la segunda tanda o pasar al plan B | Ricardo y mentor | 27 ene | **28 ene** | Está decidido y, si hace falta, pedido. Después, en China es fiesta por el Año Nuevo |
+| ☐ | **Plan B.** Si solo falla una pista, cortarla y puentearla con un cable. Si falla más, pedir la segunda tanda | Ricardo y mentor | 27 ene | **28 ene** | Está decidido y, si hace falta, pedido. Después, en China es fiesta por el Año Nuevo |
 
-**Si una fecha límite no se cumple,** no se piden las placas a ciegas: el equipo y el mentor miran el plan B.
+**Si una fecha límite no se cumple,** no se piden las placas a ciegas: es mejor soldar más tarde. Las placas perforadas no son un plan B: con las medidas reales no caben. Solo sirven para probar en la mesa.
 
 ## **También pendiente: las cinco tareas de antes de Navidad**
 
@@ -156,7 +156,8 @@ La organización puede pedir evidencias de los requisitos. Guardad la foto, el v
 | El ionizador no llega a 6 kV o su tensión varía demasiado | Probamos otro módulo comercial de tensión continua antes de seguir con la estructura |
 | La suelta es a unos 100 m | Usamos ciclos de 1 segundo. El vuelo demuestra que el propulsor funciona y la campana de vacío comprueba la hipótesis |
 | No hay campana de vacío | Preguntamos a una universidad o a otro instituto |
-| El CanSat pesa más de 350 g (calculamos 332 g, pero 381 si todo sale en su máximo) | Batería 18500, que quita unos 13 g, o placas de 1,0 mm, que quitan 7. Con las dos cosas no basta para el peor caso: por eso se pesa cada pieza al llegar |
-| Las piezas no están medidas el 12 de enero, o las placas llegan mal y no hay tiempo de repetirlas | Usamos las placas perforadas: caben en el mismo sitio, pero hay que hacer 185 puentes a mano y comprar el hilo (unos 38 €) |
+| El CanSat pesa más de 350 g (calculamos 329 g, y 376 si todo sale en su máximo; las placas finas quitan unos 7 g) | Batería 18500, que quita unos 13 g. No basta para el peor caso: por eso se pesa cada pieza al llegar |
+| Las piezas no están medidas el 12 de enero | No pedimos a ciegas: esperamos y soldamos más tarde |
+| Las placas llegan mal | Una pista se puentea con un cable. Si hay más fallos, segunda tanda, como muy tarde el 28 de enero: unos 38 € y una semana |
 
 Fuentes: [bases oficiales de CanSat Spain 2026-2027](https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf), el PDR del equipo y la especificación del diseño (versión 4, del 24 de diciembre: aprobada el 17 y cambiada para llevar placas a medida).

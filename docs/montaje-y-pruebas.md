@@ -160,7 +160,7 @@ Los códigos P2-P12 son los pendientes de [la especificación](especificacion.md
 
 ### P2. Tensión real y estabilidad
 
-1. Con el tapón quitado, ajusta el elevador MT3608 a 9,0 V midiendo con el polímetro (después se vuelve a dejar en 12,0 V).
+1. En este ensayo, y solo en este, se usa el elevador ajustable **MT3608** en el sitio de U3, que da 12 V fijos. El MT3608 no vuela. Con el tapón quitado, ajústalo a 9,0 V midiendo con el polímetro.
 2. `pulso 300` (5 min). Apunta la tensión al principio y al final, y la desviación.
    Mide también la corriente de entrada del generador con el polímetro en serie (escala de 10 A, conectado con el tapón quitado). Si pasa de 0,1 A, para: el fusible F2 y el elevador no darían para el vuelo ([consumo](consumo.md)).
 3. Repite a 10, 11 y 12 V.
@@ -168,11 +168,11 @@ Los códigos P2-P12 son los pendientes de [la especificación](especificacion.md
 
 ### P3. Separación definitiva del hilo
 
-1. Empieza con 14 mm, el máximo que permite el conducto. `pulso 5`.
-2. Quita el tapón, descarga, acerca 1 mm el anillo y repite.
+1. Empieza con 12 mm, el máximo que permite el conducto. `pulso 5`.
+2. Quita el tapón, descarga, baja 1 mm el soporte del hilo con sus tuercas de nailon y repite. El anillo no se mueve.
 3. Cuando salte la chispa (el programa se apaga solo y dice "chispa?"), apunta esa distancia.
 4. **La separación definitiva es esa distancia más un 25 %.** Apunta también la corriente a la separación elegida.
-5. Si con 14 mm ya salta la chispa, o la separación con el 25 % de margen pasa de 14 mm, no se puede usar este conducto: avisad, porque hay que alargarlo para mantener 20 mm libres sobre el hilo.
+5. Si con 12 mm ya salta la chispa, o la separación con el 25 % de margen pasa de 12 mm, **para y avisa**. Con más de 12 mm no quedan 20 mm libres sobre el hilo. Hasta 14 mm se arregla imprimiendo otra base, con el anillo a 6 mm del suelo en vez de a 8. Más de 14 mm no caben.
 
 <a id="calibracion-del-empuje"></a>
 
@@ -180,7 +180,7 @@ Los códigos P2-P12 son los pendientes de [la especificación](especificacion.md
 
 El empuje previsto es de 1-2 mN (0,1-0,2 g, est.), así que hace falta una balanza de 0,001 g.
 
-- La balanza de la lista de materiales aguanta 200 g, y el CanSat entero pesa unos 312 g (311,8 g nominales, est.). Por eso **solo se pesa la cabeza del propulsor** (anillo, hilo y su soporte), puesta sobre un soporte aislante de al menos 10 cm, para que el chorro de aire no empuje el plato. El generador y la electrónica van fuera de la balanza, con cables finos y flexibles sujetos para que no se muevan.
+- La balanza de la lista de materiales aguanta 200 g, y el CanSat entero pesa unos 330 g (calculado). Por eso **solo se pesa la cabeza del propulsor** (anillo, hilo y su soporte), puesta sobre un soporte aislante de al menos 10 cm, para que el chorro de aire no empuje el plato. El generador y la electrónica van fuera de la balanza, con cables finos y flexibles sujetos para que no se muevan.
 - Protege la balanza de corrientes de aire (una caja de cartón abierta por arriba vale).
 - Alterna: 10 s apagado (lee), `pulso 10` (lee al final), 10 s apagado (lee)... cinco veces. El empuje es la diferencia entre la media apagado y la media encendido: en mN = gramos × 9,807. Alternar cancela la deriva de la balanza.
 - Copia cada línea `CAL` en el archivo y escribe el empuje en el hueco vacío. Con varias separaciones o tensiones de entrada distintas, `analisis.py` calcula también V0.

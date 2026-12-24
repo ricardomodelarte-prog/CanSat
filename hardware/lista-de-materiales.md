@@ -1,6 +1,6 @@
 # Lista de materiales del CanSat con propulsor iónico
 
-> **Cifras provisionales (24-12-2026).** El CanSat llevará dos PCB a medida ([D8](../docs/especificacion.md#decisions-log)), pero la v1.0 **no se puede pedir** y se prepara la v1.1. No hay nada comprado. Lo primero que hay que pedir está en la [primera compra](../docs/primera-compra.md).
+> **No hay nada comprado.** El CanSat llevará dos PCB a medida de 1,0 mm ([D8](../docs/especificacion.md#decisions-log)). Se prepara la v1.2: **no se piden ni la v1.0 ni la v1.1**. Lo primero que hay que comprar está en la [primera compra](../docs/primera-compra.md).
 
 Precios consultados entre el 17 y el 24 de diciembre de 2026: la fecha de cada uno está en el CSV. Datos de `hardware/lista-de-materiales.csv`, que es la fuente de todas las cifras de este documento. Las referencias salen de los esquemas (`hardware/redes_previstas.json`); las de la estación de tierra llevan el prefijo `T-`.
 
@@ -10,35 +10,33 @@ Para hacer los pedidos, usad la [lista de la compra](lista-de-compra.md): lo que
 
 | Cuenta | Total | ¿Cuenta para los 500 €? |
 |---|---:|---|
-| **1. Lo que vuela** (R14) | **380,98 €** | **Sí. Quedan 119,02 €** |
+| **1. Lo que vuela** (R14) | **392,39 €** | **Sí. Quedan 107,61 €** |
 | 2. Estación de tierra | 48,49 € | No |
 | 3. Repuestos y ensayos | 42,01 € | No |
 | 4. Herramientas y consumibles (con la balanza de 390 €) | 455,89 € | No |
-| Suma de las piezas | 927,37 € | |
+| Suma de las piezas | 938,78 € | |
 | 5. Envíos y aduanas | [Aparte](lista-de-compra.md#envíos-y-aduanas): no están en ningún precio | No (**supuesto**) |
 
 - El ESP32 de vuelo ya lo tienen, pero está contado a su precio de mercado (7,42 €).
 - Los paquetes cuentan enteros, aunque se use una parte: tornillería de 280 piezas, 14 telas, 50 giratorios, 10 PCB… Es lo más prudente.
-- **Parte estimada:** 6 de 93 líneas llevan «precio estimado» en la nota. Dentro de lo que vuela son 16,00 € (4 %); fuera de vuelo, 23,00 €. Un precio estimado es un valor razonable puesto por no haber encontrado uno fiable, no una oferta de una tienda.
+- **Parte estimada:** 6 de 96 líneas llevan «precio estimado» en la nota. Dentro de lo que vuela son 16,00 € (4 %); fuera de vuelo, 23,00 €. Un precio estimado es un valor razonable puesto por no haber encontrado uno fiable, no una oferta de una tienda.
 - **Sin enlace:** funda para el cable de alta tensión, enchufe del hilo, varilla de descarga. Tres enlaces son de ejemplo o no se pudieron abrir: la varilla M3 de nailon (eBay), la varilla de aluminio de la Yagi (Leroy Merlin) y la balanza de 0,001 g (RS).
 
-### ¿Por qué no salen los 358,85 € del informe de la PCB?
+### Qué ha cambiado en el coste
 
-El [informe](../mecanica/render/informe/solucion-pcb.md#7-coste-de-lo-que-vuela) da 358,85 €. Esta lista parte de esa cifra y cambia lo que hemos leído después en las tiendas:
+El 23 de diciembre, con placas perforadas, lo que vuela costaba 332,48 €. El 24, con las PCB y los precios reales de los Pololu, los transistores y la radio, pasó a 380,98 €. Hoy hemos leído otra vez dos fichas dudosas y hemos puesto precio a tres piezas que faltaban:
 
-| Qué cambia | € | Por qué |
+| Qué cambia | € | Cuenta |
 |---|---:|---|
-| Informe de la PCB | 358,85 | [`solucion-pcb-coste.csv`](../mecanica/render/informe/solucion-pcb-coste.csv) |
-| U2 en Opencircuit | +7,40 | 14,25 € en vez de 6,85. Los 6,85 eran el precio de Pololu en EE. UU., sin IVA ni envío |
-| U3 en Opencircuit | +5,95 | 14,25 € en vez de 8,30. Mismo motivo |
-| Q1 y Q2 en DigiKey | +3,46 | 2,47 € cada uno en vez de 0,74 en RS: la página de RS no se puede abrir |
-| Radio suelta en vez de con adaptador | −0,56 | 10,13 € en vez de 10,69 |
-| Latiguillo de la radio | +4,94 | Pieza nueva: la radio suelta la necesita |
-| Lector de microSD en DigiKey | +0,90 | 3,90 € en vez de 3,00: así no se paga un envío de Adafruit |
-| Contacto Keystone 209 | +0,04 | El precio de hoy, 0,39 € en vez de 0,35 |
-| **Esta lista** | **380,98** | |
+| Antes de este repaso | 380,98 | |
+| Cable de 30 AWG | −0,35 | Eran dólares sin pasar a euros. 6 × 0,75 $ = 4,50 $; 4,50 / 1,0678 = 4,21 €; con el 21 % de IVA, 5,10 € |
+| Tuercas de ojo | −2,69 | 2 × 0,99 £ = 1,98 £; 1,98 / 0,8367 = 2,37 €; con el 21 % de IVA, 2,86 € en vez de 5,55 |
+| Fijador de roscas | +10,99 | Pieza nueva: el frasco entero |
+| Cinta Kapton | +3,16 | Antes estaba dentro de «Consumibles de taller»: el rollo entero |
+| Dos terminales M3 | +0,30 | Pieza nueva, para W50 y W51 |
+| **Esta lista** | **392,39** | |
 
-El límite sigue lejos: sobran 119,02 €.
+El cambio es el del [Banco Central Europeo](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml) del 23-12-2026: 1 € son 1,0678 $ o 0,8367 £. El límite es de 500 €: sobran 107,61 €.
 
 ### Lo que ya no se usa
 
@@ -52,17 +50,7 @@ El límite sigue lejos: sobran 119,02 €.
 | Cable de 22 AWG para todo | 30 AWG, salvo la batería y la antena |
 | Radio Ra-02 con adaptador, en el CanSat | Ra-02 suelta y latiguillo. La de tierra sigue con adaptador |
 
-Si se pasa al **plan B** (placas perforadas), hay que comprar la placa y el Kynar: 38,11 € más, y sobran las PCB.
-
-### Lo que todavía falta en la lista
-
-Sale en el modelo o en los pasos de montaje de la v4, pero nadie le ha puesto precio:
-
-- [PENDIENTE: fijador de roscas desmontable para las tuercas de las varillas]
-- [PENDIENTE: dos terminales M3 para los cables de masa W50 y W51]
-- [PENDIENTE: cinta Kapton que vuela con el generador; hoy está dentro de «Consumibles de taller»]
-
-Son piezas baratas, pero hay que tenerlas antes de montar.
+**El plan B de las placas** ya no son las perforadas: con las medidas reales no caben. Es pedir otra tanda de PCB, como muy tarde el 28 de enero: otros 38 € con envío rápido, que no están en esta lista. Si solo falla una pista, se puentea con un cable. Para probar en la mesa vale cualquier placa perforada que haya en el instituto.
 
 Los decimales llevan coma. Los precios son por unidad y con IVA cuando la tienda lo decía; los subtotales son cantidad por precio.
 
@@ -110,8 +98,9 @@ Subtotal del grupo: **107,60 €**
 | — | Cable de alta tensión. Cable de silicona de alta tensión, 20 kV, 20 AWG, 1 m (B0CF2MYFNY) | 1 | 13,77 | 13,77 | si | [Amazon.de (Alemania)](https://www.amazon.de/dp/B0CF2MYFNY) | Precio con IVA de 1 m (opción «1 Meter Price») leído el 23 de diciembre de 2026 en la ficha de Amazon.de, que envía desde Alemania. Los 20 kV son datos del vendedor, sin hoja de datos. En Amazon.es el rollo de 10 m cuesta 58 EUR. La masa de 3,5 g incluye las resistencias. |
 | — | Funda para el cable de alta tensión. Funda de silicona o termorretráctil de pared gruesa, 1 m | 1 | 3,00 | 3,00 | si | Por decidir (sin tienda fiable) | precio estimado. Sin enlace, tras buscar otra vez el 23 de diciembre de 2026: las fundas de silicona de Amazon.es son de vacío o de automoción sin tensión de ruptura, las de fibra de vidrio y silicona dan 1,5 kV (una dice 1,2 kV) y la única de alta tensión (RENLXFI, 35 kV) es para trabajos en línea con diámetro interior de 12 a 150 mm: no sirve para un cable de 4 mm. Hace falta funda con tensión de ensayo indicada (doble aislamiento, hoja 4 del esquema); si no aparece, usar un segundo trozo del mismo cable de silicona de 20 kV como funda o pedir al proveedor del cable. |
 | — | Cinta de cobre. Cinta de cobre adhesiva conductora de 10 mm x 20 m (Qrity) | 1 | 8,59 | 8,59 | si | [Amazon.es](https://www.amazon.es/dp/B0CQYK9ZMT) | Precio visible el 23 de diciembre de 2026: 8,59 EUR; no se comprobó el botón de compra. La masa de 4 g incluye el aislante. |
+| — | Cinta Kapton. Olimex KAPTON-TAPE10MM: poliimida de 10 mm x 30 m, 0,02 mm de grueso | 1 | 3,16 | 3,16 | si | [DigiKey España](https://www.digikey.es/en/products/detail/olimex-ltd/KAPTON-TAPE10MM/19204468) | 2,61 EUR sin IVA, 3,16 con IVA; existencias 3.118, leído el 24 de diciembre de 2026. Aísla la cinta de cobre del generador. Se cuenta el rollo entero. No sustituye a los 3 mm de PLA. La masa va dentro de «Cinta de cobre». Va en el mismo pedido de DigiKey. |
 
-Subtotal del grupo: **82,18 €**
+Subtotal del grupo: **85,34 €**
 
 ### Semiconductores y protección
 
@@ -162,8 +151,8 @@ Subtotal del grupo: **6,59 €**
 |---|---|---:|---:|---:|:--:|---|---|
 | S1, S2 | Interruptor deslizante. Interruptor deslizante subminiatura SPDT NK 236 (10 mm de largo, 6 mm de alto) | 2 | 1,50 | 3,00 | si | [Reichelt (Alemania)](https://www.reichelt.com/es/es/shop/producto/interruptor_deslizante_subminiatura_1x_um_recto-27898) | Precio con IVA leído en la ficha abierta el 23 de diciembre de 2026. Disponible. Mide 10 x 6 mm (el modelo 3D usa 9 x 4 mm): ver hardware/medidas-componentes.csv. La masa de 7 g incluye el tapón de armado, el zumbador y los LED. |
 | J1 | Tapón de armado. Cabecera de 2 pines (de la tira de pines) con puente (jumper) de 2,54 mm | 1 | 0,02 | 0,02 | si | [Reichelt (Alemania)](https://www.reichelt.com/es/es/shop/producto/puente_de_cortocircuito_negro_rm_2_54-9017) | Precio con IVA leído en la ficha abierta el 23 de diciembre de 2026. Disponible. Solo el puente (los 2 pines salen de la tira de pines). Debe ser fácil de quitar y de ver. |
-| — | Dos PCB a medida. JLCPCB, dos diseños, 5 + 5 placas (pedido mínimo): 2 caras, 50,8 x 60,96 x 1,6 mm, estaño sin plomo | 1 | 7,25 | 7,25 | si | [JLCPCB (China)](https://cart.jlcpcb.com/quote) | NO PEDIR TODAVÍA: la v1.0 tiene mal las huellas de U2, U3, U4 y U5; se espera la v1.1 y las medidas de las piezas. Precio leído el 24 de diciembre de 2026: 6,40 USD, 7,25 EUR con IVA. Es el pedido entero; las dos placas que vuelan salen por 1,45 EUR. Con envío rápido y aduana, 38,07 EUR en total. Pedir como muy tarde el 14 de enero de 2027. Sustituye a las placas perforadas (plan B). |
-| — | Cables de baja tensión. Cable de silicona de 30 AWG (Ø 0,8 mm), 6 colores x 2 m (Adafruit 2001 a 2006) | 1 | 5,45 | 5,45 | si | [Adafruit (EE. UU.)](https://www.adafruit.com/product/2051) | Para todos los cables menos el camino de la batería. Con uno más grueso no pasan todos. 0,75 USD cada color. El precio viene del informe de la v4: son 4,50 USD más el 21 % de IVA, sin pasar a euros (serían unos 4,7 EUR). La masa de 5,6 g (calculada) incluye las soldaduras y la antena. |
+| — | Dos PCB a medida. JLCPCB, dos diseños, 5 + 5 placas (pedido mínimo): 2 caras, 50,8 x 60,96 x 1,0 mm, estaño sin plomo | 1 | 7,25 | 7,25 | si | [JLCPCB (China)](https://cart.jlcpcb.com/quote) | NO PEDIR TODAVÍA ni la v1.0 ni la v1.1: se prepara la v1.2, de 1,0 mm (decisión de Ricardo del 24 de diciembre de 2026, D8), y antes hay que medir las piezas. Precio leído el 24 de diciembre de 2026 para 1,6 mm; en JLCPCB 1,0 mm cuesta lo mismo: 6,40 USD, 7,25 EUR con IVA. Es el pedido entero; las dos placas que vuelan salen por 1,45 EUR. Con envío rápido y aduana, 38,07 EUR en total. Pedir como muy tarde el 14 de enero de 2027. Plan B: otra tanda, como muy tarde el 28 de enero. Masa calculada y provisional. |
+| — | Cables de baja tensión. Cable de silicona de 30 AWG (Ø 0,8 mm), 6 colores x 2 m (Adafruit 2001 a 2006) | 1 | 5,10 | 5,10 | si | [Adafruit (EE. UU.)](https://www.adafruit.com/product/2051) | Para todos los cables menos el camino de la batería. Con uno más grueso no pasan todos. 0,75 USD cada color, leído el 24 de diciembre de 2026: 4,50 USD entre 1,0678 (BCE) son 4,21 EUR; con el 21 % de IVA, 5,10. PENDIENTE: envío desde EE. UU. La masa de 5,6 g (calculada) incluye las soldaduras y la antena. |
 | — | Cable de la batería. Kit de cable de silicona de 22 AWG (0,32 mm2), 5 colores x 10 m (QWORK) | 1 | 15,45 | 15,45 | si | [Amazon.es](https://www.amazon.es/dp/B0BTBBV5FK) | Ficha de Amazon.es abierta el 23 de diciembre de 2026, en stock. Solo hacen falta unos centímetros de rojo y negro para el camino de la batería (hasta 1,85 A), y el hilo de antena. Es un kit grande: un trozo suelto de 22 AWG de silicona sale mucho más barato. |
 | — | Contacto positivo de la 18650. Contacto de lámina Keystone 209 | 1 | 0,39 | 0,39 | si | [DigiKey España](https://www.digikey.es/es/products/detail/keystone-electronics/209/151583) | 0,32 EUR sin IVA, 0,39 con IVA; existencias 46.477, leído el 24 de diciembre de 2026. Los contactos de muelle no caben en altura. |
 | — | Contacto negativo de la 18650. Tira de níquel puro de 0,15 x 8 mm | 1 | 12,10 | 12,10 | si | [eBay.de](https://www.ebay.de/itm/226892171404) | Precio del informe de la v4 (23 de diciembre de 2026). Es también el cable W02. Comprobar que sea níquel puro y no acero niquelado, y el envío a España. |
@@ -171,7 +160,7 @@ Subtotal del grupo: **6,59 €**
 | — | Enchufe del hilo. Tira de pines torneados macho y hembra de 2,54 mm | 1 | 3,00 | 3,00 | si | Por decidir (sin tienda fiable) | precio estimado. Sin enlace. Sirve para enchufar el cable W44 al hilo, porque ahí no llega el soldador. |
 | — | Tornillería M3. Kit de 280 tornillos y tuercas M3 de acero inoxidable con caja | 1 | 24,99 | 24,99 | si | [Amazon.es](https://www.amazon.es/dp/B09DPJVZT9) | Ficha de Amazon.es abierta el 23 de diciembre de 2026, en stock. La v4 solo usa 2 tornillos M3 x 8 avellanados y 6 tuercas: comprobar que el kit los trae. En una ferretería salen mucho más baratos. |
 
-Subtotal del grupo: **74,27 €**
+Subtotal del grupo: **73,92 €**
 
 ### Estructura
 
@@ -179,11 +168,13 @@ Subtotal del grupo: **74,27 €**
 |---|---|---:|---:|---:|:--:|---|---|
 | — | Filamento PLA de 1,75 mm. eSUN PLA Basic 1,75 mm, 1 kg, blanco frío | 1 | 13,99 | 13,99 | si | [Amazon.es](https://www.amazon.es/dp/B0CR1DBBFM) | Ficha de Amazon.es abierta el 23 de diciembre de 2026, en stock, vendido por eSUN. El enlace anterior (LDLC) decía que el producto ya no está a la venta. La masa de 121,1 g (calculada) es la de las 8 piezas impresas que vuelan, no la de la bobina. |
 | — | Varilla roscada M3 de acero. Varilla M3 de acero zincado, 1 m (se cortan 2 trozos), con tuercas | 1 | 1,06 | 1,06 | si | [Schraubenking (Austria)](https://www.schraubenking.at/M3-x-1000mm-Gewindestange-DIN975-Stahl-verzinkt-FKL48-P003965) | Enlace de ejemplo (no hace falta esta tienda). Ficha abierta el 23 de diciembre de 2026: varilla M3 x 1000 mm DIN 975 de acero zincado FKL 4.8, 1,06 EUR, con «lagernd». No se comprobó el envío a España (el envío gratis es solo para AT y DE desde 99 EUR). Es acero zincado, no inoxidable. Se cortan 2 trozos de 118,8 mm. Sujetan el paracaídas. En ferretería cuesta lo mismo. La de Amazon.es figuraba «No disponible». |
-| — | Tuercas de ojo M3. Tuerca de ojo M3 de acero inoxidable, tipo DIN 582 (2 unidades) | 1 | 5,55 | 5,55 | si | [GS Products (Reino Unido)](https://gsproducts.co.uk/stainless-steel-lifting-eye-nuts-din-582-a4-marine-grade) | Precio del informe de la v4 para las dos (23 de diciembre de 2026); la ficha da 1,19 GBP cada una, así que puede sobrar algo. De ellas tira el paracaídas: ensayar con 5,1 kg. PENDIENTE: envío y aduana desde el Reino Unido. |
+| — | Tuercas de ojo M3. Tuerca de ojo M3 de acero inoxidable AISI 316, tipo DIN 582 | 2 | 1,43 | 2,86 | si | [GS Products (Reino Unido)](https://gsproducts.co.uk/stainless-steel-lifting-eye-nuts-din-582-a4-marine-grade) | 0,99 GBP cada una sin IVA (1,19 con el IVA británico), leído el 24 de diciembre de 2026: 1,98 GBP entre 0,8367 (BCE) son 2,37 EUR; con el 21 % de IVA, 2,86. De ellas tira el paracaídas: ensayar con 5,1 kg. PENDIENTE: envío y aduana desde el Reino Unido. |
+| — | Terminal de anillo M3. VT QS 1,5-3, cobre estañado sin funda, agujero de 3,2 mm | 2 | 0,15 | 0,30 | si | [Reichelt (Alemania)](https://www.reichelt.com/es/es/shop/producto/terminal_de_cable_de_presion_forma_anular_medida_del_or-231413) | Precio con IVA leído el 24 de diciembre de 2026. Disponible. Para los cables de masa W50 y W51. Está hecho para cables de 0,5 a 1,5 mm2 y el nuestro es de 0,05: no basta con apretarlo, hay que soldarlo. La masa va en la fila de las tuercas de solucion-pcb-masa.csv. |
 | — | Pegamento, barniz y bridas. Cianoacrilato WIKO SG100LL (3,55 EUR), barniz TESLANOL 26027 (6,46 EUR), bridas IMT46401 (0,86 EUR) | 1 | 10,87 | 10,87 | si | [Reichelt (Alemania)](https://www.reichelt.com/es/es/shop/producto/lata_de_barniz_aislante_y_protector_con_200_ml-408936) | Precio con IVA leído en la ficha abierta el 23 de diciembre de 2026. El enlace es del barniz. Pegamento: https://www.reichelt.com/es/es/shop/producto/adhesivo_en_segundos_super_glue_100ll_endurecimiento_ra-390818 (disponible). Bridas de 100 x 2,5 mm (bolsa de 100): https://www.reichelt.com/es/es/shop/producto/bridas_de_cable_100_x_2_5_mm_transparentes_en_bolsas_de_100_pi-361851 |
 | — | Silicona neutra. Soudal transparente, 290 ml | 1 | 5,39 | 5,39 | si | [Leroy Merlin (España)](https://www.leroymerlin.es/productos/silicona-multiuso-neutra-soudal-290-ml-transparente-82530172.html) | Para el separador y la tapa de la caja de alta tensión. Tiene que ser NEUTRA: la ácida (huele a vinagre) ataca el cobre. La masa de 3 g (estimada) incluye el pegamento, el barniz y el fijador. |
+| — | Fijador de roscas desmontable. Loctite 243 azul, resistencia media, frasco de 5 ml | 1 | 10,99 | 10,99 | si | [Mecatechnic (Francia)](https://www.mecatechnic.com/es-ES/p/fijador-de-roscas-loctite-243-normal-frasco-5ml_VD71202) | Precio con IVA leído el 24 de diciembre de 2026, en stock; envío a punto de recogida, 6,92 EUR. Vuelan unas gotas, en las dos tuercas de ojo y en las de abajo de las varillas; se cuenta el frasco entero. No en las tuercas de W50 y W51. Tiene que ser el azul (desmontable), no el rojo. En una ferretería se ahorra el envío. La masa va dentro de «Silicona neutra». PENDIENTE: probarlo antes en un trozo de PLA, porque algunos fijadores lo agrietan. |
 
-Subtotal del grupo: **36,86 €**
+Subtotal del grupo: **45,46 €**
 
 ### Paracaídas
 
@@ -234,7 +225,7 @@ Subtotal del grupo: **42,01 €**
 | — | Balanza para el CanSat entero. Báscula de bolsillo de 500 g con 0,1 g (Em Home) | 1 | 8,65 | 8,65 | no | [Amazon.es](https://www.amazon.es/dp/B07BZKFXZV) | Ficha de Amazon.es abierta el 23 de diciembre de 2026, en stock. Preguntad antes si el instituto ya tiene una. |
 | — | Varilla de descarga. Varilla metálica con mango aislante y cable a masa con pinza | 1 | 6,00 | 6,00 | no | Hecho en el taller | precio estimado. Sin enlace: se hace en el taller con una varilla metálica, un mango aislante y un cable con pinza; su coste es una estimación. |
 | — | Estaño. Estaño sin plomo Sn99,3Cu0,7 con núcleo de colofonia, 0,8 mm, 100 g (GTSE) | 1 | 16,29 | 16,29 | no | [Amazon.es](https://www.amazon.es/dp/B08GGBT378) | Ficha de Amazon.es abierta el 23 de diciembre de 2026, en stock. Es caro para 100 g: vale cualquier estaño de 0,8 mm con fundente. |
-| — | Consumibles de taller. Trenza desoldadora GB 45245 (1,78 EUR) y surtido de termorretráctil DELOCK 86271 (5,44 EUR) | 1 | 12,00 | 12,00 | no | [Reichelt (Alemania)](https://www.reichelt.com/es/es/shop/producto/surtido_de_tubos_termorretractiles_negro_100_piezas-152924) | precio estimado. Solo la trenza y el termorretráctil tienen enlace (trenza: https://www.reichelt.com/es/es/shop/producto/trenza_de_desoldar_cobre_1_mm_x_1_5_m-335299, disponible). Fundente, alcohol isopropílico y cinta Kapton no se enlazaron: el alcohol de Reichelt sale a 15,35 EUR el litro, mejor de farmacia o ferretería. |
+| — | Consumibles de taller. Trenza desoldadora GB 45245 (1,78 EUR) y surtido de termorretráctil DELOCK 86271 (5,44 EUR) | 1 | 12,00 | 12,00 | no | [Reichelt (Alemania)](https://www.reichelt.com/es/es/shop/producto/surtido_de_tubos_termorretractiles_negro_100_piezas-152924) | precio estimado. Solo la trenza y el termorretráctil tienen enlace (trenza: https://www.reichelt.com/es/es/shop/producto/trenza_de_desoldar_cobre_1_mm_x_1_5_m-335299, disponible). Fundente y alcohol isopropílico no se enlazaron: el alcohol de Reichelt sale a 15,35 EUR el litro, mejor de farmacia o ferretería. |
 
 Subtotal del grupo: **455,89 €**
 
@@ -269,4 +260,4 @@ Los errores típicos, de los más graves a los menos:
 - En Amazon.es, la tela, el paracord, el tubo de aluminio y la cinta de cobre solo mostraban precio, sin comprobar el botón de compra.
 - Si Adafruit, Tinytronics y Amazon.de envían a España no figuraba en todas sus fichas.
 - La masa de los componentes pequeños (unos 9 g) no está repartida por líneas: está en [`solucion-pcb-masa.csv`](../mecanica/render/informe/solucion-pcb-masa.csv).
-- `hardware/masa.csv` y `hardware/medidas-componentes.csv` siguen con las piezas anteriores (placas perforadas, MT3608, IRF9540N y ESP32 de 48 × 26 mm). Se cambiarán con la PCB v1.1.
+- Los envíos de Adafruit, GS Products y Mecatechnic no están sumados. Son tres envíos por 19 € de piezas: antes de pagarlos, mirad si el cable, las tuercas de ojo y el fijador se encuentran en una ferretería o una tienda de electrónica de Madrid.

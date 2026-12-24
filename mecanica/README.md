@@ -109,9 +109,13 @@ Los parámetros **[supuesto]** (posiciones de módulos, ventanas, rejilla, laber
 - **No hay sujeción de lastre** (no hace falta con la masa nominal).
 - Las piezas no se han impreso: todo es diseño y cálculo. Los ajustes reales (holguras, encaje de las tapas, rosca de los tornillos) hay que probarlos con una pieza corta.
 
-## Propuesta v4 con placas perforadas
+<a id="propuesta-v4-con-placas-perforadas"></a>
 
-**Es una propuesta: no sustituye al diseño de arriba.** Falta elegir entre esta versión y la de placa a medida (PCB). **No se imprime nada hasta medir las piezas reales** ([lista de medidas](render/informe/solucion.md#10-qué-hay-que-medir-antes-de-imprimir)).
+## Mecánica v4
+
+> **Las placas perforadas no caben con las medidas reales** ([cuentas](render/informe/solucion-pcb.md#8-y-las-placas-perforadas)). El CanSat lleva dos PCB a medida de 1,0 mm ([D8](../docs/especificacion.md#decisions-log)), sobre esta misma mecánica. Cambian la tapa superior y la ranura del núcleo; las medidas nuevas llegarán con la PCB v1.2. **No se imprimen esas dos piezas con este archivo.** Lo que sigue describe la versión perforada, que se guarda como referencia.
+
+**No se imprime nada hasta medir las piezas reales** ([lista de medidas](render/informe/solucion.md#10-qué-hay-que-medir-antes-de-imprimir)).
 
 - **Explicación completa:** [`solucion.md`](render/informe/solucion.md)
 - **Operación:** [`cansat_piezas_v4.fs`](cansat_piezas_v4.fs), llamada «CanSatPiezasV4»

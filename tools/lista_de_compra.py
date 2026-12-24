@@ -26,8 +26,8 @@ NO_SE_COMPRA = {"Hecho en el taller"}  # lineas de 0 euros que se montan con otr
 PRIMERA = "Primera compra. "  # asi empieza la nota del CSV de esas piezas
 PCB = "Dos PCB a medida"
 TODAVIA_NO = {
-    PCB: "La v1.0 tiene mal las huellas de U2, U3, U4 y U5. Se pide la **v1.1**, después de medir las piezas: mejor el "
-         "11 de enero, como muy tarde el **14**",
+    PCB: "Ni la v1.0 ni la v1.1. Se pide la **v1.2**, de 1,0 mm, después de medir las piezas: mejor el "
+         "11 de enero, como muy tarde el **14**. Si sale mal, otra tanda como muy tarde el 28 de enero",
 }
 # Envio a Espana por pedido, con IVA, y de donde sale. Lo que no esta aqui queda pendiente.
 ENVIOS = {
@@ -73,6 +73,9 @@ NOTAS = {
     "Varilla roscada M3 de nailon": "**Enlace sin comprobar** (eBay no abrió): sale de un resultado de búsqueda y el precio es una estimación",
     "Cable de alta tensión": "20 kV según el vendedor (sin hoja de datos). Envía desde Alemania. El de silicona normal (500 V) no vale",
     "Funda para el cable de alta tensión": "**Sin enlace:** ninguna funda con tensión de ensayo apta para un cable de 4 mm. De pared gruesa (doble aislamiento); alternativa: otro trozo del cable de 20 kV",
+    "Cinta Kapton": "Va en el mismo pedido que la primera compra de DigiKey: 10 mm x 30 m",
+    "Terminal de anillo M3": "Para W50 y W51. Se **suelda**: el cable de 30 AWG es demasiado fino para apretarlo",
+    "Fijador de roscas desmontable": "El **azul** (243), no el rojo. En una ferretería se ahorra el envío (6,92 €)",
     "Cinta de cobre": "10 mm x 20 m, adhesiva y conductora. No se comprobó el botón de compra",
     "Transistor MOSFET de canal P": "**IRFU9024N**, de patillas; el IRFR9024N es para soldar en superficie y no vale. Canal P. Sustituye al IRF9540N, que no cabe",
     "Supresor de picos unidireccional": "La A (unidireccional)",
@@ -92,7 +95,7 @@ NOTAS = {
     "Tornillería M3": "Solo se usan 2 tornillos M3 x 8 avellanados y 6 tuercas: comprobar que el kit los trae. En una ferretería, mucho más barato",
     "Filamento PLA de 1,75 mm": "Bobina de 1 kg. El enlace anterior (LDLC) ya no está a la venta",
     "Varilla roscada M3 de acero": "Enlace de ejemplo: acero zincado, 1 m; se cortan 2 trozos de 118,8 mm. Envío a España sin comprobar; en ferretería cuesta lo mismo",
-    "Tuercas de ojo M3": "De ellas tira el paracaídas. Falta ver el envío y la aduana del Reino Unido",
+    "Tuercas de ojo M3": "Dos. De ellas tira el paracaídas. Falta ver el envío y la aduana del Reino Unido",
     "Silicona neutra": "**Neutra**, no ácida (la ácida ataca el cobre)",
     "Pegamento, barniz y bridas": "El enlace es el barniz; pegamento y bridas, en la nota del CSV (también en Reichelt)",
     "Tela ripstop de nailon": "Nailon 40D de 48 g/m² (el valor de masa.csv), 14 piezas de 155 x 91 cm: basta una. No se comprobó el botón de compra",
@@ -109,7 +112,7 @@ NOTAS = {
     "Balanza de 0,001 g": "Solo si no la prestan. Sin comprobar: la ficha de RS no abrió y no se sabe si el precio incluye IVA",
     "Varilla de descarga": "Se hace en el taller; el precio es una estimación",
     "Estaño": "Caro para 100 g: vale cualquier estaño de 0,8 mm con fundente",
-    "Consumibles de taller": "Solo la trenza y el termorretráctil tienen enlace (en la nota del CSV); fundente, alcohol y Kapton, no",
+    "Consumibles de taller": "Solo la trenza y el termorretráctil tienen enlace (en la nota del CSV); fundente y alcohol, no",
 }
 
 
@@ -223,7 +226,7 @@ def generar():
          f"| Piezas y envíos leídos, sin esa balanza | **{eur(sin + envio)}** |",
          f"| Piezas y envíos leídos, con esa balanza | {eur(con + envio)} |",
          "",
-         "- **Son cifras provisionales:** falta acabar la PCB v1.1.",
+         "- **Son cifras calculadas:** no hay nada comprado.",
          f"- Que los envíos no cuentan para los {eur(LIMITE)} lo suponemos nosotros. [PENDIENTE: preguntarlo a la organización]",
          f"- Si {eur(LIMITE)} fueran **todo el dinero del equipo**, contando los envíos leídos: sin la balanza, {saldo(sin + envio)}; "
          f"con ella, {saldo(con + envio)}.",
@@ -234,7 +237,7 @@ def generar():
          f"- **{eur(estimados)} son precios estimados** (marcados con *est.*): un valor razonable, no la oferta de una tienda.",
          f"- **{len(sin_enlace)} de {len(filas)} líneas no tienen enlace de compra:** {sin_texto}. Los motivos están en la nota de cada línea del CSV.",
          "- El **GPS BN-220** solo se encontró en UpgradeRC (31,99 €, «In stock at supplier»): ya no hay que cambiar de modelo, pero es caro y su envío no se vio.",
-         "- Varias líneas son de un paquete mayor que lo que se usa (BMS ×5, Ra-02 ×2, celdas ×2, PCB ×5, tornillería ×280, giratorios ×50, tela ×14): "
+         "- Varias líneas son de un paquete mayor que lo que se usa (BMS ×5, Ra-02 ×2, celdas ×2, PCB ×10, tornillería ×280, giratorios ×50, tela ×14): "
          "el precio es el del paquete.",
          "- Datos leídos por resumen de un lector de páginas (no directamente): buena parte de DigiKey y Tinytronics. Las fichas de Mouser, Farnell, RS, eBay y Leroy Merlin no se pudieron abrir.",
          "",
@@ -260,8 +263,8 @@ def generar():
          "",
          f"Son **{eur(total(esperar))}** y ya están contados en el resumen.",
          "",
-         "**No se compra: la placa perforada (8,03 €) y el hilo Kynar para sus puentes (30,08 €).** Solo hacen falta si se pasa al "
-         "[plan B](../mecanica/render/informe/solucion.md).",
+         "**No se compran placas perforadas para volar:** no caben con las medidas reales. Para probar en la mesa vale cualquiera que "
+         "haya en el instituto.",
          "",
          "## Antes de comprar: preguntar en el instituto",
          "",

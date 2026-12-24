@@ -8,29 +8,29 @@ Cinco cuentas que no hay que mezclar. Solo la primera tiene límite:
 
 | Cuenta | Total | ¿Cuenta para los 500 €? |
 |---|---:|---|
-| **1. Lo que vuela** (con lo que ya tenemos) | **380,98 €** | **Sí.** Quedan 119,02 € |
+| **1. Lo que vuela** (con lo que ya tenemos) | **392,39 €** | **Sí.** Quedan 107,61 € |
 | 2. Estación de tierra | 48,49 € | No |
 | 3. Repuestos y ensayos | 42,01 € | No |
 | 4. Herramientas y consumibles, con la balanza de 390,00 € | 455,89 € | No |
-| 5. Envíos y aduanas que hemos podido leer (faltan 8 tiendas) | 98,19 € | No (**supuesto**) |
+| 5. Envíos y aduanas que hemos podido leer (faltan 9 tiendas) | 98,19 € | No (**supuesto**) |
 
 | Dinero que hay que gastar | Total |
 |---|---:|
-| Piezas, sin la balanza de 390,00 € | 529,95 € |
-| Piezas y envíos leídos, sin esa balanza | **628,14 €** |
-| Piezas y envíos leídos, con esa balanza | 1.018,14 € |
+| Piezas, sin la balanza de 390,00 € | 541,36 € |
+| Piezas y envíos leídos, sin esa balanza | **639,55 €** |
+| Piezas y envíos leídos, con esa balanza | 1.029,55 € |
 
-- **Son cifras provisionales:** falta acabar la PCB v1.1.
+- **Son cifras calculadas:** no hay nada comprado.
 - Que los envíos no cuentan para los 500,00 € lo suponemos nosotros. [PENDIENTE: preguntarlo a la organización]
-- Si 500,00 € fueran **todo el dinero del equipo**, contando los envíos leídos: sin la balanza, **faltan 128,14 €**; con ella, **faltan 518,14 €**.
+- Si 500,00 € fueran **todo el dinero del equipo**, contando los envíos leídos: sin la balanza, **faltan 139,55 €**; con ella, **faltan 529,55 €**.
 
 **Ojo antes de fiarse de las cifras:**
 
 - Los **precios de las piezas no llevan envío** (ni el IVA de importación de lo que viene de fuera de la UE).
 - **39,00 € son precios estimados** (marcados con *est.*): un valor razonable, no la oferta de una tienda.
-- **3 de 93 líneas no tienen enlace de compra:** Funda para el cable de alta tensión, Enchufe del hilo, Varilla de descarga. Los motivos están en la nota de cada línea del CSV.
+- **3 de 96 líneas no tienen enlace de compra:** Funda para el cable de alta tensión, Enchufe del hilo, Varilla de descarga. Los motivos están en la nota de cada línea del CSV.
 - El **GPS BN-220** solo se encontró en UpgradeRC (31,99 €, «In stock at supplier»): ya no hay que cambiar de modelo, pero es caro y su envío no se vio.
-- Varias líneas son de un paquete mayor que lo que se usa (BMS ×5, Ra-02 ×2, celdas ×2, PCB ×5, tornillería ×280, giratorios ×50, tela ×14): el precio es el del paquete.
+- Varias líneas son de un paquete mayor que lo que se usa (BMS ×5, Ra-02 ×2, celdas ×2, PCB ×10, tornillería ×280, giratorios ×50, tela ×14): el precio es el del paquete.
 - Datos leídos por resumen de un lector de páginas (no directamente): buena parte de DigiKey y Tinytronics. Las fichas de Mouser, Farnell, RS, eBay y Leroy Merlin no se pudieron abrir.
 
 ## Lo urgente: la primera compra
@@ -59,11 +59,11 @@ Los repuestos del transistor y los fusibles son opcionales. En las tablas de aba
 
 | Referencias | Pieza y modelo | Precio previsto | Por qué |
 |---|---|---:|---|
-| — | Dos PCB a medida. JLCPCB, dos diseños, 5 + 5 placas (pedido mínimo): 2 caras, 50,8 x 60,96 x 1,6 mm, estaño sin plomo | 7,25 € | La v1.0 tiene mal las huellas de U2, U3, U4 y U5. Se pide la **v1.1**, después de medir las piezas: mejor el 11 de enero, como muy tarde el **14** |
+| — | Dos PCB a medida. JLCPCB, dos diseños, 5 + 5 placas (pedido mínimo): 2 caras, 50,8 x 60,96 x 1,0 mm, estaño sin plomo | 7,25 € | Ni la v1.0 ni la v1.1. Se pide la **v1.2**, de 1,0 mm, después de medir las piezas: mejor el 11 de enero, como muy tarde el **14**. Si sale mal, otra tanda como muy tarde el 28 de enero |
 
 Son **7,25 €** y ya están contados en el resumen.
 
-**No se compra: la placa perforada (8,03 €) y el hilo Kynar para sus puentes (30,08 €).** Solo hacen falta si se pasa al [plan B](../mecanica/render/informe/solucion.md).
+**No se compran placas perforadas para volar:** no caben con las medidas reales. Para probar en la mesa vale cualquiera que haya en el instituto.
 
 ## Antes de comprar: preguntar en el instituto
 
@@ -86,7 +86,7 @@ Subtotal: **421,60 €** (sin la balanza de 0,001 g: 31,60 €)
 
 ## Pedidos por tienda
 
-87 líneas en 13 tiendas, más las de «Tienda de electrónica cualquiera o taller». Suman **491,10 €**, con la primera compra dentro. Cada tienda cobra su envío aparte.
+90 líneas en 14 tiendas, más las de «Tienda de electrónica cualquiera o taller». Suman **502,51 €**, con la primera compra dentro. Cada tienda cobra su envío aparte.
 
 ### Amazon.es
 
@@ -146,6 +146,7 @@ Subtotal: **210,74 €** (18 líneas)
 | [ ] | S1, S2 | Interruptor deslizante. Interruptor deslizante subminiatura SPDT NK 236 (10 mm de largo, 6 mm de alto) | 2 | 1,50 € | 3,00 € | sí | [ver](https://www.reichelt.com/es/es/shop/producto/interruptor_deslizante_subminiatura_1x_um_recto-27898) | SPDT. Mide 10 x 6 mm (el modelo 3D usa 9 x 4) |
 | [ ] | J1 | Tapón de armado. Cabecera de 2 pines (de la tira de pines) con puente (jumper) de 2,54 mm | 1 | 0,02 € | 0,02 € | sí | [ver](https://www.reichelt.com/es/es/shop/producto/puente_de_cortocircuito_negro_rm_2_54-9017) | Solo el puente; los 2 pines salen de la tira de pines. Que se quite fácil y se vea |
 | [ ] | — | Tiras de pines y conectores. 2 tiras macho SL 1X36G (0,30 EUR) y 2 hembra BL 1X20G (1,01 EUR) | 1 | 2,62 € | 2,62 € | sí | [ver](https://www.reichelt.com/es/es/shop/producto/regleta_de_clavijas_de_36_polos_recta_rm_2_54-19504) | 2 macho (SL 1X36G) y 2 hembra (BL 1X20G); el enlace es el macho |
+| [ ] | — | Terminal de anillo M3. VT QS 1,5-3, cobre estañado sin funda, agujero de 3,2 mm | 2 | 0,15 € | 0,30 € | sí | [ver](https://www.reichelt.com/es/es/shop/producto/terminal_de_cable_de_presion_forma_anular_medida_del_or-231413) | Para W50 y W51. Se **suelda**: el cable de 30 AWG es demasiado fino para apretarlo |
 | [ ] | — | Pegamento, barniz y bridas. Cianoacrilato WIKO SG100LL (3,55 EUR), barniz TESLANOL 26027 (6,46 EUR), bridas IMT46401 (0,86 EUR) | 1 | 10,87 € | 10,87 € | sí | [ver](https://www.reichelt.com/es/es/shop/producto/lata_de_barniz_aislante_y_protector_con_200_ml-408936) | El enlace es el barniz; pegamento y bridas, en la nota del CSV (también en Reichelt) |
 | [ ] | T-U1 | Placa ESP32 de 30 pines. Joy-it NodeMCU ESP32 de 30 pines (SBC-NODEMCU-ESP32) | 1 | 7,42 € | 7,42 € | no | [ver](https://www.reichelt.com/es/es/shop/producto/modulo_wifi_y_bluetooth_nodemcu_esp32-219897) | **1.ª compra.** De 30 pines (las de 38 no valen) y con **microUSB**, no la variante USB-C. Es la segunda placa, la de tierra: se miden las dos y vuela la que coincida con la PCB |
 | [ ] | T-J1 | Conector SMA hembra. Conector SMA hembra acodado para placa, 50 ohmios (DELOCK 65845) | 1 | 3,51 € | 3,51 € | no | [ver](https://www.reichelt.com/es/es/shop/producto/conector_hembra_sma_90_pcb-259389) | — |
@@ -154,9 +155,9 @@ Subtotal: **210,74 €** (18 líneas)
 | [ ] | — | Yagi: cable coaxial. RG-174 de 50 ohmios, anillo de 5 m (Ø 2,8 mm) | 1 | 3,05 € | 3,05 € | no | [ver](https://www.reichelt.com/es/es/shop/producto/cable_coaxial_rg_174_50_ohmios_anillo_de_5_m_-25244) | Un anillo de 5 m (sobran unos 3 m); sustituye al RG-316 de WiMo, no disponible |
 | [ ] | — | Yagi: conector SMA macho. SMA macho para engarzar RG-174/RG-316 con tubo termorretráctil (DELOCK 91780) | 1 | 5,29 € | 5,29 € | no | [ver](https://www.reichelt.com/es/es/shop/producto/sma_macho_para_engarzar_rg-174_rg-316_con_tubo_termorretractil-418690) | De ENGARZAR: hace falta crimpadora |
 | [ ] | — | Celda 18650 de repuesto. Samsung INR18650-30Q (el segundo del paquete de 2) | 1 | 8,44 € | 8,44 € | no | [ver](https://www.reichelt.com/es/es/shop/producto/celda_industrial_18650_3_6_v_3000_mah_sin_proteccion_-261045) | Es la segunda celda del paquete de 2 de BT1 |
-| [ ] | — | Consumibles de taller. Trenza desoldadora GB 45245 (1,78 EUR) y surtido de termorretráctil DELOCK 86271 (5,44 EUR) | 1 | 12,00 € *est.* | 12,00 € | no | [ver](https://www.reichelt.com/es/es/shop/producto/surtido_de_tubos_termorretractiles_negro_100_piezas-152924) | Solo la trenza y el termorretráctil tienen enlace (en la nota del CSV); fundente, alcohol y Kapton, no |
+| [ ] | — | Consumibles de taller. Trenza desoldadora GB 45245 (1,78 EUR) y surtido de termorretráctil DELOCK 86271 (5,44 EUR) | 1 | 12,00 € *est.* | 12,00 € | no | [ver](https://www.reichelt.com/es/es/shop/producto/surtido_de_tubos_termorretractiles_negro_100_piezas-152924) | Solo la trenza y el termorretráctil tienen enlace (en la nota del CSV); fundente y alcohol, no |
 
-Subtotal: **79,46 €** (38 líneas)
+Subtotal: **79,76 €** (39 líneas)
 
 ### DigiKey
 
@@ -167,6 +168,7 @@ Subtotal: **79,46 €** (38 líneas)
 | [ ] | U8 | Lector de tarjeta microSD de 3,3 V. Adafruit 4682 (3 V, sin regulador ni adaptador de nivel) | 1 | 3,90 € | 3,90 € | sí | [ver](https://www.digikey.es/es/products/detail/adafruit-industries-llc/4682/12822319) | De 3 V, sin regulador de 5 V. Va en el pedido de DigiKey, para no pagar un envío a Adafruit |
 | [ ] | R30, R31 | Resistencia de 1 GOhm y 10 kV. Ohmite Slim-Mox SM104031007FE | 2 | 6,01 € | 12,02 € | sí | [ver](https://www.digikey.es/en/products/detail/ohmite/SM104031007FE/824190) | Este modelo exacto (10 kV cada una). Plazo de 12 semanas si se agotan las existencias |
 | [ ] | R33, R34, R35 | Resistencia de 330 kOhm y 3,5 kV. Vishay VR37000003303JA100 (0,5 W, 5 %, Ø 4,0 x 9,0 mm) | 3 | 0,64 € | 1,92 € | sí | [ver](https://www.digikey.es/en/products/result?keywords=VR37000003303JA100) | Las VR37 de 3,5 kV; una de 0,25 W normal no vale |
+| [ ] | — | Cinta Kapton. Olimex KAPTON-TAPE10MM: poliimida de 10 mm x 30 m, 0,02 mm de grueso | 1 | 3,16 € | 3,16 € | sí | [ver](https://www.digikey.es/en/products/detail/olimex-ltd/KAPTON-TAPE10MM/19204468) | Va en el mismo pedido que la primera compra de DigiKey: 10 mm x 30 m |
 | [ ] | Q1, Q2 | Transistor MOSFET de canal P. Infineon IRFU9024NPBF (IPAK de patillas, -55 V, 11 A, canal P) | 2 | 2,47 € | 4,94 € | sí | [ver](https://www.digikey.es/es/products/detail/infineon-technologies/IRFU9024NPBF/812405) | **1.ª compra.** **IRFU9024N**, de patillas; el IRFR9024N es para soldar en superficie y no vale. Canal P. Sustituye al IRF9540N, que no cabe |
 | [ ] | D7 | Supresor de picos bidireccional. P6KE18CA-E3/54 (Vishay, bidireccional, DO-204AC) | 1 | 1,23 € | 1,23 € | sí | [ver](https://www.digikey.es/en/products/result?keywords=P6KE18CA-E3%2F54) | La CA (bidireccional). En Reichelt estaba agotado hasta el 9-1-2027 |
 | [ ] | F1 | Fusible rearmable de 1,85 A. Bourns MF-R185 (30 V, disco de 12 x 3 mm) | 1 | 0,62 € | 0,62 € | sí | [ver](https://www.digikey.es/en/products/detail/bourns-inc/MF-R185/259973) | **1.ª compra.** 0,51 EUR sin IVA, 0,62 con IVA; existencias 3.969 según un resumen de la ficha de DigiKey leído el 23 de diciembre de 2026. Hoja de datos: https://www.bourns.com/docs/product-datasheets/mf-r.pdf |
@@ -178,7 +180,7 @@ Subtotal: **79,46 €** (38 líneas)
 | [ ] | — | Latiguillo de repuesto. El mismo modelo que el de U5 | 1 | 4,94 € | 4,94 € | no | [ver](https://www.digikey.es/es/products/detail/taoglas-limited/CAB-011/2332725) | **1.ª compra.** El conector se gasta si se pone y se quita muchas veces. |
 | [ ] | — | Transistor y fusibles de repuesto. 1 IRFU9024NPBF, 1 MF-R185 y 1 MF-R050 | 1 | 3,61 € | 3,61 € | no | [ver](https://www.digikey.es/es/products/detail/infineon-technologies/IRFU9024NPBF/812405) | **1.ª compra.** Opcional. El enlace es el del transistor; los fusibles, los de F1 y F2. |
 
-Subtotal: **62,09 €** (15 líneas)
+Subtotal: **65,25 €** (16 líneas)
 
 ### UpgradeRC (Bélgica)
 
@@ -213,6 +215,14 @@ Subtotal: **13,77 €** (1 línea)
 
 Subtotal: **12,10 €** (1 línea)
 
+### Mecatechnic (Francia)
+
+| ✔ | Referencias | Pieza y modelo | Cant. | €/ud | Subtotal | ¿Vuela? | Enlace | Nota |
+|:--:|---|---|---:|---:|---:|:--:|---|---|
+| [ ] | — | Fijador de roscas desmontable. Loctite 243 azul, resistencia media, frasco de 5 ml | 1 | 10,99 € | 10,99 € | sí | [ver](https://www.mecatechnic.com/es-ES/p/fijador-de-roscas-loctite-243-normal-frasco-5ml_VD71202) | El **azul** (243), no el rojo. En una ferretería se ahorra el envío (6,92 €) |
+
+Subtotal: **10,99 €** (1 línea)
+
 ### Leroy Merlin (España)
 
 | ✔ | Referencias | Pieza y modelo | Cant. | €/ud | Subtotal | ¿Vuela? | Enlace | Nota |
@@ -239,21 +249,21 @@ Subtotal: **10,00 €** (1 línea)
 
 Subtotal: **8,00 €** (2 líneas)
 
-### GS Products (Reino Unido)
-
-| ✔ | Referencias | Pieza y modelo | Cant. | €/ud | Subtotal | ¿Vuela? | Enlace | Nota |
-|:--:|---|---|---:|---:|---:|:--:|---|---|
-| [ ] | — | Tuercas de ojo M3. Tuerca de ojo M3 de acero inoxidable, tipo DIN 582 (2 unidades) | 1 | 5,55 € | 5,55 € | sí | [ver](https://gsproducts.co.uk/stainless-steel-lifting-eye-nuts-din-582-a4-marine-grade) | De ellas tira el paracaídas. Falta ver el envío y la aduana del Reino Unido |
-
-Subtotal: **5,55 €** (1 línea)
-
 ### Adafruit (EE. UU.)
 
 | ✔ | Referencias | Pieza y modelo | Cant. | €/ud | Subtotal | ¿Vuela? | Enlace | Nota |
 |:--:|---|---|---:|---:|---:|:--:|---|---|
-| [ ] | — | Cables de baja tensión. Cable de silicona de 30 AWG (Ø 0,8 mm), 6 colores x 2 m (Adafruit 2001 a 2006) | 1 | 5,45 € | 5,45 € | sí | [ver](https://www.adafruit.com/product/2051) | Un color de cada: Adafruit 2001 a 2006. Falta sumar el envío |
+| [ ] | — | Cables de baja tensión. Cable de silicona de 30 AWG (Ø 0,8 mm), 6 colores x 2 m (Adafruit 2001 a 2006) | 1 | 5,10 € | 5,10 € | sí | [ver](https://www.adafruit.com/product/2051) | Un color de cada: Adafruit 2001 a 2006. Falta sumar el envío |
 
-Subtotal: **5,45 €** (1 línea)
+Subtotal: **5,10 €** (1 línea)
+
+### GS Products (Reino Unido)
+
+| ✔ | Referencias | Pieza y modelo | Cant. | €/ud | Subtotal | ¿Vuela? | Enlace | Nota |
+|:--:|---|---|---:|---:|---:|:--:|---|---|
+| [ ] | — | Tuercas de ojo M3. Tuerca de ojo M3 de acero inoxidable AISI 316, tipo DIN 582 | 2 | 1,43 € | 2,86 € | sí | [ver](https://gsproducts.co.uk/stainless-steel-lifting-eye-nuts-din-582-a4-marine-grade) | Dos. De ellas tira el paracaídas. Falta ver el envío y la aduana del Reino Unido |
+
+Subtotal: **2,86 €** (1 línea)
 
 ### Schraubenking (Austria)
 
@@ -289,7 +299,7 @@ No son piezas: van aparte. Es un envío por tienda. Si a la misma tienda se le p
 | JLCPCB (China) | 30,82 € | DHL rápido y aduana: 38,07 € del pedido menos 7,25 € de las placas |
 | **Suma** | **98,19 €** | |
 
-[PENDIENTE: ver el envío en el carrito de Adafruit (EE. UU.), Amazon.de (Alemania), GS Products (Reino Unido), Leroy Merlin (España), Schraubenking (Austria), UpgradeRC (Bélgica), eBay.de, eBay.de (vendedor por decidir)]
+[PENDIENTE: ver el envío en el carrito de Adafruit (EE. UU.), Amazon.de (Alemania), GS Products (Reino Unido), Leroy Merlin (España), Mecatechnic (Francia), Schraubenking (Austria), UpgradeRC (Bélgica), eBay.de, eBay.de (vendedor por decidir)]
 
 **Para ahorrar:** pedir de una vez todo lo de DigiKey y todo lo de Reichelt. La primera compra ya paga esos dos envíos. El pedido entero de DigiKey no llega a los 75 € del envío gratis: la cuenta está en la [hoja de la primera compra](../docs/primera-compra.md#lo-demás-de-digikey-en-el-mismo-pedido).
 

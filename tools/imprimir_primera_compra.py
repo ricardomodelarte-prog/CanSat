@@ -17,61 +17,60 @@ from imprimir_comun import GRIS, NEGRO, RAIZ, ROJO, SALIDA, caja, casilla, guard
 
 DOC = RAIZ / "docs/primera-compra.md"
 INICIO, FIN = "<!-- medidas: esta parte la escribe tools/imprimir_primera_compra.py -->", "<!-- fin medidas -->"
-MAL = "Mal en la v1.0; lo corrige la v1.1"
 
-# (qué medir, valor esperado y de dónde sale, dibujado en la PCB v1.0, se acepta)
+# (qué medir, valor esperado y de dónde sale, dibujado en la PCB, se acepta)
 POLOLU = [
-    ("Orden de los pines, con los componentes hacia ti y los pines abajo, de izquierda a derecha", "VOUT, GND, VIN (plano de Pololu)", f"VIN, GND, VOUT. {MAL}", "Exacto"),
+    ("Orden de los pines, con los componentes hacia ti y los pines abajo, de izquierda a derecha", "VOUT, GND, VIN (plano de Pololu)", "VOUT, GND, VIN", "Exacto"),
     ("Del primer pin al tercero", "5,08 mm (plano)", "5,08 mm", "±0,1 mm"),
-    ("Lado corto, el de los pines", "8,1 mm (plano)", f"13,0 mm. {MAL}", "±0,3 mm"),
-    ("Lado largo", "13,1 mm (plano)", f"8,0 mm. {MAL}", "±0,3 mm"),
-    ("Del centro de los pines al borde más cercano", "1,27 mm (plano)", "1,0 mm", "±0,3 mm"),
-    ("Grosor del pin (lado del cuadrado)", "0,64 mm (típico)", "Agujero de 1,0 mm", "0,67 mm o menos"),
+    ("Lado corto, el de los pines", "8,1 mm (plano)", "8,1 mm", "±0,3 mm"),
+    ("Lado largo", "13,1 mm (plano)", "13,1 mm", "±0,3 mm"),
+    ("Del centro de los pines al borde más cercano", "1,27 mm (plano)", "1,27 mm", "±0,3 mm"),
+    ("Grosor del pin (lado del cuadrado)", "0,64 mm (típico)", "Agujero de 1,0 mm", "0,65 mm o menos"),
 ]
 PIEZAS = [
     ("U2", "Pololu U3V16F5, 5 V (n.º 4941)", "pololu", POLOLU),
     ("U3", "Pololu U3V16F12, 12 V (n.º 4945). Es igual por fuera que U2: mira la etiqueta de la bolsa y márcalo", "pololu", POLOLU),
     ("U4", "Joy-it SBC-NodeMCU-ESP32, 30 pines. Mide también la placa que ya tiene Ricardo", "esp32", [
         ("Orden de los pines, con el USB arriba y los componentes hacia ti", "El del dibujo (hoja de Joy-it)", "El mismo", "Exacto, los 30"),
-        ("Separación entre las dos filas, de centro a centro", "25,25 mm (plano de Joy-it)", f"22,86 mm. {MAL}", "±0,3 mm. Si sale 22,86, no vale"),
+        ("Separación entre las dos filas, de centro a centro", "25,25 mm (plano de Joy-it)", "25,25 mm", "±0,3 mm. Si sale 22,86, no vale"),
         ("Del primer pin al 15, en una fila", "35,56 mm (14 pasos de 2,54)", "35,56 mm", "±0,2 mm"),
-        ("Ancho y largo de la placa, sin contar el USB", "28,17 × 51,31 mm (plano)", f"26 × 48 mm. {MAL}", "±0,3 mm"),
-        ("Del centro del pin más cercano al USB al borde de la placa, por el lado del USB", "9,55 mm (plano)", f"6,2 mm. {MAL}", "±0,3 mm"),
-        ("Grosor del pin", "0,64 mm (típico)", "Agujero de 1,0 mm", "0,67 mm o menos"),
+        ("Ancho y largo de la placa, sin contar el USB", "28,17 × 51,31 mm (plano)", "28,17 × 51,31 mm", "±0,3 mm"),
+        ("Del centro del pin más cercano al USB al borde de la placa, por el lado del USB", "9,55 mm (plano)", "9,55 mm", "±0,3 mm"),
+        ("Grosor del pin", "0,64 mm (típico)", "Agujero de 1,1 mm", "0,72 mm o menos"),
     ]),
     ("U5", "Ai-Thinker Ra-02 suelta, sin adaptador, y su latiguillo de antena", "ra02", [
-        ("Que ponga Ra-02 y no Ra-01, y que lleve el conector dorado redondo", "Ra-02, 433 MHz (410-525)", f"Con adaptador. {MAL}", "Exacto"),
-        ("Largo y ancho", "17 × 16 mm (ficha de Tinytronics)", "–", "±0,3 mm"),
-        ("Los 16 contactos del borde, encima del plano 1:1 de la v1.1", "Todos coinciden", "–", "Exacto"),
+        ("Que ponga Ra-02 y no Ra-01, y que lleve el conector dorado redondo", "Ra-02, 433 MHz (410-525)", "Suelta, sin adaptador", "Exacto"),
+        ("Largo y ancho", "17 × 16 mm (hoja de Ai-Thinker)", "17 × 16 mm", "±0,3 mm"),
+        ("Los 16 contactos del borde, encima de la placa de papel", "Todos coinciden", "Cada 2,0 mm", "Exacto"),
         ("El latiguillo encaja a presión en el conector (sin soldar nada)", "Sí: IPEX MHF1, igual que U.FL (ficha de Tinytronics)", "–", "Exacto"),
     ]),
     ("U7", "Módulo ADS1115 de SATKIT", "ads", [
         ("Que ponga ADS1115, no ADS1015", "ADS1115", "–", "Exacto"),
         ("Orden de los pines, con los componentes hacia ti y los pines abajo", "VDD, GND, SCL, SDA, ADDR, ALRT, A0, A1, A2, A3 (foto del anuncio)", "El mismo", "Exacto"),
         ("Del primer pin al décimo", "22,86 mm (9 pasos de 2,54)", "22,86 mm", "±0,2 mm"),
-        ("Largo y ancho", "28 × 17 mm, aproximado (anuncio)", "28,0 × 16,5 mm", "±1,0 mm"),
+        ("Largo y ancho", "28 × 17 mm, aproximado (anuncio)", "28,0 × 17,0 mm", "±1,0 mm"),
         ("Del centro de los pines al borde más cercano", "[PENDIENTE: no la dan]", "1,35 mm", "±0,5 mm"),
         ("Del pin VDD al borde de su lado", "[PENDIENTE: no la dan]", "2,6 mm", "±1,0 mm"),
-        ("Grosor del pin", "0,64 mm (típico)", "Agujero de 1,0 mm", "0,67 mm o menos"),
+        ("Grosor del pin", "0,64 mm (típico)", "Agujero de 1,0 mm", "0,65 mm o menos"),
     ]),
     ("Q1 y Q2", "Infineon IRFU9024NPBF (IPAK)", "ipak", [
         ("Orden de las patas, con las letras hacia ti y las patas abajo", "G, D, S (hoja de Infineon)", "G, D, S", "Exacto"),
-        ("En qué cara está la aleta de metal", "En la de atrás, la contraria a las letras", f"En la cara contraria. {MAL}", "Exacto"),
+        ("En qué cara está la aleta de metal", "En la de atrás, la contraria a las letras", "En la de atrás", "Exacto"),
         ("De la primera pata a la tercera", "4,57 mm (hoja)", "4,57 mm", "±0,2 mm"),
         ("Pata: ancho × grueso, cerca de la punta", "De 0,64 a 0,89 × de 0,46 a 0,61 mm (hoja)", "Agujero de 1,2 mm", "0,90 × 0,65 mm o menos"),
-        ("Cuerpo: ancho × grueso", "6,73 × 2,39 mm como máximo (hoja)", "7,0 × 2,6 mm", "Lo dibujado o menos"),
+        ("Cuerpo: ancho × grueso", "6,73 × 2,39 mm como máximo (hoja)", "6,73 × 2,39 mm", "Lo dibujado o menos"),
     ]),
     ("F1", "Bourns MF-R185, 1,85 A", "f1", [
-        ("Diámetro de la pata", "0,51 mm (hoja de Bourns)", "Agujero de 1,1 mm", "0,95 mm o menos"),
+        ("Diámetro de la pata", "0,51 mm (hoja de Bourns)", "Agujero de 1,0 mm", "0,85 mm o menos"),
         ("Separación de las patas", "5,1 mm, ±0,7 (hoja)", "5,08 mm", "±0,7 mm: se abren a mano"),
-        ("Disco: diámetro × grueso", "12,0 × 3,0 mm como máximo (hoja)", "12,2 mm, y 3,5 de alto sobre la placa", "Lo dibujado o menos"),
-        ("Del doblez de las patas a lo alto del disco", "18,4 mm como máximo (hoja)", "14,4 mm, tumbado", "14,4 mm. Si es más, avisa"),
+        ("Disco: diámetro × grueso", "12,0 × 3,0 mm como máximo (hoja)", "12,0 × 3,0 mm", "Lo dibujado o menos"),
+        ("Del doblez de las patas a lo alto del disco", "18,4 mm como máximo (hoja)", "18,4 mm, tumbado", "18,4 mm. Si es más, avisa"),
     ]),
     ("F2", "Bourns MF-R050, 0,5 A", "f2", [
         ("Diámetro de la pata", "0,51 mm (hoja de Bourns)", "Agujero de 0,8 mm", "0,70 mm o menos"),
         ("Separación de las patas", "5,1 mm, ±0,7 (hoja)", "5,08 mm", "±0,7 mm: se abren a mano"),
-        ("Disco: diámetro × grueso", "7,9 × 3,1 mm como máximo (hoja)", "8,1 × 3,2 mm", "Lo dibujado o menos"),
-        ("Del doblez de las patas a lo alto del disco", "13,7 mm como máximo (hoja)", "9,7 mm, de pie", "9,7 mm. Si es más, avisa"),
+        ("Disco: diámetro × grueso", "7,9 × 3,1 mm como máximo (hoja)", "7,9 × 3,1 mm", "Lo dibujado o menos"),
+        ("Del doblez de las patas a lo alto del disco", "13,7 mm como máximo (hoja)", "13,7 mm, tumbado", "13,7 mm. Si es más, avisa"),
     ]),
 ]
 ESP_IZQ = ["3V3", "GND", "D15", "D2", "D4", "RX2", "TX2", "D5", "D18", "D19", "D21", "RX0", "TX0", "D22", "D23"]   # USB arriba, de arriba abajo
@@ -79,7 +78,7 @@ ESP_DER = ["VIN", "GND", "D13", "D12", "D14", "D27", "D26", "D25", "D33", "D32",
 ADS = ["VDD", "GND", "SCL", "SDA", "ADDR", "ALRT", "A0", "A1", "A2", "A3"]
 G = 2.54
 ANCHOS = [45, 39, 34, 24, 14, 14, 14]
-CAB = ["Qué medir", "Valor esperado", "Dibujado en la PCB v1.0", "Se acepta", "1.ª (mm)", "2.ª (mm)", "3.ª (mm)"]
+CAB = ["Qué medir", "Valor esperado", "Dibujado en la PCB", "Se acepta", "1.ª (mm)", "2.ª (mm)", "3.ª (mm)"]
 X0 = 13.0
 
 
@@ -172,7 +171,7 @@ def hojas():
     y = cabecera(ax, 1, 5)
     y = texto(ax, X0, y, "**No hay nada medido todavía.** Con calibre, tres veces cada medida y entre dos personas. Apunta las tres: cuenta la que más se aleje del valor esperado. "
               "Entre dos patas, mide de borde izquierdo a borde izquierdo. Las piezas están dibujadas a tamaño real: pon encima la de verdad y mira si coincide.", 184, pt=9) + 1
-    y = texto(ax, X0, y, "**La PCB v1.0 no se puede pedir.** Los valores que valen son los de «Valor esperado» y «Se acepta». U5 es la Ra-02 suelta, sin adaptador: no la sueldes hasta pasar toda la hoja.",
+    y = texto(ax, X0, y, "**Sin esta hoja rellena no se piden las PCB.** Los valores que valen son los de «Valor esperado» y «Se acepta». U5 es la Ra-02 suelta, sin adaptador: no la sueldes hasta pasar toda la hoja.",
               184, pt=9, color=ROJO) + 5
     escala(ax, X0, y)
     y += 6
@@ -191,7 +190,7 @@ def hojas():
     escala(ax, X0, y)
     y += 9
     dibujo(ax, "esp32", X0 + 6, y)
-    texto(ax, X0 + 72, y + 2, "**U4 a tamaño real, con el USB arriba.** Está copiada del plano con cotas de Joy-it. Vuela la placa que coincida. Hay placas de 30 pines más estrechas, con las filas a 22,86 mm: esas no entran en la PCB v1.1.", 110, pt=9)
+    texto(ax, X0 + 72, y + 2, "**U4 a tamaño real, con el USB arriba.** Está copiada del plano con cotas de Joy-it. Vuela la placa que coincida. Hay placas de 30 pines más estrechas, con las filas a 22,86 mm: esas no entran en la PCB.", 110, pt=9)
     texto(ax, X0 + 72, y + 22, "Marca cada pin al comprobar su nombre. En la placa, VIN también puede poner 5V.", 110, pt=9)
     y = bloque(ax, y + 57, por["U4"])
     a = list(por["U4"])
@@ -235,7 +234,7 @@ def hojas():
     dibujo(ax, "ra02", X0, y)
     texto(ax, X0 + 42, y + 2, "**U5 a tamaño real** (solo el contorno). El latiguillo se prueba una o dos veces: el conector es muy pequeño y se gasta.", 140, pt=9)
     y = bloque(ax, y + 21, por["U5"])
-    rotulo(ax, X0, y + 5, "Prueba con la placa de papel (solo con la PCB v1.1)", pt=11, negrita=True)
+    rotulo(ax, X0, y + 5, "Prueba con la placa de papel (con las placas que se van a pedir)", pt=11, negrita=True)
     y += 9
     for t in ("Impresas al 100 %. El borde mide lo del plano (±0,3 mm).   A: ______ × ______   B: ______ × ______",
               "Pegadas en cartón, con los agujeros hechos con una aguja.",
@@ -264,7 +263,7 @@ def en_md():
             continue
         nombre = "U2 y U3" if ref == "U2" else ref
         s += [f"**{nombre}.** " + ("Pololu U3V16F5 (n.º 4941) y U3V16F12 (n.º 4945). Se miden los dos." if ref == "U2" else modelo + "."), "",
-              "| Qué medir | Valor esperado | Dibujado en la PCB v1.0 | Se acepta | Medido |", "|---|---|---|---|---|"]
+              "| Qué medir | Valor esperado | Dibujado en la PCB | Se acepta | Medido |", "|---|---|---|---|---|"]
         s += ["| " + " | ".join(f) + " | |" for f in filas] + [""]
     return "\n".join(s)
 

@@ -2,7 +2,7 @@
 
 Hoja corta del 24 de diciembre de 2026. **No hay nada comprado ni medido.** Los precios, las existencias y los plazos están leídos hoy en cada tienda, salvo donde se dice otra cosa.
 
-> **⛔ La PCB v1.0 no se puede pedir.** Las huellas de U2, U3, U4 y U5 no coinciden con las piezas reales. Se prepara la **v1.1**. Estas piezas se compran para medirlas y comprobar la v1.1 **antes** de encargarla.
+> **⛔ No se piden ni la PCB v1.0 ni la v1.1.** La v1.0 tenía mal las huellas de U2, U3, U4 y U5. La v1.1 las corrige, pero Ricardo ha elegido placas más finas ([D8](especificacion.md#decisions-log)) y se prepara la **v1.2**. Estas piezas se compran para medirlas y comprobar esa versión **antes** de encargarla.
 
 **Corregido el mismo día 24:** U4 (las medidas de antes estaban mal), U5 (ya está decidida: se compra), el latiguillo de antena (faltaba) y la lista de DigiKey, para pagar un solo envío.
 
@@ -58,7 +58,7 @@ Las dos cuestan 6,26 € más que en Tinytronics. Un envío más costaría unos 
 
 ### Lo demás de DigiKey, en el mismo pedido
 
-Cada pedido a DigiKey de menos de 75 € paga 25 € de envío. Estas piezas hacen falta de todas formas y **no cambian con la v1.1**. Si se piden ahora, no se paga otro envío.
+Cada pedido a DigiKey de menos de 75 € paga 25 € de envío. Estas piezas hacen falta de todas formas y **no cambian con la v1.2**. Si se piden ahora, no se paga otro envío.
 
 | ✔ | Referencia | Modelo y enlace | Uds. | Precio con IVA | Total | Existencias |
 |:--:|---|---|---:|---:|---:|---:|
@@ -69,23 +69,24 @@ Cada pedido a DigiKey de menos de 75 € paga 25 € de envío. Estas piezas hac
 | ☐ | D7 | [Vishay P6KE18CA-E3/54](https://www.digikey.es/es/products/detail/vishay-general-semiconductor-diodes-division/P6KE18CA-E3-54/2145187) | 1 | 1,23 € | 1,23 € | 12.409 |
 | ☐ | Contacto + de la batería | [Keystone 209](https://www.digikey.es/es/products/detail/keystone-electronics/209/151583) | 1 | 0,39 € | 0,39 € | 46.477 |
 | ☐ | U8 | [Adafruit 4682](https://www.digikey.es/es/products/detail/adafruit-industries-llc/4682/12822319), lector de microSD | 1 | 3,90 € | 3,90 € | 3.167 |
-| | **Suma** | | | | **22,26 €** | |
+| ☐ | Kapton | [Olimex KAPTON-TAPE10MM](https://www.digikey.es/en/products/detail/olimex-ltd/KAPTON-TAPE10MM/19204468), 10 mm × 30 m | 1 | 3,16 € | 3,16 € | 3.118 |
+| | **Suma** | | | | **25,42 €** | |
 
 **¿Se llega a los 75 € del envío gratis? No.**
 
 | | Con IVA |
 |---|---:|
 | Primera compra en DigiKey | 36,22 € |
-| Lo demás, de la tabla de arriba | 22,26 € |
+| Lo demás, de la tabla de arriba | 25,42 € |
 | Repuestos: un transistor, un F1 y un F2 | 3,61 € |
-| **Pedido entero** | **62,09 €** |
-| Falta hasta 75 € | 12,91 € |
+| **Pedido entero** | **65,25 €** |
+| Falta hasta 75 € | 9,75 € |
 
-DigiKey no aclara si los 75 € se cuentan con IVA o sin él. Sin IVA el pedido son 51,31 € y faltarían 23,69 €. **No merece la pena rellenar** con cosas que no hacen falta. Si el equipo o el mentor necesitan algo más de allí, este es el momento: con el carrito en 75 € se ahorran los 25. [PENDIENTE: ver en el carrito cómo lo cuenta]
+DigiKey no aclara si los 75 € se cuentan con IVA o sin él. Sin IVA el pedido son 53,92 € y faltarían 21,08 €. **No merece la pena rellenar** con cosas que no hacen falta. Si el equipo o el mentor necesitan algo más de allí, este es el momento: con el carrito en 75 € se ahorran los 25. [PENDIENTE: ver en el carrito cómo lo cuenta]
 
 El cable de 30 AWG **no** está en la tabla: de los seis colores de 2 m, hoy DigiKey solo tiene el blanco.
 
-**Todo junto,** la primera compra más esta tabla y los repuestos: 103,28 € de piezas y 51,46 € de envíos, **154,74 €**.
+**Todo junto,** la primera compra más esta tabla y los repuestos: 106,44 € de piezas y 51,46 € de envíos, **157,90 €**.
 
 ### Lo que no se ha podido comprobar
 
@@ -116,9 +117,9 @@ Se cuentan solo días laborables. En Madrid son fiesta el **25 de diciembre, el 
 | DigiKey | 2 de viaje, más 1-3 de aduana (**supuesto**) | Del 31 de diciembre al 5 de enero |
 | Amazon.es (SATKIT) | 4: es lo que da hoy | Hacia el 4 de enero |
 
-**Los que mandan son los Pololu.** Con el 28 ya no queda ni un día libre. Si no llegan a tiempo, son las únicas piezas de las que hay [plano con cotas del fabricante](https://www.pololu.com/file/0J1921/step-up-voltage-regulator-u3v16fx-dimensions.pdf): el equipo y el mentor deciden si basta con él o si se usan las placas perforadas.
+**Los que mandan son los Pololu.** Con el 28 ya no queda ni un día libre. Si no llegan a tiempo, son las únicas piezas de las que hay [plano con cotas del fabricante](https://www.pololu.com/file/0J1921/step-up-voltage-regulator-u3v16fx-dimensions.pdf): el equipo y el mentor deciden si basta con él o si se retrasa el pedido. Soldar más tarde es mejor que pedir a ciegas.
 
-- **Segunda tanda de PCB,** si la primera sale mal: como muy tarde, el **28 de enero**. Las cuentas están en el [informe de la PCB](../mecanica/render/informe/solucion-pcb.md#6-precio-y-plazo).
+- **Plan B: una segunda tanda de PCB,** si la primera sale mal, como muy tarde el **28 de enero**. Si solo falla una pista, se corta y se puentea con un cable. Las placas perforadas no caben con las medidas reales: solo valen para probar en la mesa. Las cuentas están en el [informe de la PCB](../mecanica/render/informe/solucion-pcb.md#6-precio-y-plazo).
 - Con envío económico, la primera tanda habría que pedirla el 4 de enero. Con estas fechas **no llega**: hay que contar con el envío rápido.
 
 ## Hoja de medidas
@@ -133,74 +134,74 @@ Se cuentan solo días laborables. En Madrid son fiesta el **25 de diciembre, el 
 
 **U2 y U3.** Pololu U3V16F5 (n.º 4941) y U3V16F12 (n.º 4945). Se miden los dos.
 
-| Qué medir | Valor esperado | Dibujado en la PCB v1.0 | Se acepta | Medido |
+| Qué medir | Valor esperado | Dibujado en la PCB | Se acepta | Medido |
 |---|---|---|---|---|
-| Orden de los pines, con los componentes hacia ti y los pines abajo, de izquierda a derecha | VOUT, GND, VIN (plano de Pololu) | VIN, GND, VOUT. Mal en la v1.0; lo corrige la v1.1 | Exacto | |
+| Orden de los pines, con los componentes hacia ti y los pines abajo, de izquierda a derecha | VOUT, GND, VIN (plano de Pololu) | VOUT, GND, VIN | Exacto | |
 | Del primer pin al tercero | 5,08 mm (plano) | 5,08 mm | ±0,1 mm | |
-| Lado corto, el de los pines | 8,1 mm (plano) | 13,0 mm. Mal en la v1.0; lo corrige la v1.1 | ±0,3 mm | |
-| Lado largo | 13,1 mm (plano) | 8,0 mm. Mal en la v1.0; lo corrige la v1.1 | ±0,3 mm | |
-| Del centro de los pines al borde más cercano | 1,27 mm (plano) | 1,0 mm | ±0,3 mm | |
-| Grosor del pin (lado del cuadrado) | 0,64 mm (típico) | Agujero de 1,0 mm | 0,67 mm o menos | |
+| Lado corto, el de los pines | 8,1 mm (plano) | 8,1 mm | ±0,3 mm | |
+| Lado largo | 13,1 mm (plano) | 13,1 mm | ±0,3 mm | |
+| Del centro de los pines al borde más cercano | 1,27 mm (plano) | 1,27 mm | ±0,3 mm | |
+| Grosor del pin (lado del cuadrado) | 0,64 mm (típico) | Agujero de 1,0 mm | 0,65 mm o menos | |
 
 **U4.** Joy-it SBC-NodeMCU-ESP32, 30 pines. Mide también la placa que ya tiene Ricardo.
 
-| Qué medir | Valor esperado | Dibujado en la PCB v1.0 | Se acepta | Medido |
+| Qué medir | Valor esperado | Dibujado en la PCB | Se acepta | Medido |
 |---|---|---|---|---|
 | Orden de los pines, con el USB arriba y los componentes hacia ti | El del dibujo (hoja de Joy-it) | El mismo | Exacto, los 30 | |
-| Separación entre las dos filas, de centro a centro | 25,25 mm (plano de Joy-it) | 22,86 mm. Mal en la v1.0; lo corrige la v1.1 | ±0,3 mm. Si sale 22,86, no vale | |
+| Separación entre las dos filas, de centro a centro | 25,25 mm (plano de Joy-it) | 25,25 mm | ±0,3 mm. Si sale 22,86, no vale | |
 | Del primer pin al 15, en una fila | 35,56 mm (14 pasos de 2,54) | 35,56 mm | ±0,2 mm | |
-| Ancho y largo de la placa, sin contar el USB | 28,17 × 51,31 mm (plano) | 26 × 48 mm. Mal en la v1.0; lo corrige la v1.1 | ±0,3 mm | |
-| Del centro del pin más cercano al USB al borde de la placa, por el lado del USB | 9,55 mm (plano) | 6,2 mm. Mal en la v1.0; lo corrige la v1.1 | ±0,3 mm | |
-| Grosor del pin | 0,64 mm (típico) | Agujero de 1,0 mm | 0,67 mm o menos | |
+| Ancho y largo de la placa, sin contar el USB | 28,17 × 51,31 mm (plano) | 28,17 × 51,31 mm | ±0,3 mm | |
+| Del centro del pin más cercano al USB al borde de la placa, por el lado del USB | 9,55 mm (plano) | 9,55 mm | ±0,3 mm | |
+| Grosor del pin | 0,64 mm (típico) | Agujero de 1,1 mm | 0,72 mm o menos | |
 
 **U5.** Ai-Thinker Ra-02 suelta, sin adaptador, y su latiguillo de antena.
 
-| Qué medir | Valor esperado | Dibujado en la PCB v1.0 | Se acepta | Medido |
+| Qué medir | Valor esperado | Dibujado en la PCB | Se acepta | Medido |
 |---|---|---|---|---|
-| Que ponga Ra-02 y no Ra-01, y que lleve el conector dorado redondo | Ra-02, 433 MHz (410-525) | Con adaptador. Mal en la v1.0; lo corrige la v1.1 | Exacto | |
-| Largo y ancho | 17 × 16 mm (ficha de Tinytronics) | – | ±0,3 mm | |
-| Los 16 contactos del borde, encima del plano 1:1 de la v1.1 | Todos coinciden | – | Exacto | |
+| Que ponga Ra-02 y no Ra-01, y que lleve el conector dorado redondo | Ra-02, 433 MHz (410-525) | Suelta, sin adaptador | Exacto | |
+| Largo y ancho | 17 × 16 mm (hoja de Ai-Thinker) | 17 × 16 mm | ±0,3 mm | |
+| Los 16 contactos del borde, encima de la placa de papel | Todos coinciden | Cada 2,0 mm | Exacto | |
 | El latiguillo encaja a presión en el conector (sin soldar nada) | Sí: IPEX MHF1, igual que U.FL (ficha de Tinytronics) | – | Exacto | |
 
 **U7.** Módulo ADS1115 de SATKIT.
 
-| Qué medir | Valor esperado | Dibujado en la PCB v1.0 | Se acepta | Medido |
+| Qué medir | Valor esperado | Dibujado en la PCB | Se acepta | Medido |
 |---|---|---|---|---|
 | Que ponga ADS1115, no ADS1015 | ADS1115 | – | Exacto | |
 | Orden de los pines, con los componentes hacia ti y los pines abajo | VDD, GND, SCL, SDA, ADDR, ALRT, A0, A1, A2, A3 (foto del anuncio) | El mismo | Exacto | |
 | Del primer pin al décimo | 22,86 mm (9 pasos de 2,54) | 22,86 mm | ±0,2 mm | |
-| Largo y ancho | 28 × 17 mm, aproximado (anuncio) | 28,0 × 16,5 mm | ±1,0 mm | |
+| Largo y ancho | 28 × 17 mm, aproximado (anuncio) | 28,0 × 17,0 mm | ±1,0 mm | |
 | Del centro de los pines al borde más cercano | [PENDIENTE: no la dan] | 1,35 mm | ±0,5 mm | |
 | Del pin VDD al borde de su lado | [PENDIENTE: no la dan] | 2,6 mm | ±1,0 mm | |
-| Grosor del pin | 0,64 mm (típico) | Agujero de 1,0 mm | 0,67 mm o menos | |
+| Grosor del pin | 0,64 mm (típico) | Agujero de 1,0 mm | 0,65 mm o menos | |
 
 **Q1 y Q2.** Infineon IRFU9024NPBF (IPAK).
 
-| Qué medir | Valor esperado | Dibujado en la PCB v1.0 | Se acepta | Medido |
+| Qué medir | Valor esperado | Dibujado en la PCB | Se acepta | Medido |
 |---|---|---|---|---|
 | Orden de las patas, con las letras hacia ti y las patas abajo | G, D, S (hoja de Infineon) | G, D, S | Exacto | |
-| En qué cara está la aleta de metal | En la de atrás, la contraria a las letras | En la cara contraria. Mal en la v1.0; lo corrige la v1.1 | Exacto | |
+| En qué cara está la aleta de metal | En la de atrás, la contraria a las letras | En la de atrás | Exacto | |
 | De la primera pata a la tercera | 4,57 mm (hoja) | 4,57 mm | ±0,2 mm | |
 | Pata: ancho × grueso, cerca de la punta | De 0,64 a 0,89 × de 0,46 a 0,61 mm (hoja) | Agujero de 1,2 mm | 0,90 × 0,65 mm o menos | |
-| Cuerpo: ancho × grueso | 6,73 × 2,39 mm como máximo (hoja) | 7,0 × 2,6 mm | Lo dibujado o menos | |
+| Cuerpo: ancho × grueso | 6,73 × 2,39 mm como máximo (hoja) | 6,73 × 2,39 mm | Lo dibujado o menos | |
 
 **F1.** Bourns MF-R185, 1,85 A.
 
-| Qué medir | Valor esperado | Dibujado en la PCB v1.0 | Se acepta | Medido |
+| Qué medir | Valor esperado | Dibujado en la PCB | Se acepta | Medido |
 |---|---|---|---|---|
-| Diámetro de la pata | 0,51 mm (hoja de Bourns) | Agujero de 1,1 mm | 0,95 mm o menos | |
+| Diámetro de la pata | 0,51 mm (hoja de Bourns) | Agujero de 1,0 mm | 0,85 mm o menos | |
 | Separación de las patas | 5,1 mm, ±0,7 (hoja) | 5,08 mm | ±0,7 mm: se abren a mano | |
-| Disco: diámetro × grueso | 12,0 × 3,0 mm como máximo (hoja) | 12,2 mm, y 3,5 de alto sobre la placa | Lo dibujado o menos | |
-| Del doblez de las patas a lo alto del disco | 18,4 mm como máximo (hoja) | 14,4 mm, tumbado | 14,4 mm. Si es más, avisa | |
+| Disco: diámetro × grueso | 12,0 × 3,0 mm como máximo (hoja) | 12,0 × 3,0 mm | Lo dibujado o menos | |
+| Del doblez de las patas a lo alto del disco | 18,4 mm como máximo (hoja) | 18,4 mm, tumbado | 18,4 mm. Si es más, avisa | |
 
 **F2.** Bourns MF-R050, 0,5 A.
 
-| Qué medir | Valor esperado | Dibujado en la PCB v1.0 | Se acepta | Medido |
+| Qué medir | Valor esperado | Dibujado en la PCB | Se acepta | Medido |
 |---|---|---|---|---|
 | Diámetro de la pata | 0,51 mm (hoja de Bourns) | Agujero de 0,8 mm | 0,70 mm o menos | |
 | Separación de las patas | 5,1 mm, ±0,7 (hoja) | 5,08 mm | ±0,7 mm: se abren a mano | |
-| Disco: diámetro × grueso | 7,9 × 3,1 mm como máximo (hoja) | 8,1 × 3,2 mm | Lo dibujado o menos | |
-| Del doblez de las patas a lo alto del disco | 13,7 mm como máximo (hoja) | 9,7 mm, de pie | 9,7 mm. Si es más, avisa | |
+| Disco: diámetro × grueso | 7,9 × 3,1 mm como máximo (hoja) | 7,9 × 3,1 mm | Lo dibujado o menos | |
+| Del doblez de las patas a lo alto del disco | 13,7 mm como máximo (hoja) | 13,7 mm, tumbado | 13,7 mm. Si es más, avisa | |
 
 <!-- fin medidas -->
 
@@ -208,10 +209,10 @@ Se cuentan solo días laborables. En Madrid son fiesta el **25 de diciembre, el 
 
 ## La prueba con la placa de papel, a escala 1:1
 
-Se hace con la **v1.1**, cuando todas las piezas estén medidas.
+Se hace con la **v1.2**, cuando todas las piezas estén medidas.
 
 1. Imprimir las placas A y B, cara de componentes, **al 100 %**, sin «ajustar a la página».
-2. Medir el borde en el papel: tiene que dar lo que pone el plano de la v1.1, con **±0,3 mm** (en la v1.0 eran 50,8 × 61,0 mm). Si no sale, la impresora ha cambiado la escala y la prueba no vale.
+2. Medir el borde en el papel: tiene que dar 50,8 × 61,0 mm, con **±0,3 mm**. Si no sale, la impresora ha cambiado la escala y la prueba no vale.
 3. Pegar el papel en un cartón y hacer los agujeros con una aguja.
 4. Pinchar U2, U3, U4 y U7, y las patas de Q1, Q2, F1 y F2. Poner U5 encima: sus 16 contactos tienen que caer sobre los del papel. Mirar que la **aleta** de Q1 y Q2 quede en la cara que dice el plano.
 5. Comprobar cuatro cosas: entran **sin forzar**; ninguna pieza monta sobre otra; ninguna se sale del borde; y **el nombre de cada pin del módulo es el mismo que el del plano**.
