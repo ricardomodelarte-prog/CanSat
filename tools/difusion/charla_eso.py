@@ -215,7 +215,7 @@ sl = base(5, "El paracaídas: más superficie, más freno", (
     "[2 min] EL PARACAÍDAS\n"
     "Idea clave: el paracaídas frena porque tiene que empujar mucho aire para bajar. Cuanto más ancho, más aire empuja y más despacio cae.\n"
     "Explicación sencilla de la velocidad constante: al principio cae cada vez más rápido; pero el aire frena más cuanto más rápido vas. Cuando el freno del aire iguala el peso, deja de acelerar y cae a velocidad constante.\n"
-    "Nuestro paracaídas: unos 34 cm de diámetro, calculado para bajar a unos 9 m/s, que son unos 32 km/h (9 × 3,6). Es un cálculo; lo comprobaremos con una prueba de caída.\n"
+    "Nuestro paracaídas: unos 33 cm de diámetro, calculado para bajar a unos 9 m/s, que son unos 32 km/h (9 × 3,6). Es un cálculo; lo comprobaremos con una prueba de caída.\n"
     "Las bases piden entre 8 y 12 m/s: si bajara más rápido haría falta un paracaídas mayor.\n"
     "Enlace con el experimento: «Ahora vais a comprobar vosotros que a más superficie, más freno.»"))
 for i, (d, t) in enumerate(((1.2, "pequeño"), (2.2, "mediano"), (3.3, "grande"))):
@@ -224,7 +224,7 @@ for i, (d, t) in enumerate(((1.2, "pequeño"), (2.2, "mediano"), (3.3, "grande")
     o = rect(sl, cx, 4.9 - d, d, d, S.NARANJA if i == 2 else S.VERDE, shape=MSO_SHAPE.OVAL)
     text(sl, cx - 0.4, 5.05, d + 0.8, 0.5, t, size=20, color=S.GRIS, align=PP_ALIGN.CENTER)
 text(sl, 0.8, 5.8, 7.5, 1.0, "Cuanto más grande, más aire frena y más despacio cae.", size=26, color=S.MARINO, bold=True)
-tarjeta(sl, 8.7, 1.9, 4.0, 2.2, "34 cm", "diámetro de nuestro paracaídas (cálculo)", S.NARANJA, tsize=42, bsize=20)
+tarjeta(sl, 8.7, 1.9, 4.0, 2.2, "33 cm", "diámetro de nuestro paracaídas (cálculo)", S.NARANJA, tsize=42, bsize=20)
 tarjeta(sl, 8.7, 4.35, 4.0, 2.2, "≈ 32 km/h", "9 m/s: la velocidad prevista de bajada", S.AZUL, tsize=36, bsize=20)
 
 # ------------------------------------------------------------------ 6
@@ -262,7 +262,7 @@ sl = base(7, "Experimento: apuntamos y sacamos conclusiones", (
     "Cómo calcular la media: suma los tres tiempos y divide entre tres. Pregunta: «¿Por qué repetimos tres veces?» (porque al medir con el móvil nos equivocamos unas décimas; la media reduce ese error).\n"
     "Lo que se suele ver (no lo digas antes): el paracaídas grande tarda más que el pequeño. Si no sale así, es un buen momento para preguntar por qué: ¿se enredó?, ¿soltamos igual?, ¿se midió bien? Los científicos también reciben resultados raros.\n"
     "Conclusión que queremos escuchar: más superficie, más aire que frenar, más despacio cae.\n"
-    "Enlace con el CanSat: «Por eso nuestro paracaídas mide 34 cm: para bajar a unos 9 m/s, ni más rápido ni mucho más lento.»"))
+    "Enlace con el CanSat: «Por eso nuestro paracaídas mide unos 33 cm: para bajar a unos 9 m/s, ni más rápido ni mucho más lento.»"))
 tb = sl.shapes.add_table(5, 4, Inches(0.8), Inches(1.8), Inches(7.6), Inches(3.9)).table
 cab = ["Tamaño", "Tiempo 1 (s)", "Tiempo 2 (s)", "Tiempo 3 (s)"]
 for j, c in enumerate(cab):
@@ -292,7 +292,7 @@ sl = base(8, "Nuestro motor sin piezas que se mueven", (
     "[3 min] EL PROPULSOR IÓNICO\n"
     "Idea clave: es un motor que mueve el aire con electricidad. No tiene hélice ni combustible.\n"
     "Explícalo en cuatro pasos señalando el dibujo (corte del conducto del propulsor, con el hilo arriba y el anillo abajo): 1) Un hilo finísimo está a muchos voltios. 2) Cerca del hilo el campo eléctrico es tan fuerte que carga las moléculas del aire: se convierten en iones. 3) Los iones corren hacia el anillo y por el camino chocan con otras moléculas y las empujan. 4) Sale un viento hacia abajo y, por reacción, el motor recibe un empujón hacia arriba (tercera ley de Newton: acción y reacción, como cuando sueltas un globo).\n"
-    "Dato: la fuerza que prevemos es de 0,12 g (estimado, no medido): el peso de menos de una gominola. El CanSat pesa unos 300 g. No frena la caída; es un experimento de medida.\n"
+    "Dato: la fuerza que prevemos es de 0,12 g (estimado, no medido): el peso de menos de una gominola. El CanSat pesa unos 320 g (calculado). No frena la caída; es un experimento de medida.\n"
     "SEGURIDAD: usa miles de voltios, así que nadie lo toca. Solo se enciende con el profesor presente, en el taller. Hoy NO lo encendemos y no hace falta.\n"
     "Imagen: dibujo propio hecho con formas de PowerPoint, sin fotos. El dibujo técnico completo está en docs/img/propulsor-detalle.png, por si alguien pregunta por los detalles."))
 # dibujo propio con formas: conducto, hilo, anillo y flechas
@@ -339,7 +339,7 @@ sl = base(10, "¿Y tú qué puedes hacer? Preguntar", (
     "[1 min + preguntas del público] CIERRE\n"
     "Mensaje final: los ingenieros y científicos son personas que preguntan y comprueban. Vosotros ya habéis hecho hoy un experimento con hipótesis, medidas repetidas y conclusiones.\n"
     "Invita a preguntar. Si no sabes una respuesta, dilo: «No lo sabemos todavía; lo vamos a medir.» No inventes.\n"
-    "Posibles preguntas: «¿Llega al espacio?» (no; se suelta de un dron o un cohete). «¿Duele la alta tensión?» (por eso solo con el profesor). «¿Cuánto cuesta?» (lo que vuela ronda los 330 €, precio estimado; el límite son 500 €). «¿Podemos participar?» (el año que viene, desde 1.º de Bachillerato; preguntad a vuestro profesor).\n"
+    "Posibles preguntas: «¿Llega al espacio?» (no; se suelta de un dron o un cohete). «¿Duele la alta tensión?» (por eso solo con el profesor). «¿Cuánto cuesta?» (lo que vuela ronda los 390 €, precio estimado; el límite son 500 €). «¿Podemos participar?» (el año que viene, desde 1.º de Bachillerato; preguntad a vuestro profesor).\n"
     "Redes: @newton_cansat en Instagram (decidlo solo si el centro ya ha revisado la cuenta).\n"
     "Si habéis recogido encuesta: reparte las preguntas anónimas antes de irte (guardad el recuento para el CDR). Fotos: solo con autorización de las familias y sin caras de alumnos de ESO."))
 rect(sl, 0.8, 1.8, 6.0, 4.95, S.BLANCO, S.LINEA)
