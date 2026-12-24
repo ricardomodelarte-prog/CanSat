@@ -1,5 +1,7 @@
 # Versión con PCB: la v4 con dos placas a medida
 
+> **⛔ NO PEDIR la v1.0 (aviso del 24-12-2026).** Las huellas de U2, U3 y U5 no coinciden con los módulos reales: VIN y VOUT de los elevadores salen cruzados y el adaptador de la radio tiene dos filas de patillas, no una. Se están revisando todas las huellas y se prepara la v1.1. Hasta entonces, lo que dice este informe sobre choques, masa y sitio libre **no vale** para esos módulos.
+
 **Estado: propuesta para comparar.** El equipo elegirá más adelante entre esta versión y la [v4 perforada](solucion.md). La decisión D8 de la especificación (solo placa perforada) **no se ha cambiado**. No hay nada pedido, impreso, montado ni ensayado.
 
 Etiquetas: **calculado** (sale de un programa o de una cuenta), **leído** (precio o plazo visto en una web el 24-12-2026), **supuesto** (lo hemos puesto nosotros) y **[PENDIENTE: …]**. No hay ningún dato medido.
@@ -234,7 +236,7 @@ Lo hace una persona del equipo, con permiso del mentor. Nosotros **no** hemos cr
 
 1. Medir los módulos. Si algo cambia, corregirlo y repetir `hacer_pcb.py`. Tiene que acabar en «BIEN».
 2. Hacer la prueba de papel.
-3. Subir [`cansat_A_v1.0.zip`](../../../hardware/pcb/fabricacion/cansat_A_v1.0.zip) y, como otro diseño, [`cansat_B_v1.0.zip`](../../../hardware/pcb/fabricacion/cansat_B_v1.0.zip).
+3. Subir [`NO-PEDIR_cansat_A_v1.0.zip`](../../../hardware/pcb/fabricacion/NO-PEDIR_cansat_A_v1.0.zip) y, como otro diseño, [`NO-PEDIR_cansat_B_v1.0.zip`](../../../hardware/pcb/fabricacion/NO-PEDIR_cansat_B_v1.0.zip).
 4. Elegir: **2 capas, 50,8 × 60,96 mm, 5 unidades, 1,6 mm, cobre de 1 oz, estaño sin plomo (lead-free HASL), verde con letras blancas**. Lo demás, como viene.
 5. Mirar la vista previa: contorno, agujeros y letras por las dos caras. La zona sin cobre bajo la antena está bien así.
 6. Comprobar en el carrito el precio de los dos diseños, el envío con aduana incluida (DDP) y la fecha de entrega.

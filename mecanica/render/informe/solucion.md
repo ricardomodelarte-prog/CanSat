@@ -1,5 +1,7 @@
 # Solución v4: interior sin choques y con las dos varillas de acero
 
+> **⚠️ En revisión (24-12-2026).** Los contornos de U2, U3 y U5 de este modelo no coinciden con los módulos reales. Hasta que se corrija, no sueldes las placas perforadas con estas posiciones.
+
 **Estado: propuesta.** No cambia nada del diseño actual hasta que Ricardo la apruebe. No hay nada comprado, impreso ni ensayado. Las piezas nuevas están en [`cansat_piezas_v4.fs`](../../cansat_piezas_v4.fs), la versión con **placas perforadas**. Compila en Onshape sin errores ni avisos y da las piezas esperadas ([resultados](../../README.md#qué-se-ha-comprobado-en-onshape)). Se prepara aparte una versión con placa a medida (PCB) y **falta elegir entre las dos**.
 
 Etiquetas: **calculado** (sale de un programa o de una cuenta), **supuesto** (lo hemos puesto nosotros), **[PENDIENTE: …]** (falta medirlo o decidirlo). No hay ningún dato medido.
