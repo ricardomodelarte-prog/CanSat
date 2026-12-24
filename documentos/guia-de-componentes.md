@@ -2,7 +2,7 @@
 
 Esta guía sirve para que cualquiera del equipo pueda explicar el CanSat completo. El jurado pregunta a los alumnos y valora que entiendan lo que han construido. Al final de cada bloque hay preguntas para comprobarlo, con las respuestas en la última sección.
 
-El diseño es la versión 3 de la especificación, aprobada el 17 de diciembre de 2026 y corregida el 18\. Los valores marcados con "est." son estimaciones y habrá que medirlos.
+El diseño es la versión 4 de la especificación, del 24 de diciembre de 2026, con dos placas de circuito impreso (PCB) a medida. Las masas son calculadas y cambiarán al pesar las piezas. Los valores marcados con "est." son estimaciones y habrá que medirlos.
 
 ## **El CanSat en un minuto**
 
@@ -95,7 +95,7 @@ Aquí p₀ es la presión medida en el punto de salida y h es la altura en metro
 
 ### **Radio LoRa Ra-02 (SX1278)**
 
-**Qué hace.** Envía a tierra una trama de unos 40 bytes cada segundo. También puede recibir una sola orden: apagar el propulsor.
+**Qué hace.** Envía a tierra una trama de unos 40 bytes cada segundo. También puede recibir una sola orden: apagar el propulsor. En el CanSat va suelta, soldada a la PCB; en tierra, con una placa adaptadora.
 
 **Cómo funciona.** En vez de usar un tono fijo, cada símbolo es un barrido de frecuencia, parecido a un silbido que sube. El receptor conoce ese dibujo y lo reconoce aunque haya mucho ruido. A cambio, envía los datos despacio.
 
@@ -107,7 +107,7 @@ Aquí p₀ es la presión medida en el punto de salida y h es la altura en metro
 
 **Qué hace.** Convierte la señal eléctrica en ondas de radio.
 
-**Cómo funciona.** Un hilo emite bien cuando mide alrededor de un cuarto de la longitud de onda. A 433 MHz la onda mide 300 / 433 \= 0,69 m, y un cuarto son 17,3 cm. En la práctica se corta algo más corto, unos 16,5 cm.
+**Cómo funciona.** Un hilo emite bien cuando mide alrededor de un cuarto de la longitud de onda. A 433 MHz la onda mide 300 / 433 \= 0,69 m, y un cuarto son 17,3 cm. En la práctica se corta algo más corto, unos 16,5 cm. Un latiguillo (un cable corto con conector) la une a la radio.
 
 ### **Estación de tierra y antena Yagi**
 
@@ -127,12 +127,13 @@ El camino de la electricidad es: batería, protección, fusible e interruptor ge
 | Componente | Qué hace | Cómo funciona |
 | :---- | :---- | :---- |
 | Batería 18650 | Guarda la energía. Da entre 3,0 y 4,2 V | Los iones de litio pasan de un electrodo al otro dentro de la celda mientras los electrones recorren el circuito. Tiene cuerpo metálico; las LiPo están prohibidas |
+| Contacto de lámina y tira de níquel | Conectan la batería | Una lámina en la tapa toca el polo positivo y una tira de níquel, el negativo. La celda se pone y se quita sin soldarla |
 | Placa de protección | Evita daños en la batería | Vigila la tensión y la corriente. Abre el circuito si se descarga demasiado, se sobrecarga o hay un cortocircuito |
 | Fusible | Última protección contra un exceso de corriente | Es rearmable: si pasa demasiada corriente, se calienta, su resistencia sube mucho y deja pasar muy poca. Al enfriarse vuelve a conducir. Hay uno para todo el CanSat y otro para el generador |
 | Interruptor general | Enciende y apaga todo | Abre o cierra el paso de la corriente. Va en la tapa superior porque las bases piden que sea accesible |
-| Elevador a 5 V | Sube la tensión de la batería | Un interruptor electrónico carga y descarga una bobina muchas veces por segundo. La bobina entrega la energía a mayor tensión y con menos corriente |
+| Elevador a 5 V (Pololu U3V16F5) | Sube la tensión de la batería | Un interruptor electrónico carga y descarga una bobina muchas veces por segundo. La bobina entrega la energía a mayor tensión y con menos corriente |
 | Regulador de 3,3 V | Da una tensión estable a los módulos | Está en la placa del ESP32. Ajusta su resistencia interna para que la salida no cambie, y pierde el resto en forma de calor |
-| Elevador a 12 V | Alimenta el ionizador | Funciona como el de 5 V. Mantiene 12 V aunque la batería se gaste; si no, el propulsor cambiaría por la batería y no por el aire |
+| Elevador a 12 V (Pololu U3V16F12) | Alimenta el ionizador | Funciona como el de 5 V y por fuera es igual: hay que marcarlos. Da 12 V fijos, sin ajustar nada, aunque la batería se gaste; si no, el propulsor cambiaría por la batería y no por el aire |
 | Condensadores | Evitan caídas breves de tensión | Guardan un poco de carga junto a cada módulo y la sueltan cuando hay un pico, por ejemplo al transmitir |
 
 **Autonomía.** Con un consumo de 0,21 A (est.), una batería de 3 Ah dura unas 13 horas con margen. Las bases piden 4\.
@@ -156,7 +157,7 @@ Los iones viajan hacia el anillo. Por el camino chocan con moléculas sin carga 
 
 T \= 0,000020 · 0,012 / 0,0002 \= 0,0012 N, que equivale al peso de unos 0,12 g.
 
-El CanSat pesará unos 310 g, así que **el propulsor no frenará la caída de forma apreciable**. Es un experimento de medida. En vuelo medimos corriente y tensión; el empuje se mide en tierra.
+El CanSat pesará unos 322 g (calculado; cambiará al pesar las piezas), así que **el propulsor no frenará la caída de forma apreciable**. Es un experimento de medida. En vuelo medimos corriente y tensión; el empuje se mide en tierra.
 
 **La hipótesis.** Si el aire es menos denso, los iones chocan menos y μ aumenta. Por eso T / I \= d / μ debería bajar en la misma proporción que la densidad: alrededor de un 9 % entre el suelo y 1.000 m.
 
@@ -165,14 +166,14 @@ El CanSat pesará unos 310 g, así que **el propulsor no frenará la caída de f
 | Componente | Qué hace | Cómo funciona |
 | :---- | :---- | :---- |
 | Tapón de armado | Seguro físico del propulsor | Es un conector que completa el circuito. Si no está puesto, el generador no recibe corriente aunque falle el programa |
-| Dos transistores MOSFET | Encienden y apagan el ionizador | Son interruptores sin piezas móviles: una tensión en la puerta deja pasar o corta la corriente. Van en serie, así que los dos deben estar encendidos. Cortan el cable positivo de 12 V, para que un contacto accidental con masa no pueda saltarse el seguro |
+| Dos transistores MOSFET (IRFU9024N) | Encienden y apagan el ionizador | Son interruptores sin piezas móviles: una tensión en la puerta deja pasar o corta la corriente. Van en serie, así que los dos deben estar encendidos. Cortan el cable positivo de 12 V, para que un contacto accidental con masa no pueda saltarse el seguro |
 | Resistencias de puerta | Mantienen el propulsor apagado al arrancar | Unen la puerta del transistor con su patilla fuente. Sin diferencia de tensión entre las dos, el transistor no conduce. Así queda cortado mientras el ESP32 no da órdenes |
 | Ionizador de 12 V | Convierte 12 V en unos −6 a −8 kV | Hace oscilar la corriente, la sube con un transformador pequeño y la multiplica con diodos y condensadores. Es un módulo comercial cerrado, de muy baja corriente |
 | Tres resistencias de 330 kΩ (990 kΩ) | Limita la corriente si salta una chispa | Con mucha corriente, parte de la tensión se queda en la resistencia y la chispa pierde fuerza |
 | Hilo emisor de 0,05 mm | Crea los iones | Cuanto más fino es un conductor, más intenso es el campo a su alrededor |
 | Anillo colector | Recoge los iones | Es un tubo de aluminio redondeado. Una arista concentraría el campo y favorecería las chispas |
 | Conducto | Reduce el viento de la caída sobre el propulsor | Es la parte baja del propio cuerpo. Su rejilla y sus salidas en laberinto frenan el aire exterior, que también empuja a los iones |
-| Apantallado | Protege la radio y los sensores del ruido | Una lámina conductora unida a masa rodea el generador y recoge buena parte del campo eléctrico |
+| Apantallado | Protege la radio y los sensores del ruido | Una cinta de cobre unida a masa, aislada con cinta Kapton, rodea el generador y recoge buena parte del campo eléctrico. Todo va en una caja de PLA macizo con paredes de 3 mm |
 
 ### **Piezas que miden el propulsor**
 
@@ -214,17 +215,19 @@ Tienen que cumplirse todas estas condiciones:
 > 3. ¿Qué ocurre con T / I si la densidad baja un 5 %?  
 > 4. Si se bloquea el programa, ¿qué impide que el propulsor siga encendido?
 
-## **Recuperación y estructura**
+## **Recuperación, estructura y placas**
 
 | Componente | Qué hace | Cómo funciona |
 | :---- | :---- | :---- |
 | Paracaídas | Mantiene la caída a unos 9 m/s | El aire lo frena. La velocidad se estabiliza cuando la resistencia del aire iguala al peso |
 | Abertura central | Reduce el balanceo | Deja salir parte del aire por el centro en vez de por los bordes |
 | Mosquetón giratorio | Evita que se enreden las cuerdas | Permite que el CanSat gire sin retorcer el cordino |
-| Cordino y anclaje | Unen el paracaídas al CanSat | Reparten el tirón de la apertura. Deben aguantar 50 N, como un peso de 5,1 kg |
-| Estructura de PLA | Sujeta y protege las piezas | Se imprime por capas. Es más débil entre capas, así que hay que orientar la pieza pensando en el tirón |
+| Brida, tuercas de ojo y varillas | Unen el paracaídas al CanSat | Una cuerda en V tira de dos tuercas de ojo y de dos varillas M3 de acero, no del plástico. Debe aguantar 50 N, como un peso de 5,1 kg. Factor de seguridad de 5,4 (calculado) |
+| Estructura de PLA | Sujeta y protege las piezas | Se imprime por capas. Es más débil entre capas, así que hay que orientar la pieza pensando en el esfuerzo. Son 8 piezas: un esqueleto donde se monta todo y una funda que se baja al final |
+| Dos PCB de 1,0 mm (placas A y B) | Sujetan las piezas y las unen | Láminas de fibra de vidrio con las pistas de cobre ya dibujadas. Evitan los 185 puentes de cable a mano, que eran 185 ocasiones de equivocarse. En la A van el ESP32 y la radio; en la B, la alimentación y la medida. Entran en carriles y se fijan con cuatro puntos de silicona |
+| Cables de silicona de 30 AWG | Unen las placas con lo demás | Son finos y flexibles. El camino de la batería usa un cable más grueso (22 AWG) porque lleva más corriente |
 
-**Tamaño del paracaídas.** v \= √(2 · m · g / (ρ · Cd · A)). Con m \= 0,35 kg, v \= 9 m/s, ρ \= 1,2 kg/m³ y Cd \= 0,8, sale A ≈ 0,09 m², un círculo de unos 34 cm de diámetro. El valor de Cd es una estimación; lo corregirá la prueba de caída.
+**Tamaño del paracaídas.** v \= √(2 · m · g / (ρ · Cd · A)). Con m \= 0,35 kg, v \= 9 m/s, ρ \= 1,2 kg/m³ y Cd \= 0,8, sale A ≈ 0,09 m², un círculo de unos 34 cm de diámetro. El valor de Cd es una estimación; lo corregirá la prueba de caída. El patrón que vamos a coser está calculado para 325 g: 32,6 cm de diámetro acabado (34,6 cm al cortar), con una abertura de 4 cm.
 
 **Preguntas**
 
@@ -236,7 +239,7 @@ Tienen que cumplirse todas estas condiciones:
 | Instrumento | Qué hace | Cómo lo usamos |
 | :---- | :---- | :---- |
 | Balanza de 0,001 g | Mide el empuje | El propulsor empuja hacia arriba o hacia abajo y cambia la lectura. Un gramo equivale a 0,0098 N. Hay que proteger la balanza del viento iónico y del campo eléctrico |
-| Campana de vacío | Reproduce la presión de las alturas | Se extrae aire entre 1.013 y 860 hPa y se mide el empuje en cada paso. Así se comprueba la hipótesis |
+| Campana de vacío | Reproduce la presión de las alturas | Se extrae aire desde la presión del día (930-950 hPa en Madrid) hasta unos 800 hPa y se mide el empuje en cada paso. Así se comprueba la hipótesis |
 | Polímetro | Mide tensiones bajas y continuidad | Se usa para revisar las soldaduras antes de conectar la batería |
 
 ## **Un segundo de vuelo, paso a paso**
@@ -265,4 +268,4 @@ Tienen que cumplirse todas estas condiciones:
 
 ## **Fuentes**
 
-[Bases oficiales de CanSat Spain 2026-2027](https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf), el PDR del equipo, la especificación del diseño (versión 3\) y la [tesis de K. Masuyama sobre propulsión electrohidrodinámica](https://dspace.mit.edu/handle/1721.1/77114) citada en el PDR.
+[Bases oficiales de CanSat Spain 2026-2027](https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf), el PDR del equipo, la especificación del diseño (versión 4\) y la [tesis de K. Masuyama sobre propulsión electrohidrodinámica](https://dspace.mit.edu/handle/1721.1/77114) citada en el PDR.
