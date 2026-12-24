@@ -4,7 +4,7 @@ Estado: **visto bueno de Ricardo el 2026-12-17**, con la condición de comprobar
 
 Este documento recoge lo que se ha decidido, por qué y qué falta por medir. El esquema y el código salen de aquí. Las cifras marcadas con **(est.)** son cálculos o datos de vendedores, no medidas nuestras. **No hay nada comprado, montado ni ensayado.**
 
-> **⚠️ Cifras provisionales.** Las placas serán de **1,0 mm** (D8) y se prepara la **v1.2**. **No se pide ni la v1.0**, que tenía mal cuatro huellas, **ni la v1.1**, que es de 1,6 mm. La masa y las dimensiones de abajo están calculadas con la v1.1. Con 1,0 mm la masa baja unos 7 g; la cifra definitiva llegará con el informe de la v1.2. Lo que puede cambiar lleva **(prov.)**.
+> **⚠️ Todo es calculado.** Las cifras de masa y tamaño son de la **v1.2** de las placas, de **1,0 mm** (D8). Hasta pesar y medir las piezas son provisionales: **(prov.)**. **No se pide ni la v1.0**, que tenía mal cuatro huellas, **ni la v1.1**, que es de 1,6 mm y no entra en el núcleo. La v1.2 se pide solo después de medir las piezas (P13).
 
 ## Resumen
 
@@ -20,7 +20,7 @@ Fuente: [bases CanSat Spain 2026-2027](https://esero.es/wp-content/uploads/2026/
 | Requisito | Qué piden | Cómo se cumple |
 |---|---|---|
 | R1 | Lata de 115 × 66 mm. Antenas, enganches y paracaídas plegado: hasta 45 mm más de alto, nunca por los lados | Cuerpo de 66 mm por fuera y 63,6 mm por dentro (pared de 1,2 mm), de 115 mm de alto. Por encima solo asoman la antena, las tuercas de ojo y el paracaídas: 159,5 mm en total (calculado, prov.), con un límite de 160. **Sobran solo 0,5 mm:** hay que medirlo montado |
-| R2 | 300-350 g con paracaídas | 329 g con placas de 1,6 mm (calculado); con las de 1,0 mm, unos 7 g menos (prov.). **Si todo saliese en su máximo serían 376 g, y eso pasa de 350 g** también con las placas finas: hay que pesar cada pieza (ver «Reparto de masa») |
+| R2 | 300-350 g con paracaídas | 322 g (calculado, prov.); 332 g en lo peor razonable. **Si todo saliese en su máximo serían 369 g, y eso pasa de 350 g**: hay que pesar cada pieza (ver «Reparto de masa») |
 | R3 | Sin LiPo, explosivos ni materiales inflamables o peligrosos | Batería 18650 de ion-litio con cuerpo metálico, placa de protección y fusibles rearmables. La alta tensión se consulta por escrito (P1) |
 | R4 | 4 horas encendido, batería fácil de cambiar | Consumo de 0,21 A (est.); una 18650 de 3 Ah da unas 13 h (est.) |
 | R5 | Interruptor general accesible | Interruptor deslizante en la tapa superior |
@@ -148,27 +148,27 @@ Segundo ESP32 DevKit, otro Ra-02 y una antena Yagi de 3 elementos. Se conecta po
 
 ## Reparto de masa (est.)
 
-Es la suma de la versión con PCB a medida, calculada con el modelo 3D y con datos de fabricantes y vendedores. **No hay ninguna pieza pesada.** Detalle pieza a pieza en [`solucion-pcb-masa.csv`](../mecanica/render/informe/solucion-pcb-masa.csv). **Es provisional:** está calculada con la PCB v1.1, de 1,6 mm. Con las de 1,0 mm hay que restar unos 7 g (calculado) a cada caso, a falta del informe de la v1.2.
+Es la suma de la versión con PCB a medida, calculada con el modelo 3D y con datos de fabricantes y vendedores. **No hay ninguna pieza pesada.** Detalle pieza a pieza en [`solucion-pcb-masa.csv`](../mecanica/render/informe/solucion-pcb-masa.csv). Está calculada con la PCB v1.2, de 1,0 mm. **Es provisional** hasta pesar cada pieza.
 
 | Parte | Masa nominal (prov.) |
 |---|---|
 | Batería, protección, contactos y fusible | 48,8 g |
-| Electrónica: módulos, componentes, dos PCB (21,9 g), soldaduras y cables | 67,7 g |
+| Electrónica: módulos, componentes, dos PCB (14,9 g), soldaduras y cables | 60,7 g |
 | Alta tensión: generador, cable, resistencias y cinta de cobre | 47,4 g |
 | Propulsor | 5,0 g |
-| Las 8 piezas de PLA, con la caja del generador | 121,4 g |
+| Las 8 piezas de PLA, con la caja del generador | 121,5 g |
 | Varillas y tuercas de acero, silicona, barniz y pegamento | 23,3 g |
 | Paracaídas y enganche | 15,0 g |
-| **Total** | **328,6 g** |
+| **Total** | **321,7 g** |
 
 | Caso | Masa (prov.) | ¿Cumple 300-350 g? |
 |---|---|---|
-| Todas las piezas en su mínimo | 294,0 g | Faltan 6,0 g: haría falta un poco de lastre |
-| Lo normal (nominal) | **328,6 g** | Sí |
-| Lo peor razonable | 339,4 g | Sí, por 10,6 g |
-| Todas las piezas en su máximo | **376,5 g** | **No: sobran 26,5 g** |
+| Todas las piezas en su mínimo | 287,9 g | Faltan 12,1 g: haría falta un poco de lastre |
+| Lo normal (nominal) | **321,7 g** | Sí |
+| Lo peor razonable | 332,3 g | Sí, por 17,7 g |
+| Todas las piezas en su máximo | **368,9 g** | **No: sobran 18,9 g** |
 
-**¿Qué es «lo peor razonable»?** Es muy raro que todas las piezas salgan pesadas a la vez. Por eso los márgenes no se suman tal cual: se suma la raíz de la suma de sus cuadrados. Sale 328,6 + 10,8 = 339,4 g.
+**¿Qué es «lo peor razonable»?** Es muy raro que todas las piezas salgan pesadas a la vez. Por eso los márgenes no se suman tal cual: se suma la raíz de la suma de sus cuadrados. Sale 321,7 + 10,6 = 332,3 g.
 
 **Conclusión (versión 4):** lo más probable es que cumpla, sin lastre. Pero el máximo pasa de 350 g, y la condición del visto bueno (que dé el peso) no se cumple en ese caso. Hay que **pesar cada pieza al recibirla (P9)** y rehacer la suma.
 
@@ -177,10 +177,9 @@ Si sobra peso, estos son los recortes previstos (calculados):
 | Recorte | Quita | A cambio |
 |---|---|---|
 | Celda 18500 en vez de 18650 | Unos 13 g | Menos horas de batería |
-| PCB de 1,0 mm en vez de 1,6. **Decidido el 24-12-2026 (D8)** | 7 g | Cambia la ranura del núcleo, que aún no está impreso |
 | Paredes más finas en la parte alta de la caja del generador | Unos 2 g | Hay que repetir la comprobación de alta tensión |
 
-Los tres juntos quitan unos 22 g: **no bastan para el peor caso**, que quedaría en unos 355 g. Por eso importa pesar pronto. Quitar una varilla de acero **ya no es un recorte posible**: ahora las dos sujetan el paracaídas.
+Los dos juntos quitan unos 15 g: **no bastan para el peor caso**, que quedaría en unos 354 g. Las placas ya son de 1,0 mm: quitaron 7 g. Por eso importa pesar pronto. Quitar una varilla de acero **ya no es un recorte posible**: ahora las dos sujetan el paracaídas.
 
 Las mismas cifras están en `hardware/masa.csv`, y `tools/masa.py` las suma.
 
@@ -191,11 +190,12 @@ Las mismas cifras están en `hardware/masa.csv`, y `tools/masa.py` las suma.
 | Dato | Valor |
 |---|---|
 | Placas | Dos PCB de 2 caras, de 50,8 × 60,96 mm y **1,0 mm** de grueso (D8) |
-| ¿Por qué 1,0 mm? | Quita unos 7 g y en JLCPCB cuesta lo mismo que 1,6. Aguanta de sobra: factor de seguridad de 73 a 20 g (calculado). A cambio hay que hacer más estrecha la ranura del núcleo, que ahora es de 1,8 mm. Lo hace la v1.2 |
+| ¿Por qué 1,0 mm? | Quita unos 7 g y en JLCPCB cuesta lo mismo que 1,6. Aguanta de sobra: factor de seguridad de 78 a 20 g (calculado). A cambio, se dobla casi 4 veces más al vibrar. Por eso cada placa se fija con cuatro puntos de silicona neutra |
+| Ranura del núcleo | 1,4 mm. Se comprueba con la [prueba de carril](../mecanica/render/informe/solucion-pcb.md#la-prueba-de-carril-antes-de-imprimir-el-núcleo) antes de imprimir el núcleo |
 | Piezas impresas | 8: un esqueleto donde se monta todo y una funda que se baja al final |
 | Varillas | Dos M3 de acero de 118,8 mm, de abajo a arriba y unidas a masa (cables W50 y W51) |
 | Montaje | 32 pasos. Los puentes hechos a mano pasan de 185 a **0** |
-| Comprobado con el ordenador (v1.1) | 0 choques, 0 diferencias con el circuito y 322 comparaciones con los planos de las piezas. Hay que repetirlo con la v1.2 y midiendo las piezas reales (P13) |
+| Comprobado con el ordenador (v1.2) | 0 choques, 0 diferencias con el circuito y 322 comparaciones con los planos de las piezas. Falta comprobarlo con las piezas reales (P13) |
 
 Todo está en el [informe de la versión con PCB](../mecanica/render/informe/solucion-pcb.md). **Las placas perforadas no caben con las medidas reales:** el ESP32 y la radio necesitan 48,6 mm de ancho y hay 46,8 ([cuentas](../mecanica/render/informe/solucion-pcb.md#8-y-las-placas-perforadas)).
 
@@ -228,13 +228,13 @@ Son del 24-12-2026. Salen de una sola decisión de Ricardo: **dos PCB a medida e
 5. **Batería:** contacto de lámina Keystone 209 en el positivo y tira de níquel en el negativo. Los de muelle no caben en altura.
 6. **Cables:** silicona de 30 AWG, menos el camino de la batería, que sigue en 22 AWG.
 7. **Radio (U5):** Ra-02 suelta, soldada a la PCB, con un latiguillo hasta el hilo de antena. El módulo con adaptador de la v1.0 no tenía las patillas donde se había dibujado.
-8. **Masa:** 328,6 g nominales (antes 311,8) y 376,5 g en el máximo (antes 375,9), con placas de 1,6 mm. Con las de 1,0, unos 7 g menos. Calculado y provisional.
+8. **Masa:** 321,7 g nominales (antes 311,8) y 368,9 g en el máximo (antes 375,9), con placas de 1,0 mm. Calculado y provisional.
 9. **Coste:** 392,39 € (antes 332,48).
 10. **R9:** las placas van en carriles, no atornilladas.
 11. **Separación del hilo:** 12 mm como máximo, no 14 (D20).
 12. **Tuercas de ojo:** gota de fijador de roscas desmontable y marca de rotulador. Las tuercas de los cables de masa W50 y W51 no llevan fijador.
 
-**Lo que aún no coincide:** el esquema general, [`cansat.pdf`](../hardware/cansat.pdf), dibuja todavía el MT3608 y los IRF9540N. El [esquema de la PCB](../hardware/pcb/cansat_pcb.pdf) lleva los nuevos. La [guía de montaje](guia-de-montaje.md) y la tabla de cables describen las placas perforadas: se cambiarán con la v1.1.
+**Lo que aún no coincide:** el manual, la guía de componentes, la guía MVP, el borrador de la CDR, la presentación y el material de difusión describen todavía el diseño anterior. El [esquema general](../hardware/cansat.pdf), el [de la PCB](../hardware/pcb/cansat_pcb.pdf), la [guía de montaje](guia-de-montaje.md) y la tabla de cables ya son los de la versión 4.
 
 ## Cambios de la versión 3
 
@@ -269,7 +269,7 @@ Lo aprobado en la versión 2 no cambia. Estos son detalles que salieron al escri
 | D5 | Seguro físico | Tapón de armado y dos transistores | Visible e independiente del programa. Descartados: sensor en el paracaídas e interruptor deslizante | Interview | 2026-12-17 |
 | D6 | Órdenes por radio | Solo apagar el propulsor | Más seguridad sin coste. Descartados: solo bajada y cambio de ajustes | Interview | 2026-12-17 |
 | D7 | Antena de tierra | Yagi de 3 elementos | Más señal. Descartada: vertical | Interview | 2026-12-17 |
-| D8 | Montaje | **Dos PCB a medida de 1,0 mm.** Plan B: una segunda tanda, pedida como muy tarde el **28 de enero de 2027**. Si solo falla una pista, se corta y se puentea con un cable | Quita los 185 puentes a mano: son 185 ocasiones de equivocarse, y un fallo ahí cuesta mucho encontrarlo. En contra: una huella mal dibujada obliga a repetir el pedido (unos 38 € y una semana). Por eso no se pide sin medir antes las piezas (P13). **1,0 mm en vez de 1,6:** quita unos 7 g, cuesta lo mismo en JLCPCB y aguanta de sobra; a cambio, cambia la ranura del núcleo, que aún no está impreso. Las placas perforadas **no caben** con las medidas reales: solo valen para probar en la mesa. Sustituye a la decisión del 17-12-2026 («solo placa perforada», por barata y sin esperas). Se mantiene que todas las piezas sean de patillas o módulos; la única que se suelda por el borde es la radio | Ricardo | 2026-12-24 |
+| D8 | Montaje | **Dos PCB a medida de 1,0 mm.** Plan B: una segunda tanda, pedida como muy tarde el **28 de enero de 2027**. Si solo falla una pista, se corta y se puentea con un cable | Quita los 185 puentes a mano: son 185 ocasiones de equivocarse, y un fallo ahí cuesta mucho encontrarlo. En contra: una huella mal dibujada obliga a repetir el pedido (unos 38 € y una semana). Por eso no se pide sin medir antes las piezas (P13). **1,0 mm en vez de 1,6:** quita unos 7 g, cuesta lo mismo en JLCPCB y aguanta de sobra; a cambio, se dobla más al vibrar y cambia la ranura del núcleo, que aún no está impreso. Las placas perforadas **no caben** con las medidas reales: solo valen para probar en la mesa. Sustituye a la decisión del 17-12-2026 («solo placa perforada», por barata y sin esperas). Se mantiene que todas las piezas sean de patillas o módulos; la única que se suelda por el borde es la radio | Ricardo | 2026-12-24 |
 | D9 | Ensayo a baja presión | Sí, con campana de vacío del instituto | En vuelo el empuje no se puede medir | Interview | 2026-12-17 |
 | D10 | Plan B | Volar sin el tapón de armado | No obliga a rediseñar nada | Interview | 2026-12-17 |
 | D11 | Programas | KiCad instalado; compilador y librerías dentro del proyecto | Autorizado por Ricardo | Interview | 2026-12-17 |
@@ -279,7 +279,7 @@ Lo aprobado en la versión 2 no cambia. Estos son detalles que salieron al escri
 | D15 | Balanza | 0,001 g en vez de 0,01 g | Decisión técnica propuesta: el empuje previsto es de 0,1-0,2 g. No cuenta en los 500 € | Interview | 2026-12-17 |
 | D16 | Corte del generador | Dos transistores en el lado positivo de los 12 V | Un contacto entre el retorno y masa no puede saltarse el seguro. Descartado: corte hacia masa | Red Team | 2026-12-17 |
 | D17 | Vuelo bajo | Perfil bajo con ciclos de 1 s, elegible por USB | Con 100-120 m solo habría 1-2 ciclos de 4 s y un 1 % de cambio de densidad | Red Team | 2026-12-17 |
-| D18 | Peso | Pared de 1,2 mm, GPS BN-220 y lastre hasta unos 310 g | Condición de Ricardo para el visto bueno: 348 g en el peor caso. **Hoy no se cumple:** el peor caso calculado es de 376 g con placas de 1,6 mm (unos 7 g menos con las de 1,0) y no hace falta lastre. [PENDIENTE: que Ricardo confirme o cambie la condición] | Interview | 2026-12-17 |
+| D18 | Peso | Pared de 1,2 mm, GPS BN-220 y lastre hasta unos 310 g | Condición de Ricardo para el visto bueno: 348 g en el peor caso. **Hoy no se cumple:** el peor caso calculado es de 369 g, y no hace falta lastre. [PENDIENTE: que Ricardo confirme o cambie la condición] | Interview | 2026-12-17 |
 | D19 | Hombre muerto | Temporizador aparte que apaga los transistores si el control se para 200 ms | El vigilante de tareas tarda 1,5 s; con el propulsor encendido es demasiado | Red Team | 2026-12-18 |
 | D20 | Separación máxima | 12 mm (antes, 14) | Mantener 20 mm libres sobre el hilo en 40 mm de conducto, con el anillo a 8 mm del suelo. Descartado: reducir el hueco libre. Si P3 pide 14, base nueva con el anillo a 6 mm | Red Team; corregida al medir la mecánica v4 | 2026-12-24 |
 | D21 | Potencia de radio | 8 dBm en el CanSat y 2 dBm en tierra | Quedar por debajo de 10 mW p.r.a. (433 MHz) con margen para la ganancia de las antenas, hasta confirmar P11 | Red Team | 2026-12-18 |

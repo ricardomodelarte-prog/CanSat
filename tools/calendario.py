@@ -13,7 +13,7 @@ Las tareas cuya fecha depende de una fecha oficial que aun no se conoce (CDR, la
 NO llevan fecha: van como tarea de preguntar (eventos PREGUNTAR).
 
 Reglas de este calendario:
-  - Hoy es 2026-12-23. Lo que tenia fecha anterior y no consta como hecho va a la primera semana de
+  - Hoy es 2026-12-24. Lo que tenia fecha anterior y no consta como hecho va a la primera semana de
     enero (4 a 8 de enero; el 6 es festivo) y se marca ATRASADA.
   - Cada evento lleva avisos 7 dias y 1 dia antes (a las 9:00). Los eventos semanales solo llevan el de 1 dia.
   - El titulo empieza por OFICIAL, propuesta, ATRASADA o PREGUNTAR, y termina con el nombre de pila del responsable.
@@ -30,7 +30,7 @@ from icalendar import Alarm, Calendar, Event, vRecur
 RAIZ = Path(__file__).resolve().parent.parent
 ICS = RAIZ / "documentos/calendario-cansat.ics"
 PDF = RAIZ / "documentos/calendario-cansat.pdf"
-HOY = dt.date(2026, 12, 23)
+HOY = dt.date(2026, 12, 24)
 MADRID = ZoneInfo("Europe/Madrid")
 NOMBRE = "Calendario CanSat Newton_CanSat 2026-2027"
 MENTOR = "Andrés (mentor)"
@@ -53,9 +53,10 @@ EVENTOS = [
     e("preg-lanz", "ATRASADA", "Preguntar cómo será el lanzamiento de Madrid: dron, cohete o globo, altura de suelta, velocidad de bajada, fecha y plazo del CDR",
       "Preguntar cómo será el lanzamiento de Madrid", f"{MENTOR}, Pablo", D(2027, 1, 4),
       "Tenemos la altura y las dos fechas, o sabemos cuándo las dirán", original=D(2026, 12, 21)),
-    e("pedir-1", "ATRASADA", "Pedir primero 2 ionizadores de 12 V, el elevador a 12 V, el ADS1115 y las resistencias de alta tensión",
-      "Pedir ionizadores, elevador 12 V, ADS1115 y resistencias de AT", "Pablo", D(2027, 1, 4),
-      "Están pedidos. Son las piezas que pueden obligar a cambiar el diseño", original=D(2026, 12, 21)),
+    e("pedir-1", "ATRASADA", "Pedir los 2 ionizadores de 12 V y el elevador ajustable MT3608, que solo se usa en el taller",
+      "Pedir 2 ionizadores y el MT3608 del taller", "Pablo", D(2027, 1, 4),
+      "Están pedidos. El ionizador puede obligar a cambiar el diseño", original=D(2026, 12, 21),
+      extra="El ADS1115 y las resistencias de alta tensión van en la primera compra."),
     e("campana", "ATRASADA", "Comprobar si el instituto tiene campana de vacío y medir su interior",
       "Campana de vacío: ¿hay? ¿medidas?", "Agustín", D(2027, 1, 5),
       "Sabemos si funciona, sus medidas y si caben la balanza y el propulsor", original=D(2026, 12, 22)),
@@ -65,6 +66,33 @@ EVENTOS = [
     e("espec", "ATRASADA", "Enseñar la especificación aprobada a todo el equipo y al mentor",
       "Enseñar la especificación al equipo y al mentor", f"Ricardo, {TODOS}", D(2027, 1, 7),
       "Todos la han leído y han dicho si ven algún problema", original=D(2026, 12, 18)),
+    # ---- Las dos placas a medida (PCB). La fecha es la de «como muy tarde»
+    e("compra-1", "propuesta", "Hacer la primera compra, con todo lo de DigiKey en un solo pedido (docs/primera-compra.md)",
+      "Primera compra (paga un adulto)", "Pablo, Ricardo", D(2026, 12, 27),
+      "Los cuatro pedidos están hechos y la fecha de llegada, apuntada", extra="Pablo la prepara, Ricardo la revisa y paga un adulto."),
+    e("esp32", "propuesta", "Mirar qué placa ESP32 hay en casa: marca, modelo y conector USB", "¿Qué ESP32 hay en casa?", "Ricardo", D(2027, 1, 8),
+      "Sabemos si es la Joy-it de 30 pines"),
+    e("recibir", "propuesta", "Recibir las piezas: comprobar el modelo, marcar U2 y U3 y pesar cada una", "Recibir, marcar y pesar las piezas",
+      "Pablo", D(2027, 1, 11), "Están todas y su masa está apuntada"),
+    e("medir", "propuesta", "Medir las piezas con la hoja de medidas, tres veces cada una (como muy tarde)", "Medir las piezas (hoja de medidas)",
+      "Ricardo, Mikel", D(2027, 1, 12), "La hoja está rellena y firmada por los dos"),
+    e("papel", "propuesta", "Corregir los archivos de las placas si algo no cuadra y hacer la prueba de papel a escala 1:1 (como muy tarde)",
+      "Corregir la PCB y prueba de papel 1:1", "Ricardo, Jorge", D(2027, 1, 13),
+      "El programa acaba en «BIEN», todas las piezas entran sin forzar y hay fotos"),
+    e("carril", "propuesta", "Imprimir la prueba de carril y probarla con el mango de dos brocas, antes de imprimir el núcleo (como muy tarde)",
+      "Prueba de carril impresa", "Ricardo, Jorge", D(2027, 1, 22), "Entra el mango de 1,2 mm y no entra el de 1,6"),
+    e("pedir-pcb", "propuesta", "Decidir si se piden las placas y, si todo cuadra, pedirlas con envío rápido (último día)",
+      "Último día para pedir las placas", f"Ricardo, Pablo, {MENTOR}", D(2027, 1, 14),
+      "La decisión está escrita. Si se piden, hay número de pedido y fecha de entrega",
+      extra="Paga un adulto, con permiso del mentor. Si falta una medida, no se piden. Se pide la versión 1.2, no la 1.0 ni la 1.1 (decisión D8 de docs/especificacion.md)."),
+    e("revisar-pcb", "propuesta", "Revisar las placas al llegar, antes de soldar: grosor, masa, que entren en el carril y que no haya cortos",
+      "Revisar las placas antes de soldar", "Ricardo, Mikel", D(2027, 1, 22),
+      "El polímetro no pita entre GND y la batería, 5 V, 3,3 V y 12 V"),
+    e("placa-prueba", "propuesta", "Soldar una placa de prueba y encender los módulos sin el generador de alta tensión",
+      "Placa de prueba, sin alta tensión", "Ricardo, Mikel", D(2027, 1, 27), "Salen 5 V, 3,3 V y 12 V, y cada módulo responde"),
+    e("plan-b", "propuesta", "Plan B de las placas: si solo falla una pista, puentearla con un cable; si falla más, pedir la segunda tanda (último día)",
+      "Plan B: puentear o segunda tanda", f"Ricardo, {MENTOR}", D(2027, 1, 28), "Está decidido y, si hace falta, pedido",
+      extra="Después, en China es fiesta por el Año Nuevo. Las placas perforadas no son un plan B: no caben. Solo sirven para probar en la mesa."),
     # ---- Preguntar fechas oficiales desconocidas
     e("preg-fechas", "PREGUNTAR", "PREGUNTAR las fechas oficiales que aún no sabemos: plazo del CDR y día del lanzamiento de Madrid",
       "Preguntar fecha del CDR y del lanzamiento de Madrid", f"Pablo, {MENTOR}", D(2027, 1, 5),
@@ -84,10 +112,9 @@ EVENTOS = [
       "Hay respuesta escrita, o una fecha en que la darán. Si no, volver a preguntar",
       extra="Hito del manual del equipo (15 de enero). Si la respuesta es que no se puede volar con alta tensión, el CanSat vuela sin tapón de armado."),
     # ---- Compras y preparación
-    e("rev-lista", "propuesta", "Revisar la lista de materiales que salga con los esquemas", "Revisar la lista de materiales",
-      "Pablo, Ricardo", D(2027, 1, 5), "Cada pieza tiene modelo, precio, enlace y medidas",
-      extra="La lista de tareas dice «Al recibirla»: la lista de materiales ya existe (hardware/lista-de-materiales.csv), así que se propone revisarla ya."),
-    e("pedir-resto", "propuesta", "Pedir el resto: BME280, 2 radios Ra-02, segundo ESP32, GPS BN-220, microSD, batería, protección, conectores y placa perforada",
+    e("rev-lista", "propuesta", "Revisar la lista de materiales nueva, la de las placas a medida", "Revisar la lista de materiales",
+      "Pablo, Ricardo", D(2027, 1, 5), "Cada pieza tiene modelo, precio y enlace. Está decidido qué se hace con las que no tienen tienda"),
+    e("pedir-resto", "propuesta", "Pedir el resto con la lista de la compra: BME280, radios con adaptador para tierra, GPS BN-220, microSD, batería, protección, contactos, cable de 30 AWG, tuercas de ojo y silicona neutra",
       "Pedir el resto de piezas", "Pablo", D(2027, 1, 8), "Están en el presupuesto y, al llegar, se ha pesado cada pieza"),
     e("balanza", "propuesta", "Conseguir una balanza de 0,001 g, comprada o prestada", "Conseguir una balanza de 0,001 g",
       "Agustín", D(2027, 1, 8), "Está disponible. El empuje previsto es de solo 0,1-0,2 g"),
@@ -97,8 +124,9 @@ EVENTOS = [
       TODOS, D(2027, 1, 8), "Cada uno sabe explicar su parte y la de otro compañero"),
     e("sponsor", "propuesta", "Pedir patrocinio a la AMPA y a las empresas previstas (último día antes del 15 de enero)",
       "Pedir patrocinio (AMPA y empresas)", "Jaime", D(2027, 1, 14), "Cartas enviadas y respuestas guardadas, también los «no»"),
-    e("onshape", "propuesta", "Diseñar en Onshape el cuerpo, el hueco del propulsor y los soportes, con las medidas reales de las piezas",
-      "Diseñar en Onshape cuerpo, hueco y soportes", "Ricardo, Jorge", D(2027, 1, 15), "Todo cabe en 115 × 66 mm dentro del montaje virtual"),
+    e("onshape", "propuesta", "Repasar el modelo de Onshape con las medidas reales de las piezas. La primera, el generador",
+      "Repasar Onshape con medidas reales", "Ricardo, Jorge", D(2027, 1, 31), "Todo cabe en 115 × 66 mm dentro del montaje virtual",
+      extra="Se hace según llegan las piezas. Si el generador es mayor de lo previsto, hay que rehacer el núcleo."),
     # ---- Enero
     e("bme", "propuesta", "Probar el BME280 y comparar con un termómetro y con la presión de una estación meteorológica",
       "Probar el BME280", "Pablo, Mikel", D(2027, 1, 15), "Da datos estables y la diferencia está anotada"),
@@ -131,8 +159,8 @@ EVENTOS = [
       "Charla a 1.º y 2.º de ESO (todo febrero)", f"Jaime, {TODOS}", D(2027, 2, 1), "La charla está dada y la noticia, publicada",
       extra="La lista de tareas solo dice «Febrero». [PENDIENTE: fijar el día exacto con el instituto.] La charla del viento iónico se hace siempre con el mentor y con el protocolo de alta tensión.",
       fin=D(2027, 2, 28)),
-    e("soldar", "propuesta", "Soldar la electrónica en placa perforada siguiendo el esquema", "Soldar la electrónica", "Ricardo, Mikel", D(2027, 2, 10),
-      "Se han revisado todas las conexiones con el polímetro antes de poner la batería"),
+    e("soldar", "propuesta", "Soldar la electrónica en las dos placas a medida, siguiendo la guía de montaje", "Soldar la electrónica", "Ricardo, Mikel", D(2027, 2, 10),
+      "Se han revisado las conexiones y los cortos con el polímetro antes de poner la batería"),
     e("programa", "propuesta", "Cargar el programa de vuelo y ensayar cada estado", "Cargar el programa y ensayar estados", "Mikel", D(2027, 2, 14),
       "Espera, ascenso, descenso y aterrizaje cambian cuando deben"),
     e("seguros", "propuesta", "Comprobar los seguros del propulsor sin conectar el generador, con una bombilla o un LED en su lugar",
@@ -145,7 +173,7 @@ EVENTOS = [
       "Aguanta los 50 N que piden las bases y hay foto o vídeo"),
     e("empuje", "propuesta", "Medir empuje, corriente y tensión a presión normal, siempre con el mentor", "Medir empuje (con el mentor)",
       f"Agustín, {MENTOR}", D(2027, 2, 20), "Hay al menos 10 repeticiones y una gráfica con su error"),
-    e("vacio", "propuesta", "Repetir la medida en la campana de vacío entre 1.013 y 860 hPa, siempre con el mentor",
+    e("vacio", "propuesta", "Repetir la medida en la campana de vacío, desde la presión del día hasta unos 800 hPa, siempre con el mentor",
       "Medida en la campana de vacío (con el mentor)", f"Agustín, {MENTOR}", D(2027, 2, 28), "Tenemos empuje frente a densidad para comparar con la teoría"),
     e("viento", "propuesta", "Medir el efecto del viento con un ventilador a 9 m/s, con y sin conducto", "Efecto del viento (ventilador)",
       "Agustín, Ricardo", D(2027, 2, 28), "Sabemos cuánto cambia la corriente por el viento"),
@@ -236,7 +264,7 @@ def crear_ics():
     cal.add("calscale", "GREGORIAN")
     cal.add("x-wr-calname", NOMBRE)
     cal.add("x-wr-timezone", "Europe/Madrid")
-    sello = dt.datetime(2026, 12, 23, 12, 0, tzinfo=dt.timezone.utc)
+    sello = dt.datetime(2026, 12, 24, 12, 0, tzinfo=dt.timezone.utc)
     for n, ev in enumerate(sorted(EVENTOS, key=lambda x: (x["fecha"], x["clave"])), 1):
         v = Event()
         v.add("uid", f"{ev['clave']}-{ev['fecha'].isoformat()}@newton-cansat")
@@ -310,7 +338,7 @@ def crear_pdf(ruta):
             d += dt.timedelta(days=1)
 
     txt(10, 6, "Calendario del CanSat: enero a abril de 2027", 15, weight="bold")
-    txt(10, 14.5, "Equipo Newton_CanSat · IES Isaac Newton · CanSat Spain 2026-2027 · hecho el 23 de diciembre de 2026. "
+    txt(10, 14.5, "Equipo Newton_CanSat · IES Isaac Newton · CanSat Spain 2026-2027 · hecho el 24 de diciembre de 2026. "
         "Las fechas son PROPUESTAS del equipo salvo las marcadas OFICIAL.", 7.5, color="#444")
     # leyenda de colores
     x0 = 10
@@ -340,8 +368,10 @@ def crear_pdf(ruta):
                 if f in FESTIVOS:
                     txt(cx + cw - 0.6, cy + 0.6, "fest.", 4.5, color="#888", ha="right")
                 marcas = por_dia.get(f, [])
+                por_fila, letra = (2, 7.4) if len(marcas) <= 4 else (3, 5.0)   # con 5 o mas, tres por fila
                 for k, ev in enumerate(marcas):
-                    txt(cx + 0.7 + (k % 2) * 4.6, cy + 3.0 + (k // 2) * 2.9, str(numero[ev["clave"]]), 7.4,
+                    txt(cx + 0.7 + (k % por_fila) * (9.2 / por_fila if por_fila == 2 else 2.95), cy + 3.0 + (k // por_fila) * 2.9,
+                        str(numero[ev["clave"]]), letra,
                         color=COLOR[ev["kind"]], weight="bold")
     # leyenda numerada en tres columnas
     ly = my + 10 + 5 * ch + 4
@@ -354,7 +384,7 @@ def crear_pdf(ruta):
         if x["fin"]:
             fecha = f"{d.day}-{x['fin'].day} {MESES[x['fin'].month][:3]}"
         base = f"{numero[x['clave']]:>2} · {fecha} · {x['corto']} · {x['quien'].replace(MENTOR, 'Andrés').replace(TODOS, 'todos')}"
-        wrap = textwrap.wrap(base, 60, subsequent_indent="      ")
+        wrap = textwrap.wrap(base, 64, subsequent_indent="      ")
         lineas.append((x, wrap))
     total = sum(len(w) for _, w in lineas)
     por_col = -(-total // 3)
@@ -366,10 +396,10 @@ def crear_pdf(ruta):
             col += 1
             yy = ly
         for l in wrap:
-            txt(cx0 + col * paso, yy, l, 7.4, color=COLOR[x["kind"]])
-            yy += 3.7
+            txt(cx0 + col * paso, yy, l, 7.0, color=COLOR[x["kind"]])
+            yy += 3.45
         usadas += len(wrap)
-    fin_leyenda = ly + por_col * 3.7
+    fin_leyenda = ly + por_col * 3.45
     txt(10, max(fin_leyenda + 2.5, H - 24),
         "Además, cada semana (fechas propuestas por nosotros): reunión corta de revisión, los lunes (todos), e Instagram con el avance, los viernes (Jaime).",
         6.8, weight="bold")

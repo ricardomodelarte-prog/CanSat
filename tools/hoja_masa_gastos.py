@@ -37,7 +37,7 @@ MASA_CSV = RAIZ / "hardware/masa.csv"
 MATERIALES_CSV = RAIZ / "hardware/lista-de-materiales.csv"
 
 GRUPOS_MASA = {"Energia": "Energía", "Electronica": "Electrónica", "Alta tension": "Alta tensión",
-               "Propulsor": "Propulsor", "Estructura": "Estructura", "Recuperacion": "Recuperación"}
+               "Propulsor": "Propulsor", "Impreso en PLA": "Impreso en PLA", "Estructura": "Estructura", "Recuperacion": "Recuperación"}
 
 # Colores
 AZUL = "1F3A5F"
@@ -401,7 +401,7 @@ def hoja_instrucciones(wb, n_masa, n_gastos, comit):
         ("", ""),
         ("Masa", "t"),
         ("1. Cada pieza tiene tres valores: mínimo, previsto y máximo. Salen de hardware/masa.csv. Son cálculos y supuestos, "
-         "no medidas, salvo que el origen diga «Hoja de datos» o «Fabricante».", ""),
+         "no medidas, salvo que el origen diga «Hoja de datos» o «Fabricante». Las filas «De solucion-pcb-masa.csv» salen del modelo 3D.", ""),
         ("2. Cuando peséis una pieza de verdad, escribid su masa en gramos en la columna F («Pesado de verdad»). "
          "La hoja usa F; si está vacía, usa el valor previsto.", ""),
         ("3. Pesad con la balanza, en gramos, y anotad la pieza tal y como va en el CanSat (con cables y tornillos si los lleva). "
@@ -411,7 +411,7 @@ def hoja_instrucciones(wb, n_masa, n_gastos, comit):
          "es más realista que sumar todos los máximos, porque es raro que todas las piezas pesen lo máximo a la vez.", ""),
         ("", ""),
         ("Gastos", "t"),
-        ("1. Cada línea sale de hardware/lista-de-materiales.csv, con el precio con IVA leído el 23 de diciembre de 2026 "
+        ("1. Cada línea sale de hardware/lista-de-materiales.csv, con el precio con IVA leído el 23 y el 24 de diciembre de 2026 "
          "(sin envío ni IVA de importación). Las líneas con «¿Precio supuesto?» = sí son estimaciones, no ofertas. "
          "El modelo exacto y la nota de cada pieza están en hardware/lista-de-materiales.md.", ""),
         ("2. Cuando compréis algo, cambiad el Estado a «pedido» y, cuando llegue, a «recibido» (vacío = sin pedir). Escribid en "

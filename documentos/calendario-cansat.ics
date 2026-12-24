@@ -55,31 +55,57 @@ TZOFFSETTO:+0100
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-SUMMARY:ATRASADA (propuesta) · Pedir primero 2 ionizadores de 12 V\, el e
- levador a 12 V\, el ADS1115 y las resistencias de alta tensión — Pablo
+SUMMARY:propuesta · Hacer la primera compra\, con todo lo de DigiKey en u
+ n solo pedido (docs/primera-compra.md) — Pablo\, Ricardo
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+DTSTAMP:20261224T120000Z
+UID:compra-1-2026-12-27@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Pablo\, Ricardo.\nEst
+ á terminada cuando: Los cuatro pedidos están hechos y la fecha de llegad
+ a\, apuntada.\nPablo la prepara\, Ricardo la revisa y paga un adulto.\nFue
+ nte: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende sin el
+  mentor presente\, y en vuelo solo con permiso escrito de la organización
+ .
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Primera compra (paga un adulto)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Primera compra (paga un adulto)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:ATRASADA (propuesta) · Pedir los 2 ionizadores de 12 V y el eleva
+ dor ajustable MT3608\, que solo se usa en el taller — Pablo
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:pedir-1-2027-01-04@newton-cansat
 CATEGORIES:ATRASADA
 DESCRIPTION:ATRASADA: la lista de tareas la tenía para el 21 de diciembre
   de 2026 y no consta como hecha. Se ha puesto en la primera semana de ener
  o. Si ya está hecha\, borra este evento.\nResponsable: Pablo.\nEstá term
- inada cuando: Están pedidos. Son las piezas que pueden obligar a cambiar 
- el diseño.\nFuente: documentos/lista-de-tareas.md\nAlta tensión: nada se
-  enciende sin el mentor presente\, y en vuelo solo con permiso escrito de 
- la organización.
+ inada cuando: Están pedidos. El ionizador puede obligar a cambiar el dise
+ ño.\nEl ADS1115 y las resistencias de alta tensión van en la primera com
+ pra.\nFuente: documentos/lista-de-tareas.md\nAlta tensión: nada se encien
+ de sin el mentor presente\, y en vuelo solo con permiso escrito de la orga
+ nización.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Faltan 7 días: Pedir ionizadores\, elevador 12 V\, ADS1115 y 
- resistencias de AT
+DESCRIPTION:Faltan 7 días: Pedir 2 ionizadores y el MT3608 del taller
 TRIGGER:-P6DT15H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Falta 1 día: Pedir ionizadores\, elevador 12 V\, ADS1115 y re
- sistencias de AT
+DESCRIPTION:Falta 1 día: Pedir 2 ionizadores y el MT3608 del taller
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
@@ -89,7 +115,7 @@ SUMMARY:ATRASADA (propuesta) · Preguntar por escrito a la organización s
  és (mentor)\, Agustín
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:preg-hv-2027-01-04@newton-cansat
 CATEGORIES:ATRASADA
 DESCRIPTION:ATRASADA: la lista de tareas la tenía para el 21 de diciembre
@@ -119,7 +145,7 @@ SUMMARY:ATRASADA (propuesta) · Preguntar cómo será el lanzamiento de Ma
  ha y plazo del CDR — Andrés (mentor)\, Pablo
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:preg-lanz-2027-01-04@newton-cansat
 CATEGORIES:ATRASADA
 DESCRIPTION:ATRASADA: la lista de tareas la tenía para el 21 de diciembre
@@ -146,7 +172,7 @@ SUMMARY:ATRASADA (propuesta) · Comprobar si el instituto tiene campana de
   vacío y medir su interior — Agustín
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:campana-2027-01-05@newton-cansat
 CATEGORIES:ATRASADA
 DESCRIPTION:ATRASADA: la lista de tareas la tenía para el 22 de diciembre
@@ -173,7 +199,7 @@ SUMMARY:ATRASADA (propuesta) · Hacer inventario de lo que ya hay: placas
  \, sensores\, herramientas\, cables y filamento — Pablo
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:inventario-2027-01-05@newton-cansat
 CATEGORIES:ATRASADA
 DESCRIPTION:ATRASADA: la lista de tareas la tenía para el 22 de diciembre
@@ -201,7 +227,7 @@ SUMMARY:PREGUNTAR (oficial sin fecha) · las fechas oficiales que aún no
  s (mentor)
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:preg-fechas-2027-01-05@newton-cansat
 CATEGORIES:PREGUNTAR
 DESCRIPTION:TAREA DE PREGUNTAR: la fecha oficial todavía no se conoce\, a
@@ -240,21 +266,19 @@ TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:propuesta · Revisar la lista de materiales que salga con los esqu
- emas — Pablo\, Ricardo
+SUMMARY:propuesta · Revisar la lista de materiales nueva\, la de las plac
+ as a medida — Pablo\, Ricardo
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:rev-lista-2027-01-05@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
  on propuestas\, salvo las oficiales).\nResponsable: Pablo\, Ricardo.\nEst
- á terminada cuando: Cada pieza tiene modelo\, precio\, enlace y medidas.
- \nLa lista de tareas dice «Al recibirla»: la lista de materiales ya exis
- te (hardware/lista-de-materiales.csv)\, así que se propone revisarla ya.
- \nFuente: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende s
- in el mentor presente\, y en vuelo solo con permiso escrito de la organiza
- ción.
+ á terminada cuando: Cada pieza tiene modelo\, precio y enlace. Está deci
+ dido qué se hace con las que no tienen tienda.\nFuente: documentos/lista-
+ de-tareas.md\nAlta tensión: nada se enciende sin el mentor presente\, y e
+ n vuelo solo con permiso escrito de la organización.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -272,7 +296,7 @@ SUMMARY:ATRASADA (propuesta) · Enseñar la especificación aprobada a tod
  o el equipo y al mentor — Ricardo\, todo el equipo
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:espec-2027-01-07@newton-cansat
 CATEGORIES:ATRASADA
 DESCRIPTION:ATRASADA: la lista de tareas la tenía para el 18 de diciembre
@@ -301,7 +325,7 @@ SUMMARY:propuesta · Conseguir una balanza de 0\,001 g\, comprada o presta
  da — Agustín
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:balanza-2027-01-08@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -323,11 +347,36 @@ TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:propuesta · Mirar qué placa ESP32 hay en casa: marca\, modelo y 
+ conector USB — Ricardo
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+DTSTAMP:20261224T120000Z
+UID:esp32-2027-01-08@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Ricardo.\nEstá termin
+ ada cuando: Sabemos si es la Joy-it de 30 pines.\nFuente: documentos/lista
+ -de-tareas.md\nAlta tensión: nada se enciende sin el mentor presente\, y 
+ en vuelo solo con permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: ¿Qué ESP32 hay en casa?
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: ¿Qué ESP32 hay en casa?
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:propuesta · Estudiar la guía de componentes y contestar a sus pr
  eguntas — todo el equipo
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:guia-2027-01-08@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -353,7 +402,7 @@ SUMMARY:propuesta · Publicar en Instagram el avance de la semana (cada vi
  ernes) — Jaime
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:insta-2027-01-08@newton-cansat
 RRULE:FREQ=WEEKLY;UNTIL=20270430
 CATEGORIES:propuesta
@@ -372,12 +421,13 @@ TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:propuesta · Pedir el resto: BME280\, 2 radios Ra-02\, segundo ESP
- 32\, GPS BN-220\, microSD\, batería\, protección\, conectores y placa pe
- rforada — Pablo
+SUMMARY:propuesta · Pedir el resto con la lista de la compra: BME280\, ra
+ dios con adaptador para tierra\, GPS BN-220\, microSD\, batería\, protecc
+ ión\, contactos\, cable de 30 AWG\, tuercas de ojo y silicona neutra — 
+ Pablo
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:pedir-resto-2027-01-08@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -403,7 +453,7 @@ SUMMARY:propuesta · Comprar la tela ripstop\, el cordino y el mosquetón
  giratorio — Jorge
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:tela-2027-01-08@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -424,11 +474,36 @@ TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:propuesta · Recibir las piezas: comprobar el modelo\, marcar U2 y
+  U3 y pesar cada una — Pablo
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+DTSTAMP:20261224T120000Z
+UID:recibir-2027-01-11@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Pablo.\nEstá terminad
+ a cuando: Están todas y su masa está apuntada.\nFuente: documentos/lista
+ -de-tareas.md\nAlta tensión: nada se enciende sin el mentor presente\, y 
+ en vuelo solo con permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Recibir\, marcar y pesar las piezas
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Recibir\, marcar y pesar las piezas
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:propuesta · Hacer una reunión corta para revisar la lista de tar
  eas (cada lunes) — todo el equipo
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:reunion-2027-01-11@newton-cansat
 RRULE:FREQ=WEEKLY;UNTIL=20270430
 CATEGORIES:propuesta
@@ -449,11 +524,92 @@ TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:propuesta · Medir las piezas con la hoja de medidas\, tres veces 
+ cada una (como muy tarde) — Ricardo\, Mikel
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+DTSTAMP:20261224T120000Z
+UID:medir-2027-01-12@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Ricardo\, Mikel.\nEst
+ á terminada cuando: La hoja está rellena y firmada por los dos.\nFuente:
+  documentos/lista-de-tareas.md\nAlta tensión: nada se enciende sin el men
+ tor presente\, y en vuelo solo con permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Medir las piezas (hoja de medidas)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Medir las piezas (hoja de medidas)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Corregir los archivos de las placas si algo no cuadra
+  y hacer la prueba de papel a escala 1:1 (como muy tarde) — Ricardo\, Jo
+ rge
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+DTSTAMP:20261224T120000Z
+UID:papel-2027-01-13@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Ricardo\, Jorge.\nEst
+ á terminada cuando: El programa acaba en «BIEN»\, todas las piezas entr
+ an sin forzar y hay fotos.\nFuente: documentos/lista-de-tareas.md\nAlta te
+ nsión: nada se enciende sin el mentor presente\, y en vuelo solo con perm
+ iso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Corregir la PCB y prueba de papel 1:1
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Corregir la PCB y prueba de papel 1:1
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Decidir si se piden las placas y\, si todo cuadra\, p
+ edirlas con envío rápido (último día) — Ricardo\, Pablo\, Andrés (m
+ entor)
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+DTSTAMP:20261224T120000Z
+UID:pedir-pcb-2027-01-14@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Ricardo\, Pablo\, Andr
+ és (mentor).\nEstá terminada cuando: La decisión está escrita. Si se p
+ iden\, hay número de pedido y fecha de entrega.\nPaga un adulto\, con per
+ miso del mentor. Si falta una medida\, no se piden. Se pide la versión 1.
+ 2\, no la 1.0 ni la 1.1 (decisión D8 de docs/especificacion.md).\nFuente:
+  documentos/lista-de-tareas.md\nAlta tensión: nada se enciende sin el men
+ tor presente\, y en vuelo solo con permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Último día para pedir las placas
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Último día para pedir las placas
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:propuesta · Pedir patrocinio a la AMPA y a las empresas previstas
   (último día antes del 15 de enero) — Jaime
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:sponsor-2027-01-14@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -479,7 +635,7 @@ SUMMARY:propuesta · Probar el BME280 y comparar con un termómetro y con
  la presión de una estación meteorológica — Pablo\, Mikel
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:bme-2027-01-15@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -500,38 +656,11 @@ TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:propuesta · Diseñar en Onshape el cuerpo\, el hueco del propulso
- r y los soportes\, con las medidas reales de las piezas — Ricardo\, Jorg
- e
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-DTSTAMP:20261223T120000Z
-UID:onshape-2027-01-15@newton-cansat
-CATEGORIES:propuesta
-DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
- on propuestas\, salvo las oficiales).\nResponsable: Ricardo\, Jorge.\nEst
- á terminada cuando: Todo cabe en 115 × 66 mm dentro del montaje virtual.
- \nFuente: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende s
- in el mentor presente\, y en vuelo solo con permiso escrito de la organiza
- ción.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Faltan 7 días: Diseñar en Onshape cuerpo\, hueco y soportes
-TRIGGER:-P6DT15H
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Falta 1 día: Diseñar en Onshape cuerpo\, hueco y soportes
-TRIGGER:-PT15H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 SUMMARY:propuesta · Acordar con el mentor el protocolo de alta tensión (
  antes de la primera prueba) — Agustín\, Andrés (mentor)
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:proto-at-2027-01-15@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -559,7 +688,7 @@ SUMMARY:propuesta · Mirar si la organización ha respondido (alta tensió
  n y fechas) o cuándo lo hará — Pablo\, Andrés (mentor)
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:resp-org-2027-01-15@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -586,7 +715,7 @@ BEGIN:VEVENT
 SUMMARY:propuesta · Probar el GPS al aire libre — Mikel
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:gps-2027-01-18@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -612,7 +741,7 @@ SUMMARY:propuesta · Probar la microSD escribiendo 50 medidas por segundo
  — Mikel
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:sd-2027-01-18@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -637,7 +766,7 @@ SUMMARY:propuesta (hito) · sabemos si el ionizador sirve — todo el equi
  po
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:hito-ioniz-2027-01-20@newton-cansat
 CATEGORIES:HITO
 DESCRIPTION:PROPUESTA del equipo (hito del plan)\, no una fecha oficial.\n
@@ -661,7 +790,7 @@ SUMMARY:propuesta · Medir el ionizador a 9\, 10\, 11 y 12 V durante 5 min
  utos\, siempre con el mentor — Agustín\, Ricardo\, Andrés (mentor)
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:ioniz-2027-01-20@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -687,7 +816,7 @@ SUMMARY:propuesta · Comprobar la polaridad y por dónde vuelve la corrien
  te de alta tensión — Agustín\, Andrés (mentor)
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:polar-2027-01-20@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -709,11 +838,38 @@ TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:propuesta · Imprimir la prueba de carril y probarla con el mango 
+ de dos brocas\, antes de imprimir el núcleo (como muy tarde) — Ricardo
+ \, Jorge
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+DTSTAMP:20261224T120000Z
+UID:carril-2027-01-22@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Ricardo\, Jorge.\nEst
+ á terminada cuando: Entra el mango de 1\,2 mm y no entra el de 1\,6.\nFue
+ nte: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende sin el
+  mentor presente\, y en vuelo solo con permiso escrito de la organización
+ .
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Prueba de carril impresa
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Prueba de carril impresa
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:propuesta · Enviar datos por radio de un ESP32 a otro — Mikel\,
   Pablo
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:radio-2027-01-22@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -735,11 +891,92 @@ TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:propuesta · Revisar las placas al llegar\, antes de soldar: groso
+ r\, masa\, que entren en el carril y que no haya cortos — Ricardo\, Mike
+ l
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+DTSTAMP:20261224T120000Z
+UID:revisar-pcb-2027-01-22@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Ricardo\, Mikel.\nEst
+ á terminada cuando: El polímetro no pita entre GND y la batería\, 5 V\,
+  3\,3 V y 12 V.\nFuente: documentos/lista-de-tareas.md\nAlta tensión: nad
+ a se enciende sin el mentor presente\, y en vuelo solo con permiso escrito
+  de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Revisar las placas antes de soldar
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Revisar las placas antes de soldar
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Soldar una placa de prueba y encender los módulos si
+ n el generador de alta tensión — Ricardo\, Mikel
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+DTSTAMP:20261224T120000Z
+UID:placa-prueba-2027-01-27@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Ricardo\, Mikel.\nEst
+ á terminada cuando: Salen 5 V\, 3\,3 V y 12 V\, y cada módulo responde.
+ \nFuente: documentos/lista-de-tareas.md\nAlta tensión: nada se enciende s
+ in el mentor presente\, y en vuelo solo con permiso escrito de la organiza
+ ción.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Placa de prueba\, sin alta tensión
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Placa de prueba\, sin alta tensión
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:propuesta · Plan B de las placas: si solo falla una pista\, puent
+ earla con un cable\; si falla más\, pedir la segunda tanda (último día)
+  — Ricardo\, Andrés (mentor)
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+DTSTAMP:20261224T120000Z
+UID:plan-b-2027-01-28@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Ricardo\, Andrés (men
+ tor).\nEstá terminada cuando: Está decidido y\, si hace falta\, pedido.
+ \nDespués\, en China es fiesta por el Año Nuevo. Las placas perforadas n
+ o son un plan B: no caben. Solo sirven para probar en la mesa.\nFuente: do
+ cumentos/lista-de-tareas.md\nAlta tensión: nada se enciende sin el mentor
+  presente\, y en vuelo solo con permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Plan B: puentear o segunda tanda
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Plan B: puentear o segunda tanda
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:propuesta (hito) · todos los módulos funcionan por separado — 
  todo el equipo
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:hito-modulos-2027-01-31@newton-cansat
 CATEGORIES:HITO
 DESCRIPTION:PROPUESTA del equipo (hito del plan)\, no una fecha oficial.\n
@@ -759,11 +996,38 @@ TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:propuesta · Repasar el modelo de Onshape con las medidas reales d
+ e las piezas. La primera\, el generador — Ricardo\, Jorge
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+DTSTAMP:20261224T120000Z
+UID:onshape-2027-01-31@newton-cansat
+CATEGORIES:propuesta
+DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
+ on propuestas\, salvo las oficiales).\nResponsable: Ricardo\, Jorge.\nEst
+ á terminada cuando: Todo cabe en 115 × 66 mm dentro del montaje virtual.
+ \nSe hace según llegan las piezas. Si el generador es mayor de lo previst
+ o\, hay que rehacer el núcleo.\nFuente: documentos/lista-de-tareas.md\nAl
+ ta tensión: nada se enciende sin el mentor presente\, y en vuelo solo con
+  permiso escrito de la organización.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltan 7 días: Repasar Onshape con medidas reales
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Falta 1 día: Repasar Onshape con medidas reales
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:propuesta · Calcular\, cortar y coser el primer paracaídas — J
  orge
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:paracaidas-2027-01-31@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -789,7 +1053,7 @@ SUMMARY:propuesta · Montar el propulsor en el soporte de pruebas y fijar
  gustín\, Andrés (mentor)
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:propulsor-2027-01-31@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -816,7 +1080,7 @@ BEGIN:VEVENT
 SUMMARY:propuesta · Construir la antena Yagi de tierra — Jaime\, Jorge
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:yagi-2027-01-31@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -842,7 +1106,7 @@ SUMMARY:propuesta · Dar la charla a 1.º y 2.º de ESO y publicar la noti
  cia en la web del instituto (durante febrero) — Jaime\, todo el equipo
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270301
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:charla-2027-02-01@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -866,19 +1130,19 @@ TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:propuesta · Soldar la electrónica en placa perforada siguiendo e
- l esquema — Ricardo\, Mikel
+SUMMARY:propuesta · Soldar la electrónica en las dos placas a medida\, s
+ iguiendo la guía de montaje — Ricardo\, Mikel
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:soldar-2027-02-10@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
  on propuestas\, salvo las oficiales).\nResponsable: Ricardo\, Mikel.\nEst
- á terminada cuando: Se han revisado todas las conexiones con el polímetr
- o antes de poner la batería.\nFuente: documentos/lista-de-tareas.md\nAlta
-  tensión: nada se enciende sin el mentor presente\, y en vuelo solo con p
- ermiso escrito de la organización.
+ á terminada cuando: Se han revisado las conexiones y los cortos con el po
+ límetro antes de poner la batería.\nFuente: documentos/lista-de-tareas.m
+ d\nAlta tensión: nada se enciende sin el mentor presente\, y en vuelo sol
+ o con permiso escrito de la organización.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -896,7 +1160,7 @@ SUMMARY:propuesta · Cargar el programa de vuelo y ensayar cada estado —
   Mikel
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:programa-2027-02-14@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -922,7 +1186,7 @@ SUMMARY:propuesta · Comprobar los seguros del propulsor sin conectar el g
  enerador\, con una bombilla o un LED en su lugar — Agustín\, Mikel
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:seguros-2027-02-14@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -948,7 +1212,7 @@ SUMMARY:propuesta · Imprimir la estructura y montar todo — Ricardo\, Jo
  rge
 DTSTART;VALUE=DATE:20270217
 DTEND;VALUE=DATE:20270218
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:imprimir-2027-02-17@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -973,7 +1237,7 @@ SUMMARY:propuesta · Probar la caída desde un lugar alto y seguro\, con u
  n peso igual al CanSat — Jorge\, Andrés (mentor)
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:caida-2027-02-20@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -998,7 +1262,7 @@ BEGIN:VEVENT
 SUMMARY:propuesta · Colgar 5\,1 kg de la unión del paracaídas — Jorge
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:colgar-2027-02-20@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -1023,7 +1287,7 @@ SUMMARY:propuesta · Medir empuje\, corriente y tensión a presión normal
  \, siempre con el mentor — Agustín\, Andrés (mentor)
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:empuje-2027-02-20@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -1049,7 +1313,7 @@ SUMMARY:propuesta (hito) · CanSat completo montado y empuje medido en tie
  rra — todo el equipo
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:hito-completo-2027-02-28@newton-cansat
 CATEGORIES:HITO
 DESCRIPTION:PROPUESTA del equipo (hito del plan)\, no una fecha oficial.\n
@@ -1073,7 +1337,7 @@ SUMMARY:propuesta · Comparar la radio y los sensores con el propulsor enc
  endido y apagado — Mikel
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:radio-hv-2027-02-28@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -1094,11 +1358,12 @@ TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-SUMMARY:propuesta · Repetir la medida en la campana de vacío entre 1.013
-  y 860 hPa\, siempre con el mentor — Agustín\, Andrés (mentor)
+SUMMARY:propuesta · Repetir la medida en la campana de vacío\, desde la 
+ presión del día hasta unos 800 hPa\, siempre con el mentor — Agustín
+ \, Andrés (mentor)
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:vacio-2027-02-28@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -1124,7 +1389,7 @@ SUMMARY:propuesta · Medir el efecto del viento con un ventilador a 9 m/s
  \, con y sin conducto — Agustín\, Ricardo
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:viento-2027-02-28@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -1150,7 +1415,7 @@ SUMMARY:propuesta · Tener el CanSat encendido 4 horas seguidas — Mikel
  \, Pablo
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:cuatro-h-2027-03-05@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -1176,7 +1441,7 @@ SUMMARY:propuesta · Probar el alcance de la radio en campo abierto — Mi
  kel\, Jaime
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:alcance-2027-03-07@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -1202,7 +1467,7 @@ SUMMARY:propuesta · Comprobar que la estructura aguanta 20 g con un méto
  do acordado con el mentor — Ricardo\, Andrés (mentor)
 DTSTART;VALUE=DATE:20270310
 DTEND;VALUE=DATE:20270311
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:veinte-g-2027-03-10@newton-cansat
 CATEGORIES:propuesta
 DESCRIPTION:PROPUESTA del equipo (la lista de tareas dice que sus fechas s
@@ -1228,7 +1493,7 @@ SUMMARY:OFICIAL · límite del informe previo al lanzamiento (PLR)\, solo
  si pasamos a la fase nacional — Pablo
 DTSTART;TZID=Europe/Madrid:20270430T230000
 DTEND;TZID=Europe/Madrid:20270430T235900
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:plr-2027-04-30@newton-cansat
 CATEGORIES:OFICIAL
 DESCRIPTION:FECHA OFICIAL (de las bases).\nResponsable: Pablo.\nFecha ofic
@@ -1255,7 +1520,7 @@ SUMMARY:OFICIAL · final nacional de CanSat Spain en Granada (12 y 13 de m
  ayo)\, solo si pasamos — todo el equipo
 DTSTART;VALUE=DATE:20270512
 DTEND;VALUE=DATE:20270514
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:nacional-2027-05-12@newton-cansat
 CATEGORIES:OFICIAL
 DESCRIPTION:FECHA OFICIAL (de las bases).\nResponsable: todo el equipo.\nF
@@ -1280,7 +1545,7 @@ SUMMARY:OFICIAL · cumbre de ingeniería espacial CanSat en ESTEC (30 de j
  unio a 2 de julio)\, solo el equipo ganador — todo el equipo
 DTSTART;VALUE=DATE:20270630
 DTEND;VALUE=DATE:20270703
-DTSTAMP:20261223T120000Z
+DTSTAMP:20261224T120000Z
 UID:estec-2027-06-30@newton-cansat
 CATEGORIES:OFICIAL
 DESCRIPTION:FECHA OFICIAL (de las bases).\nResponsable: todo el equipo.\nF

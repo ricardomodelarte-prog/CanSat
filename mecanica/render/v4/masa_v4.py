@@ -25,7 +25,7 @@ def lineas(P, W, L, H, S):
     ad = lambda g, n, a, b, c, o: out.append([g, n, round(a, 1), round(b, 1), round(c, 1), o])
     # lo que no cambia: de masa.csv
     for f in csv.DictReader((RAIZ / "hardware/masa.csv").open(encoding="utf-8-sig"), delimiter=";"):
-        if not any(f["pieza"].startswith(v) for v in VIEJO):
+        if not any(f["pieza"].startswith(v) for v in VIEJO) and "solucion-pcb-masa.csv" not in f["origen"]:      # esas filas salieron de aquí
             ad(f["grupo"], f["pieza"], *(float(f[k]) for k in ("min_g", "nominal_g", "max_g")), "masa.csv")
     for s in S:
         if s.tipo == "impresa":

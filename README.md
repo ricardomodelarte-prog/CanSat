@@ -90,10 +90,10 @@ Esto es lo que se ha comprobado de verdad (diciembre de 2026) y lo que no.
 
 **Comprobado en el ordenador:**
 
-- Esquemas de KiCad 10 en `hardware/`, con PDF ([`cansat.pdf`](hardware/cansat.pdf), 5 hojas, y [`tierra.pdf`](hardware/tierra.pdf)). La comprobación eléctrica (ERC) de KiCad 10.0.9 da 0 errores y 0 avisos en los dos, y las conexiones coinciden con `hardware/redes_previstas.json` (251 pines del CanSat y 45 de tierra).
+- Esquemas de KiCad 10 en `hardware/`, con PDF ([`cansat.pdf`](hardware/cansat.pdf), 5 hojas, y [`tierra.pdf`](hardware/tierra.pdf)). La comprobación eléctrica (ERC) de KiCad 10.0.9 da 0 errores y 0 avisos en los dos, y las conexiones coinciden con `hardware/redes_previstas.json` (250 pines del CanSat y 45 de tierra).
 - Compilan con arduino-cli 1.6.1 y la plataforma esp32 4.0.0 para `esp32:esp32:esp32doit-devkit-v1`: `firmware/cansat` (programa de vuelo, 35 % de la memoria), `firmware/ground` (receptor de tierra, 27 %) y las pruebas `firmware/tests/01_i2c` a `09_propulsor_banco`.
 - Tests: `firmware/tests_pc/test_logica.cpp` (92 comprobaciones, 0 fallos, en el ordenador) y `ground-station/tests` (24 tests de pytest, todos pasan).
-- Masa calculada, con placas de 1,6 mm: **329 g** (294 g si todo sale en su mínimo; 339 g lo peor razonable; las bases piden 300-350 g). **Si todas las piezas saliesen en su máximo serían 376 g, y eso pasa del límite**: hay que pesar cada pieza al recibirla. Las placas serán de 1,0 mm y quitan unos 7 g; la cifra definitiva está pendiente ([especificación](docs/especificacion.md#reparto-de-masa-est)).
+- Masa calculada, con las placas de 1,0 mm: **322 g** (288 g si todo sale en su mínimo; 332 g lo peor razonable; las bases piden 300-350 g). **Si todas las piezas saliesen en su máximo serían 369 g, y eso pasa del límite**: hay que pesar cada pieza al recibirla ([especificación](docs/especificacion.md#reparto-de-masa-est)).
 - Coste calculado de lo que vuela: **392,39 €**, sin envíos (el límite es de 500 €). Está en la [lista de materiales](hardware/lista-de-materiales.md).
 
 **Todavía NO se ha hecho:**

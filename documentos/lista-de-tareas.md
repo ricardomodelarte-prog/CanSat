@@ -2,13 +2,13 @@
 
 Actualizada el 24 de diciembre de 2026\. El PDR ya está entregado. El diseño está aprobado. Ricardo ha decidido que el CanSat lleve **dos placas a medida (PCB)**. Lo siguiente es comprar y medir las piezas que hacen falta para encargarlas, resolver las dudas que podrían cambiar el diseño y probar el generador de alta tensión.
 
-**Esta copia del repositorio va por delante** del documento de Drive y del PDF, que son del 18 de diciembre y no tienen las tareas de las placas.
+**Esta copia del repositorio va por delante** del documento de Drive, que es del 18 de diciembre y no tiene las tareas de las placas.
 
 Los responsables salen del reparto del PDR. Las fechas son una propuesta, salvo las que se indican como oficiales. Cuando terminéis una tarea, cambiad ☐ por ☑.
 
 ## **Lo urgente: las dos placas a medida**
 
-Una placa a medida es barata, pero si un agujero está mal hay que encargarla otra vez: unos 38 € y una semana. Por eso **primero se miden las piezas y después se pide**. **No se piden ni la versión 1.0 ni la 1.1**: Ricardo ha elegido placas más finas, que pesan menos, y se prepara la 1.2 ([decisión D8](../docs/especificacion.md#decisions-log)). Los modelos, precios y pasos están en la [primera compra](../docs/primera-compra.md).
+Una placa a medida es barata, pero si un agujero está mal hay que encargarla otra vez: unos 38 € y una semana. Por eso **primero se miden las piezas y después se pide**. **No se piden ni la versión 1.0 ni la 1.1**: Ricardo ha elegido placas más finas, que pesan menos. **La buena es la 1.2** ([decisión D8](../docs/especificacion.md#decisions-log)). Los modelos, precios y pasos están en la [primera compra](../docs/primera-compra.md).
 
 |  | Tarea | Quién | Fecha buena | Como muy tarde | Está terminada cuando |
 | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -18,6 +18,7 @@ Una placa a medida es barata, pero si un agujero está mal hay que encargarla ot
 | ☐ | Medir las piezas con la [hoja de medidas](imprimir/hoja-de-medidas-pcb.pdf), tres veces cada una | Ricardo y Mikel | 8 ene | **12 ene** | La hoja está rellena y firmada por los dos |
 | ☐ | Corregir la versión 1.2 si algo no cuadra y repetir las comprobaciones | Ricardo | 9 ene | 13 ene | El programa acaba en «BIEN» |
 | ☐ | Hacer la prueba de papel a escala 1:1: pinchar las piezas en las placas impresas | Ricardo y Jorge | 10 ene | **13 ene** | Todas las piezas entran sin forzar y coinciden los nombres de los pines. Hay fotos |
+| ☐ | Imprimir la [prueba de carril](../mecanica/render/v4-pcb/prueba-de-carril.stl) (media hora) y probarla con el mango de dos brocas. Se hace antes de imprimir el núcleo | Ricardo y Jorge | 13 ene | 22 ene | Entra el mango de 1,2 mm y no entra el de 1,6 |
 | ☐ | Decidir si se piden las placas | Ricardo y mentor | 11 ene | **14 ene** | La decisión está escrita. Si falta una medida, no se pide |
 | ☐ | Pedir las placas con envío rápido (unos 38 €) | Ricardo prepara el pedido y Pablo lo apunta en el presupuesto; paga un adulto, con permiso del mentor | 11 ene | **14 ene** | Hay número de pedido y fecha de entrega |
 | ☐ | Revisar las placas al llegar, **antes de soldar**: grosor, masa, que entren en el carril y que no haya cortos | Ricardo y Mikel | 20 ene | 22 ene | El polímetro no pita entre GND y la batería, 5 V, 3,3 V y 12 V. El grosor es el de la especificación, con un 10 % de margen |
@@ -85,7 +86,7 @@ No nos consta si están hechas. Si alguna lo está, marcadla.
 
 |  | Tarea | Quién | Fecha | Está terminada cuando |
 | :---- | :---- | :---- | :---- | :---- |
-| ☐ | Soldar la electrónica en las dos placas a medida, siguiendo la guía de montaje. Antes, [PENDIENTE: actualizar la guía con las placas 1.1] | Ricardo y Mikel | 10 feb | Se han revisado las conexiones y los cortos con el polímetro antes de poner la batería |
+| ☐ | Soldar la electrónica en las dos placas a medida, siguiendo la [guía de montaje](../docs/guia-de-montaje.md) | Ricardo y Mikel | 10 feb | Se han revisado las conexiones y los cortos con el polímetro antes de poner la batería |
 | ☐ | Cargar el programa de vuelo y ensayar cada estado | Mikel | 14 feb | Espera, ascenso, descenso y aterrizaje cambian cuando deben |
 | ☐ | Comprobar los seguros del propulsor sin conectar el generador, con una bombilla o un LED en su lugar | Agustín y Mikel | 14 feb | Cada seguro, por separado, impide el encendido |
 | ☐ | Imprimir la estructura y montar todo | Ricardo y Jorge | 17 feb | Cabe y pesa entre 300 y 350 g con paracaídas |
@@ -156,7 +157,7 @@ La organización puede pedir evidencias de los requisitos. Guardad la foto, el v
 | El ionizador no llega a 6 kV o su tensión varía demasiado | Probamos otro módulo comercial de tensión continua antes de seguir con la estructura |
 | La suelta es a unos 100 m | Usamos ciclos de 1 segundo. El vuelo demuestra que el propulsor funciona y la campana de vacío comprueba la hipótesis |
 | No hay campana de vacío | Preguntamos a una universidad o a otro instituto |
-| El CanSat pesa más de 350 g (calculamos 329 g, y 376 si todo sale en su máximo; las placas finas quitan unos 7 g) | Batería 18500, que quita unos 13 g. No basta para el peor caso: por eso se pesa cada pieza al llegar |
+| El CanSat pesa más de 350 g (calculamos 322 g, y 369 si todo sale en su máximo) | Batería 18500, que quita unos 13 g. No basta para el peor caso: por eso se pesa cada pieza al llegar |
 | Las piezas no están medidas el 12 de enero | No pedimos a ciegas: esperamos y soldamos más tarde |
 | Las placas llegan mal | Una pista se puentea con un cable. Si hay más fallos, segunda tanda, como muy tarde el 28 de enero: unos 38 € y una semana |
 

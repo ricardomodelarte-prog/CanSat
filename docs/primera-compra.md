@@ -2,7 +2,7 @@
 
 Hoja corta del 24 de diciembre de 2026. **No hay nada comprado ni medido.** Los precios, las existencias y los plazos están leídos hoy en cada tienda, salvo donde se dice otra cosa.
 
-> **⛔ No se piden ni la PCB v1.0 ni la v1.1.** La v1.0 tenía mal las huellas de U2, U3, U4 y U5. La v1.1 las corrige, pero Ricardo ha elegido placas más finas ([D8](especificacion.md#decisions-log)) y se prepara la **v1.2**. Estas piezas se compran para medirlas y comprobar esa versión **antes** de encargarla.
+> **⛔ No se piden ni la PCB v1.0 ni la v1.1.** La v1.0 tenía mal las huellas de U2, U3, U4 y U5. La v1.1 las corrige, pero es de 1,6 mm, y Ricardo ha elegido placas más finas ([D8](especificacion.md#decisions-log)). La buena es la **v1.2**. Estas piezas se compran para medirlas **antes** de encargarla.
 
 **Corregido el mismo día 24:** U4 (las medidas de antes estaban mal), U5 (ya está decidida: se compra), el latiguillo de antena (faltaba) y la lista de DigiKey, para pagar un solo envío.
 
