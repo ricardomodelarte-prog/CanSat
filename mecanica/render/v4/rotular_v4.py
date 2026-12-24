@@ -8,6 +8,28 @@ from piezas_v4 import AQUI
 import rotular
 
 
+def rotular_uno(j):
+    """En las imágenes apaisadas, la nota va debajo del título y en una columna estrecha: así no pisa el dibujo."""
+    D = json.load(j.open(encoding="utf-8"))
+    im = Image.open(j.with_suffix(".png"))
+    if im.width <= im.height:
+        rotular.rotular(j)
+        return marcas(j)
+    k = j.with_name("_" + j.name)
+    im.save(k.with_suffix(".png"), compress_level=1)
+    k.write_text(json.dumps(dict(D, notas=[]), ensure_ascii=False), encoding="utf-8")
+    rotular.rotular(k)
+    k.unlink()
+    k.with_suffix(".png").unlink()
+    im = Image.open(D["destino"]).convert("RGB")
+    d = ImageDraw.Draw(im)
+    e = im.width / 3840
+    f = rotular.letra(int(38 * e))
+    for i, l in enumerate(x for n in D["notas"] for x in rotular.partir(d, n, f, 1250 * e)):
+        d.text((70 * e, (168 + 50 * i) * e), l, font=f, fill=(60, 66, 78))
+    im.save(D["destino"], compress_level=6)
+
+
 def marcas(j):
     D = json.load(j.open(encoding="utf-8"))
     if not D.get("marcas"):
@@ -31,7 +53,6 @@ def marcas(j):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     rotular.AQUI = AQUI.parents[2]
-    for j in sorted((AQUI / "salida/crudas").glob("*.json")):
+    for j in sorted((AQUI / "salida/crudas").glob("[0-9]*.json")):
         if j.with_suffix(".png").exists() and (len(sys.argv) < 2 or any(j.stem.startswith(a) for a in sys.argv[1:])):
-            rotular.rotular(j)
-            marcas(j)
+            rotular_uno(j)

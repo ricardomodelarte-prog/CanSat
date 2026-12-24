@@ -1,0 +1,2 @@
+-r ../requisitos.txt
+pyamg==5.4.1

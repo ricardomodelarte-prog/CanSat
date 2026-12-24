@@ -40,7 +40,7 @@ def v2():
     translucido(CASA, alfa=.015)
     translucido(("Núcleo", "Tapa de la caja de alta tensión"), "7fa6e0", .12)
     quita(lambda m: m["ref"] == "Brida del paracaídas")
-    vista("02-interior-transparente", -48, 9, (0, 0, 68), 160, H4, titulo="Interior con el cuerpo transparente: lado de la placa B y la batería", notas=[PROPUESTA], etiquetas=[
+    vista("02-interior-transparente", -48, 9, (0, 0, 68), 160, H4, titulo="Interior: lado de la placa B y la batería", notas=[PROPUESTA], etiquetas=[
         e("Varilla M3 de acero", "Varilla M3 -y", d=(0, -1, -2)), e("Placa B: alimentación y medida", "Placa B", d=(-20, -1, 20)), e("U3 Elevador de 12 V", "U3"), e("U7 ADS1115", "U7"), e("Q1 y Q2 (IPAK)", "Q1"), e("F1 Fusible rearmable", "F1"),
         e("Batería 18650", "BT1", d=(6, -5, 20)), e("U6 BME280", "U6"), e("U1 Protección", "U1"), e("Separador", "Separador", d=(18, -25, 0)), e("Base del conducto", "Base del conducto", d=(18, -25, -14)), e("Tuerca de ojo", "Tuerca de ojo -y"),
         e("J1 Tapón de armado", "J1", d=(0, 0, 2)), ("Núcleo (de una pieza)", (27, -19, 58), ())])
@@ -64,7 +64,7 @@ def v3():
     quita(lambda m: m["ref"] == "Brida del paracaídas")
     vista("04-corte-por-el-eje", -90, 6, (0, 0, 68), 160, H4, titulo="Corte por el eje: caja de alta tensión y batería", notas=["Se ha quitado la mitad de delante de todas las piezas. " + PROPUESTA], etiquetas=[
         e("Cuerpo (funda)", "Cuerpo (funda)", d=(32, -14, -6)), ("Tapa superior", (-10, 0, 112), ()), e("Batería 18650", "BT1", d=(0, -4, 0)), e("Contacto +", "Contacto +"), e("Contacto - (tira de níquel)", "Contacto -"), e("U10 Generador", "U10", d=(0, -5, 0)),
-        e("Canal de R30 y R31", "R30"), e("3 mm de PLA macizo", "Núcleo", d=(-10, -7, -9)), e("R33 a R35", "R34"), e("W44 y su enchufe", "W44", d=(0, 0, -8)), e("Hilo de nicrom", "Hilo X1", d=(0, 9, 0)), e("Anillo de aluminio", "Anillo X1", d=(20, 0, 0)),
+        e("Canal de R30 y R31", "R30"), ("3 mm de PLA macizo", (-22.9, 0, 66), ()), e("R33 a R35", "R34"), e("W44 y su enchufe", "W44", d=(0, 0, -8)), ("Hilo de nicrom", (-8, 9, 21.9), ()), e("Anillo de aluminio", "Anillo X1", d=(20, 0, 0)),
         e("Base con laberinto", "Base del conducto", d=(-29, 0, -4)), e("U8 microSD y U9 GPS", "U9"), e("U6 BME280", "U6"), e("U1 Protección", "U1"), e("Separador", "Separador", d=(12, 0, 0))])
 
 
@@ -91,8 +91,8 @@ def v5():
     translucido(("Tapa superior", "Separador", "Base del conducto"), "f0b060", .16)
     vista("06-varillas-y-enganche", -28, 14, (0, 0, 79), 214, V4, titulo="Varillas y enganche", notas=[
         "Las dos varillas van unidas a GND con un terminal y un cable cada una (W50 y W51). La brida se dibuja plegada: abierta, cada rama mide 150 mm o más. " + PROPUESTA], etiquetas=[
-        e("Brida del paracaídas (plegada)", "Brida del paracaídas", d=(0, -10, 0)), e("Tuerca de ojo M3 (DIN 582)", "Tuerca de ojo -y"), ("Orejas del cuerpo", (7, -29, 115), ()), e("Varilla M3 de acero", "Varilla M3 -y", d=(0, 0, 18)), e("Varilla M3 de acero", "Varilla M3 +y", d=(0, 0, 25)),
-        e("Terminal de masa", "Terminal de masa -y"), ("Tuerca sobre el separador", (0, -28.7, 44.8), ("Tuercas M3 -y",)), ("Tuerca de abajo", (0, -28.7, 1.4), ("Tuercas M3 -y",)), ("Separador", (22, -20, 41.5), ()),
+        e("Brida del paracaídas (plegada)", "Brida del paracaídas", d=(0, -10, 0)), e("Tuerca de ojo", "Tuerca de ojo +y", d=(0, 3, 0)), ("Orejas del cuerpo", (7, -29, 115), ()), e("Varilla M3 de acero", "Varilla M3 -y", d=(0, 0, 18)), e("Varilla M3 de acero", "Varilla M3 +y", d=(0, 0, 25)),
+        e("Terminal de masa", "Terminal de masa -y"), ("Tuerca de en medio", (0, 28.7, 44.8), ("Tuercas M3 +y",)), ("Tuerca de abajo", (0, -28.7, 1.4), ("Tuercas M3 -y",)), ("Separador", (22, -20, 41.5), ()),
         ("Columna aislante", (3, -32, 22), ()), ("Base del conducto", (26, -18, 3), ()), ("Tapa superior", (24, -16, 112), ())])
 
 
@@ -107,7 +107,7 @@ def placa(k, delante):
     nombre = f"{n}-placa-{k}-{'componentes' if delante else 'soldaduras'}"
     vista(nombre, 90 * s * (1 if delante else -1), 0, (0, s * 17, 73.6), 72, (3400, 3840), orto=True, titulo=f"Placa {k}: {cara}", notas=[
         "20 × 24 agujeros (50,8 × 61 mm), paso de 2,54 mm. Columnas de 0 a 19 y filas de 0 a 23, como en solucion-puentes.csv. " +
-        ("Los hilos que cuelgan de la placa no se dibujan." if delante else "Se ve por detrás, así que las columnas van al revés. Azul: puentes de 0,5 mm. Negro: GND.")])
+        ("Los hilos que cuelgan de la placa no se dibujan." if delante else "Vista por detrás: las columnas van al revés. Azul: puentes de 0,5 mm. Negro: GND.")])
     # nombres de los componentes y números de columna y fila: los pinta rotular_v4.py
     pan = lambda x, z: (lambda q: (q.x, 1 - q.y))(world_to_camera_view(sc, cam, Vector((x, s * 17, z)) * U))
     mar = []
@@ -167,9 +167,10 @@ def v6():
     sue.hide_render = True
     nom = ["Base del conducto", "Soporte del hilo", "Separador", "Núcleo", "Tapa de la caja de alta tensión", "Tapa superior", "Tapita de la celda", "Cuerpo (funda)"]
     et = [(n, tuple(centro(n, clase="impresa")), (n,), "impresa") for n in nom]
-    et += [e("Anillo de aluminio", "Anillo X1"), e("Hilo de nicrom", "Hilo X1"), e("U10 Generador con cinta de cobre", "U10"), e("R30 y R31", "R30"), e("U8 Lector microSD", "U8"), e("U9 GPS BN-220", "U9"), e("BZ1 Zumbador", "BZ1"), e("S1", "S1"), e("S2", "S2"),
+    et += [e("Anillo de aluminio", "Anillo X1"), ("Hilo de nicrom", (0, 9, 73), ()), e("U10 Generador", "U10"), e("R33 a R35", "R34"), e("R30 y R31", "R30"), e("U8 Lector microSD", "U8"), e("U9 GPS BN-220", "U9"), e("BZ1 Zumbador", "BZ1"), e("S1", "S1"), e("S2", "S2"),
            e("J1 Tapón de armado", "J1 puente"), e("Batería 18650", "BT1"), e("U6 BME280", "U6"), e("U1 Protección", "U1"), e("Varillas M3 de acero", "Varilla M3 +y"), e("Varillas M3 de acero", "Varilla M3 -y"), e("Tuerca de ojo", "Tuerca de ojo +y"), e("Tuerca de ojo", "Tuerca de ojo -y"),
-           e("Placa A: ESP32 y radio Ra-02", "Placa A"), e("Placa B: alimentación y medida", "Placa B"), e("Varillas de nailon", "Varillas de nailon", d=(0, 0, 6))]
+           e("Placa A: ESP32 y radio Ra-02", "Placa A"), e("Placa B", "Placa B"), e("Varillas de nailon", "Varillas de nailon", d=(0, 0, 6))]
+    et = [("Tapa de la caja", *x[1:]) if x[0] == "Tapa de la caja de alta tensión" else x for x in et]
     vista("11-despiece", -90, 9, (0, 0, 168), 372, (3840, 3840), titulo="Despiece de la v4", etiquetas=et, focal=130, notas=["En negrita, las 8 piezas impresas. La placa A está girada para ver sus componentes. No se dibujan los cables ni la brida. " + PROPUESTA])
 
 
@@ -177,7 +178,7 @@ def v12():
     sin_textos()
     quita(lambda m: not (m["ref"] in ("Base del conducto", "Soporte del hilo", "Anillo X1", "Hilo X1", "Varillas de nailon", "Tuercas de nailon", "W44", "W46", "Separador") or m["grupo"] == "Varillas"))
     translucido(("Separador",), "a8d060", .10)
-    vista("12-propulsor", -128, 32, (0, 0, 27), 88, H4, titulo="Propulsor: hilo, anillo y enchufe de alta tensión", notas=["El hilo de nicrom mide 0,05 mm y está dibujado a su tamaño. El separador se ve transparente. " + PROPUESTA], etiquetas=[
+    vista("12-propulsor", -128, 32, (0, 0, 27), 88, H4, titulo="Propulsor: hilo, anillo y enchufe", notas=["El hilo de nicrom mide 0,05 mm y está dibujado a su tamaño. El separador se ve transparente. " + PROPUESTA], etiquetas=[
         e("W44: cable de alta tensión", "W44", d=(0, 0, 6)), ("Enchufe torneado en su columna", (-23.2, 0, 23), ("Hilo X1", "Soporte del hilo")), e("Hilo de nicrom", "Hilo X1", d=(4, -18, -2)), e("Anillo de aluminio", "Anillo X1", d=(-10, -20, 0)), e("Soporte del hilo", "Soporte del hilo", d=(-18, -10, -4)),
         e("Funda aislante de la varilla", "Base del conducto", d=(0, -29, 10)), e("W46: cable del anillo, por su canal", "W46", d=(0, 0, 8)), e("Varilla M3 de acero a GND", "Varilla M3 -y", d=(0, 0, -10)), e("Base del conducto", "Base del conducto", d=(-29, -12, -12)), ("Separador", (-24, 8, 43), ())])
 
