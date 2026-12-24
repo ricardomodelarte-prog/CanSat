@@ -88,7 +88,8 @@ ALTO_CAJA = 53.2                         # del separador (z = 43) a la tapa de l
 def corte_lateral():
     """Corte lateral por el plano que pasa por el eje. z en mm desde la cara inferior."""
     fig, ax = plt.subplots(figsize=(13, 11.6), dpi=100)
-    z_cond, z_placa, z_top = 40.0, 3.0, 113.0
+    z_cond, z_placa, z_top = 40.0, 3.0, 115.0
+    z_tapa = 111.0                 # cara de abajo de la tapa superior (2 mm); encima, el labio hasta 115
     ax.set_xlim(-100, 112)
     ax.set_ylim(-16, 172)
     ax.set_aspect("equal")
@@ -116,7 +117,7 @@ def corte_lateral():
     ax.add_patch(Rectangle((-25.4, z0 + 0.1), 50.8, 61, fc="#cfe8d2", ec="#1b3d20", lw=1.2, ls=":", zorder=2))
     ax.text(-13, z0 + 57, "placa A (al fondo)\n50,8 x 61 mm", ha="center", va="center", fontsize=8.5, color="#1b3d20", zorder=6)
     # tapa superior
-    ax.add_patch(Rectangle((-R_EXT, z_top - 2), 2 * R_EXT, 2, fc="#bbbbbb", ec="#333333", lw=1, zorder=5))
+    ax.add_patch(Rectangle((-R_EXT, z_tapa), 2 * R_EXT, 2, fc="#bbbbbb", ec="#333333", lw=1, zorder=5))
     # zona por encima (R1)
     ax.add_patch(Rectangle((-R_EXT, 115), 2 * R_EXT, 45, fc="none", ec="#c0392b", lw=1.4, ls="--"))
     ax.text(0, 135, "hasta 45 mm más (R1), solo por arriba:\nantena, dos tuercas de ojo M3 (una por\nvarilla de acero) y paracaídas plegado", ha="center", va="center", fontsize=9, color="#a02a1f")
@@ -129,7 +130,7 @@ def corte_lateral():
     ax.text(xl - 2, z_cond / 2, "CONDUCTO 40 mm", rotation=90, ha="right", va="center", fontsize=10.5, fontweight="bold", color="#1f5fa0")
     xl2 = -R_EXT - 22
     flecha(ax, (xl2, 0), (xl2, z_top), "", fs=8)
-    ax.text(xl2 - 2, z_top / 2, "113 mm  (40 + 73)", rotation=90, ha="right", va="center", fontsize=10.5, fontweight="bold")
+    ax.text(xl2 - 2, z_top / 2, "115 mm en total", rotation=90, ha="right", va="center", fontsize=10.5, fontweight="bold")
     ax.plot([xl2, -R_EXT], [z_top, z_top], color="#888888", lw=0.6, ls=":")
     ax.plot([xl2, -R_EXT], [0, 0], color="#888888", lw=0.6, ls=":")
     ax.plot([xl2 - 4, -R_EXT], [115, 115], color="#c0392b", lw=1.4, ls="--")
@@ -151,12 +152,12 @@ def corte_lateral():
     ax.add_patch(Rectangle((R_EXT - 0.3, 3), 0.6, 8, fc="white", ec="#c0392b", lw=1.5, ls="--", zorder=5))
     ax.text(xr + 2, z_cond + 4.5, "separador: PLA macizo, 3 mm", ha="left", va="center", fontsize=9, color="#1f5fa0")
     xe = R_EXT + 8
-    flecha(ax, (xe, z0), (xe, z_top - 2), "", fs=8)
-    ax.text(xe + 2, z0 + 50, "ELECTRÓNICA\n73 mm en total;\nsobre el separador\nquedan 70 mm", ha="left", va="center", fontsize=10, fontweight="bold", color="#1b3d20")
+    flecha(ax, (xe, z0), (xe, z_tapa), "", fs=8)
+    ax.text(xe + 2, z0 + 50, "ELECTRÓNICA\n68 mm, del separador\na la tapa superior\n(z = 43 a 111 mm)", ha="left", va="center", fontsize=10, fontweight="bold", color="#1b3d20")
     ax.text(xe + 2, z0 + 33, "ojo: la batería (65 mm) y sus\ncontactos solo dejan 0,6 mm\nlibres (calculado)", ha="left", va="center", fontsize=8.8, color="#a02a1f")
     ax.text(xe + 2, z0 + 20, "placa B: en la mitad delantera,\nquitada en este corte", ha="left", va="center", fontsize=8.8, color="#1b3d20")
     ax.text(xe + 2, z_top + 3, "tapa superior (2 mm): S1, S2, J1,\nLED, zumbador, GPS y microSD", ha="left", va="center", fontsize=9)
-    ax.annotate("", xy=(R_EXT, z_top - 1), xytext=(xe + 1, z_top + 3), arrowprops=dict(arrowstyle="-", lw=0.8))
+    ax.annotate("", xy=(R_EXT, z_tapa + 1), xytext=(xe + 1, z_top + 3), arrowprops=dict(arrowstyle="-", lw=0.8))
     ax.text(0, 170, "CORTE LATERAL DEL CANSAT (medidas del diseño; no hay nada fabricado)", ha="center", va="top", fontsize=13, fontweight="bold")
     fig.savefig(IMG / "corte-lateral.png", dpi=100, bbox_inches="tight", pad_inches=0.15)
     plt.close(fig)
