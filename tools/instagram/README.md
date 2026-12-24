@@ -31,7 +31,9 @@ Las fotos nuevas se dejan en `privado-instagram/fotos/original` y se preparan co
 5. **Voz.** `python tools/instagram/voz.py reel-3-nombre toma1.m4a toma2.m4a toma3.m4a`. Elige la mejor toma, ajusta cada escena y cada subtítulo a la voz, iguala el volumen y exporta `reel-3-nombre-final.mp4`. Lee las líneas que empiezan por `REVISAR`: dicen en qué palabras la voz no coincide con el guion.
 6. **Imágenes.** `python tools/instagram/exportar.py carrusel-1-newton` (también las historias).
 
-Si cambia el diseño del CanSat, ejecuta `python tools/instagram/preparar.py --modelo` y vuelve a exportar. No hay que tocar las piezas.
+Hay dos modelos 3D. `modelo-pcb.js` es el **diseño actual** (PCB v1.2 y conector J2, de `mecanica/render/v4-pcb`): lo usa el reel 2 y es el que deben usar las piezas nuevas. `modelo.js` es el primer diseño, el que no cabía: lo usan los reels 1 y 3, el carrusel y la historia.
+
+Si cambia el diseño del CanSat, repite la escena de `mecanica/render/v4-pcb`, ejecuta `python tools/instagram/preparar.py --modelo-pcb` y vuelve a exportar. No hay que tocar las piezas, salvo la masa, que está escrita en `piezas/reel-2-lata.js`.
 
 ## Estilo
 

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { C, lim, mez } from './lienzo.js';
 
 const EXTERIOR = ['Cuerda del paracaídas', 'Mosquetón', 'Giratorio'];
-const TOK = {
+export const TOK = {
   fr4: '2f6b3c', estano: 'c9ccd0', oro: 'd9b25a', metal: 'c4c7cb', metal_blindaje: 'b9bcc0', acero: 'b5b8bc', laton: 'c9a24e', cobre: 'c67a4b', niquel: 'bdbbb2', aluminio: 'd4d6d9', plata: 'd8d8d6',
   nicrom: 'A9D39F', pcb_negra: '17191c', pcb_modulo: '1d2126', pcb_azul: '1d4f91', pcb_verde: '1f6b45', pcb_violeta: '5a2c82', plastico_negro: '16171a', epoxi_negro: '1b1c1f', res_beige: 'd8c08c', res_azul: '4a86bd',
   res_at: '3f7fbf', res_slim: '2a4f86', ferrita: '3b3d42', vidrio_naranja: 'c8551e', elco_funda: '23305c', elco_banda: 'c3cbd8', cer_naranja: 'd88a2b', cer_azul: '3d7fb8', cer_smd: 'b09a78', ptc_amarillo: 'e2b01e',
@@ -12,7 +12,7 @@ const TOK = {
   cable_rojo: 'cf2020', cable_negro: '17181a', cable_naranja: 'ef7a1a', 'cable_marrón': '6b4024', cable_amarillo: 'f0cd1e', cable_verde: '2c9a45', cable_azul: '2363c9', cable_blanco: 'f0f0ec', cable_violeta: '7d3bb0', cable_gris: '8d9196', cable_at: 'C90118', cable_antena: '3a3d42',
   banda_negro: '111111', 'banda_marrón': '6a3a1a', banda_rojo: 'c42020', banda_naranja: 'ea7a18', banda_amarillo: 'f0d020', banda_verde: '2a9040', banda_azul: '2050b0', banda_violeta: '7a38a8', banda_gris: 'b8babd', banda_blanco: 'f0f0f0', banda_oro: 'b8923a',
 };
-const METAL = /estano|oro|metal|acero|laton|cobre|niquel|aluminio|plata/;
+export const METAL = /estano|oro|metal|acero|laton|cobre|niquel|aluminio|plata/;
 // Piezas impresas: todo lo del propulsor es verde hoja; el resto, blanco. El cuerpo y la tapa cambian según el fondo.
 const VERDES = ['Tapa inferior con rejilla', 'Soporte del anillo', 'Soporte del hilo', 'Laberinto de salidas'];
 

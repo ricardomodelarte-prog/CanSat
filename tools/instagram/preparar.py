@@ -2,7 +2,8 @@
 """Prepara lo que necesitan las piezas de Instagram: tipografía, three.js y el modelo 3D ligero.
 
     python tools/instagram/preparar.py            todo lo que falte
-    python tools/instagram/preparar.py --modelo   rehace solo el modelo (cuando cambie mecanica/render)
+    python tools/instagram/preparar.py --modelo   rehace solo el modelo del primer diseño (mecanica/render), que usan los reels 1 y 3
+    python tools/instagram/preparar.py --modelo-pcb   rehace solo el del diseño actual (mecanica/render/v4-pcb), que usa el reel 2
 
 Todo se guarda en privado-instagram/cache, que NO va al repositorio.
 """
@@ -16,6 +17,7 @@ import numpy as np
 from comun import CACHE, PRIVADO, RAIZ
 
 ESCENA = RAIZ / "mecanica/render/salida/escena"
+ESCENA_PCB = RAIZ / "mecanica/render/v4-pcb/salida/escena"
 DESCARGAS = {
     # Archivo, de Omnibus-Type. Licencia SIL Open Font License 1.1.
     "Archivo.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivo/Archivo%5Bwdth%2Cwght%5D.ttf",
@@ -33,13 +35,13 @@ def comprobar_privado():
         sys.exit("privado-instagram/ no está ignorada por git. Añade «privado-instagram/» a .git/info/exclude y repite.")
 
 
-def modelo():
+def modelo(escena=ESCENA, nombre="modelo"):
     """Une las mallas por pieza y material y calcula normales suaves: de cientos de mallas a unas decenas de objetos."""
-    j = json.loads(ESCENA.with_suffix(".json").read_text(encoding="utf-8"))
-    z = np.load(ESCENA.with_suffix(".npz"))
+    j = json.loads(escena.with_suffix(".json").read_text(encoding="utf-8"))
+    z = np.load(escena.with_suffix(".npz"))
     grupos = {}
     for m in j["mallas"]:
-        if m["clase"] in ("puente", "enlace", "texto") or m["nombre"].endswith("(corte)") or (m["ref"] or "").startswith("Soldaduras"):
+        if m["clase"] in ("puente", "enlace", "texto") or m["nombre"].endswith("(corte)") or m.get("de") or (m["ref"] or "").startswith("Soldaduras"):
             continue
         placa = m["ref"][-1] if m["ref"] in ("Placa A", "Placa B") else j["placas"].get(m["ref"])
         grupos.setdefault((m["ref"], m["grupo"], placa, m["clase"], m["mat"]), []).append(m["k"])
@@ -73,20 +75,26 @@ def modelo():
         indice.append(dict(ref=ref, grupo=grupo, placa=placa, clase=clase, mat=mat, v=len(v), i=len(i), pos=pos,
                            min=v.min(0).tolist(), max=v.max(0).tolist()))
         pos += v.nbytes + n.nbytes + i.nbytes
-    (CACHE / "modelo.bin").write_bytes(b"".join(datos))
-    (CACHE / "modelo.json").write_text(json.dumps(indice, ensure_ascii=False), encoding="utf-8")
-    print(f"modelo: {len(indice)} objetos, {pos / 1e6:.0f} MB")
+    (CACHE / f"{nombre}.bin").write_bytes(b"".join(datos))
+    (CACHE / f"{nombre}.json").write_text(json.dumps(indice, ensure_ascii=False), encoding="utf-8")
+    print(f"{nombre}: {len(indice)} objetos, {pos / 1e6:.0f} MB")
 
 
 if __name__ == "__main__":
     comprobar_privado()
     CACHE.mkdir(parents=True, exist_ok=True)
-    if "--modelo" not in sys.argv:
+    if not {"--modelo", "--modelo-pcb"} & set(sys.argv):
         for n, url in DESCARGAS.items():
             if not (CACHE / n).exists():
                 urllib.request.urlretrieve(url, CACHE / n)
                 print("descargado", n)
-    if ESCENA.with_suffix(".npz").exists():
-        modelo()
-    else:
-        print("No hay modelo 3D: ejecuta antes mecanica/render/hacer.py")
+    if "--modelo-pcb" not in sys.argv:
+        if ESCENA.with_suffix(".npz").exists():
+            modelo()
+        else:
+            print("No hay modelo 3D del primer diseño: ejecuta antes mecanica/render/hacer.py")
+    if "--modelo" not in sys.argv:
+        if ESCENA_PCB.with_suffix(".npz").exists():
+            modelo(ESCENA_PCB, "modelo-pcb")
+        else:
+            print("No hay modelo 3D del diseño actual: ejecuta antes mecanica/render/v4-pcb/hacer_v4_pcb.py")

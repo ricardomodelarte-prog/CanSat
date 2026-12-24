@@ -6,10 +6,11 @@ Hecho el 24 de diciembre de 2026, con las placas v1.2 y la lista de materiales d
 
 En la segunda tanda cambió esto en todos los documentos: lo que vuela, de 392,39 a 395,84 €; la masa, de 321,7 a 322,0 g; el cable W42 ya no se suelda al final, sino que J2 se enchufa lo último; y la antena Yagi del manual es la de la guía de montaje (333, 327 y 293 mm).
 
-Quedan sin hacer:
+Queda sin hacer:
 
 - La hoja de Drive «CanSat: seguimiento de patrocinios». No se puede editar con el conector: hay que cambiar a mano las celdas F6, E15, F15, G15, F16 y G13 para que digan lo mismo que [`seguimiento-patrocinios.csv`](difusion/seguimiento-patrocinios.csv).
-- El vídeo 2 de Instagram (semana del 11 al 17 de enero) dice 312 g y ahora son 322 g: está en `tools/instagram/piezas/reel-2-lata.js` y en el Doc de Drive con los textos de los vídeos. No se ha tocado.
+
+Hecho el 25 de diciembre: el vídeo 2 de Instagram (`tools/instagram/piezas/reel-2-lata.js`) dice 322 g y enseña el diseño actual; su texto en el Doc de Drive también está cambiado.
 
 **Cómo se usa.** Busca el texto viejo y pon el nuevo. La línea es la del archivo del repositorio; en Drive, usa «Buscar». Un programa ha comprobado que cada texto viejo está en su archivo. En Drive solo se ha mirado con el buscador, sin abrir los documentos: alguien puede haberlos cambiado.
 
