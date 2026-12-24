@@ -14,9 +14,14 @@ Copias locales de los documentos del proyecto CanSat 2026-2027 que están en Goo
 ## Para imprimir
 
 - [Hoja de medidas antes de pedir las PCB](imprimir/hoja-de-medidas-pcb.pdf) (5 páginas A4, con las piezas a tamaño real). Se explica en la [primera compra](../docs/primera-compra.md).
+- [Prueba de papel de las dos placas](imprimir/plantillas-placas-1a1.pdf) (9 páginas, a tamaño real).
+- [Hojas de montaje](imprimir/hojas-de-montaje.pdf) (15 hojas, una por sesión).
+- [Etiquetas de los cables](imprimir/etiquetas-cables.pdf) (3 páginas) y [paracaídas](imprimir/paracaidas.pdf) (7 páginas).
+- [Lista de tareas](lista-de-tareas.pdf) (6 páginas) y [calendario](calendario-cansat.pdf) (1 página).
 
 ## Notas
 
 - **El original de Drive es el que manda.** Estas copias son una instantánea de la fecha indicada. Si hay diferencias, vale lo que dice Drive.
-- **Excepción: `lista-de-tareas.md`.** Desde el 24 de diciembre de 2026 va por delante de Drive: lleva las tareas de las dos placas a medida. El original de Drive, el PDF y el calendario (`calendario-cansat.ics` y `.pdf`) todavía no las tienen.
+- **Excepción: `lista-de-tareas.md`.** Desde el 24 de diciembre de 2026 va por delante de Drive: lleva las tareas de las dos placas a medida. El PDF (`tools/tareas_pdf.py`) y el calendario (`tools/calendario.py`) también las tienen. El original de Drive, todavía no.
+- **Cifras viejas:** varios documentos describen todavía el diseño anterior. Qué hay que cambiar en cada uno está en [`cifras-por-cambiar.md`](cifras-por-cambiar.md).
 - **`privado/`** contiene el PDR completo, tal como se entregó.
