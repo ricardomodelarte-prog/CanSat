@@ -18,7 +18,8 @@ Etiquetas: **calculado** (sale de un programa o de una cuenta), **leído** (vist
 - **La placa entra con más juego:** 0,4 mm en vez de 0,2. Se apoya en el labio de **fuera** (apartado 4).
 - **Aguantar 20 g, aguanta de sobra** (factor de seguridad 78). **Lo que empeora es la vibración:** se dobla casi 4 veces más que la de 1,6 (apartado 4).
 - **Masa: 322 g** (antes, 329). Si todo saliera en su máximo, **369 g** (antes, 376). **Sigue sin cumplir los 348 g del peor caso** que pidió Ricardo (apartado 7).
-- **El precio no cambia:** 38,07 € con envío rápido. **Coste de lo que vuela: 392,39 €** (apartado 7).
+- **El precio no cambia:** 38,07 € con envío rápido. **Coste de lo que vuela: 395,84 €** (apartado 7).
+- **El generador se desenchufa sin soldar,** con un conector en su cable (J2). No cambia ni la PCB ni las piezas impresas ([apartado 11](#conector-j2)).
 - **Fecha buena para pedir,** el **lunes 11 de enero**; como muy tarde, el **jueves 14**.
 - **Separación máxima del hilo: 12 mm.** Con 14 no quedan los 20 mm libres por encima (apartado 11).
 
@@ -51,7 +52,7 @@ U1, U6, U7, U9 y U10 coinciden con lo que dicen sus vendedores, pero **no hemos 
 - **F1 y F2 van tumbados**, con las patas y su doblez a la vista. Así su altura real cabe de sobra: no hay que apretarlos contra la placa.
 - **C5 y C6 pasan de la placa B a la A.** Son los filtros de las medidas de batería y de tapón. Es el mismo circuito y los mismos cables (W16 y W17), y quedan en la misma placa que el ESP32, que es quien los lee.
 - **La tapa superior** cambia en dos sitios: las cuatro patas de la microSD, porque el lector va girado, y los huecos de los interruptores, de 2,5 mm en vez de 4. [Comparación de las 8 piezas](solucion-pcb-piezas-impresas.csv).
-- **Cables W09-W17**, entre las dos placas: siguen rectos y en orden. En la v1.2 miden de 31,7 a 32,3 mm, 1,2 más que en la v1.1, porque la cara de soldar queda más lejos del centro. En total hay 50 cables que suman 1.122 mm. [Largos](solucion-pcb-cables.csv).
+- **Cables W09-W17**, entre las dos placas: siguen rectos y en orden. En la v1.2 miden de 31,7 a 32,3 mm, 1,2 más que en la v1.1, porque la cara de soldar queda más lejos del centro. En total hay 50 cables que suman 1.157 mm; dos de ellos, W42 y W43, van partidos por el conector J2. [Largos](solucion-pcb-cables.csv).
 - M01 y M02, en el BME280, se hacen con el cable de silicona de 30 AWG.
 
 Exterior, varillas, propulsor y caja de alta tensión son iguales que en la v4.
@@ -248,18 +249,19 @@ Tablas: [placas y piezas reales](../../../hardware/pcb/comprobacion-pcb.csv) y [
 
 | Comprobación | v1.2 |
 |---|---|
-| Choques | **0** en 525 sólidos (2.423 parejas) |
+| Choques | **0** en 531 sólidos (2.578 parejas) |
 | Fuera de Ø66 × 115 mm | **0** |
 | Redes de punta a punta | **60 de 60** |
-| Rutas de los cables | 50 cables, 1.122 mm, sin puentes; ninguna curva por debajo de 1 diámetro |
+| Rutas de los cables | 50 cables, 1.157 mm, sin puentes; ninguna curva por debajo de 1 diámetro |
 | Alta tensión | 196 parejas a menos de 20 mm; mínimo, **3,0 mm de PLA**; 0 no cumplen |
-| Montaje | **32 de 32** pasos entran; el soldador llega a **93 de 93** |
+| Montaje | **32 de 32** pasos entran, y J2 se enchufa al final del 25; el soldador llega a **93 de 93** |
+| Conector del generador (J2) | **12 de 12** bien ([tabla](solucion-pcb-conector.csv)) |
 | Resistencia: FS más bajo (pedimos 4) | **4,1** |
 | Aire del propulsor frente al diseño de 14 piezas | **+21 %** y **+34 %** |
-| Holguras | **18 de 18** bien |
+| Holguras | **19 de 19** bien |
 | Ranura y placa en sus extremos | **18 de 18** casos bien |
 | Archivo de Onshape contra el modelo | 8 de 8 piezas iguales; 0 choques entre 120 cuerpos. Dentro de Onshape sale lo mismo ([tabla](../../README.md#qué-se-ha-comprobado-en-onshape)) |
-| Fallos a propósito | **21 de 21** detectados: 14 en el modelo y el montaje, 2 en la ranura y 5 en el archivo de Onshape |
+| Fallos a propósito | **28 de 28** detectados: 18 en el modelo y el montaje, 3 en el conector, 2 en la ranura y 5 en el archivo de Onshape |
 
 La v1.0 también pasaba esta lista, pero con contornos equivocados: por eso **sus resultados no valían**.
 
@@ -334,25 +336,25 @@ La [lista de tareas](../../../documentos/lista-de-tareas.md) pone soldar la elec
 
 ## 7. Coste y masa
 
-### Coste de lo que vuela: 392,39 €
+### Coste de lo que vuela: 395,84 €
 
-Hay **una sola cifra**. Es la suma de las líneas que vuelan de [`hardware/lista-de-materiales.csv`](../../../hardware/lista-de-materiales.csv): el programa la lee de ahí y no lleva precios propios. El límite de las [bases](https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf) es de 500 €: sobran 107,61 €.
+Hay **una sola cifra**. Es la suma de las líneas que vuelan de [`hardware/lista-de-materiales.csv`](../../../hardware/lista-de-materiales.csv): el programa la lee de ahí y no lleva precios propios. El límite de las [bases](https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf) es de 500 €: sobran 104,16 €.
 
 | Grupo | € |
 |---|---:|
 | Energía | 18,80 |
 | Módulos de vuelo | 107,60 |
-| Alta tensión y propulsor | 85,34 |
+| Alta tensión y propulsor, con el conector J2 (3,45 €) | 88,79 |
 | Semiconductores y protección | 8,77 |
 | Resistencias y condensadores | 6,59 |
 | Montaje y cables, con el pedido entero de PCB (7,25 €) | 73,92 |
 | Estructura | 45,46 |
 | Paracaídas | 45,91 |
-| **Total** | **392,39** |
+| **Total** | **395,84** |
 
-**¿Por qué sube de 380,98 a 392,39 €?** No es por el grosor. Se han corregido dos precios (el cable de 30 AWG y las tuercas de ojo) y se han añadido tres cosas que faltaban: el fijador de roscas (10,99 €), la cinta Kapton (3,16 €) y dos terminales M3 (0,30 €). El detalle está en la [lista de materiales](../../../hardware/lista-de-materiales.md).
+**¿Por qué sube de 380,98 a 395,84 €?** No es por el grosor. Se han corregido dos precios (el cable de 30 AWG y las tuercas de ojo) y se han añadido cuatro cosas que faltaban: el fijador de roscas (10,99 €), el conector del generador (3,45 €), la cinta Kapton (3,16 €) y dos terminales M3 (0,30 €). El detalle está en la [lista de materiales](../../../hardware/lista-de-materiales.md).
 
-Las bases no aclaran si cuentan las placas que sobran del pedido mínimo ni los envíos. Contamos el pedido entero, sin envío. Con el envío rápido y la aduana serían 423,21 €. [PENDIENTE: preguntar a la organización]
+Las bases no aclaran si cuentan las placas que sobran del pedido mínimo ni los envíos. Contamos el pedido entero, sin envío. Con el envío rápido y la aduana serían 426,66 €. [PENDIENTE: preguntar a la organización]
 
 ### Masa
 
@@ -360,7 +362,7 @@ Las bases no aclaran si cuentan las placas que sobran del pedido mínimo ni los 
 |---|---:|---:|---:|
 | Todo en su mínimo | 296 g | 294 g | **288 g** |
 | Nominal | 332 g | 329 g | **322 g** |
-| Lo peor razonable | 342 g | 339 g | **332 g** |
+| Lo peor razonable | 342 g | 339 g | **333 g** |
 | Todo en su máximo | 381 g | 376 g | **369 g** |
 
 Las dos PCB pasan de 21,9 a **14,9 g** (de 13,2 a 16,7). Las ocho piezas impresas pesan 121,5 g. Desglose: [`solucion-pcb-masa.csv`](solucion-pcb-masa.csv).
@@ -375,7 +377,7 @@ Las dos PCB pasan de 21,9 a **14,9 g** (de 13,2 a 16,7). Las ocho piezas impresa
 | Paredes de la caja a 1,2 mm por encima de z = 71 | Unos 2 g | Hay que repetir la comprobación de alta tensión |
 
 - La celda 18500 y las paredes quitan juntas unos 15 g: el máximo bajaría a 354. **No llegan a 348 sin pesar.**
-- El nominal (322 g) y lo peor razonable (332 g) **sí cumplen** los 348.
+- El nominal (322 g) y lo peor razonable (333 g) **sí cumplen** los 348.
 - **Nuestra propuesta:** pesar las piezas al recibirlas. Dejar la celda 18500 solo por si la balanza da malas noticias.
 
 ## 8. ¿Y las placas perforadas?
@@ -460,6 +462,40 @@ Lo hace una persona del equipo, con permiso del mentor. Nosotros **no** hemos cr
   - Algunos fijadores agrietan plásticos. Ponerlo dentro de la tuerca, sin que chorree. [PENDIENTE: probarlo en un trozo de PLA]
   - Hay que volver a ponerlo cada vez que se saque la microSD, porque para eso se aflojan estas tuercas.
 
+<a id="conector-j2"></a>
+
+### J2: el generador se desenchufa sin soldar
+
+**Decidido por Ricardo y el mentor el 24-12-2026.** No se puede cargar un programa con el generador conectado. Con W42 y W43 soldados había que desoldar cada vez. Ahora llevan en medio un conector de dos polos. **El circuito, la PCB y las piezas impresas no cambian:** los cables salen de los mismos agujeros.
+
+**El elegido: Molex 2181130202.** Es un cable corto con las dos mitades ya puestas. Se corta por la mitad.
+
+| Modelo | Corriente | Qué lo sujeta | ¿Ya engastado? | Precio y tienda (24-12-2026) | ¿Cabe? |
+|---|---|---|---|---|---|
+| **[Molex PicoBlade 2181130202](https://www.digikey.es/es/products/detail/molex/2181130202/14309339)** | 1,5 A con 28 AWG | Fricción: [1,8 N como mínimo tras 30 usos](https://extranet.mandieselturbo.com/electronics/datasheets/Molex/51021%20Series/PS-51021-009-001.pdf); ensayado a 50 g | **Sí**, hembra y macho | 3,45 €, DigiKey, 867 | **Sí** |
+| [Molex Micro-Lock Plus](https://services.dac-group.com/stocking-packages/I/MOL/987651-4888.pdf) de 1,25 mm | Más de 2 A con 30 AWG | Pestillo | No: el macho de cable hay que engastarlo | – | No lo hemos mirado |
+| [JST SM](https://static.rapidonline.com/pdf/04-4893_v1.pdf) | 3 A | Brazo con pestillo | Sí, pero DigiKey ya no lo vende | – | **No:** 22,9 × 9,8 × 8,7 mm |
+| Adafruit 4720, parecido al elegido | No la hemos leído | Fricción | Sí | 1,05 €, DigiKey, **0 existencias** | Sí |
+
+Por W42 pasan unos 0,13 A (calculado). Todos valen para eso. Manda el tamaño y que venga engastado: los alumnos no tienen crimpadora.
+
+**Es de fricción, no de pestillo. ¿Basta a 20 g?** Sí, de sobra. El conector con sus cables pesa unos 0,4 g y a 20 g tira con 0,08 N. Hacen falta 1,8 N para soltarlo: más de 20 veces más (calculado). Aun así, lleva una vuelta de Kapton.
+
+**Dónde va.** Por fuera de la placa B, encima de U7 y debajo de los LED. Al quitar la funda es lo primero que se ve. Todo esto está comprobado en el modelo:
+
+| Qué | Resultado |
+|---|---|
+| Hueco más pequeño alrededor | 0,8 mm (con la funda) |
+| Distancia en línea recta a la alta tensión (R31) | 35 mm. Hay además plástico en medio |
+| Separar las dos mitades y sacar el macho | Camino libre |
+| Cogerlo con pinzas de 2 mm, sin moverlo | Caben |
+| Sacarlo hacia fuera con el cable que sobra | 8,9 mm. Pasa el borde de la tapa y ahí caben los dedos |
+| Pasar el macho por encima de la placa B, girándolo | Pasa si mide 8,0 × 5,1 × 3,9 mm o menos |
+
+**Lo que no sabemos.** No hemos podido leer el plano del macho. Los distribuidores dan 8,0 × 4,25 × 3,2 mm. En el modelo lo hemos dibujado más gordo, 8,0 × 5,5 × 4,2, para ir sobre seguro. Con ese tamaño cabe en su sitio, pero **no pasaría por encima de la placa B**. [PENDIENTE: medir el macho al recibirlo, y cuánto asoma la hembra cuando está enchufada]
+
+El orden de montaje y las etiquetas para saber si está enchufado están en la guía: [paso 4.14](../../../docs/guia-de-montaje.md#paso-4-14) y [apartado 15](../../../docs/guia-de-montaje.md#esta-desenchufado).
+
 ## 12. Imágenes
 
 Llevan el mismo número y encuadre que en la v4.
@@ -504,7 +540,7 @@ Las posiciones salen de un solo archivo, que leen el modelo mecánico y KiCad. A
 No lo hemos tocado:
 
 - **Onshape:** insertar la operación en una Part Studio de «cansat» ([pasos](../../README.md#cómo-verla)). El código ya está compilado y comprobado.
-- **Masa:** ahora son 321,7 g (nominal) y 368,9 (máximo). Los 328,6 y 376,5 son de la v1.1.
+- **Masa:** ahora son 322,0 g (nominal) y 369,4 (máximo). Los 328,6 y 376,5 son de la v1.1.
 - **Guía de montaje:** los cuatro puntos de silicona de las placas, apoyadas hacia fuera, y recortar las patillas a 1 mm.
 - **Tabla de cables:** W09 a W17 miden de 31,7 a 32,3 mm. Los demás largos, en [`solucion-pcb-cables.csv`](solucion-pcb-cables.csv).
 - **Lista de tareas:** la prueba de carril, antes de imprimir el núcleo.

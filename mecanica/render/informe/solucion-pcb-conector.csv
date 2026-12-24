@@ -1,0 +1,16 @@
+que_se_comprueba;resultado;limite;bien
+El macho se separa 5,3 mm y sale 15 mm hacia fuera, sin la funda;camino libre;camino libre;sí
+Unas pinzas de 2 mm cogen el macho desde fuera;caben;caben;sí
+Unas pinzas de 2 mm cogen la hembra y sus dos hilos desde fuera;caben;caben;sí
+Con el cable que sobra, el conector se saca hacia fuera (mm);8,9;al menos 8,3: pasa el borde de la tapa;sí
+Ahí se coge con dos dedos (de 14 mm de ancho);caben;caben;sí
+Un macho de 8,0 x 5,1 x 3,9 mm sale por encima de la placa B, girándolo;pasa;pasa;sí
+Distancia en línea recta del conector a la alta tensión (R31), mm;35,3;20 de aire;sí
+Tirón del conector y de todo su cable a 20 g (N);0,075;1,8 N: lo que aguanta el cierre tras 30 usos;sí
+W42: largo en el modelo (mm);10,6;se corta a 22, con 3 para pelar;sí
+W43: largo en el modelo (mm);13,9;se corta a 22, con 3 para pelar;sí
+W42-gen: largo en el modelo (mm);32,6;se corta a 45, con 3 para pelar;sí
+W43-gen: largo en el modelo (mm);34,1;se corta a 45, con 3 para pelar;sí
+Fallo a propósito. El conector, 5 mm más adentro: el macho no sale o las pinzas no llegan;"El macho se separa 5,3 mm y sale 15 mm hacia fuera, sin la funda: Placa B; Unas pinzas de 2 mm cogen el macho desde fuera: U7";se tiene que detectar;sí
+Fallo a propósito. La mitad de la placa cortada a 14 mm: no se puede sacar;"Con el cable que sobra, el conector se saca hacia fuera (mm): 0.8; Ahí se coge con dos dedos (de 14 mm de ancho): Tapa superior";se tiene que detectar;sí
+Fallo a propósito. Un macho de 8,0 x 5,5 x 4,2 mm: demasiado grande para pasar por encima de la placa B;paso: no pasa;se tiene que detectar;sí

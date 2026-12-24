@@ -45,7 +45,7 @@ Esta guía explica cómo montar el CanSat con propulsor iónico y la estación d
 | **Placa A** (control y radio) | ESP32 (U4), radio Ra-02 (U5), sus condensadores y resistencias, y los filtros C5 y C6 | PCB a medida, en un carril del núcleo |
 | **Placa B** (alimentación y medida) | Elevadores de 5 V (U2) y 12 V (U3), fusibles, transistores de corte (Q1-Q4), ADS1115 (U7) y la referencia de 1,65 V | PCB a medida, en el carril de enfrente |
 | **Tapa superior** | Interruptores S1 y S2, tapón J1, LED D2, D3 y D10, zumbador BZ1, GPS (U9) y microSD (U8) | Cada pieza en su hueco; cables cortos a las placas |
-| **Núcleo** | Batería 18650, protección (U1), BME280 (U6) y la caja de alta tensión: generador (U10), R30, R31 y R33-R35 | Una sola pieza impresa. **El cable de 12 V del generador (W42) se suelda el último** |
+| **Núcleo** | Batería 18650, protección (U1), BME280 (U6) y la caja de alta tensión: generador (U10), R30, R31 y R33-R35 | Una sola pieza impresa. **El generador se enchufa el último** (conector J2) |
 | **Conducto** | Hilo y anillo (X1) | Abajo, debajo del separador |
 
 <a id="1-herramientas-y-materiales"></a>
@@ -83,6 +83,7 @@ Esta guía explica cómo montar el CanSat con propulsor iónico y la estación d
 - Cable de silicona de **30 AWG** en seis colores. Es muy fino: 0,8 mm con su funda.
 - Cable de silicona de **22 AWG** rojo y negro, para el camino de la batería.
 - Latiguillo de antena Taoglas CAB.011, cinta Kapton, termorretráctil fino y bridas.
+- J2, el conector del generador: cable Molex 2181130202, ya engastado (paso 4.13).
 - Fijador de roscas **desmontable (azul)**, silicona **neutra**, cianoacrilato, barniz y tornillería M3.
 - Dos tiras de cartón o plástico: una de **0,8 mm** de grueso (para apoyar el ESP32) y otra de **12 mm** de ancho (para la separación del hilo). Se comprueban con el calibre.
 
@@ -243,7 +244,7 @@ Son dos PCB de **2 caras, de 50,8 × 60,96 mm**. El grosor está en la [decisió
 
 **Regla general.** Dentro de cada etapa se suelda **de lo bajo a lo alto**: resistencias y diodos, cerámicos pequeños, transistores y, al final, electrolíticos, fusibles y módulos. Así la placa se apoya plana al darle la vuelta.
 
-**Regla de oro del orden.** La **alimentación va primero** y **se comprueba antes de seguir**. Cada etapa termina con una comprobación del apartado 6. No se pasa a la siguiente hasta que da el valor esperado. **El cable de 12 V del generador va siempre el último.**
+**Regla de oro del orden.** La **alimentación va primero** y **se comprueba antes de seguir**. Cada etapa termina con una comprobación del apartado 6. No se pasa a la siguiente hasta que da el valor esperado. **El generador se enchufa siempre el último.**
 
 **Los módulos van soldados, sin zócalos:** con zócalo no caben. Por eso se prueban sueltos **antes** (apartado 2.4 y [pruebas módulo a módulo](montaje-y-pruebas.md#pruebas-modulo-a-modulo)). Desoldar un ESP32 es difícil y puede levantar las pistas.
 
@@ -311,11 +312,36 @@ Las patillas de GND tardan un poco más en calentarse, porque están unidas al c
 
 <a id="paso-4-13"></a>
 
-**Paso 4.13.** El generador se mete en su caja con el resto de la alta tensión (pasos 6 a 13 del apartado 11), pero **su cable de 12 V se queda sin conectar**, con la punta tapada con termorretráctil. **No hay corriente en ningún momento.**
+**Paso 4.13. Preparar J2, el conector del generador.** El generador se tiene que poder desenchufar sin soldar. Por eso su cable de 12 V (W42) y su masa (W43) llevan en medio un conector de dos polos. Se compra ya engastado y se corta por la mitad.
 
-**Paso 4.14. W42, la última soldadura.** Solo con el mentor delante, cuando todo lo demás ha pasado sus pruebas. **Sin batería, sin USB y con el tapón quitado.** Primero se suelda la masa (W43) y después el cable de 12 V (W42). **No se enciende.** Las pruebas con el generador están en [Ensayos del propulsor](montaje-y-pruebas.md#ensayos-del-propulsor-p2-a-p7).
+1. **Mide el macho** con el calibre. Tiene que ser de 8,0 × 5,1 × 3,9 mm como mucho. Si es más grande, no pasa por encima de la placa B: para y avisa. [PENDIENTE: medirlo; los distribuidores dan 8,0 × 4,25 × 3,2 mm]
+2. **Marca los hilos antes de cortar.** Los dos son negros. Elige uno, míralo con el polímetro (pita de punta a punta) y ponle un anillo de termorretráctil **violeta** en cada extremo. Ese es **W42**. El otro es W43.
+3. **Corta** 22 mm con la hembra y 45 mm con el macho, medidos desde la carcasa. El trozo de en medio sobra. Pela 3 mm.
+4. **Junta las dos mitades un momento.** W42 pita con W42 y no con W43. Vuelve a separarlas.
+5. **La hembra va a la placa B:** W42 en FB2.2 y W43 en C18.2 (momento 2). **El macho va al generador:** W42 en su entrada de +12 V y W43 en su masa (momento 1).
+6. **Comprueba la hembra, sin batería:** el contacto de W42 pita con FB2.2 y no con GND. El de W43 pita con GND.
 
-> **Antes de soldar W42 hay que cargar el programa definitivo.** La regla de seguridad prohíbe cargar programas con el generador conectado, y W42 ya no se quita con facilidad: hay que sacar la funda y desoldarlo. Si después hace falta cambiar el programa, se desuelda W42 con el mentor delante. [PENDIENTE: el mentor decide si hace falta un conector en W42]
+**¿Por qué la hembra en la placa?** Porque la placa es la que da corriente. La hembra no tiene metal a la vista, así que nada la puede cortocircuitar al rozarla.
+
+El generador se mete en su caja con el resto de la alta tensión (pasos 6 a 13 del apartado 11). **J2 está desenchufado durante todo el montaje y cada vez que se carga un programa.** Mientras tanto, el macho lleva un capuchón: un trozo de termorretráctil sin encoger. **No hay corriente en ningún momento.**
+
+<a id="paso-4-14"></a>
+
+**Paso 4.14. Enchufar el generador: la última conexión.** Solo con el mentor delante, cuando todo lo demás ha pasado sus pruebas y **el programa definitivo ya está cargado**.
+
+1. **Sin batería, sin USB y con el tapón quitado.** S1, en OFF.
+2. Quita el capuchón y **enchufa: violeta con violeta**. Solo entra en una postura. Si no entra, no lo fuerces: dale la vuelta. Empuja hasta el fondo.
+3. Tira un poco de las dos carcasas: no se tiene que soltar. Da **una vuelta de cinta Kapton** a la unión y dobla la punta, para poder quitarla.
+4. Deja el conector **por fuera de la placa B**, encima de U7 y debajo de los LED, sin que sobresalga del borde de la tapa.
+5. **Lo miran dos personas** y firman en la [lista final](#16-comprobacion-final-antes-del-lanzamiento). Cambia la etiqueta ([apartado 15](#esta-desenchufado)) y pon la funda.
+
+**No se enciende.** Las pruebas con el generador están en [Ensayos del propulsor](montaje-y-pruebas.md#ensayos-del-propulsor-p2-a-p7).
+
+**¿Hay que cambiar el programa después?** Se hace con el mentor: tapón quitado, S1 en OFF, varilla de descarga si se ha encendido el generador, batería fuera y funda fuera. Entonces **se desenchufa J2**, y ya se puede conectar el USB. No hay que soldar nada.
+
+**Cómo se desenchufa.** Quita el Kapton y saca el conector unos 8 mm hacia fuera, hasta pasar el borde de la tapa. Coge las dos carcasas y tira en línea recta. Si la hembra asoma poco, tira de **sus dos hilos a la vez**, nunca de uno solo. Si no llegas con los dedos, usa pinzas de plástico. El fabricante lo ensaya con **30 usos**: apuntadlos y, si se afloja, se cambia por el de repuesto.
+
+> **Lo que está calculado.** El conector queda a 35 mm de la pieza de alta tensión más cercana. A 20 g, él y sus cables tiran con unos 0,08 N, y Molex garantiza [1,8 N como mínimo para soltarlo tras 30 usos](https://extranet.mandieselturbo.com/electronics/datasheets/Molex/51021%20Series/PS-51021-009-001.pdf). El Kapton es una ayuda más. Las comprobaciones están en [`solucion-pcb-conector.csv`](../mecanica/render/informe/solucion-pcb-conector.csv).
 
 <a id="dibujo-de-cableado"></a>
 
@@ -385,7 +411,7 @@ La tabla sale de la [tabla de pines, red a red](tabla-de-pines.md) y de los larg
 **Las columnas**
 
 - **Largo:** lo que mide el cable en el modelo, de soldadura a soldadura. Es calculado: ninguno se ha montado.
-- **Cortar a:** el largo más 5 mm, para pelar y meter las dos puntas.
+- **Cortar a:** el largo más 5 mm, para pelar y meter las dos puntas. En W42 y W43 son dos trozos, el de la placa y el del generador: llevan más cable de sobra para poder sacar el conector.
 - **Se suelda:** el momento de cada punta, primero la de la columna «De» y después la de la columna «A».
 
 | Momento | Cuándo es | Pasos del apartado 11 |
@@ -398,7 +424,7 @@ La tabla sale de la [tabla de pines, red a red](tabla-de-pines.md) y de los larg
 
 **Convenio de colores** (del cable de verdad; el dibujo de cableado usa otros, por redes): rojo = batería, naranja = +5V, marrón = +3V3, violeta = 12 V al generador, **negro = GND (siempre)**; amarillo y verde = I2C y reloj; azul y blanco = otras señales; gris = medida. El kit de 30 AWG solo trae seis colores. Si falta uno, usa otro que **no sea negro** y ponle una etiqueta con su número.
 
-**Sección.** El camino de la batería hasta el tapón (W01 y W03 a W07, hasta 1,85 A del fusible F1) va con **22 AWG (0,33 mm²)**. Los demás, con **30 AWG (0,05 mm²)**: por ellos pasa mucha menos corriente, y los de 26 AWG no caben.
+**Sección.** El camino de la batería hasta el tapón (W01 y W03 a W07, hasta 1,85 A del fusible F1) va con **22 AWG (0,33 mm²)**. Los demás, con **30 AWG (0,05 mm²)**: por ellos pasa mucha menos corriente, y los de 26 AWG no caben. W42 y W43 son de **28 AWG**, porque es el cable que trae el conector J2.
 
 **Los cables W09 a W17** unen las dos placas. Salen rectos y en orden, uno al lado de otro. Suéldalos por orden y no los cruces.
 
@@ -446,12 +472,12 @@ La tabla sale de la [tabla de pines, red a red](tabla-de-pines.md) y de los larg
 | W39 | U4.5 (placa A, GPIO35) | U8.4 (microSD MISO) | `SD_MISO` | amarillo | 30 AWG | 21,4 | 27 | 4 · 3 | R9 (10 k a 3V3) está en la placa A. |
 | W40 | U4.13 (placa A, GPIO13) | U8.5 (microSD MOSI) | `SD_MOSI` | azul | 30 AWG | 17,1 | 23 | 4 · 3 |  |
 | W41 | U4.28 (placa A, GPIO15) | U8.6 (microSD CS) | `SD_CS` | blanco | 30 AWG | 15,8 | 21 | 4 · 3 |  |
-| W42 | FB2.2 (placa B) | U10.1 (generador, +12V) | `HV_IN_F` | violeta | 30 AWG | 27,5 | 33 | 5 · 1 | La punta del generador se suelda antes de montar. La de la placa, la ÚLTIMA: hasta entonces, aislada con termorretráctil. |
-| W43 | C18.2 (placa B, GND) | U10.2 (generador, GND) | `GND` | negro | 30 AWG | 27,7 | 33 | 5 · 1 | La punta de la placa se suelda al final, antes que W42. |
+| W42 | FB2.2 (placa B) | U10.1 (generador, +12V) | `HV_IN_F` | violeta | 28 AWG | 43,2 | 22 + 45 | 2 · 1 | El hilo es negro: se marca con termorretráctil violeta. Lleva en medio el conector J2: la mitad con la hembra se suelda a la placa y la mitad con el macho, al generador. Se ENCHUFA lo último, con el mentor (paso 4.14). |
+| W43 | C18.2 (placa B, GND) | U10.2 (generador, GND) | `GND` | negro | 28 AWG | 48,0 | 22 + 45 | 2 · 1 | Va con W42 en el mismo conector J2, con las mismas dos mitades. |
 | W44 | R35.2 (caja de alta tensión) | X1.1 (hilo) | `HILO` | (cable de alta tensión) | cable de al menos 15 kV + funda | a medida | — | 1 · 1 | A medida. Baja recto por el separador y se ENCHUFA al hilo con un pin torneado. Doble aislamiento. |
 | W45 | R31.2 (caja de alta tensión) | R32.1 (placa B) | `VDIV` | gris | 30 AWG | 25,5 | 31 | 1 · 5 | Aquí la tensión ya es de ~1,65 V (divisor de 20.001). La única R de alta tensión del tramo es R31. |
 | W46 | X1.2 (anillo) | R20.1 (placa B) | `ANILLO` | marrón | 30 AWG | 12,9 | 18 | 1 · 2 | Son dos trozos: uno sube del anillo por su canal y el otro sale de la placa B. Se empalman junto a la varilla de -y. El largo es el del trozo de la placa. |
-| W47 | malla de cobre de U10 (apantallado) | C18.2 (placa B, GND) | `GND` | negro | 30 AWG | 25,5 | 31 | 1 · 5 | El apantallado se une a GND en UN SOLO punto, sin tocar el cable de -HV. |
+| W47 | malla de cobre de U10 (apantallado) | C18.2 (placa B, GND) | `GND` | negro | 30 AWG | 25,2 | 31 | 1 · 5 | El apantallado se une a GND en UN SOLO punto, sin tocar el cable de -HV. |
 | W48 | AE1.1 (antena, hilo flexible) | U5.9 (placa A, conector IPEX de la Ra-02) | `ANT` | (latiguillo de la antena) | coaxial de 1,13 mm | 34,3 | 50 | 1 · 1 | Se corta a unos 50 mm. El hilo de 165 mm se suelda al alma, donde acaba la malla (apartado 8.1). NUNCA encender la radio sin ella. |
 | W49 | U10.3 (generador, salida −HV) | R33.1 (caja de alta tensión) | `HV_OUT` | (cable de alta tensión) | cable de al menos 15 kV + funda | a medida | — | 1 · 1 | A medida. Dentro de la caja de alta tensión: es el propio cable de salida del generador, recortado. |
 | W50 | varilla de acero del lado de la placa B (MASA-y) | C2.2 (placa B, GND) | `GND` | negro | 30 AWG | 10,8 | 16 | 5 · 2 | Terminal de anillo M3 soldado. Va en la tuerca de en medio, SIN fijador de roscas. |
@@ -788,7 +814,7 @@ El orden está comprobado en el modelo 3D: en los 32 pasos la pieza entra, y el 
 
 | Paso | Pieza | Cómo | Está bien si |
 |---:|---|---|---|
-| 6 | Generador con su cinta de cobre | Desde arriba. Lleva ya W42, W43 y W47 soldados. El cable de alta tensión sale por la ranura del suelo | **W42 tiene la punta tapada** con termorretráctil |
+| 6 | Generador con su cinta de cobre | Desde arriba. Lleva ya soldados W47 y la mitad de J2 con el **macho** (W42 y W43). El cable de alta tensión sale por la ranura del suelo | **J2 está desenchufado** y el macho lleva su capuchón |
 | 7 | R30 y R31 | Ya soldadas entre sí. Desde arriba, por su canal, con W45 puesto | No se tocan con los dedos: la grasa facilita las fugas |
 | 8 | R33, R34 y R35 | Por debajo, con el núcleo boca abajo | Suman **990 kΩ** |
 | 9 | W44 y el nudo HILO | Por debajo. Última soldadura de alta tensión antes de cerrar | Comprobación 9, filas de alta tensión. **Lo mira el mentor** |
@@ -817,7 +843,7 @@ El orden está comprobado en el modelo 3D: en los 32 pasos la pieza entra, y el 
 | 20 | Interruptores, LED y zumbador | Por debajo de la tapa | Los LED: rojo, ámbar y verde en su sitio |
 | 21 | J1 | Por arriba, en su pozo | El tapón entra y sale con los dedos |
 | 22 | Placa A | Se apoya en el tope de la tapa. Ya con la antena puesta | |
-| 23 | Placa B | Igual, enfrente. Se sueldan los cables del momento 2. Después se abren como un libro y se sueldan W09 a W17 y el resto del momento 4 | Los nueve cables salen rectos y en orden |
+| 23 | Placa B | Igual, enfrente. Se sueldan los cables del momento 2, también la mitad de J2 con la **hembra**. Después se abren como un libro y se sueldan W09 a W17 y el resto del momento 4 | Los nueve cables salen rectos y en orden |
 | 24 | microSD con su tarjeta | De lado, por las ranuras de las cuatro patas (momento 3) | **Comprobaciones 1 a 8** y pruebas `01` a `08` |
 
 **No pases al bloque 5 hasta que todo funcione.** Después cuesta mucho llegar a una soldadura.
@@ -826,16 +852,16 @@ El orden está comprobado en el modelo 3D: en los 32 pasos la pieza entra, y el 
 
 | Paso | Pieza | Cómo | Está bien si |
 |---:|---|---|---|
-| 25 | Tapa y placas sobre el núcleo | Las dos placas bajan **a la vez** por sus carriles. Se sueldan desde fuera los cables del momento 5: los del BME280, W01, W03, W04, W45, W47, W50, W51 y el empalme de W46, junto a la varilla de la placa B. Luego se mete la celda un momento, se repiten las comprobaciones y se carga el **programa definitivo**. Se saca la celda y se sueldan **W43 y, la última, W42** (paso 4.14). Al final se **fijan las placas** (debajo de esta tabla) | Todo pasa antes de soldar W42. **El mentor está delante** |
-| 26 | Funda | Desde arriba, como una camisa | Baja sin pellizcar ningún cable. Las ventanas coinciden |
+| 25 | Tapa y placas sobre el núcleo | Antes, pega el macho de J2 encima de la tapa de la caja con un trocito de Kapton. Las dos placas bajan **a la vez** por sus carriles. Con unas pinzas de plástico, saca el macho **por encima de la placa B**, girándolo, entre la pata de la tapa y los LED. Se sueldan desde fuera los cables del momento 5: los del BME280, W01, W03, W04, W45, W47, W50, W51 y el empalme de W46, junto a la varilla de la placa B. Luego se mete la celda un momento, se repiten las comprobaciones y se carga el **programa definitivo**. Se saca la celda y se **fijan las placas** (debajo de esta tabla). **Lo último, enchufar J2** (paso 4.14) | Todo pasa antes de enchufar J2. **Sin batería, sin USB, con el tapón quitado y con el mentor.** Lo miran dos personas |
+| 26 | Funda | Desde arriba, como una camisa. Mira el lado de la placa B: ahí está J2 | Baja sin pellizcar ningún cable. Las ventanas coinciden |
 | 27 | Batería 18650 | Por el agujero de la tapa, con el **polo negativo hacia abajo** | S1 en OFF y tapón quitado |
 | 28 | Tapita con el contacto positivo | Con W01 pasado por su ranura | El cable no queda pellizcado |
 | 29 | Dos tornillos M3 × 8 | Avellanados, a ras | Nada sobresale de los 115 mm |
 | 30 | Dos tuercas de ojo | Cierran la funda y la tapa a la vez. **Una gota de fijador azul y una marca de rotulador** que cruce de la tuerca a la varilla (apartado 11.3) | Con el fijador seco, **menos de 1 Ω** con GND |
-| 31 | Conector USB | Solo en tierra: es para comprobar que entra. **Se quita antes de volar** | Entra sin forzar |
+| 31 | Conector USB | Solo para comprobar que entra, **con el otro extremo sin enchufar a nada**: el generador ya está conectado. Se quita y se tapa la ventana con la etiqueta «GENERADOR CONECTADO» ([apartado 15](#esta-desenchufado)) | Entra sin forzar |
 | 32 | Tapón de armado | Lo último, justo antes del vuelo, con el mentor y con el permiso de la organización | LED rojo encendido |
 
-**Cómo se fijan las placas (final del paso 25).** La ranura tiene 0,4 mm de juego para que la placa entre. Si no se fija, vibra.
+**Cómo se fijan las placas (paso 25, antes de enchufar J2).** La ranura tiene 0,4 mm de juego para que la placa entre. Si no se fija, vibra.
 
 1. Empuja cada placa **hacia fuera**, contra el labio del carril del lado de los componentes. Hacia dentro no: el conector USB rozaría con la tapa.
 2. Pon **cuatro puntos de silicona neutra** por placa, en el rincón entre la placa y ese labio, a 1 cm de cada esquina.
@@ -861,6 +887,7 @@ El orden está comprobado en el modelo 3D: en los 32 pasos la pieza entra, y el 
 - **Para cambiar la batería:** los dos tornillos de la tapita. El paracaídas no se toca.
 - **Para sacar una placa:** corta sus cuatro puntos de silicona con un cúter, sin tocar los cables. Al volver a montar, silicona nueva.
 - **Para sacar la microSD:** se aflojan las dos tuercas de ojo y se sube la funda. Al cerrar, **fijador y marca nuevos**.
+- **Para cargar otro programa:** funda fuera y **J2 desenchufado**, con el mentor (paso 4.14). Después, etiqueta roja puesta.
 - **Siempre antes:** tapón quitado, S1 en OFF y, si se ha encendido el generador, descarga con la varilla y el mentor delante.
 
 <a id="12-paracaidas-y-enganche"></a>
@@ -935,10 +962,10 @@ Esquema: [`hardware/tierra.pdf`](../hardware/tierra.pdf).
 
 | Caso | Masa calculada |
 |---|---:|
-| Todas las piezas en su mínimo | 287,9 g |
-| **Nominal** | **321,7 g** |
-| Lo peor razonable (no todas salen a la vez en su máximo) | 332,3 g |
-| Todas las piezas en su máximo | **368,9 g: pasa de 350 g** |
+| Todas las piezas en su mínimo | 288,0 g |
+| **Nominal** | **322,0 g** |
+| Lo peor razonable (no todas salen a la vez en su máximo) | 332,6 g |
+| Todas las piezas en su máximo | **369,4 g: pasa de 350 g** |
 | **Exigido por R2** | **300 a 350 g con paracaídas** |
 
 Son cifras **calculadas y provisionales**: no hay ninguna pieza pesada. Lastre: probablemente ninguno. Lo que hay que vigilar es **no pasar de 350 g** ([reparto de masa](especificacion.md#reparto-de-masa-est)).
@@ -965,7 +992,23 @@ Son cifras **calculadas y provisionales**: no hay ninguna pieza pesada. Lastre: 
 
 La instalación de herramientas y la carga de programas están en [instalación](instalacion.md). **No se repite aquí.**
 
-> **NUNCA cargues un programa con el tapón de armado puesto ni con el generador conectado.** Al cargar, la placa se reinicia y sus pines pasan por estados raros. Antes de conectar el USB: **tapón quitado** y **generador desconectado**. Por eso el programa definitivo se carga **antes** de soldar W42 (paso 4.14).
+> **NUNCA cargues un programa con el tapón de armado puesto ni con el generador conectado.** Al cargar, la placa se reinicia y sus pines pasan por estados raros. Antes de conectar el USB: **tapón quitado** y **generador desenchufado** (J2). Por eso el programa definitivo se carga **antes** de enchufarlo (paso 4.14).
+
+<a id="esta-desenchufado"></a>
+
+### ¿Está desenchufado? Cómo saberlo sin quitar la funda
+
+**Con el polímetro no se puede.** El conector queda dentro y ningún punto suyo llega fuera. Tampoco lo dice el programa. Lo resolvemos con **dos etiquetas** hechas a mano: siempre tiene que haber una puesta, y nunca las dos.
+
+| Cómo está J2 | Etiqueta | Dónde va |
+|---|---|---|
+| **Desenchufado** | Cinta **roja** colgando: «GENERADOR DESENCHUFADO. QUITAR ANTES DE VOLAR» | Atada a una tuerca de ojo |
+| **Enchufado** | Pegatina: «GENERADOR CONECTADO. NO CARGAR PROGRAMAS» | **Tapando la ventana del USB:** para cargar un programa hay que despegarla, y eso obliga a pensar |
+
+- La etiqueta la cambia **quien enchufa o desenchufa**, con la funda quitada y mirando el conector. La segunda persona lo comprueba.
+- Haced una **foto de J2 enchufado** antes de poner la funda, en la que se vea la hora. Es la prueba de cómo se cerró.
+- **Si no hay etiqueta o hay dudas, se trata como enchufado:** ni USB ni tapón. Se quita la funda con el mentor y se mira.
+- La pegatina no debe tapar los agujeros del BME280: el sensor necesita aire. Pesa menos de 1 g (**supuesto**) y puede volar puesta.
 
 **Está bien si** el LED rojo D2 está **apagado** antes de enchufar el USB. Si luce, **para**: el tapón está puesto.
 
@@ -992,7 +1035,7 @@ Marcad cada casilla. Si algo falla, **no se lanza**.
 - [ ] Con el **tapón quitado**: BAT_HV, +12V_HV y HV_IN valen 0 V; LED rojo apagado.
 - [ ] Con el tapón puesto: LED rojo encendido; 12 V; HV_IN 0 V. **Se comprueba antes de poner la funda.**
 - [ ] BAT_MED = VBAT/2; +5V entre 4,6 y 5,1 V; +3V3 de 3,2 a 3,4 V; VBIAS = +3V3/2.
-- [ ] Las pruebas `01` a `08` de [pruebas módulo a módulo](montaje-y-pruebas.md#pruebas-modulo-a-modulo) dan OK **con el CanSat cerrado**.
+- [ ] Las pruebas `01` a `08` de [pruebas módulo a módulo](montaje-y-pruebas.md#pruebas-modulo-a-modulo) dan OK **con el CanSat cerrado y el generador desenchufado**. Después se abre para enchufarlo.
 - [ ] Batería cargada (4,2 V).
 - [ ] La microSD está vacía o con espacio, en FAT32.
 - [ ] Frecuencia de radio **asignada por la organización** puesta en `config.h` (R10, P10) y la misma en tierra.
@@ -1001,7 +1044,10 @@ Marcad cada casilla. Si algo falla, **no se lanza**.
 
 - [ ] Permiso de la organización para volar con alta tensión (P1) **o** Plan B: volar **sin el tapón** (D10).
 - [ ] Hilo tenso, separación según la tarea P3, nada metálico cerca, cable sin cortes, 20 mm de aire o 3 mm de PLA.
-- [ ] Generador **bien sujeto**, conectado **el último**, con el programa definitivo ya cargado.
+- [ ] Generador **bien sujeto**, y el programa definitivo cargado con J2 **desenchufado**.
+- [ ] **J2 enchufado, lo último** (paso 4.14): con el mentor, sin batería, sin USB y con el tapón quitado.
+- [ ] **Dos personas han mirado J2 antes de poner la funda:** violeta con violeta, metido hasta el fondo y con su vuelta de Kapton. Persona 1: ____________ Persona 2: ____________
+- [ ] La cinta roja «GENERADOR DESENCHUFADO» está **quitada**, y la ventana del USB, tapada con «GENERADOR CONECTADO». Desde aquí **no se carga ningún programa**.
 - [ ] Varillas de acero y tuercas de ojo a GND: menos de 1 Ω.
 - [ ] Varilla de descarga a mano; descarga hecha tras cada prueba.
 
@@ -1121,7 +1167,7 @@ Son milímetros desde la **esquina de arriba a la izquierda de la cara de compon
 | Resistencia de entrada de U2, U3 y la Ra-02 sin corriente | 6 |
 | Unión del hilo de nicrom con su enchufe; tensión del hilo | 9.3 |
 | Unión de W46 con el anillo de aluminio | 9.1 |
-| Si hace falta un conector en W42 | 4.14 |
+| Tamaño real del macho de J2 y cuánto asoma la hembra al enchufarlo | 4.13, 4.14 |
 | Fijador de roscas sobre PLA; ensayo de la silicona con 3 kg | 11 |
 | Alcance de la radio con las varillas de acero puestas | 8.1 |
 | Adaptación de la Yagi a 50 Ω; método de ajuste; dipolo estimado | 8.2 |

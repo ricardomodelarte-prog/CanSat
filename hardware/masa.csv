@@ -14,7 +14,8 @@ Electronica;Latiguillo IPEX de la radio;0.2;0.3;0.6;De solucion-pcb-masa.csv: Su
 Electronica;Elevador 12 V Pololu U3V16F12;0.4;0.4;1.0;De solucion-pcb-masa.csv: Fabricante: 0,4 g
 Electronica;2 transistores IRFU9024N (IPAK);0.6;0.7;0.9;De solucion-pcb-masa.csv: Típico de IPAK: 0,34 g
 Electronica;Dos PCB de 50,8 x 61 x 1,0 mm;13.2;14.9;16.7;De solucion-pcb-masa.csv: Modelo: FR4 11.5 g (±10 % de grueso), cobre de 35 µm 3.1 g, barniz y letras 0.3 g
-Electronica;Soldaduras, cables y antena;5.1;5.6;8.9;De solucion-pcb-masa.csv: Modelo: soldadura 2.2 g, cables y antena 3.5 g
+Electronica;J2, conector del generador;0.1;0.2;0.4;De solucion-pcb-masa.csv: Hoja de Molex y conjunto de 425 mm de RS, [PENDIENTE: pesarlo]
+Electronica;Soldaduras, cables y antena;5.1;5.7;9.0;De solucion-pcb-masa.csv: Modelo: soldadura 2.2 g, cables y antena 3.5 g
 Alta tension;Modulo ionizador 12 V;39.0;42.0;44.0;Vendedor: 39 a 44 g
 Alta tension;Cable de alta tension y resistencias;2.0;3.5;5.0;Estimado
 Alta tension;Cinta de cobre y Kapton;1.1;1.9;3.1;De solucion-pcb-masa.csv: Modelo: 0,07 mm de cobre

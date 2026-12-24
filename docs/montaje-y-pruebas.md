@@ -19,7 +19,7 @@ Esta guía va después del montaje de cada parte ([guía de montaje](guia-de-mon
 ## Reglas que valen para todas las pruebas
 
 - **Nunca cargues un programa con el tapón de armado puesto ni con el generador de alta tensión conectado.** Al cargar, la placa se reinicia y sus pines pasan por estados raros.
-- Del 01 al 08, el generador va **desconectado** (el cable de 12 V que va a él, suelto y aislado). El único programa que lo enciende es el 09, y solo con el mentor.
+- Del 01 al 08, el generador va **desconectado** (las dos mitades de su conector, J2, separadas). El único programa que lo enciende es el 09, y solo con el mentor.
 - Monitor serie a **115200 baudios**, con fin de línea "Nueva línea".
 - Prueba un módulo cada vez, en este orden. Si uno falla, no sigas con el siguiente hasta arreglarlo.
 - Antes de alimentar nada nuevo, pasa las comprobaciones con el polímetro de la [guía de montaje](guia-de-montaje.md) (sobre todo que no haya corto entre la alimentación y GND).
@@ -107,11 +107,11 @@ El generador da entre 6 y 8 kV (est.). La corriente es pequeña, pero un calambr
 
 ### Antes de encender
 
-1. Con el generador **desconectado** y el tapón **quitado**, carga `09_propulsor_banco`. Después, apaga el interruptor general.
+1. Con el generador **desenchufado** (J2 separado) y el tapón **quitado**, carga `09_propulsor_banco`. Después, apaga el interruptor general y **desconecta el USB**.
 2. Con el mentor, revisa: cables de alta tensión sin cortes, aislante en buen estado, nada metálico cerca del hilo, hilo tensado y a la separación prevista del anillo, generador bien sujeto.
 3. Conecta la pinza de la varilla de descarga a GND de la placa (el anillo está a masa).
-4. Conecta el generador. Enciende el interruptor general. **Todavía sin tapón.**
-5. Abre el monitor serie, **sin cargar nada**. Escribe `estado` y `cero`: con todo apagado la entrada del generador debe estar por debajo de 2 V. Si no, **para**: un transistor conduce.
+4. **Enchufa el generador** (J2: violeta con violeta) con todo apagado: S1 en OFF, sin USB y sin tapón. Dos personas lo miran. Después enciende el interruptor general. **Todavía sin tapón.**
+5. Conecta el USB solo para leer y abre el monitor serie, **sin cargar nada**. Escribe `estado` y `cero`: con todo apagado la entrada del generador debe estar por debajo de 2 V. Si no, **para**: un transistor conduce.
 6. Todos a más de 30 cm del propulsor, manos fuera de la mesa.
 7. El mentor da el visto bueno. Se escribe `MENTOR PRESENTE`.
 8. Se pone el tapón. Se enciende el LED rojo de armado. El zumbador no suena con este programa.
@@ -143,7 +143,7 @@ El generador da entre 6 y 8 kV (est.). La corriente es pequeña, pero un calambr
 - Cargar programas con el tapón puesto o con el generador conectado.
 - Dejar el montaje con la batería conectada y sin vigilancia.
 
-Al terminar la sesión: tapón quitado, varilla, generador desconectado, batería desconectada y apuntado en el cuaderno qué se hizo y con qué resultado.
+Al terminar la sesión: tapón quitado, varilla, S1 en OFF, generador desenchufado (J2) y con su cinta roja puesta, batería desconectada y apuntado en el cuaderno qué se hizo y con qué resultado.
 
 <a id="ensayos-del-propulsor-p2-a-p7"></a>
 
@@ -209,7 +209,7 @@ Con `cansat` (el programa de vuelo) no se puede encender el propulsor en el suel
 
 `firmware/cansat` es el programa que vuela. En el suelo se queda en ESPERA y nunca enciende el propulsor.
 
-1. Generador desconectado, tapón quitado. Carga el programa.
+1. Generador desenchufado (J2 separado), tapón quitado. Carga el programa.
 2. A los 3 s: **un pitido** si responden el BME280, el ADS1115, la microSD y la radio; **tres pitidos** si falta algo. El LED verde parpadea despacio si todo va bien y deprisa si falla algo.
 3. En el monitor serie sale una línea por segundo. Escribe `estado` para ver todos los datos y `ayuda` para las órdenes.
 4. Con la estación de tierra (`firmware/ground` y `ground-station/recepcion.py`) deben llegar tramas cada segundo.
@@ -232,7 +232,7 @@ Con `cansat` (el programa de vuelo) no se puede encender el propulsor en el suel
 ## El día del lanzamiento
 
 1. **En casa:** batería cargada, microSD vacía y formateada, perfil y frecuencia puestos (`estado`), estación de tierra probada.
-2. **En la mesa de preparación** (tapón quitado): conecta el generador, cierra el CanSat, enciende el interruptor general y el de radio. Espera el pitido de "todo bien" y comprueba en la estación que llegan tramas, con GPS.
+2. **En la mesa de preparación,** con el mentor. El programa definitivo ya está cargado. **Sin batería, sin USB y con el tapón quitado, enchufa el generador** (J2). **Dos personas lo miran** y firman la [lista final](guia-de-montaje.md#16-comprobacion-final-antes-del-lanzamiento). Quita la cinta roja, cierra el CanSat y tapa la ventana del USB con la etiqueta «GENERADOR CONECTADO» ([las etiquetas](guia-de-montaje.md#esta-desenchufado)). Pon la batería. **Desde aquí no se carga ningún programa.** Enciende el interruptor general y el de radio. Espera el pitido de "todo bien" y comprueba en la estación que llegan tramas, con GPS.
 3. **En la rampa, lo último:** con el mentor, pon el tapón. Se enciende el LED rojo y el zumbador pita cada 5 s. A partir de aquí nadie mete los dedos en el conducto.
 4. **Durante el vuelo:** la estación de tierra guarda todo. Si algo va mal (por ejemplo `FALLO TRANSISTOR` o una caída rara), pulsa **KILL**.
 5. **Al recogerlo:** el zumbador pita cada 2 s (baliza). Lo primero es **quitar el tapón**, después apagar el interruptor general y descargar con la varilla antes de abrir.

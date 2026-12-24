@@ -40,12 +40,12 @@ W38;U4.11 (placa A, GPIO14);U8.3 (microSD SCK);SD_SCK;verde;30 AWG (0,05 mm2);24
 W39;U4.5 (placa A, GPIO35);U8.4 (microSD MISO);SD_MISO;amarillo;30 AWG (0,05 mm2);21.4;R9 (10 k a 3V3) está en la placa A.;27;4;3
 W40;U4.13 (placa A, GPIO13);U8.5 (microSD MOSI);SD_MOSI;azul;30 AWG (0,05 mm2);17.1;;23;4;3
 W41;U4.28 (placa A, GPIO15);U8.6 (microSD CS);SD_CS;blanco;30 AWG (0,05 mm2);15.8;;21;4;3
-W42;FB2.2 (placa B);U10.1 (generador, +12V);HV_IN_F;violeta;30 AWG (0,05 mm2);27.5;La punta del generador se suelda antes de montar. La de la placa, la ÚLTIMA: hasta entonces, aislada con termorretráctil.;33;5;1
-W43;C18.2 (placa B, GND);U10.2 (generador, GND);GND;negro;30 AWG (0,05 mm2);27.7;La punta de la placa se suelda al final, antes que W42.;33;5;1
+W42;FB2.2 (placa B);U10.1 (generador, +12V);HV_IN_F;violeta;28 AWG (0,08 mm2), del propio J2;43.2;El hilo es negro: se marca con termorretráctil violeta. Lleva en medio el conector J2: la mitad con la hembra se suelda a la placa y la mitad con el macho, al generador. Se ENCHUFA lo último, con el mentor (paso 4.14).;22 + 45;2;1
+W43;C18.2 (placa B, GND);U10.2 (generador, GND);GND;negro;28 AWG (0,08 mm2), del propio J2;48.0;Va con W42 en el mismo conector J2, con las mismas dos mitades.;22 + 45;2;1
 W44;R35.2 (caja de alta tensión);X1.1 (hilo);HILO;(cable de alta tensión);cable de al menos 15 kV + funda (ver lista de materiales);;A medida. Baja recto por el separador y se ENCHUFA al hilo con un pin torneado. Doble aislamiento.;;1;1
 W45;R31.2 (caja de alta tensión);R32.1 (placa B);VDIV;gris;30 AWG (0,05 mm2);25.5;Aquí la tensión ya es de ~1,65 V (divisor de 20.001). La única R de alta tensión del tramo es R31.;31;1;5
 W46;X1.2 (anillo);R20.1 (placa B);ANILLO;marrón;30 AWG (0,05 mm2);12.9;Son dos trozos: uno sube del anillo por su canal y el otro sale de la placa B. Se empalman junto a la varilla de -y. El largo es el del trozo de la placa.;18;1;2
-W47;malla de cobre de U10 (apantallado);C18.2 (placa B, GND);GND;negro;30 AWG (0,05 mm2);25.5;El apantallado se une a GND en UN SOLO punto, sin tocar el cable de -HV.;31;1;5
+W47;malla de cobre de U10 (apantallado);C18.2 (placa B, GND);GND;negro;30 AWG (0,05 mm2);25.2;El apantallado se une a GND en UN SOLO punto, sin tocar el cable de -HV.;31;1;5
 W48;AE1.1 (antena, hilo flexible);U5.9 (placa A, conector IPEX de la Ra-02);ANT;(latiguillo de la antena);coaxial de 1,13 mm (Taoglas CAB.011);34.3;Se corta a unos 50 mm. El hilo de 165 mm se suelda al alma, donde acaba la malla (apartado 8.1). NUNCA encender la radio sin ella.;50;1;1
 W49;U10.3 (generador, salida −HV);R33.1 (caja de alta tensión);HV_OUT;(cable de alta tensión);cable de al menos 15 kV + funda (ver lista de materiales);;A medida. Dentro de la caja de alta tensión: es el propio cable de salida del generador, recortado.;;1;1
 W50;varilla de acero del lado de la placa B (MASA-y);C2.2 (placa B, GND);GND;negro;30 AWG (0,05 mm2);10.8;Terminal de anillo M3 soldado. Va en la tuerca de en medio, SIN fijador de roscas.;16;5;2

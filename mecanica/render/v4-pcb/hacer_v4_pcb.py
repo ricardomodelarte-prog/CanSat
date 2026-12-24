@@ -22,7 +22,7 @@ def main():
         sys.exit(__doc__)
     mal = h.tanda("Cables", v("rutas_v4", "9"), hilos=8)
     mal += h.tanda("Choques, redes y curvas", v("comprobar_v4", "choques"), v("resistencia_v4"), v("aire_v4"), ["iguales.py"], ["grosores.py"])
-    mal += h.tanda("Alta tensión, holguras y montaje", v("comprobar_v4", "tension"), v("comprobar_v4", "holguras"), v("montaje_v4"), ["carril.py"], hilos=4)
+    mal += h.tanda("Alta tensión, holguras y montaje", v("comprobar_v4", "tension"), v("comprobar_v4", "holguras"), v("montaje_v4"), ["carril.py"], ["conector.py"], hilos=4)
     mal += h.tanda("Fallos a propósito, masa y tensiones a 20 g", v("comprobar_v4", "sabotaje"), v("montaje_v4", "sabotaje"), v("masa_v4"), v("elementos_v4"), hilos=4)
     if "--solo-comprobar" not in sys.argv:
         mal += h.tanda("Escena", v("escena_v4"))

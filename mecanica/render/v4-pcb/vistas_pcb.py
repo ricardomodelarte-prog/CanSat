@@ -10,6 +10,10 @@ for a, b in (("Propuesta v4 dibujada con los mismos sólidos que se han comproba
              ('titulo=f"Placa {k}: {cara}"', 'titulo=f"PCB {k}: {cara}"'),
              ("20 × 24 agujeros (50,8 × 61 mm), paso de 2,54 mm. Columnas de 0 a 19 y filas de 0 a 23, como en solucion-puentes.csv. ", "PCB de 2 caras, 50,8 × 61 mm y 1,0 mm de grueso. Verde claro: cobre bajo el barniz (pistas y plano de masa). "),
              ("Vista por detrás: las columnas van al revés. Azul: puentes de 0,5 mm. Negro: GND.", "Plateado: soldaduras. No hay ningún puente hecho a mano."),
+             # J2, el conector del generador: se rotula en el interior y, en el despiece, va con la placa B
+             ('e("U7 ADS1115", "U7"), ', 'e("U7 ADS1115", "U7"), e("J2 Conector del generador", "J2H", "J2M"), '),
+             ('elif m["grupo"] == "Placa B":', 'elif m["grupo"] == "Placa B" or m["ref"] in ("J2H", "J2M"):'),
+             ('e("Placa B", "Placa B"), e("Varillas de nailon"', 'e("Placa B", "Placa B"), e("J2 Conector del generador", "J2H", "J2M"), e("Varillas de nailon"'),
              ("for c in range(20):", "for c in ():"), ("for f_ in range(24):", "for f_ in ():")):
     assert q.count(a) == 1, a
     q = q.replace(a, b)

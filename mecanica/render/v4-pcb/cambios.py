@@ -63,6 +63,24 @@ CAMBIOS = {
          '("Placa en su carril", "fr4", "nucleo", .04, "va apoyada en el labio de fuera, dibujada a 0,05 mm; por dentro quedan 0,35 mm. Placas de 0,9 a 1,1 mm y ranuras más estrechas: solucion-pcb-carril.csv")'),
         ('U5=("adaptador de 27,7 x 20,4 mm, de otro vendedor", 1.0)', 'U5=("16 x 17 x 3,2 mm, hoja de datos de Ai-Thinker", .3)'),
         ('"Soldaduras y puentes con la caja de alta tensión"', '"Soldaduras con la caja de alta tensión"'),
+        # J2, el conector del generador: sus dos mitades unen W42 con W42-gen y W43 con W43-gen
+        ('une_("BT1.2", "U1.2"), une_("U10.4", "U10.2")', 'une_("BT1.2", "U1.2"), une_("U10.4", "U10.2"), une_("J2H.1", "J2M.1"), une_("J2H.2", "J2M.2")'),
+        ('                 ("J1", "J1 puente")):', '                 ("J1", "J1 puente"), ("J2H", "J2M")):'),
+        ('ZONAS = [       #', 'ZONAS = [\n    ("Conector del generador (J2) con todo lo demás", "J2", "no J2", .5, "macho dibujado con 5,5 x 4,2 mm, más de lo que dan los distribuidores; hay que medirlo"),       #'),
+        ('        "tapa": es("S1",', '        "J2": es("J2H", "J2M"), "no J2": [s for s in S if s.ref not in ("J2H", "J2M") and s.tipo != "conductor"],\n        "tapa": es("S1",'),
+        ('DUDA = dict(', 'DUDA = dict(J2M=("sobre de 9,0 x 5,5 x 4,2 mm, supuesto", .5), '),
+        ('JUNTAS = dict(', 'JUNTAS = dict(J2M=("J2M", "J2H"), '),
+        ("(s.hi > lo).all() and frozenset((s.ref, r)) not in U", "(s.hi > lo).all() and not any(frozenset((s.ref, q)) in U for q in JUNTAS.get(r, (r,)))"),
+        ("""    f = contorno([s for s in movida("S2",""", """    c("El conector J2, 2,5 mm movido hacia la funda", movida("J2M", (1.0, -2.3, 0)), {"J2M"})
+    c("El conector J2, 5 mm movido hacia la placa B", movida("J2M", (0, 5., 0)), {"J2M"})
+    L2 = [dict(w, a={"J2M.1": "J2M.2", "J2M.2": "J2M.1"}.get(w["a"], w["a"])) for w in L]
+    f = redes(P, pos, pines, L2, __import__("placas_pcb").unidos(P, pines, L))[0]
+    pr.append(("El conector J2 con sus dos hilos cambiados", "redes", (len(f), f"{f[0][0]} {f[0][1]}" if f else "")))
+    f = contorno([s for s in movida("S2","""),
+        ("""    f = [x for x in alta_tension(S2, P, zmax=60.) if x[3] < LIM_AT]""", """    q, r = [next((s.lo + s.hi) / 2 for s in S if s.ref == n) for n in ("J2H", "HV_S1")]
+    f = [x for x in alta_tension(movida("J2H", tuple(r - q + (0, 0, 8.))), P, zmax=70.) if x[3] < LIM_AT and "J2H" in x[:2]]
+    pr.append(("El conector J2, metido en la caja de alta tensión", "alta tensión", (len(f), f"{f[0][0]} a {f[0][1]}: {f[0][3]} mm de PLA" if f else "")))
+    f = [x for x in alta_tension(S2, P, zmax=60.) if x[3] < LIM_AT]"""),
         ("""    c("Un puente (PA010) corrido 1 mm", movida("PA010", (1.0, 0, 0)), {"PA010"})""",
          """    c("La placa A, 0,5 mm movida hacia fuera", movida("Placa A", (0, .5, 0)), {"Placa A"})
     c("Un componente (C1) 1,5 mm más alto", movida("C1", (0, -1.5, 0)), {"C1"})"""),
@@ -90,6 +108,9 @@ CAMBIOS = {
         ("""    ac = vol(lambda s: s.ref.startswith(("Tuercas M3",""", """    ad("Electronica", "Radio Ra-02, sin adaptador", .4, .5, .6, "Hoja de datos de Ai-Thinker: 0,45 g")
     ad("Electronica", "Latiguillo IPEX de la radio", .2, .3, .6, "Supuesto: 50 mm de cable coaxial de 1,1 a 1,4 mm y su clavija; [PENDIENTE: pesarlo]")
     ac = vol(lambda s: s.ref.startswith(("Tuercas M3","""),
+        ("CABLE = {.85: 6.0e-3,", "CABLE = {.45: 1.35e-3, .85: 6.0e-3,"),       # 28 AWG: sale de la masa que da RS para el conjunto de 425 mm
+        ("""    ci = vol(lambda s: s.ref == "Cinta de cobre") * COBRE""", """    ad("Electronica", "J2, conector del generador", .1, .2, .4, "Hoja de Molex: 0,05 g el macho sin contactos; el resto, calculado con el conjunto de 425 mm de RS; [PENDIENTE: pesarlo]")
+    ci = vol(lambda s: s.ref == "Cinta de cobre") * COBRE"""),
         # el coste sale entero de la lista de materiales: así hay una sola cifra
         ("""    antes = 332.48
     c = antes + sum(a + b for _, a, b, *_ in COSTE)
@@ -109,6 +130,14 @@ CAMBIOS = {
         # los cables se quedan 0,2 mm más lejos de la funda: sin esto W33 pasaba a 0,16 mm de ella
         ("vol[np.hypot(X, Y) > 31.75] = True", "vol[np.hypot(X, Y) > 31.55] = True"),
         ("for m in solidos], VOX, DIM)", "for m in solidos], VOX, DIM, 31.55)"),
+        # J2: las dos mitades de la placa ya tienen su curva; los demás cables las esquivan
+        ("    return traza_cables(P, L, sol, vueltas)", '''    F = __import__("conector").curvas(L)
+    sol += [barrido(w["pts"][2:-2], w["r"], 8) for w in F]
+    return traza_cables(P, [w for w in L if "pts" not in w], sol, vueltas) + F'''),
+        # y las del generador salen 1,3 mm rectas del conector, y se tensan menos que las demás: les sobra cable y su funda es más rígida
+        ("p + d * pel * .7, p + d * (pel + .7)])", 'p + d * pel * .7, p + d * (pel + (1.3 if w["id"].endswith("-gen") and d[0] > .9 else .7))])'),
+        ("        F[k] += tension * (", "        F[k] += np.where(np.abs(R[k] - .45) < 1e-6, .05, tension)[:, None] * ("),
+        ("lambda R: np.where(R > .5, 3.3, 2.6) * R, .4,", "lambda R: np.where(R > .5, 3.3, np.where(np.abs(R - .45) < 1e-6, 5., 2.6)) * R, .4,"),
         ('    sol += [barrido(h["pts"][::2]', '    sol.append(pz.caja(-32, -21.3, -11.7, 11.7, 97.1, 101.1))\n    sol += [barrido(h["pts"][::2]'),
     ],
     # ---------------------------------------------------------------- imágenes: se añaden las pistas y las letras
@@ -118,6 +147,16 @@ CAMBIOS = {
     # ---------------------------------------------------------------- montaje: el soldador se prueba cada 7,5 grados y no cada 15
     "montaje_v4": [
         ("np.radians((-75, -55, -40, -25, -10, 0, 10, 25, 40, 55, 75)) for a in np.radians(np.arange(0, 360, 15))]", "np.radians((-75, -65, -55, -47.5, -40, -32.5, -25, -17.5, -10, 0, 10, 17.5, 25, 32.5, 40, 47.5, 55, 65, 75)) for a in np.radians(np.arange(0, 360, 7.5))]"),
+        # J2: la hembra se suelda en la mesa, con la placa B; el macho se enchufa al final del paso 25, antes de la funda
+        ("(*range(5, 32), *range(36, 42), 48)", "(*range(5, 32), *range(36, 44), 48)"),
+        ('"W35", "W42", "W43", "W45"', '"W35", "W42-gen", "W43-gen", "W45"'),
+        ('or e in ("BT1.1", "X1.2"):', 'or e in ("BT1.1", "X1.2") or e.startswith("J2"):'),
+        ('"BZ1", "J1", "Placa A", "Placa B", "U8", "Tarjeta microSD"] +', '"BZ1", "J1", "Placa A", "Placa B", "J2H", "U8", "Tarjeta microSD"] +'),
+        ('{"Placa B"}, z(-15)', '{"Placa B", "J2H"}, z(-15)'),
+        ('"J1 puente", "W46") and not', '"J1 puente", "W46", "J2H", "J2M") and not'),        # mientras se suelda, J2 está abierto y se aparta con el dedo
+        ('        ("Funda", {"Cuerpo (funda)"}', '        ("Enchufar el generador (J2)", {"J2M"}, [tuple(__import__("conector").eje()[0] * 6 - __import__("conector").eje()[1] * 14), tuple(__import__("conector").eje()[0] * 6), (0, 0, 0)], "La última conexión, con el mentor: sin celda, sin USB y con el tapón quitado. El macho entra de lado en la hembra."),\n        ("Funda", {"Cuerpo (funda)"}'),
+        ("        n += 1\n        if isinstance(que, str):", "        n = n + .5 if nombre.startswith(\"Enchufar\") else int(n) + 1        # el 25,5 es el final del paso 25\n        if isinstance(que, str):"),
+        ("{r[0]:2d} {r[1][:12]", "{r[0]!s:>4} {r[1][:12]"),
         ("Se apoya en el tope de la tapa. Se sueldan", "Se apoya en el tope de la tapa. Los nueve cables entre placas salen rectos y en orden. Se sueldan"),
     ],
 }

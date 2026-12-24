@@ -528,6 +528,7 @@ def antena_cansat():
 # Tabla de cables
 # ----------------------------------------------------------------------------
 S30 = "30 AWG (0,05 mm2)"  # de silicona, 0,8 mm por fuera: con uno mas grueso no pasan todos
+S28 = "28 AWG (0,08 mm2), del propio J2"  # el cable ya engastado del conector del generador (Molex 2181130202)
 S22 = "22 AWG (0,33 mm2)"  # camino de la batería, hasta 1,85 A (F1); 1,7 mm por fuera
 HVC = "cable de al menos 15 kV + funda (ver lista de materiales)"
 # (id, de, a, red, color, seccion, nota). 'de' y 'a' son "REF.pin (lugar)". Se comprueba que las patillas citadas esten en la red.
@@ -579,8 +580,8 @@ CABLES = [
     ("W40", "U4.13 (placa A, GPIO13)", "U8.5 (microSD MOSI)", "SD_MOSI", "azul", S30, ""),
     ("W41", "U4.28 (placa A, GPIO15)", "U8.6 (microSD CS)", "SD_CS", "blanco", S30, ""),
     # alta tensión y medida
-    ("W42", "FB2.2 (placa B)", "U10.1 (generador, +12V)", "HV_IN_F", "violeta", S30, "La punta del generador se suelda antes de montar. La de la placa, la ÚLTIMA: hasta entonces, aislada con termorretráctil."),
-    ("W43", "C18.2 (placa B, GND)", "U10.2 (generador, GND)", "GND", "negro", S30, "La punta de la placa se suelda al final, antes que W42."),
+    ("W42", "FB2.2 (placa B)", "U10.1 (generador, +12V)", "HV_IN_F", "violeta", S28, "El hilo es negro: se marca con termorretráctil violeta. Lleva en medio el conector J2: la mitad con la hembra se suelda a la placa y la mitad con el macho, al generador. Se ENCHUFA lo último, con el mentor (paso 4.14)."),
+    ("W43", "C18.2 (placa B, GND)", "U10.2 (generador, GND)", "GND", "negro", S28, "Va con W42 en el mismo conector J2, con las mismas dos mitades."),
     ("W44", "R35.2 (caja de alta tensión)", "X1.1 (hilo)", "HILO", "(cable de alta tensión)", HVC, "A medida. Baja recto por el separador y se ENCHUFA al hilo con un pin torneado. Doble aislamiento."),
     ("W45", "R31.2 (caja de alta tensión)", "R32.1 (placa B)", "VDIV", "gris", S30, "Aquí la tensión ya es de ~1,65 V (divisor de 20.001). La única R de alta tensión del tramo es R31."),
     ("W46", "X1.2 (anillo)", "R20.1 (placa B)", "ANILLO", "marrón", S30, "Son dos trozos: uno sube del anillo por su canal y el otro sale de la placa B. Se empalman junto a la varilla de -y. El largo es el del trozo de la placa."),
@@ -599,8 +600,9 @@ EXTRA_CABLES = [
     ("M02", "U6.6 (BME280 SDO)", "U6.2 (BME280 GND)", "GND", "negro", S30, "Puente en el propio módulo: dirección 0x76."),
 ]
 A_MEDIDA = ("W02", "W44", "W49")      # no están en la lista de cables: níquel y alta tensión
+MITADES = {"W42": "W42-gen", "W43": "W43-gen"}      # la mitad del generador, en los datos del modelo
 PUNTAS = 5                            # mm de más para las dos puntas peladas (solucion.md, apartado 8)
-CORTAR = {"W48": 50}
+CORTAR = {"W48": 50, "W42": "22 + 45", "W43": "22 + 45"}      # J2: la mitad de la placa y la del generador (v4-pcb/conector.py, CORTE)
 INF = RAIZ / "mecanica" / "render" / "informe"
 CUANDO = {"antes de montar": "1", "mesa": "2", "mesa con microSD": "3", "placas abiertas como un libro": "4", "todo montado, sin funda": "5"}
 
@@ -608,13 +610,18 @@ CUANDO = {"antes de montar": "1", "mesa": "2", "mesa con microSD": "3", "placas 
 def largos():
     """{cable: mm} del modelo 3D de la versión con PCB."""
     with open(INF / "solucion-pcb-cables.csv", encoding="utf-8-sig", newline="") as f:
-        return {d["cable"]: float(d["largo_mm"].replace(",", ".")) for d in csv.DictReader(f, delimiter=";")}
+        L = {d["cable"]: float(d["largo_mm"].replace(",", ".")) for d in csv.DictReader(f, delimiter=";")}
+    for a, b in MITADES.items():          # la tabla da el cable entero; la guía dice cuánto mide cada mitad
+        placa, gen = (int(x) for x in CORTAR[a].split(" + "))
+        assert L[a] + 3 <= placa and L[b] + 3 <= gen, f"{a}: una de sus mitades se queda corta"
+        L[a] += L.pop(b)
+    return L
 
 
 def momentos():
     """{(cable, extremo): número de momento}: cuándo se suelda cada punta."""
     with open(INF / "solucion-pcb-soldador.csv", encoding="utf-8-sig", newline="") as f:
-        return {(d["cable"], d["extremo"]): CUANDO[d["cuando"]] for d in csv.DictReader(f, delimiter=";")}
+        return {({v: k for k, v in MITADES.items()}.get(d["cable"], d["cable"]), d["extremo"]): CUANDO[d["cuando"]] for d in csv.DictReader(f, delimiter=";")}
 
 
 def comprobar_cables():

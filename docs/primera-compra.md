@@ -35,7 +35,7 @@ Hace falta la cuenta y la tarjeta de un adulto. Prepara el pedido Pablo y lo rev
 
 <a id="nota-j2"></a>
 
-**La nota de J2.** Es el conector que permite desenchufar el generador de alta tensión sin soldar. Se compra un cable corto que ya trae las dos mitades puestas y **se corta por la mitad**: la hembra va al lado de la placa y el macho, al del generador. Así no hace falta crimpadora. Está en esta compra para no pagar otro envío; **no afecta a las PCB** y no hay que medirlo antes de pedirlas. Los dos hilos son negros: al recibirlo se marcan con el polímetro (guía, [paso 4.13](guia-de-montaje.md#paso-4-13)). **No sirven** los que tienen la misma punta en los dos lados, como el Molex 0151340202 o el Adafruit 4922. El 2181130201 es igual, de 150 mm, pero hoy no quedan.
+**La nota de J2.** Es el conector que permite desenchufar el generador de alta tensión sin soldar. Se compra un cable corto que ya trae las dos mitades puestas y **se corta por la mitad**: la hembra va al lado de la placa y el macho, al del generador. Así no hace falta crimpadora. Está en esta compra para no pagar otro envío; **no afecta a las PCB** y no hay que medirlo antes de pedirlas. Los dos hilos son negros: al recibirlo se marcan con el polímetro (guía, [paso 4.13](guia-de-montaje.md#paso-4-13)). **También se mide el macho:** como mucho, 8,0 × 5,1 × 3,9 mm, para que pase por encima de la placa B. El distribuidor da 8,0 × 4,25 × 3,2. **No sirven** los que tienen la misma punta en los dos lados, como el Molex 0151340202 o el Adafruit 4922. El 2181130201 es igual, de 150 mm, pero hoy no quedan.
 
 **¿Por qué la Ra-02 en DigiKey, si hay más baratas?** Porque su envío ya se paga por Q1 y Q2.
 

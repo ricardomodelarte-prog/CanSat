@@ -76,10 +76,15 @@ class Cargador(importlib.abc.MetaPathFinder, importlib.abc.InspectLoader):
             mod.escribe = escribe
         if mod.__name__ == "colocar_v4":
             mod.lee = lambda: importlib.import_module("colocar_pcb").lee()
+        if mod.__name__ == "componentes_v4":        # J2, el conector del generador
+            resto = mod.resto
+            mod.resto = lambda W, P: (resto(W, P), importlib.import_module("conector").pon(W))[0]
         if mod.__name__ == "rutas_v4":
             from cables_pcb import reparte
+            from conector import parte
             cables = mod.cables
-            mod.cables = lambda P, pos, W: reparte(P, pos, W, cables(P, pos, W))
+            mod.cables = lambda P, pos, W: parte(reparte(P, pos, W, cables(P, pos, W)))
+            mod.FUERA |= {"J2H", "J2M"}
             mod.etapa_puentes = lambda P, pos: []          # en la PCB no hay puentes: las uniones son pistas
 
 

@@ -122,4 +122,4 @@ def pesa(P):
 def clave():
     """Todo lo que cambia el modelo y no está en la carpeta v4."""
     A = variante.AQUI
-    return [f.read_bytes() for f in (A / "cambios.py", A / "cables_pcb.py", A / "placas_pcb.py", A / "posiciones-pcb.csv", PCB / "cobre-A.json", PCB / "cobre-B.json", variante.SALIDA / "hilos.pkl")] + [variante.GROSOR]
+    return [f.read_bytes() for f in (A / "cambios.py", A / "cables_pcb.py", A / "placas_pcb.py", A / "conector.py", A / "posiciones-pcb.csv", PCB / "cobre-A.json", PCB / "cobre-B.json", variante.SALIDA / "hilos.pkl")] + [variante.GROSOR]

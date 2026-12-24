@@ -1,10 +1,10 @@
 grupo;piezas;coste_eur;nota
 Energía;2;18,8;
 Módulos de vuelo;12;107,6;
-Alta tensión y propulsor;11;85,34;
+Alta tensión y propulsor;12;88,79;
 Semiconductores y protección;12;8,77;
 Resistencias y condensadores;17;6,59;
 Montaje y cables;10;73,92;
 Estructura;7;45,46;
 Paracaídas;4;45,91;
-TOTAL;;392,39;"límite: 500 €; sin envíos ni aduanas. Es la suma de las líneas con vuela = si de hardware/lista-de-materiales.csv"
+TOTAL;;395,84;"límite: 500 €; sin envíos ni aduanas. Es la suma de las líneas con vuela = si de hardware/lista-de-materiales.csv"

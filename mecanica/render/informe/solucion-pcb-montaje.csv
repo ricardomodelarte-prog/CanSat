@@ -24,6 +24,7 @@ paso;bloque;pieza;como;posiciones_comprobadas;volumen_que_roza_mm3;resultado
 23;TAPA Y PLACAS, EN LA MESA;Placa B con sus componentes;Se apoya en el tope de la tapa. Los nueve cables entre placas salen rectos y en orden. Se sueldan los cables entre placas y tapa.;17;0,0;entra
 24;TAPA Y PLACAS, EN LA MESA;microSD con su tarjeta;De lado, por las ranuras de las cuatro patas.;42;0,0;entra
 25;CIERRE;Tapa y placas sobre el núcleo;Las placas entran a la vez por los carriles. Se sueldan los cables que quedan, desde fuera.;77;0,0;entra
+25,5;CIERRE;Enchufar el generador (J2);La última conexión, con el mentor: sin celda, sin USB y con el tapón quitado. El macho entra de lado en la hembra.;22;0,0;entra
 26;CIERRE;Funda;Desde arriba, como una camisa.;127;0,0;entra
 27;CIERRE;Celda 18650;Por el agujero de la tapa, con el polo negativo hacia abajo.;77;0,0;entra
 28;CIERRE;Tapita con el contacto positivo;Sin tornillos y con W01 pasado por su ranura.;27;0,0;entra

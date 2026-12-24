@@ -736,6 +736,8 @@ def dibujar_bloque(ax, b, s, redes, todas, otra=(), conectadas=()):
 def etiquetas_cable(c):
     r = c["red"]
     nombre = "ALTA TENSIÓN" if r in ALTA else ("" if r in ("GND",) else r)
+    if c["id"] in ("W42", "W43"):      # llevan en medio el conector J2
+        return f"{c['id']} por J2"
     if c["id"].startswith("W"):
         return f"{c['id']} {nombre}".strip()
     if es_alimentacion(r) and r not in DOCE:
@@ -1058,7 +1060,8 @@ def main():
 
 
 NOTA_W47 = ("No dibujados (un extremo no es una patilla del esquema): W47, la malla de cobre del generador U10 a GND en un solo "
-            "punto, y W50 y W51, las dos varillas de acero a GND. Ver tabla de cables.")
+            "punto, y W50 y W51, las dos varillas de acero a GND. Ver tabla de cables.\n"
+            "W42 y W43 llevan en medio el conector J2: la hembra, del lado de la placa B; el macho, del lado del generador. Se enchufa lo último, con el mentor.")
 
 
 def ext_sub(hoja):

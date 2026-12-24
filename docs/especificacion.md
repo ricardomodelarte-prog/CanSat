@@ -31,7 +31,7 @@ Fuente: [bases CanSat Spain 2026-2027](https://esero.es/wp-content/uploads/2026/
 | R11 | Control accesible para activar o desactivar la radio | Segundo interruptor en la tapa superior |
 | R12 | Datos identificables | Cada trama lleva el identificador del equipo y un código de control |
 | R13 | Ayuda para encontrarlo (recomendado) | GPS y zumbador |
-| R14 | 500 € como máximo en lo que vuela | 392,39 € según la [lista de materiales](../hardware/lista-de-materiales.md) (calculado, sin envíos, precios de tienda leídos el 23 y el 24-12-2026): sobran 107,61 €. De ellos, 16,00 € (4 %) son precios estimados. Que los envíos no cuentan lo suponemos nosotros. [PENDIENTE: preguntarlo a la organización] |
+| R14 | 500 € como máximo en lo que vuela | 395,84 € según la [lista de materiales](../hardware/lista-de-materiales.md) (calculado, sin envíos, precios de tienda leídos el 23 y el 24-12-2026): sobran 104,16 €. De ellos, 16,00 € (4 %) son precios estimados. Que los envíos no cuentan lo suponemos nosotros. [PENDIENTE: preguntarlo a la organización] |
 
 ## Cambios respecto al PDR
 
@@ -153,22 +153,22 @@ Es la suma de la versión con PCB a medida, calculada con el modelo 3D y con dat
 | Parte | Masa nominal (prov.) |
 |---|---|
 | Batería, protección, contactos y fusible | 48,8 g |
-| Electrónica: módulos, componentes, dos PCB (14,9 g), soldaduras y cables | 60,7 g |
+| Electrónica: módulos, componentes, dos PCB (14,9 g), soldaduras, cables y el conector J2 | 61,0 g |
 | Alta tensión: generador, cable, resistencias y cinta de cobre | 47,4 g |
 | Propulsor | 5,0 g |
 | Las 8 piezas de PLA, con la caja del generador | 121,5 g |
 | Varillas y tuercas de acero, silicona, barniz y pegamento | 23,3 g |
 | Paracaídas y enganche | 15,0 g |
-| **Total** | **321,7 g** |
+| **Total** | **322,0 g** |
 
 | Caso | Masa (prov.) | ¿Cumple 300-350 g? |
 |---|---|---|
-| Todas las piezas en su mínimo | 287,9 g | Faltan 12,1 g: haría falta un poco de lastre |
-| Lo normal (nominal) | **321,7 g** | Sí |
-| Lo peor razonable | 332,3 g | Sí, por 17,7 g |
-| Todas las piezas en su máximo | **368,9 g** | **No: sobran 18,9 g** |
+| Todas las piezas en su mínimo | 288,0 g | Faltan 12,0 g: haría falta un poco de lastre |
+| Lo normal (nominal) | **322,0 g** | Sí |
+| Lo peor razonable | 332,6 g | Sí, por 17,4 g |
+| Todas las piezas en su máximo | **369,4 g** | **No: sobran 19,4 g** |
 
-**¿Qué es «lo peor razonable»?** Es muy raro que todas las piezas salgan pesadas a la vez. Por eso los márgenes no se suman tal cual: se suma la raíz de la suma de sus cuadrados. Sale 321,7 + 10,6 = 332,3 g.
+**¿Qué es «lo peor razonable»?** Es muy raro que todas las piezas salgan pesadas a la vez. Por eso los márgenes no se suman tal cual: se suma la raíz de la suma de sus cuadrados. Sale 322,0 + 10,6 = 332,6 g.
 
 **Conclusión (versión 4):** lo más probable es que cumpla, sin lastre. Pero el máximo pasa de 350 g, y la condición del visto bueno (que dé el peso) no se cumple en ese caso. Hay que **pesar cada pieza al recibirla (P9)** y rehacer la suma.
 
@@ -226,13 +226,14 @@ Son del 24-12-2026. Salen de una sola decisión de Ricardo: **dos PCB a medida e
 3. **U3:** Pololu U3V16F12, de 12 V fijos. El MT3608 no cabe y se queda en el taller para P2.
 4. **Q1 y Q2:** IRFU9024N, más pequeños. Los IRF9540N no caben.
 5. **Batería:** contacto de lámina Keystone 209 en el positivo y tira de níquel en el negativo. Los de muelle no caben en altura.
-6. **Cables:** silicona de 30 AWG, menos el camino de la batería, que sigue en 22 AWG.
+6. **Cables:** silicona de 30 AWG, menos el camino de la batería, que sigue en 22 AWG, y los dos del generador (28 AWG, los que trae su conector).
 7. **Radio (U5):** Ra-02 suelta, soldada a la PCB, con un latiguillo hasta el hilo de antena. El módulo con adaptador de la v1.0 no tenía las patillas donde se había dibujado.
-8. **Masa:** 321,7 g nominales (antes 311,8) y 368,9 g en el máximo (antes 375,9), con placas de 1,0 mm. Calculado y provisional.
-9. **Coste:** 392,39 € (antes 332,48).
+8. **Masa:** 322,0 g nominales (antes 311,8) y 369,4 g en el máximo (antes 375,9), con placas de 1,0 mm. Calculado y provisional.
+9. **Coste:** 395,84 € (antes 332,48).
 10. **R9:** las placas van en carriles, no atornilladas.
 11. **Separación del hilo:** 12 mm como máximo, no 14 (D20).
 12. **Tuercas de ojo:** gota de fijador de roscas desmontable y marca de rotulador. Las tuercas de los cables de masa W50 y W51 no llevan fijador.
+13. **Generador con conector (J2):** su entrada de 12 V se enchufa y se desenchufa sin soldar. Lo decidieron Ricardo y el mentor. Va desenchufado en todo el montaje y al cargar programas; se enchufa lo último ([paso 4.14](guia-de-montaje.md#paso-4-14)). El circuito y las PCB no cambian.
 
 **Lo que aún no coincide:** el manual, la guía de componentes, la guía MVP, el borrador de la CDR, la presentación y el material de difusión describen todavía el diseño anterior. El [esquema general](../hardware/cansat.pdf), el [de la PCB](../hardware/pcb/cansat_pcb.pdf), la [guía de montaje](guia-de-montaje.md) y la tabla de cables ya son los de la versión 4.
 
@@ -285,6 +286,7 @@ Lo aprobado en la versión 2 no cambia. Estos son detalles que salieron al escri
 | D21 | Potencia de radio | 8 dBm en el CanSat y 2 dBm en tierra | Quedar por debajo de 10 mW p.r.a. (433 MHz) con margen para la ganancia de las antenas, hasta confirmar P11 | Red Team | 2026-12-18 |
 | D22 | Ensayo de vacío | De la presión del día a unos 800 hPa, pendiente de confirmar por el equipo | En Madrid el suelo está a 930-950 hPa: 1.013 hPa no se puede reproducir sin compresor | Red Team | 2026-12-18 |
 | D23 | Piezas que cambian con las placas | U3 = Pololu U3V16F12, Q1 y Q2 = IRFU9024N, contactos Keystone 209 y tira de níquel, U5 = Ra-02 suelta con latiguillo, mecánica v4 | Con las piezas anteriores no cabe todo, y el adaptador de la radio no coincidía con la PCB. La función eléctrica es la misma | Consecuencia de D8 | 2026-12-24 |
+| D24 | Entrada del generador | Con un **conector** en el cable, J2 (Molex 2181130202), y no soldada | Para cargar un programa hay que tener el generador desconectado, y con soldadura había que desoldar cada vez. Descartados: los que tienen pestillo, porque uno no cabe (JST SM) y otro hay que engastarlo (Micro-Lock Plus). En contra: se sujeta por fricción. Molex garantiza 1,8 N y a 20 g tira con 0,08 N (calculado) | Ricardo y el mentor | 2026-12-24 |
 
 ## Dependency Graph & Implementation Order
 

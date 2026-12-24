@@ -94,7 +94,7 @@ Esto es lo que se ha comprobado de verdad (diciembre de 2026) y lo que no.
 - Compilan con arduino-cli 1.6.1 y la plataforma esp32 4.0.0 para `esp32:esp32:esp32doit-devkit-v1`: `firmware/cansat` (programa de vuelo, 35 % de la memoria), `firmware/ground` (receptor de tierra, 27 %) y las pruebas `firmware/tests/01_i2c` a `09_propulsor_banco`.
 - Tests: `firmware/tests_pc/test_logica.cpp` (92 comprobaciones, 0 fallos, en el ordenador) y `ground-station/tests` (24 tests de pytest, todos pasan).
 - Masa calculada, con las placas de 1,0 mm: **322 g** (288 g si todo sale en su mínimo; 332 g lo peor razonable; las bases piden 300-350 g). **Si todas las piezas saliesen en su máximo serían 369 g, y eso pasa del límite**: hay que pesar cada pieza al recibirla ([especificación](docs/especificacion.md#reparto-de-masa-est)).
-- Coste calculado de lo que vuela: **392,39 €**, sin envíos (el límite es de 500 €). Está en la [lista de materiales](hardware/lista-de-materiales.md).
+- Coste calculado de lo que vuela: **395,84 €**, sin envíos (el límite es de 500 €). Está en la [lista de materiales](hardware/lista-de-materiales.md).
 
 **Todavía NO se ha hecho:**
 

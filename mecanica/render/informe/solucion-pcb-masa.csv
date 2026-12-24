@@ -29,8 +29,9 @@ Energia;U1, contactos de níquel y fusible;2,0;2,8;4,0;"U1 estimado en 1,5 g; co
 Electronica;Elevador 12 V Pololu U3V16F12;0,4;0,4;1,0;Fabricante: 0,4 g
 Electronica;2 transistores IRFU9024N (IPAK);0,6;0,7;0,9;Típico de IPAK: 0,34 g
 Electronica;Dos PCB de 50,8 x 61 x 1,0 mm;13,2;14,9;16,7;Modelo: FR4 11.5 g (±10 % de grueso), cobre de 35 µm 3.1 g, barniz y letras 0.3 g
-Electronica;Soldaduras, cables y antena;5,1;5,6;8,9;Modelo: soldadura 2.2 g, cables y antena 3.5 g
+Electronica;Soldaduras, cables y antena;5,1;5,7;9,0;Modelo: soldadura 2.2 g, cables y antena 3.5 g
+Electronica;J2, conector del generador;0,1;0,2;0,4;"Hoja de Molex: 0,05 g el macho sin contactos; el resto, calculado con el conjunto de 425 mm de RS; [PENDIENTE: pesarlo]"
 Alta tension;Cinta de cobre y Kapton;1,1;1,9;3,1;Modelo: 0,07 mm de cobre
 Propulsor;Anillo hueco, hilo, enchufe y varillas de nailon;4,4;5,0;5,9;Modelo: tubo de 4 x 2 mm
-TOTAL;Suma;287,9;321,7;368,9;
-TOTAL;Nominal más la raíz de la suma de cuadrados de los márgenes;;332,3;;lo peor razonable: no todas las piezas salen a la vez en su máximo
+TOTAL;Suma;288,0;322,0;369,4;
+TOTAL;Nominal más la raíz de la suma de cuadrados de los márgenes;;332,6;;lo peor razonable: no todas las piezas salen a la vez en su máximo

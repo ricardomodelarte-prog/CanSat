@@ -1,4 +1,5 @@
 zona;hueco_minimo_mm;hueco_buscado_mm;entre;de_que_depende;bien
+Conector del generador (J2) con todo lo demás;0,82;0,5;J2M / Cuerpo (funda);"macho dibujado con 5,5 x 4,2 mm, más de lo que dan los distribuidores; hay que medirlo";sí
 Esqueleto con la funda;0,2;0,2;Base del conducto / Cuerpo (funda);impresión: una pieza de Ø62,8 a 63,2 en un tubo de Ø63,6;sí
 Componentes y cables con la funda;0,31;0,3;Tuercas M3 +y / Cuerpo (funda);alto de cada componente (hojas de datos) y altura de soldado;sí
 Componentes con las varillas y sus tuercas;0,46;0,3;FB1 / Varilla M3 -y;alto de los componentes de la columna central;sí

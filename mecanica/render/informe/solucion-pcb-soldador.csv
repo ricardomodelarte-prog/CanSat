@@ -78,10 +78,8 @@ W40;U4.13;placa A;placas abiertas como un libro;sí;
 W40;U8.5;U8;mesa con microSD;sí;0.8 0.0 0.6
 W41;U4.28;placa A;placas abiertas como un libro;sí;
 W41;U8.6;U8;mesa con microSD;sí;0.8 0.0 0.6
-W42;FB2.2;placa B;todo montado, sin funda;sí;-0.0 -1.0 0.0
-W42;U10.1;U10;antes de montar;sí;
-W43;C18.2;placa B;todo montado, sin funda;sí;0.3 -1.0 0.0
-W43;U10.2;U10;antes de montar;sí;
+W42-gen;U10.1;U10;antes de montar;sí;
+W43-gen;U10.2;U10;antes de montar;sí;
 W45;R31.2;R31;antes de montar;sí;
 W45;R32.1;placa B;todo montado, sin funda;sí;-0.0 -1.0 0.0
 W46;R20.1;placa B;mesa;sí;-0.0 -1.0 0.0
@@ -91,4 +89,6 @@ W50;MASA-y;MASA-y;todo montado, sin funda;sí;0.4 -0.2 0.9
 W50;C2.2;placa B;mesa;sí;-0.1 -1.0 0.0
 W51;MASA+y;MASA+y;todo montado, sin funda;sí;0.4 0.2 0.9
 W51;C7.2;placa A;mesa;sí;0.0 1.0 0.0
+W42;FB2.2;placa B;mesa;sí;-0.0 -1.0 0.0
+W43;C18.2;placa B;mesa;sí;-0.0 -1.0 0.0
 W46;empalme;junto a la varilla de -y;todo montado, sin funda;sí;0.3 -1.0 0.2
