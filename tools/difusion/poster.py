@@ -2,8 +2,9 @@
 """Genera documentos/difusion/poster-a2.pdf (A2 vertical, 420 x 594 mm) con Edge sin cabecera.
 
 Uso: python -I tools/difusion/poster.py [carpeta_temporal]
-Mismo estilo que la charla (estilo.py). Las imagenes son dibujos del repositorio (docs/img) y formas propias.
-Si mecanica/render/ tiene una imagen final, hay que anadir su ruta en RENDER_FINAL; hoy no la tiene.
+Mismo estilo que la charla (estilo.py). Esquema con formas propias e imagen del CanSat por ordenador.
+La imagen (documentos/difusion/img/poster-render.jpg) es un recorte, sin rotulos, del render "interior transparente"
+de la version con PCB (mecanica/render/imagenes-v4-pcb/02-interior-transparente.png). Si cambia el diseno, hay que rehacerlo.
 """
 import subprocess
 import sys
@@ -11,15 +12,13 @@ import tempfile
 import time
 from pathlib import Path
 
-from PIL import Image
-
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent.parent
 sys.path.insert(0, str(AQUI))
 import estilo as S  # noqa: E402
 
 EDGE = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
-RENDER_FINAL = None  # ruta a la imagen final de mecanica/render/ cuando exista
+RENDER = RAIZ / "documentos" / "difusion" / "img" / "poster-render.jpg"
 
 CAJA_W, CAJA_H = 230, 96
 
@@ -52,7 +51,9 @@ def esquema():
     # etiquetas de carril
     s.append(f'<text x="0" y="22" font-size="22" font-weight="700" fill="#{S.AZUL}">ENERGÍA</text>')
     s.append(f'<text x="0" y="228" font-size="22" font-weight="700" fill="#{S.VERDE}">MISIÓN PRIMARIA</text>')
-    s.append(f'<text x="0" y="442" font-size="22" font-weight="700" fill="#{S.NARANJA}">MISIÓN SECUNDARIA: PROPULSOR</text>')
+    # en dos lineas: en una sola la tapaba la flecha de 12 V
+    for y, t in ((480, "MISIÓN SECUNDARIA:"), (508, "PROPULSOR")):
+        s.append(f'<text x="0" y="{y}" font-size="22" font-weight="700" fill="#{S.NARANJA}">{t}</text>')
     # carril de energia
     s += [caja(0, 36, "Batería 18650\nprotección, fusible", S.AZUL), caja(260, 36, "Interruptor\ngeneral", S.AZUL), caja(520, 36, "Elevador\na 5 V", S.AZUL)]
     s += [flecha(232, 84, 258, 84, S.AZUL), flecha(492, 84, 518, 84, S.AZUL)]
@@ -76,23 +77,20 @@ def esquema():
     return "".join(s)
 
 
-def html(tmp):
-    corte = Image.open(RAIZ / "docs/img/corte-lateral.png").convert("RGB")
-    corte = corte.crop((60, 55, 700, 880))
-    corte.save(tmp / "corte.png")
+def html():
     css = f"""
 @page {{ size: 420mm 594mm; margin: 0 }}
 * {{ box-sizing: border-box; margin: 0; padding: 0 }}
 html, body {{ width: 420mm; height: 594mm; font-family: Calibri, 'Segoe UI', sans-serif; color: #{S.TEXTO}; background: #{S.CLARO} }}
 html {{ overflow: hidden }} body {{ position: relative; overflow: hidden; height: 593mm }}
-.cab {{ background: #{S.MARINO}; color: #fff; height: 52mm; padding: 5mm 14mm 0 20mm; position: relative }}
+.cab {{ background: #{S.MARINO}; color: #fff; height: 60mm; padding: 6mm 14mm 0 20mm; position: relative }}
 .cab:before {{ content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6mm; background: #{S.NARANJA} }}
 .cab h1 {{ font-size: 15.5mm; line-height: 1.08; font-weight: 700; max-width: 300mm }}
 .cab .sub {{ font-size: 8.6mm; color: #C9D6E6; margin-top: 4mm }}
 .cab .eq {{ position: absolute; right: 14mm; top: 10mm; text-align: right; font-size: 9mm; line-height: 1.3 }}
 .cab .eq b {{ display: block; font-size: 14mm; color: #{S.NARANJA} }}
-.pag {{ padding: 6mm 14mm 0 14mm }}
-.fila {{ display: flex; gap: 8mm; margin-bottom: 6mm }}
+.pag {{ padding: 4mm 14mm 0 14mm }}
+.fila {{ display: flex; gap: 8mm; margin-bottom: 4.5mm }}
 .bloque {{ background: #fff; border: 0.6mm solid #{S.LINEA}; border-top: 2.2mm solid #{S.AZUL}; padding: 4mm 6mm; flex: 1 }}
 .bloque h2 {{ font-size: 10.5mm; color: #{S.MARINO}; margin-bottom: 3mm }}
 .bloque p, .bloque li {{ font-size: 8.2mm; line-height: 1.18; margin-bottom: 1.5mm }}
@@ -113,10 +111,6 @@ html {{ overflow: hidden }} body {{ position: relative; overflow: hidden; height
 .pie:before {{ content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6mm; background: #{S.NARANJA} }}
 .pie b {{ color: #{S.NARANJA} }}
 """
-    if RENDER_FINAL:
-        render = f'<img src="{Path(RENDER_FINAL).as_posix()}" style="width:100%">'
-    else:
-        render = ('<div class="hueco" style="height:34mm; font-size:6.8mm">[PENDIENTE: imagen final del CanSat montado; mecanica/render/ aún no la tiene]</div>')
     return f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Newton_CanSat: póster A2</title><style>{css}</style></head><body>
 <div class="cab"><h1>¿Funciona igual un propulsor iónico cuando hay menos aire?</h1>
 <div class="sub">CanSat Spain 2026-2027 · IES Isaac Newton · Madrid · 1.º de Bachillerato</div>
@@ -136,12 +130,11 @@ html {{ overflow: hidden }} body {{ position: relative; overflow: hidden; height
   <p>Empuje previsto: 1-2 mN, unos 0,1-0,2 g (est.). No frena la caída: es un experimento de medida.</p>
  </div>
 </div>
-<div class="bloque v" style="margin-bottom:6mm"><h2>Esquema: cómo está hecho</h2>
+<div class="bloque v" style="margin-bottom:4.5mm"><h2>Esquema: cómo está hecho</h2>
  <div style="display:flex; gap:7mm; align-items:flex-start">
   <div style="flex:2.4">{esquema()}</div>
-  <div style="flex:1; text-align:center">{render}
-   <img src="corte.png" style="width:66%; margin-top:3mm; border:0.5mm solid #{S.LINEA}">
-   <div class="leyenda" style="margin-top:1.5mm">Corte lateral (propuesta), dibujo de docs/img</div></div>
+  <div style="flex:1; text-align:center"><img src="{RENDER.as_uri()}" style="height:150mm; border:0.5mm solid #{S.LINEA}">
+   <div class="leyenda" style="margin:1.5mm 0 0; font-size:6.2mm; line-height:1.15">Diseño por ordenador, versión con PCB.<br>Todavía no hay nada montado.</div></div>
  </div></div>
 <div class="fila">
  <div class="bloque a plan" style="flex:1.25"><h2>Plan <span style="font-size:7mm; color:#5B6770; font-weight:400">● oficial · ○ propuesta del equipo</span></h2><ul>
@@ -165,7 +158,7 @@ html {{ overflow: hidden }} body {{ position: relative; overflow: hidden; height
   <div><b>Agustín Ramos</b>: física del propulsor</div><div><b>Pablo Esteban</b>: misión primaria y presupuesto</div><div><b>Jaime Cebrián</b>: difusión y vídeo</div></div></div>
 </div>
 <div class="pie"><b>Seguridad:</b> la alta tensión solo se enciende con el mentor presente y, en vuelo, con permiso escrito de la organización. &nbsp;
-<b>Datos:</b> las cifras con «est.» son estimaciones, no medidas nuestras. Todavía no hay resultados. <br>Fuentes: bases oficiales de CanSat Spain 2026-2027 y especificación del equipo (versión 3). Dibujos: equipo Newton_CanSat.</div>
+<b>Datos:</b> las cifras con «est.» son estimaciones, no medidas nuestras. Todavía no hay resultados. <br>Fuentes: bases oficiales de CanSat Spain 2026-2027 y especificación del equipo (versión 4). Dibujos: equipo Newton_CanSat.</div>
 </body></html>"""
 
 
@@ -173,7 +166,7 @@ def main():
     tmp = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.mkdtemp(prefix="poster_"))
     tmp.mkdir(parents=True, exist_ok=True)
     h = tmp / "poster.html"
-    h.write_text(html(tmp), encoding="utf-8")
+    h.write_text(html(), encoding="utf-8")
     pdf = RAIZ / "documentos" / "difusion" / "poster-a2.pdf"
     if pdf.exists():
         pdf.unlink()
