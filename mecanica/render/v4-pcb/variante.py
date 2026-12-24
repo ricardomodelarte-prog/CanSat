@@ -15,8 +15,9 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 V4 = AQUI.parent / "v4"
-GROSOR = float(os.environ.get("CANSAT_GROSOR", "1.6"))                            # grosor de la PCB, mm
-SALIDA = AQUI / "salida" / ("" if GROSOR == 1.6 else f"grosor-{GROSOR:.1f}")
+ELEGIDO = 1.0                                                                     # grosor de la PCB, mm: decisión del equipo del 24-12-2026
+GROSOR = float(os.environ.get("CANSAT_GROSOR", ELEGIDO))                          # con otro valor se ve qué cambiaría
+SALIDA = AQUI / "salida" / ("" if GROSOR == ELEGIDO else f"grosor-{GROSOR:.1f}")
 SALIDA.mkdir(parents=True, exist_ok=True)
 os.environ.setdefault("NUMBA_CACHE_DIR", str(AQUI / "salida/numba"))
 sys.path[:0] = [str(AQUI), str(V4), str(V4.parent)]
@@ -67,7 +68,7 @@ class Cargador(importlib.abc.MetaPathFinder, importlib.abc.InspectLoader):
             def escribe(nombre, cab, filas):
                 if "puentes" in nombre:      # en la PCB no hay
                     return
-                if GROSOR != 1.6:
+                if GROSOR != ELEGIDO:
                     mod.INF = SALIDA
                     viejo(nombre, cab, filas)
                 else:

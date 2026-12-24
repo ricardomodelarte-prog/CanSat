@@ -1,19 +1,24 @@
 """Qué cambia respecto a la v4 perforada: (línea de la v4, línea nueva). variante.py comprueba que cada una aparece una sola vez."""
 from variante import GROSOR
 
-# La ranura de la v4 va de 15,95 a 17,75 mm del eje (1,8 mm, para la placa perforada de 1,5 mm). La PCB de 1,6 mm entra en
-# la misma ranura, centrada: 0,1 mm libres por cada lado. Con otro grosor, la ranura se rehace con el hueco de la v4 (0,15 mm).
-MISMA = abs(GROSOR - 1.6) < .01
-Y_IN = 16.05 if MISMA else 16.1
-RANURA = (15.95, 17.75) if MISMA else (15.95, round(Y_IN + GROSOR + .15, 3))
+# La ranura, en mm desde el eje. La v1.1 (1,6 mm) usaba la de la v4, de 15,95 a 17,75: solo 0,1 mm libres por cada lado.
+# Con 1,0 mm la ranura es 0,4 mm más ancha que la placa:
+#   - la placa puede venir de 0,9 a 1,1 mm (±10 %) y la ranura puede salir hasta 0,2 mm más estrecha: en el peor caso quedan 0,1 mm;
+#   - la placa se apoya en el labio de FUERA. Así los componentes se quedan en el sitio de la v1.1 (Y_OUT = 17,65) y no cambian
+#     sus huecos con la funda, las varillas y la ventana del USB; lo que se gana de sitio queda por dentro, del lado de las soldaduras.
+# En el modelo se dejan 0,05 mm hasta el labio de fuera, para que «apoyada» no cuente como choque.
+Y_OUT, JUEGO, APOYO = 17.65, .4, .05
+Y_IN = round(Y_OUT - GROSOR, 3)
+RANURA = (15.95, 17.75) if abs(GROSOR - 1.6) < .01 else (round(Y_OUT + APOYO - GROSOR - JUEGO, 3), round(Y_OUT + APOYO, 3))
+LABIO = max(16.1, RANURA[0] + .15)      # hasta dónde se vacía el labio de dentro, para que quepan las soldaduras
 
 CAMBIOS = {
-    # ---------------------------------------------------------------- piezas impresas: con 1,6 mm, ninguna cambia
+    # ---------------------------------------------------------------- piezas impresas: con 1,0 mm solo cambia el núcleo
     "piezas_v4": [
-        ("yIn=16.1, gPl=1.5, wPl=50.8", f"yIn={Y_IN}, gPl={GROSOR}, wPl=50.8"),
+        ("yIn=16.1, gPl=1.5, wPl=50.8", f"yIn={Y_IN}, gPl={GROSOR}, yRan0={RANURA[0]}, yRan1={RANURA[1]}, wPl=50.8"),
         ("*y(P.yIn - 2.9, 20.6)", "*y(16.1 - 2.9, 20.6)"),
-        ("*y(P.yIn - .15, P.yOut + .15)", f"*y({RANURA[0]}, {RANURA[1]})"),
-        ("*y(0, P.yIn), z0 - 1, z1 + 1))                       # deja sitio", "*y(0, 16.1), z0 - 1, z1 + 1))                       # deja sitio"),
+        ("*y(P.yIn - .15, P.yOut + .15)", "*y(P.yRan0, P.yRan1)"),
+        ("*y(0, P.yIn), z0 - 1, z1 + 1))                       # deja sitio", f"*y(0, {LABIO}), z0 - 1, z1 + 1))                       # deja sitio"),
         ("(sy * (P.yIn + .1), sy * (P.yOut + 1.2))", "(sy * 16.2, sy * 18.8)"),
     ],
     # ---------------------------------------------------------------- componentes: grueso de la PCB, taladros de verdad e IPAK con su paso real
@@ -54,7 +59,8 @@ CAMBIOS = {
         for a, b in zip(g, g[1:]):
             une_(a, b)
 """),
-        ('"grueso de la placa: 1,5 mm (Reichelt)"', '"grueso de la PCB: 1,6 mm; el fabricante admite ±10 %, y con 1,76 mm quedan 0,02 mm por lado"'),
+        ('("Placa en su carril", "fr4", "nucleo", .1, "grueso de la placa: 1,5 mm (Reichelt)")',
+         '("Placa en su carril", "fr4", "nucleo", .04, "va apoyada en el labio de fuera, dibujada a 0,05 mm; por dentro quedan 0,35 mm. Placas de 0,9 a 1,1 mm y ranuras más estrechas: solucion-pcb-carril.csv")'),
         ('U5=("adaptador de 27,7 x 20,4 mm, de otro vendedor", 1.0)', 'U5=("16 x 17 x 3,2 mm, hoja de datos de Ai-Thinker", .3)'),
         ('"Soldaduras y puentes con la caja de alta tensión"', '"Soldaduras con la caja de alta tensión"'),
         ("""    c("Un puente (PA010) corrido 1 mm", movida("PA010", (1.0, 0, 0)), {"PA010"})""",
@@ -70,7 +76,7 @@ CAMBIOS = {
     ],
     # ---------------------------------------------------------------- resistencia, masa y coste
     "resistencia_v4": [
-        ('"Placa perforada: flexión entre carriles (FR4: 300 MPa)", flexion(plc * 47.0 / 8, 61.0, 1.5)', '"PCB: flexión entre carriles (FR4: 300 MPa)", flexion(plc * 47.0 / 8, 61.0, P.gPl)'),
+        ('"Placa perforada: flexión entre carriles (FR4: 300 MPa)", flexion(plc * 47.0 / 8, 61.0, 1.5)', '"PCB: flexión entre carriles (FR4: 300 MPa)", flexion(plc * 49.9 / 8, 61.0, P.gPl)'),
     ],
     "masa_v4": [
         ("""    fr = vol(lambda s: s.mat == "fr4") * FR4 + vol(lambda s: s.ref in ("Placa A", "Placa B") and s.mat == "cobre") * COBRE

@@ -9,8 +9,11 @@ pistas y vías debajo de la Ra-02;A;0;0;sí
 separación mínima entre la serigrafía y las coronas, mm;A;0,16;0,15;sí
 plano de masa en la cara de componentes, % de la placa;A;51;;sí
 plano de masa en la cara de soldadura, % de la placa;A;71;;sí
+grosor de la placa en KiCad, mm;A;1,0;1,0;sí
+caras con el texto «v1.2 1.0 mm» en la serigrafía;A;2;2;sí
 vías;A;86;;sí
 taladros en el zip de fabricación;A;179;179;sí
+grosor escrito en el archivo .gbrjob del zip, mm;A;1,0;1,0;sí
 archivos en el zip de fabricación;A;10;9;sí
 errores y avisos del DRC de KiCad;A;0;0;sí
 redes sin unir según KiCad;A;0;0;sí
@@ -24,14 +27,17 @@ separación de la red VDIV con cualquier otra, mm;B;0,25;0,25;sí
 separación mínima entre la serigrafía y las coronas, mm;B;0,159;0,15;sí
 plano de masa en la cara de componentes, % de la placa;B;53;;sí
 plano de masa en la cara de soldadura, % de la placa;B;70;;sí
+grosor de la placa en KiCad, mm;B;1,0;1,0;sí
+caras con el texto «v1.2 1.0 mm» en la serigrafía;B;2;2;sí
 vías;B;65;;sí
 taladros en el zip de fabricación;B;216;216;sí
+grosor escrito en el archivo .gbrjob del zip, mm;B;1,0;1,0;sí
 archivos en el zip de fabricación;B;10;9;sí
 errores y avisos del DRC de KiCad;B;0;0;sí
 redes sin unir según KiCad;B;0;0;sí
 condensador más lejos de la patilla que alimenta, mm;A y B;15,0;15;sí
 sabotaje detectado: Se borra el tramo más largo de la pista VBAT;B;1;más de 0;sí
-sabotaje detectado: Falta una vía de Q1_G;B;1;más de 0;sí
+sabotaje detectado: Falta una vía de HV_IN;B;1;más de 0;sí
 sabotaje detectado: Pista de más entre las patillas 1 y 2 de U2;B;1;más de 0;sí
 sabotaje detectado: Q1 con la puerta y la fuente cambiadas en su huella;B;4;más de 0;sí
 sabotaje detectado: Sin el plano de masa;B;1;más de 0;sí

@@ -7,12 +7,13 @@ import(path : "onshape/std/common.fs", version : "3149.0");
 //
 //  Es una propuesta: no sustituye a cansat_piezas.fs hasta que Ricardo la apruebe.
 //  No se imprime nada hasta medir las piezas reales.
-//  Compila en Onshape sin errores ni avisos (24-12-2026) y da las mismas piezas que el
-//  modelo comprobado. Copia sin comentarios: Feature Studio «CanSat piezas v4 (perforada)».
+//  Versión con las dos PCB v1.2 de 1,0 mm. Da las mismas piezas que el modelo comprobado (fs_v4.py),
+//  pero esta versión [PENDIENTE: compilarla en Onshape y comparar con onshape-v4-esperado.csv].
+//  La que está en el Feature Studio «CanSat piezas v4 (perforada)» es la anterior y ya no vale.
 //  Si cambias este archivo, pasa render/v4/fs_v4.py comprobar y vuelve a compilarlo allí.
 //
 //  Los cuerpos «REF ...» no se imprimen: placas, componentes, varillas, tuercas, celda, generador y módulos. Se ven con
-//  «Mostrar componentes de referencia». No están las patillas, las soldaduras, los puentes, los cables finos,
+//  «Mostrar componentes de referencia». No están las patillas, las soldaduras, las vías, los cables finos,
 //  los contactos de la celda ni el hilo caliente.
 //
 //  Etiquetas de los parámetros:
@@ -31,88 +32,94 @@ import(path : "onshape/std/common.fs", version : "3149.0");
 // Un color por pieza impresa, en el orden en que se crean (rojo, verde, azul de 0 a 1).
 const COLORES = [[0.85, 0.85, 0.85], [0.95, 0.85, 0.2], [0.9, 0.4, 0.75], [0.95, 0.55, 0.1], [0.1, 0.7, 0.7], [0.55, 0.8, 0.2], [0.2, 0.5, 0.95], [0.9, 0.2, 0.2]];
 
-const PASO = 2.54;      // separacion de los agujeros de la placa perforada
-const AGUJERO = 1.0;    // diametro de esos agujeros [supuesto]
+// Agujeros de las patillas y los cables de cada PCB: [u, v, diametro] en mm, con los mismos ejes que BLOQUES. No estan las vias.
+// Los escribe render/v4/fs_v4.py a partir de hardware/pcb/cansat_A.kicad_pcb y cansat_B.kicad_pcb: no los cambies aqui a mano.
+const TALADROS = {
+    // <TALADROS>
+    "A" : [[21.59, -1.15, 0.8], [22.425, -50.32, 1.1], [22.425, -47.78, 1.1], [22.425, -45.24, 1.1], [22.425, -42.7, 1.1], [22.425, -40.16, 1.1], [22.425, -37.62, 1.1], [22.425, -35.08, 1.1], [22.425, -32.54, 1.1], [22.425, -30, 1.1], [22.425, -27.46, 1.1], [22.425, -24.92, 1.1], [22.425, -22.38, 1.1], [22.425, -19.84, 1.1], [22.425, -17.3, 1.1], [22.425, -14.76, 1.1], [-2.825, -50.32, 1.1], [-2.825, -47.78, 1.1], [-2.825, -45.24, 1.1], [-2.825, -42.7, 1.1], [-2.825, -40.16, 1.1], [-2.825, -37.62, 1.1], [-2.825, -35.08, 1.1], [-2.825, -32.54, 1.1], [-2.825, -30, 1.1], [-2.825, -27.46, 1.1], [-2.825, -24.92, 1.1], [-2.825, -22.38, 1.1], [-2.825, -19.84, 1.1], [-2.825, -17.3, 1.1], [-2.825, -14.76, 1.1], [16.5, -1.15, 0.8], [-11.43, -4.25, 0.8], [-8.89, -1.15, 0.8], [14.1, -1.15, 0.8], [-8.885, -20.955, 0.8], [-6.345, -20.955, 0.8], [-9.506, -54.61, 0.8], [-12.046, -54.61, 0.8], [-14.586, -54.61, 0.8], [-1.27, -1.15, 0.8], [-21.59, -1.15, 0.8], [-17.061, -7.375, 0.8], [-19.601, -7.375, 0.8], [-21.59, -4.25, 0.8], [-6.35, -1.15, 0.8], [-22.479, -20.32, 0.8], [-22.479, -10.16, 0.8], [-1.27, -4.25, 0.8], [-16.51, -4.25, 0.8], [-13.34, -44.401, 0.8], [-10.8, -44.401, 0.8], [21.59, -4.25, 0.8], [-9.513, -47.641, 0.8], [-14.593, -47.641, 0.8], [-6.317, -46.99, 0.8], [-6.317, -52.07, 0.8], [19.05, -4.25, 0.8], [-6.35, -7.606, 0.8], [-6.35, -12.686, 0.8], [-13.792, -7.616, 0.8], [-13.792, -12.696, 0.8], [-6.35, -4.25, 0.8], [19.05, -1.15, 0.8], [11.7, -1.15, 0.8], [-7.62, -15.266, 0.8], [-7.62, -17.806, 0.8], [-13.97, -4.25, 0.8], [-12.065, -15.246, 0.8], [-12.065, -17.786, 0.8], [-16.515, -22.562, 0.8], [-11.435, -22.562, 0.8], [14.1, -4.25, 0.8], [-3.81, -4.25, 0.8], [16.5, -4.25, 0.8], [9.3, -4.25, 0.8], [-9.557, -50.881, 0.8], [-12.097, -50.881, 0.8], [11.7, -4.25, 0.8], [-8.89, -4.25, 0.8], [-3.81, -1.15, 0.8], [-6.35, -59.69, 0.8], [-8.25, -44.401, 0.8], [-5.71, -44.401, 0.8], [6.9, -1.15, 0.8], [-13.97, -1.15, 0.8], [-10.16, -7.606, 0.8], [-10.16, -12.686, 0.8], [-11.43, -1.15, 0.8], [-17.176, -43.85, 0.8], [-19.716, -43.85, 0.8], [9.3, -1.15, 0.8], [-19.05, -4.25, 0.8]],
+    "B" : [[12.884, -48.895, 0.8], [12.884, -46.355, 0.8], [-2.85, -15.24, 0.8], [-2.85, -12.7, 0.8], [-5.327, -15.244, 0.8], [-10.407, -15.244, 0.8], [-6.926, -36.659, 0.8], [-4.386, -36.659, 0.8], [-21.376, -17.78, 0.8], [-21.376, -7.62, 0.8], [-0.539, -24.13, 0.8], [-0.539, -29.21, 0.8], [8.89, -59.69, 0.8], [1.27, -4.25, 0.8], [3.038, -27.131, 0.8], [3.038, -32.211, 0.8], [15.24, -52.07, 0.8], [15.24, -54.61, 0.8], [12.7, -55.903, 0.8], [10.16, -55.903, 0.8], [7.62, -55.903, 0.8], [21.132, -36.202, 0.8], [16.052, -36.202, 0.8], [3.71, -52.75, 1.1], [3.71, -50.21, 1.1], [-4.406, -26.67, 0.8], [-6.946, -26.67, 0.8], [5.041, -44.562, 0.8], [7.581, -44.562, 0.8], [-2.85, -10.16, 0.8], [-2.85, -7.62, 0.8], [-11.7, -1.15, 0.8], [-2.54, -49.104, 0.8], [0, -49.104, 0.8], [16.51, -1.4, 1.1], [-16.5, -4.25, 0.8], [19.05, -1.4, 1.1], [-1.27, -1.4, 1.1], [3.045, -24.837, 0.8], [3.045, -19.757, 0.8], [-14.1, -1.15, 0.8], [3.81, -59.69, 0.8], [-7.62, -57.4, 0.8], [-5.08, -57.4, 0.8], [-3.578, -19.084, 1], [-3.578, -21.624, 1], [-22.232, -20.32, 0.8], [-22.232, -27.94, 0.8], [-11.7, -4.25, 0.8], [7.32, -47.365, 1.2], [5.034, -47.365, 1.2], [2.748, -47.365, 1.2], [-14.303, -36.83, 1], [-16.843, -36.83, 1], [-19.383, -36.83, 1], [9.552, -36.202, 0.8], [9.552, -41.282, 0.8], [3.81, -4.25, 0.8], [5.658, -36.656, 0.8], [5.658, -41.736, 0.8], [-9.3, -1.15, 0.8], [-5.827, -43.358, 0.8], [-8.367, -43.358, 0.8], [21.59, -1.4, 1.1], [18.415, -57.15, 0.8], [15.875, -57.15, 0.8], [-7.573, -31.75, 0.8], [-5.033, -31.75, 0.8], [-17.049, -8.222, 0.8], [-11.969, -8.222, 0.8], [1.905, -34.67, 0.8], [-0.635, -34.67, 0.8], [-18.28, -11.463, 1], [-15.74, -11.463, 1], [-13.2, -11.463, 1], [13.97, -1.15, 0.8], [6.35, -1.15, 0.8], [12.942, -41.034, 1.2], [12.942, -38.748, 1.2], [12.942, -36.462, 1.2], [-9.265, -18.434, 0.8], [-6.725, -18.434, 0.8], [-6.35, -48.657, 1.1], [-8.89, -48.657, 1.1], [-21.59, -4.25, 0.8], [-14.1, -4.25, 0.8], [7.06, -52.555, 0.8], [7.06, -50.015, 0.8], [-10.796, -37.465, 0.8], [-10.796, -32.385, 0.8], [12.7, -43.815, 0.8], [10.16, -43.815, 0.8], [18.415, -52.07, 0.8], [18.415, -54.61, 0.8], [10.084, -48.895, 0.8], [10.084, -46.355, 0.8], [13.97, -4.25, 0.8], [1.334, -38.079, 1], [-1.206, -38.079, 1], [6.35, -4.25, 0.8], [3.058, -7.437, 0.8], [3.058, -12.517, 0.8], [3.175, -17.257, 0.8], [3.175, -14.717, 0.8], [-0.135, -19.05, 0.8], [-0.135, -21.59, 0.8], [-2.637, -42.987, 0.8], [-0.097, -42.987, 0.8], [2.443, -42.987, 0.8], [-7.62, -53.304, 0.8], [-5.08, -53.304, 0.8], [12.1, -52.07, 0.8], [9.56, -52.07, 0.8], [0, -51.863, 0.8], [-2.54, -51.863, 0.8], [-14.157, -40.005, 1], [-19.237, -40.005, 1], [-10.814, -24.765, 0.8], [-10.814, -29.845, 0.8], [6.755, -9.498, 1], [6.755, -12.038, 1], [6.755, -14.578, 1], [6.755, -17.118, 1], [6.755, -19.658, 1], [6.755, -22.198, 1], [6.755, -24.738, 1], [6.755, -27.278, 1], [6.755, -29.818, 1], [6.755, -32.358, 1], [-19.05, -1.4, 1.1], [-0.091, -10.16, 0.8], [-0.091, -7.62, 0.8], [-9.3, -4.25, 0.8], [-16.5, -1.15, 0.8], [-2.54, -57.215, 0.8], [0, -57.215, 0.8], [-7.175, -21.59, 1.1], [-9.715, -21.59, 1.1], [-6.9, -1.15, 0.8], [-0.016, -46.346, 0.8], [-2.556, -46.346, 0.8], [11.43, -1.15, 0.8], [-0.091, -15.24, 0.8], [-0.091, -12.7, 0.8], [-8.83, -10.104, 0.8], [-6.29, -10.104, 0.8], [-1.905, -54.623, 0.8], [0.635, -54.623, 0.8], [-0.152, -31.75, 0.8], [-2.692, -31.75, 0.8], [8.89, -1.15, 0.8]]
+    // </TALADROS>
+};
 
-// Componentes de las placas perforadas, como cajas: [nombre, placa, [[u0, u1, v0, v1, h0, h1], ...]] en mm. Solo son referencias.
+// Componentes de las dos PCB, con sus medidas reales, como cajas: [nombre, placa, [[u0, u1, v0, v1, h0, h1], ...]] en mm. Solo son referencias.
 // u va a la derecha mirando la cara de los componentes, v sube desde el borde de arriba de la placa (negativo = hacia abajo)
-// y h sale de la cara. La escribe render/v4/fs_v4.py a partir de posiciones-v4.csv: no la cambies aqui a mano.
+// y h sale de la cara. La escribe render/v4/fs_v4.py a partir de render/v4-pcb/posiciones-pcb.csv: no la cambies aqui a mano.
 const BLOQUES = [
     // <BLOQUES>
-    ["C7", "A", [[-11.39, -6.39, -58.38, -53.38, 0.4, 11.45]]],
-    ["C8", "A", [[-20.2, -17.9, -41.57, -37.17, 1.8, 5.6]]],
-    ["C9", "A", [[-10.12, -5.12, -52.03, -47.03, 0.4, 11.45]]],
-    ["C10", "A", [[-18.71, -14.31, -55.76, -53.46, 1.8, 5.6]]],
-    ["C11", "A", [[-18.71, -14.31, -48.14, -45.84, 1.8, 5.6]]],
-    ["C13", "A", [[3.85, 8.85, -58.38, -53.38, 0.4, 11.45]]],
-    ["C14", "A", [[-3.47, 0.93, -58.3, -56, 1.8, 5.6]]],
-    ["Q5", "A", [[-15.22, -11.67, -44.21, -39.61, 3, 7.6]]],
-    ["R4", "A", [[13.26, 19.76, -58.39, -55.91, 0.11, 2.59]]],
-    ["R7", "A", [[-7.59, -5.11, -43.15, -40.67, 0.7, 7.2]]],
-    ["R8", "A", [[-10.13, -7.65, -45.69, -43.21, 0.7, 7.2]]],
-    ["R9", "A", [[13.26, 19.76, -55.85, -53.37, 0.11, 2.59]]],
-    ["R28", "A", [[-7.59, -5.11, -38.07, -35.59, 0.7, 7.2]]],
-    ["R29", "A", [[-12.67, -10.19, -38.07, -35.59, 0.7, 7.2]]],
-    ["U4", "A", [[-2.84, 23.16, -53.21, -5.21, 1.5, 3.1], [2.16, 18.16, -46.21, -28.71, 3.85, 6.2], [1.16, 19.16, -53.16, -27.71, 3.1, 3.9], [6.41, 13.91, -10.81, -4.71, 3.1, 5.8], [3.96, 8.96, -19.71, -14.71, 3.1, 4.1], [-0.54, 2.86, -10.21, -6.01, 3.1, 5], [12.16, 17.66, -19.01, -15.41, 3.1, 4.8], [17.46, 20.86, -10.21, -6.01, 3.1, 5]]],
-    ["U5", "A", [[-23.04, -4.34, -33.47, -7.17, 1.5, 3.1], [-20.19, -4.69, -28.72, -11.92, 3.1, 3.9], [-18.99, -6.59, -27.32, -14.12, 3.85, 6]]],
-    ["C1", "B", [[-9.5, -3.2, -31.09, -24.79, 0.4, 11.45]]],
-    ["C2", "B", [[-2.42, -0.12, -23.79, -19.39, 1.8, 5.6]]],
-    ["C3", "B", [[-9.5, -3.2, -38.71, -32.41, 0.4, 11.45]]],
-    ["C4", "B", [[0.12, 2.42, -23.79, -19.39, 1.8, 5.6]]],
-    ["C5", "B", [[-2.42, -0.12, -13.63, -9.23, 1.8, 5.6]]],
-    ["C6", "B", [[-18.71, -14.31, -15.12, -12.82, 1.8, 5.6]]],
-    ["C12", "B", [[-18.71, -14.31, -17.66, -15.36, 1.8, 5.6]]],
-    ["C15", "B", [[4.47, 10.77, -32.36, -26.06, 0.4, 11.45]]],
-    ["C16", "B", [[4.47, 10.77, -24.74, -18.44, 0.4, 11.45]]],
-    ["C17", "B", [[17.9, 20.2, -41.57, -37.17, 1.8, 5.6]]],
-    ["C18", "B", [[6.69, 11.09, -17.66, -15.36, 1.8, 5.6]]],
-    ["C19", "B", [[-7.58, -2.58, -13.93, -8.93, 0.4, 11.45]]],
-    ["C20", "B", [[17.9, 20.2, -49.19, -44.79, 1.8, 5.6]]],
-    ["C21", "B", [[-2.42, -0.12, -39.63, -34.03, 1.8, 5.6]]],
-    ["C22", "B", [[-20.2, -17.9, -11.09, -6.69, 1.8, 5.6]]],
-    ["C23", "B", [[-17.66, -15.36, -23.79, -19.39, 1.8, 5.6]]],
-    ["C24", "B", [[17.9, 20.2, -56.81, -52.41, 1.8, 5.6]]],
-    ["D1", "B", [[12.58, 15.36, -17.9, -15.12, 0.7, 5.4]]],
-    ["D4", "B", [[7.35, 10.43, -48.53, -45.45, 0.7, 7.1]]],
-    ["D5", "B", [[0.28, 2.26, -12.42, -10.44, 0.7, 4.3]]],
-    ["D6", "B", [[0.28, 2.26, -7.34, -5.36, 0.7, 4.3]]],
-    ["D7", "B", [[-2.81, 0.27, -18.05, -14.97, 0.7, 7.1]]],
-    ["D8", "B", [[-17.5, -15.52, -7.34, -5.36, 0.7, 4.3]]],
-    ["D9", "B", [[-14.96, -12.98, -20.04, -18.06, 0.7, 4.3]]],
-    ["F1", "B", [[-22.51, -10.51, -40.57, -28.57, 0.25, 3.25]]],
-    ["F2", "B", [[7.39, 10.39, -58.56, -50.66, 1.4, 9.3]]],
-    ["FB1", "B", [[12.12, 15.82, -56.46, -52.76, 0.7, 7.3]]],
-    ["FB2", "B", [[-8.2, -4.5, -18.36, -14.66, 0.7, 7.3]]],
-    ["Q1", "B", [[5.59, 12.19, -37.95, -35.68, 1.8, 8.9]]],
-    ["Q2", "B", [[12.85, 15.12, -40.13, -33.53, 1.8, 8.9]]],
-    ["Q3", "B", [[-8.65, -4.05, -23.89, -20.34, 3, 7.6]]],
-    ["Q4", "B", [[12.72, 16.27, -49.29, -44.69, 3, 7.6]]],
-    ["R1", "B", [[-2.51, -0.03, -7.59, -5.11, 0.7, 7.2]]],
-    ["R2", "B", [[-10.13, -7.65, -10.13, -7.65, 0.7, 7.2]]],
-    ["R3", "B", [[-7.59, -5.11, -7.59, -5.11, 0.7, 7.2]]],
-    ["R5", "B", [[-12.67, -10.19, -17.75, -15.27, 0.7, 7.2]]],
-    ["R6", "B", [[-15.21, -12.73, -7.59, -5.11, 0.7, 7.2]]],
-    ["R10", "B", [[0.03, 2.51, -40.61, -38.13, 0.7, 7.2]]],
-    ["R11", "B", [[-12.67, -10.19, -12.67, -10.19, 0.7, 7.2]]],
-    ["R12", "B", [[-15.21, -12.73, -10.13, -7.65, 0.7, 7.2]]],
-    ["R13", "B", [[7.65, 10.13, -43.15, -40.67, 0.7, 7.2]]],
-    ["R14", "B", [[2.57, 5.05, -38.07, -35.59, 0.7, 7.2]]],
-    ["R15", "B", [[2.57, 5.05, -7.59, -5.11, 0.7, 7.2]]],
-    ["R16", "B", [[2.57, 5.05, -35.53, -33.05, 0.7, 7.2]]],
-    ["R17", "B", [[20.35, 22.83, -45.16, -38.66, 0.11, 2.59]]],
-    ["R18", "B", [[0.03, 2.51, -30.45, -27.97, 0.7, 7.2]]],
-    ["R19", "B", [[12.73, 15.21, -43.15, -40.67, 0.7, 7.2]]],
-    ["R20", "B", [[2.57, 5.05, -17.75, -15.27, 0.7, 7.2]]],
-    ["R21", "B", [[2.57, 5.05, -12.67, -10.19, 0.7, 7.2]]],
-    ["R22", "B", [[-2.51, -0.03, -32.99, -30.51, 0.7, 7.2]]],
-    ["R23", "B", [[-12.67, -10.19, -25.37, -22.89, 0.7, 7.2]]],
-    ["R24", "B", [[20.35, 22.83, -24.84, -18.34, 0.11, 2.59]]],
-    ["R25", "B", [[-2.51, -0.03, -27.91, -25.43, 0.7, 7.2]]],
-    ["R26", "B", [[-12.67, -10.19, -20.29, -17.81, 0.7, 7.2]]],
-    ["R32", "B", [[-22.83, -20.35, -22.3, -15.8, 0.11, 2.59]]],
-    ["U2", "B", [[7.42, 20.52, -15.02, -6.92, 1.5, 4.45]]],
-    ["U3", "B", [[12, 20.1, -33.22, -20.12, 1.5, 4.45]]],
-    ["U7", "B", [[-21.62, 6.38, -58.5, -42.05, 1.5, 4.1]]]
+    ["C5", "A", [[-14.593, -9.513, -49.231, -46.051, 1.3, 7.9]]],
+    ["C6", "A", [[-7.907, -4.727, -52.07, -46.99, 1.3, 7.9]]],
+    ["C7", "A", [[-20.946, -15.946, -56.8, -45.75, 0.15, 5.15]]],
+    ["C8", "A", [[-16.515, -11.435, -24.152, -20.972, 1.3, 7.9]]],
+    ["C9", "A", [[-10.12, -5.12, -19.036, -14.036, 0.4, 11.45]]],
+    ["C10", "A", [[-7.94, -4.76, -12.686, -7.606, 1.3, 7.9]]],
+    ["C11", "A", [[-15.382, -12.202, -12.696, -7.616, 1.3, 7.9]]],
+    ["C13", "A", [[-20.831, -15.831, -20.325, -9.275, 0.15, 5.15]]],
+    ["C14", "A", [[-11.75, -8.57, -12.686, -7.606, 1.3, 7.9]]],
+    ["Q5", "A", [[-14.716, -9.376, -57.33, -52.81, 2.4, 7.7]]],
+    ["R4", "A", [[-10.125, -7.645, -22.195, -19.715, 0.7, 7.5]]],
+    ["R7", "A", [[-13.305, -10.825, -16.486, -14.006, 0.7, 7.5]]],
+    ["R8", "A", [[-14.58, -12.1, -45.641, -43.161, 0.7, 7.5]]],
+    ["R9", "A", [[-9.49, -7.01, -45.641, -43.161, 0.7, 7.5]]],
+    ["R28", "A", [[-23.719, -21.239, -18.64, -11.84, 0.11, 2.59]]],
+    ["R29", "A", [[-10.798, -8.318, -52.121, -49.641, 0.7, 7.5]]],
+    ["U4", "A", [[-4.285, 23.885, -56.47, -5.16, 0.8, 2.4], [1.8, 17.8, -49.47, -31.97, 3.15, 5.5], [0.8, 18.8, -56.42, -30.97, 2.4, 3.2], [5.9, 13.7, -10.46, -4.66, 2.4, 5.1], [3.6, 8.6, -19.66, -14.66, 2.4, 3.4], [0.2, 3.4, -10.86, -6.86, 2.4, 4.3], [11.8, 15.4, -20.66, -14.16, 2.4, 4.1], [16.2, 19.4, -10.86, -6.86, 2.4, 4.3]]],
+    ["U5", "A", [[-22.3, -6.3, -42.5, -25.5, 0.05, 0.85], [-21.5, -7.1, -41.7, -26.1, 0.8, 3.25], [-21.1, -18.1, -28.8, -25.8, 0.85, 2.05], [-21.1, -18.1, -28.8, -24.6, 2.05, 3.35]]],
+    ["C1", "B", [[-10.71, -4.41, -13.254, -6.954, 0.4, 11.45]]],
+    ["C2", "B", [[-17.049, -11.969, -9.812, -6.632, 1.3, 7.9]]],
+    ["C3", "B", [[-8.826, -2.526, -29.82, -23.52, 0.4, 11.45]]],
+    ["C4", "B", [[-12.404, -9.224, -29.845, -24.765, 1.3, 7.9]]],
+    ["C12", "B", [[1.468, 4.648, -12.517, -7.437, 1.3, 7.9]]],
+    ["C15", "B", [[-8.806, -2.506, -39.809, -33.509, 0.4, 11.45]]],
+    ["C16", "B", [[-10.247, -3.947, -46.508, -40.208, 0.4, 11.45]]],
+    ["C17", "B", [[-12.386, -9.206, -37.465, -32.385, 1.3, 7.9]]],
+    ["C18", "B", [[-10.407, -5.327, -16.834, -13.654, 1.3, 7.9]]],
+    ["C19", "B", [[-8.85, -3.85, -55.804, -50.804, 0.4, 11.45]]],
+    ["C20", "B", [[7.962, 11.142, -41.282, -36.202, 1.3, 7.9]]],
+    ["C21", "B", [[3.753, 7.563, -43.006, -35.386, 1.3, 10.44]]],
+    ["C22", "B", [[-2.129, 1.051, -29.21, -24.13, 1.3, 7.9]]],
+    ["C23", "B", [[1.448, 4.628, -32.211, -27.131, 1.3, 7.9]]],
+    ["C24", "B", [[1.455, 4.635, -24.837, -19.757, 1.3, 7.9]]],
+    ["D1", "B", [[-8.565, -5.785, -22.98, -20.2, 0.7, 5.9]]],
+    ["D4", "B", [[-8.19, -4.51, -50.496, -46.816, 0.7, 8.3]]],
+    ["D5", "B", [[17.425, 19.405, -58.14, -56.16, 0.7, 4.3]]],
+    ["D6", "B", [[17.425, 19.405, -53.06, -51.08, 0.7, 4.3]]],
+    ["D7", "B", [[1.87, 5.55, -54.59, -50.91, 0.7, 8.3]]],
+    ["D8", "B", [[-23.222, -21.242, -25.93, -22.33, 0.11, 2.09]]],
+    ["D9", "B", [[-3.53, -1.55, -58.206, -56.226, 0.7, 4.3]]],
+    ["F1", "B", [[-22.697, -10.697, -58.405, -46.405, 0.25, 3.25]]],
+    ["F2", "B", [[14.642, 22.542, -49.902, -42.002, 0.25, 3.25]]],
+    ["FB1", "B", [[-0.516, 3.184, -39.929, -36.229, 0.7, 7.7]]],
+    ["FB2", "B", [[-5.428, -1.728, -20.934, -17.234, 0.7, 7.7]]],
+    ["Q1", "B", [[1.734, 8.334, -48.485, -46.215, 1.8, 8.9]]],
+    ["Q2", "B", [[11.822, 14.092, -42.048, -35.448, 1.8, 8.9]]],
+    ["Q3", "B", [[-2.767, 2.573, -44.787, -40.267, 2.4, 7.7]]],
+    ["Q4", "B", [[7.49, 12.83, -58.623, -54.103, 2.4, 7.7]]],
+    ["R1", "B", [[-4.09, -1.61, -11.4, -8.92, 0.7, 7.5]]],
+    ["R2", "B", [[-1.331, 1.149, -11.4, -8.92, 0.7, 7.5]]],
+    ["R3", "B", [[-22.616, -20.136, -16.1, -9.3, 0.11, 2.59]]],
+    ["R5", "B", [[1.935, 4.415, -18.497, -16.017, 0.7, 7.5]]],
+    ["R6", "B", [[-1.331, 1.149, -16.48, -14, 0.7, 7.5]]],
+    ["R10", "B", [[-3.78, -1.3, -50.344, -47.864, 0.7, 7.5]]],
+    ["R11", "B", [[-1.256, 1.224, -47.586, -45.106, 0.7, 7.5]]],
+    ["R12", "B", [[-8.813, -6.333, -32.99, -30.51, 0.7, 7.5]]],
+    ["R13", "B", [[11.644, 14.124, -50.135, -47.655, 0.7, 7.5]]],
+    ["R14", "B", [[8.844, 11.324, -50.135, -47.655, 0.7, 7.5]]],
+    ["R15", "B", [[11.46, 13.94, -45.055, -42.575, 0.7, 7.5]]],
+    ["R16", "B", [[-1.375, 1.105, -20.29, -17.81, 0.7, 7.5]]],
+    ["R17", "B", [[0.665, 3.145, -35.91, -33.43, 0.7, 7.5]]],
+    ["R18", "B", [[-1.24, 1.24, -53.103, -50.623, 0.7, 7.5]]],
+    ["R19", "B", [[14, 16.48, -53.31, -50.83, 0.7, 7.5]]],
+    ["R20", "B", [[10.86, 13.34, -53.31, -50.83, 0.7, 7.5]]],
+    ["R21", "B", [[-4.09, -1.61, -16.48, -14, 0.7, 7.5]]],
+    ["R22", "B", [[5.82, 8.3, -53.795, -51.315, 0.7, 7.5]]],
+    ["R23", "B", [[-10.505, -8.025, -19.674, -17.194, 0.7, 7.5]]],
+    ["R24", "B", [[-8.86, -6.38, -58.64, -56.16, 0.7, 7.5]]],
+    ["R25", "B", [[3.801, 6.281, -45.802, -43.322, 0.7, 7.5]]],
+    ["R26", "B", [[-1.392, 1.088, -32.99, -30.51, 0.7, 7.5]]],
+    ["R32", "B", [[-3.145, -0.665, -55.863, -53.383, 0.7, 7.5]]],
+    ["U2", "B", [[-19.79, -11.69, -23.293, -10.193, 2.54, 3.56], [-19.29, -15.29, -22.793, -18.793, 3.56, 5.36], [-15.99, -14.79, -17.293, -15.093, 3.56, 4.66], [-14.74, -12.64, -14.293, -12.993, 3.56, 4.91], [-14.49, -12.79, -21.793, -20.793, 3.56, 4.26], [-16.09, -14.39, -18.593, -17.593, 3.56, 4.26], [-18.89, -16.79, -14.293, -12.993, 3.56, 4.91], [-19.53, -11.95, -12.713, -10.213, 0.05, 2.54]]],
+    ["U3", "B", [[-20.893, -12.793, -38.1, -25, 2.54, 3.56], [-17.293, -13.293, -29.5, -25.5, 3.56, 5.36], [-17.793, -16.593, -33.2, -31, 3.56, 4.66], [-19.943, -17.843, -35.3, -34, 3.56, 4.91], [-19.793, -18.093, -27.5, -26.5, 3.56, 4.26], [-18.193, -16.493, -30.7, -29.7, 3.56, 4.26], [-15.793, -13.693, -35.3, -34, 3.56, 4.91], [-20.633, -13.053, -38.08, -35.58, 0.05, 2.54]]],
+    ["U7", "B", [[4.995, 21.995, -34.898, -6.898, 2.54, 4.14], [5.505, 8.005, -33.608, -8.248, 0.05, 2.54], [12.955, 15.955, -29.698, -26.698, 4.14, 5.14], [13.355, 16.655, -10.298, -8.898, 4.14, 4.74], [13.355, 16.655, -12.798, -11.398, 4.14, 4.74], [13.355, 16.655, -15.298, -13.898, 4.14, 4.74], [13.355, 16.655, -17.898, -16.498, 4.14, 4.74], [13.355, 16.655, -20.398, -18.998, 4.14, 4.74], [13.355, 16.655, -22.898, -21.498, 4.14, 4.74]]]
     // </BLOQUES>
 ];
 
@@ -202,8 +209,10 @@ const DEFECTOS = {
     "zCelda1" : 108.5 * millimeter,
     "xPlaca0" : 26.2 * millimeter,
     "xPlaca1" : 27.2 * millimeter,
-    "yIn" : 16.1 * millimeter,
-    "gPl" : 1.5 * millimeter,
+    "yIn" : 16.65 * millimeter,
+    "gPl" : 1 * millimeter,
+    "yRan0" : 16.3 * millimeter,
+    "yRan1" : 17.7 * millimeter,
     "wPl" : 50.8 * millimeter,
     "altoPl" : 60.96 * millimeter,
     "zPl0" : 43.1 * millimeter,
@@ -211,9 +220,9 @@ const DEFECTOS = {
     "gpsL" : 22 * millimeter,
     "gpsW" : 20 * millimeter,
     "gpsH" : 6 * millimeter,
-    "sdX" : -8.3 * millimeter,
-    "sdL" : 25.4 * millimeter,
-    "sdW" : 22.8 * millimeter,
+    "sdX" : -9.57 * millimeter,
+    "sdL" : 22.86 * millimeter,
+    "sdW" : 25.4 * millimeter,
     "zSd" : 97.4 * millimeter,
     "zBme" : 72 * millimeter,
     "bmeL" : 15.4 * millimeter,
@@ -239,7 +248,7 @@ const DEFECTOS = {
     "usbX" : -10.16 * millimeter,
     "usbY" : 21.6 * millimeter,
     "swL" : 10 * millimeter,
-    "swA" : 4 * millimeter,
+    "swA" : 2.5 * millimeter,
     "rLed" : 2.5 * millimeter,
     "rBz" : 6 * millimeter,
     "j1ang" : 52 * degree,
@@ -337,6 +346,8 @@ function aNumeros(d is map) returns map
         "xPlaca1" : d.xPlaca1 / millimeter,
         "yIn" : d.yIn / millimeter,
         "gPl" : d.gPl / millimeter,
+        "yRan0" : d.yRan0 / millimeter,
+        "yRan1" : d.yRan1 / millimeter,
         "wPl" : d.wPl / millimeter,
         "altoPl" : d.altoPl / millimeter,
         "zPl0" : d.zPl0 / millimeter,
@@ -557,26 +568,20 @@ function toro(context is Context, id is Id, radioMedio is number, radioTubo is n
     return captura(context, id);
 }
 
-// Placa perforada en y0..y1 con todos sus agujeros. Van dibujados en un solo croquis y salen de una sola extrusion:
-// cortar 480 cilindros uno a uno seria mucho mas lento.
-function placaPerforada(context is Context, id is Id, ancho is number, z0 is number, z1 is number, y0 is number, y1 is number) returns Query
+// PCB con sus agujeros, desde la cara de las soldaduras (y0) hacia fuera. lado = 1 para la placa A (+y) y -1 para la B (-y).
+// Van dibujados en un solo croquis y salen de una sola extrusion: cortar los cilindros uno a uno seria mucho mas lento.
+function placaTaladrada(context is Context, id is Id, ancho is number, z0 is number, z1 is number, y0 is number, grueso is number, lado is number, agujeros is array) returns Query
 {
-    var croquis = newSketchOnPlane(context, id + "s", { "sketchPlane" : plane(V(0, y0, 0), vector(0, 1, 0), vector(-1, 0, 0)) });
+    var croquis = newSketchOnPlane(context, id + "s", { "sketchPlane" : plane(V(0, lado * y0, 0), vector(0, lado, 0), vector(-lado, 0, 0)) });
     skRectangle(croquis, "borde", { "firstCorner" : vector(-ancho / 2, z0) * millimeter, "secondCorner" : vector(ancho / 2, z1) * millimeter });
-    var columnas = floor(ancho / PASO + 0.001);
-    var filas = floor((z1 - z0) / PASO + 0.001);
-    for (var c = 0; c < columnas; c += 1)
+    for (var i = 0; i < size(agujeros); i += 1)
     {
-        var u = (c - (columnas - 1) / 2) * PASO;
-        for (var f = 0; f < filas; f += 1)
-        {
-            var v = z1 - (f + 0.5) * PASO;
-            skCircle(croquis, "a" ~ toString(c) ~ "_" ~ toString(f), { "center" : vector(u, v) * millimeter, "radius" : AGUJERO / 2 * millimeter });
-        }
+        var a = agujeros[i];
+        skCircle(croquis, "a" ~ toString(i), { "center" : vector(a[0], z1 + a[1]) * millimeter, "radius" : a[2] / 2 * millimeter });
     }
     skSolve(croquis);
     // de todas las regiones del croquis, la mayor es la placa; las demas son los agujeros
-    opExtrude(context, id + "e", { "entities" : qLargest(qSketchRegion(id + "s")), "direction" : vector(0, 1, 0), "endBound" : BoundingType.BLIND, "endDepth" : (y1 - y0) * millimeter });
+    opExtrude(context, id + "e", { "entities" : qLargest(qSketchRegion(id + "s")), "direction" : vector(0, lado, 0), "endBound" : BoundingType.BLIND, "endDepth" : grueso * millimeter });
     opDeleteBodies(context, id + "d", { "entities" : qCreatedBy(id + "s", EntityType.BODY) });
     return captura(context, id);
 }
@@ -790,7 +795,7 @@ function crearPiezas(context is Context, id is Id, P is map, ver is map) returns
     for (var k = 0; k < 2; k += 1)
         cilZ(context, idp + ("n" ~ toString(k)), tor[k][0], tor[k][1], 3.8, t0 - 3, t0 + 0.1);                                 // tuercas de la tapita
     for (var s = -1; s <= 1; s += 2)
-        caja(context, idp + ("s" ~ toString(s + 1)), -2.6, 2.6, s * (P.yIn + 0.1), s * (yOut + 1.2), zPl1 + 0.3, t0 + 0.1);     // topes de las placas
+        caja(context, idp + ("s" ~ toString(s + 1)), -2.6, 2.6, s * 16.2, s * 18.8, zPl1 + 0.3, t0 + 0.1);     // topes de las placas
     anillo(context, idp + "z1", P.bzX, P.bzY, P.rBz + 1.3, P.rBz + 0.2, t0 - 1, t0 + 0.1);                                       // casquillo del zumbador
     caja(context, idp + "j1", P.j1X - 4.1, P.j1X + 4.1, P.j1Y - 2.7, P.j1Y + 2.7, t0 - 5, t0 + 0.1);                             // pozo de J1
     girarZ(context, idp + "j2", captura(context, idp + "j1"), P.j1ang, P.j1X, P.j1Y);
@@ -1026,11 +1031,11 @@ function crearPiezas(context is Context, id is Id, P is map, ver is map) returns
         for (var sy = -1; sy <= 1; sy += 2)
         {
             q = idp + ("r" ~ toString(sx + 1) ~ toString(sy + 1));
-            caja(context, q + "a", sx * (e - 0.9), sx * 29.5, sy * (P.yIn - 2.9), sy * 20.6, P.zSep1, zt);
+            caja(context, q + "a", sx * (e - 0.9), sx * 29.5, sy * 13.2, sy * 20.6, P.zSep1, zt);
             base = captura(context, q);
             h = [];
-            h = append(h, caja(context, q + "h1", 0, sx * (e + 0.25), sy * (P.yIn - 0.15), sy * (yOut + 0.15), P.zSep1 - 1, zt + 1));
-            h = append(h, caja(context, q + "h2", 0, sx * (e - 0.45), 0, sy * P.yIn, P.zSep1 - 1, zt + 1));
+            h = append(h, caja(context, q + "h1", 0, sx * (e + 0.25), sy * P.yRan0, sy * P.yRan1, P.zSep1 - 1, zt + 1));
+            h = append(h, caja(context, q + "h2", 0, sx * (e - 0.45), 0, sy * (P.yRan0 + 0.15), P.zSep1 - 1, zt + 1));
             if (sx > 0 && sy < 0)
                 h = append(h, caja(context, q + "h3", 20, 32, -22, -12, 104.6, 120));                              // ahí va J1
             restar(context, q + "z", base, qUnion(h));
@@ -1072,16 +1077,17 @@ function crearPiezas(context is Context, id is Id, P is map, ver is map) returns
     // ======================= Referencias: no se imprimen, solo sirven para ver si algo choca =======================
     if (ver.referencias)
     {
-        // las dos placas: B es una copia de A, para no dibujar los agujeros dos veces
-        idp = id + "refpA";
-        if (ver.agujeros)
-            placaPerforada(context, idp, P.wPl, P.zPl0, zPl1, P.yIn, yOut);
-        else
-            caja(context, idp + "e", -P.wPl / 2, P.wPl / 2, P.yIn, yOut, P.zPl0, zPl1);
-        refs = registrar(context, refs, "REF placa A", idp, false);
-        idp = id + "refpB";
-        opPattern(context, idp, { "entities" : captura(context, id + "refpA"), "transforms" : [transform(V(0, -P.yIn - yOut, 0))], "instanceNames" : ["b"] });
-        refs = registrar(context, refs, "REF placa B", idp, false);
+        // las dos PCB: A en +y y B en -y
+        for (var s = 1; s >= -1; s -= 2)
+        {
+            var letra = s > 0 ? "A" : "B";
+            idp = id + ("refp" ~ letra);
+            if (ver.agujeros)
+                placaTaladrada(context, idp, P.wPl, P.zPl0, zPl1, P.yIn, P.gPl, s, TALADROS[letra]);
+            else
+                caja(context, idp + "e", -P.wPl / 2, P.wPl / 2, s * P.yIn, s * yOut, P.zPl0, zPl1);
+            refs = registrar(context, refs, "REF placa " ~ letra, idp, false);
+        }
         for (var s = -1; s <= 1; s += 2)
         {
             var y = s * P.rv;
@@ -1411,10 +1417,14 @@ export const cansatPiezasV4 = defineFeature(function(context is Context, id is I
             isLength(definition.xPlaca0, { (millimeter) : [-100, 26.2, 100] } as LengthBoundSpec);
             annotation { "Name" : "Pared de U1 y BME280: x mayor [supuesto]" }
             isLength(definition.xPlaca1, { (millimeter) : [-100, 27.2, 100] } as LengthBoundSpec);
-            annotation { "Name" : "Placas: cara interior (y) [supuesto]" }
-            isLength(definition.yIn, { (millimeter) : [0, 16.1, 200] } as LengthBoundSpec);
+            annotation { "Name" : "Placas: cara de las soldaduras (y) [supuesto]" }
+            isLength(definition.yIn, { (millimeter) : [0, 16.65, 200] } as LengthBoundSpec);
             annotation { "Name" : "Placas: grosor [PENDIENTE DE MEDIR]" }
-            isLength(definition.gPl, { (millimeter) : [0, 1.5, 200] } as LengthBoundSpec);
+            isLength(definition.gPl, { (millimeter) : [0, 1, 200] } as LengthBoundSpec);
+            annotation { "Name" : "Ranura de los carriles: cara de dentro (y) [supuesto]" }
+            isLength(definition.yRan0, { (millimeter) : [0, 16.3, 200] } as LengthBoundSpec);
+            annotation { "Name" : "Ranura de los carriles: cara de fuera (y) [supuesto]" }
+            isLength(definition.yRan1, { (millimeter) : [0, 17.7, 200] } as LengthBoundSpec);
             annotation { "Name" : "Placas: ancho [supuesto]" }
             isLength(definition.wPl, { (millimeter) : [0, 50.8, 200] } as LengthBoundSpec);
             annotation { "Name" : "Placas: alto [supuesto]" }
@@ -1433,11 +1443,11 @@ export const cansatPiezasV4 = defineFeature(function(context is Context, id is I
             annotation { "Name" : "GPS: alto" }
             isLength(definition.gpsH, { (millimeter) : [0, 6, 200] } as LengthBoundSpec);
             annotation { "Name" : "microSD: posicion x [supuesto]" }
-            isLength(definition.sdX, { (millimeter) : [-100, -8.3, 100] } as LengthBoundSpec);
+            isLength(definition.sdX, { (millimeter) : [-100, -9.57, 100] } as LengthBoundSpec);
             annotation { "Name" : "microSD: largo [PENDIENTE DE MEDIR]" }
-            isLength(definition.sdL, { (millimeter) : [0, 25.4, 200] } as LengthBoundSpec);
+            isLength(definition.sdL, { (millimeter) : [0, 22.86, 200] } as LengthBoundSpec);
             annotation { "Name" : "microSD: ancho [PENDIENTE DE MEDIR]" }
-            isLength(definition.sdW, { (millimeter) : [0, 22.8, 200] } as LengthBoundSpec);
+            isLength(definition.sdW, { (millimeter) : [0, 25.4, 200] } as LengthBoundSpec);
             annotation { "Name" : "microSD: altura [supuesto]" }
             isLength(definition.zSd, { (millimeter) : [0, 97.4, 200] } as LengthBoundSpec);
             annotation { "Name" : "BME280: altura [supuesto]" }
@@ -1492,7 +1502,7 @@ export const cansatPiezasV4 = defineFeature(function(context is Context, id is I
             annotation { "Name" : "Interruptores: largo [PENDIENTE DE MEDIR]" }
             isLength(definition.swL, { (millimeter) : [0, 10, 200] } as LengthBoundSpec);
             annotation { "Name" : "Interruptores: ancho [PENDIENTE DE MEDIR]" }
-            isLength(definition.swA, { (millimeter) : [0, 4, 200] } as LengthBoundSpec);
+            isLength(definition.swA, { (millimeter) : [0, 2.5, 200] } as LengthBoundSpec);
             annotation { "Name" : "LED: radio" }
             isLength(definition.rLed, { (millimeter) : [0, 2.5, 200] } as LengthBoundSpec);
             annotation { "Name" : "Zumbador: radio" }
@@ -1519,7 +1529,7 @@ export const cansatPiezasV4 = defineFeature(function(context is Context, id is I
         {
             annotation { "Name" : "Con los componentes de las placas", "Default" : true }
             definition.conComponentes is boolean;
-            annotation { "Name" : "Con los 960 agujeros de las placas (mas lento)", "Default" : false }
+            annotation { "Name" : "Con los agujeros de las PCB (mas lento)", "Default" : false }
             definition.conAgujeros is boolean;
         }
     }

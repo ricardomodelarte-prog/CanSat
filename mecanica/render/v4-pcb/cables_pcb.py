@@ -15,6 +15,7 @@ ENTRE = "W10 W09 W11 W12 W13 W14 W15 W16 W17".split()       # W09 (5 V) en la fi
 CINTA_X, CINTA_PASO = -11.7, 2.4                     # centro y paso de los nueve cables (x del CanSat, mm)
 FILA1, FILA2, FILA_GORDA = 1.15, 4.25, 1.40          # del borde de arriba al centro del agujero, mm
 PATA = dict(A=(-6.3, -1.0), B=(-6.3, -1.3))          # x de las dos patas de la tapa que sujetan la microSD: delante de ellas no sale ningún cable
+Y_REPARTO = 16.05                                    # cara de soldadura de la v1.1: el reparto se hace desde ahí para que un cambio de grosor no mueva agujeros ni pistas
 ABAJO = {"W46": ("B", 11), "W50": ("B", 13), "W51": ("A", 7)}      # como en la v4: junto a las varillas
 
 
@@ -51,7 +52,7 @@ def reparte(P, pos, W, L):
         def coste(w, i, u, mm):
             otro = w["b"] if i == 0 else w["a"]
             z = P.zPl1 - mm
-            p = np.array([sg * u, -sg * P.yIn, z])
+            p = np.array([sg * u, -sg * Y_REPARTO, z])
             q = min(math.hypot(u - a, z - b) for a, b in pads[(k, w["red"])])
             if otro in T:
                 d = float(np.linalg.norm(p - T[otro][0][0]))

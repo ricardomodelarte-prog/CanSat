@@ -1,10 +1,10 @@
-# Versión con PCB: la v4 con dos placas a medida (v1.1)
+# Versión con PCB: la v4 con dos placas a medida (v1.2, de 1,0 mm)
 
-> **✅ Los archivos buenos son los de la v1.1. ⛔ NO PIDAS la v1.0:** tenía mal las huellas de U2, U3, U4 y U5. Sus dos zip siguen guardados con el nombre `NO-PEDIR_…`, solo para demostrar que el programa nuevo descubre los errores.
+> **✅ Los archivos buenos son los de la v1.2, de 1,0 mm. ⛔ NO PIDAS ni la v1.0 ni la v1.1.** La v1.0 tenía mal cuatro huellas. La v1.1 es el mismo circuito, pero de 1,6 mm: **una placa de 1,6 ya no entra en la ranura del núcleo.** Sus zip se guardan con el nombre `NO-PEDIR_…`.
 >
-> **La v1.1 tampoco se pide todavía.** Primero hay que medir las piezas y hacer la prueba de papel (apartado 9).
+> **La v1.2 tampoco se pide todavía.** Primero hay que medir las piezas y hacer la prueba de papel (apartado 9).
 
-**Estado: es la versión elegida.** Ricardo decidió usar PCB a medida el 24-12-2026 (decisión [D8](../../../docs/especificacion.md#decisions-log)). No hay nada pedido, impreso, montado ni ensayado.
+**Estado: es la versión elegida.** Ricardo decidió el 24-12-2026 usar PCB a medida (decisión [D8](../../../docs/especificacion.md#decisions-log)) y, el mismo día, que sean de **1,0 mm**. No hay nada pedido, impreso, montado ni ensayado.
 
 Etiquetas: **calculado** (sale de un programa o de una cuenta), **leído** (visto en un plano, una hoja de datos o una web), **medido sobre foto**, **supuesto** (lo hemos puesto nosotros) y **[PENDIENTE: …]**. No hay ningún dato medido con calibre.
 
@@ -12,14 +12,14 @@ Etiquetas: **calculado** (sale de un programa o de una cuenta), **leído** (vist
 
 ## 1. El resultado en pocas líneas
 
-- **Con las medidas reales, todo cabe.** 0 choques, 0 errores del DRC (el revisor de placas de KiCad) y 0 redes sin unir.
-- **Mismo circuito y mismo programa.** 0 diferencias en 250 patillas del esquema. Los pines del ESP32 no cambian.
-- **La radio va sin adaptador:** una Ai-Thinker Ra-02 suelta, soldada a la placa por sus bordes. Con adaptador no cabe.
-- **Cambia 1 de las 8 piezas impresas: la tapa superior.** Las otras 7 son idénticas. Aún no se había impreso ninguna.
-- **La v4 de placas perforadas no cabe con las medidas reales.** Ha dejado de ser el plan B (apartado 8).
-- **Masa: 329 g** (antes, 332). Si todo saliera en su máximo, **376 g** (antes, 381). **Sigue sin cumplir los 348 g del peor caso** que pidió Ricardo (apartado 7).
-- **Coste de lo que vuela: 380,98 €** (antes, 358,85 €). Suben los precios leídos y se añade el latiguillo de la radio (apartado 7).
-- **Pedido: 38,07 € con envío rápido.** Fecha buena, el **lunes 11 de enero**; como muy tarde, el **jueves 14**.
+- **La placa es la misma que en la v1.1.** Mismo circuito, mismos sitios, mismas pistas y mismos agujeros. Solo cambian el grosor y las letras, que ahora dicen «v1.2 1.0 mm».
+- **Todo cabe con las medidas reales.** 0 choques, 0 errores del DRC (el revisor de placas de KiCad), 0 redes sin unir y 0 diferencias en 250 patillas del esquema.
+- **Cambia una pieza impresa respecto a la v1.1: el núcleo,** por la ranura. Respecto a lo que hay en Onshape son dos: el núcleo y la tapa superior. Aún no se ha impreso ninguna.
+- **La placa entra con más juego:** 0,4 mm en vez de 0,2. Se apoya en el labio de **fuera** (apartado 4).
+- **Aguantar 20 g, aguanta de sobra** (factor de seguridad 78). **Lo que empeora es la vibración:** se dobla casi 4 veces más que la de 1,6 (apartado 4).
+- **Masa: 322 g** (antes, 329). Si todo saliera en su máximo, **369 g** (antes, 376). **Sigue sin cumplir los 348 g del peor caso** que pidió Ricardo (apartado 7).
+- **El precio no cambia:** 38,07 € con envío rápido. **Coste de lo que vuela: 392,39 €** (apartado 7).
+- **Fecha buena para pedir,** el **lunes 11 de enero**; como muy tarde, el **jueves 14**.
 - **Separación máxima del hilo: 12 mm.** Con 14 no quedan los 20 mm libres por encima (apartado 11).
 
 ## 2. Qué estaba mal en la v1.0 y qué ha cambiado
@@ -45,17 +45,24 @@ Hemos contrastado todas las piezas con el plano del fabricante o, si no existe, 
 
 U1, U6, U7, U9 y U10 coinciden con lo que dicen sus vendedores, pero **no hemos encontrado plano del fabricante**: hay que medirlos.
 
-### Qué ha cambiado
+### Qué cambió en la v1.1
 
 - **Huellas nuevas** para U2, U3, U4, U5 y F2. Todas las piezas se han recolocado y las pistas se han vuelto a trazar. [Posiciones](../v4-pcb/posiciones-pcb.csv).
 - **F1 y F2 van tumbados**, con las patas y su doblez a la vista. Así su altura real cabe de sobra: no hay que apretarlos contra la placa.
 - **C5 y C6 pasan de la placa B a la A.** Son los filtros de las medidas de batería y de tapón. Es el mismo circuito y los mismos cables (W16 y W17), y quedan en la misma placa que el ESP32, que es quien los lee.
 - **La tapa superior** cambia en dos sitios: las cuatro patas de la microSD, porque el lector va girado, y los huecos de los interruptores, de 2,5 mm en vez de 4. [Comparación de las 8 piezas](solucion-pcb-piezas-impresas.csv).
-  - En el [`.fs`](../../cansat_piezas_v4.fs) de Onshape hay que cambiar cuatro parámetros: `sdX` = −9,57, `sdL` = 22,86, `sdW` = 25,4 y `swA` = 2,5. **No lo hemos tocado.**
-- **Cables W09-W17**, entre las dos placas: siguen rectos y en orden, de 30,5 a 31,1 mm. En total hay 50 cables que suman 1.107 mm. [Largos](solucion-pcb-cables.csv).
+- **Cables W09-W17**, entre las dos placas: siguen rectos y en orden. En la v1.2 miden de 31,7 a 32,3 mm, 1,2 más que en la v1.1, porque la cara de soldar queda más lejos del centro. En total hay 50 cables que suman 1.122 mm. [Largos](solucion-pcb-cables.csv).
 - M01 y M02, en el BME280, se hacen con el cable de silicona de 30 AWG.
 
 Exterior, varillas, propulsor y caja de alta tensión son iguales que en la v4.
+
+### Qué cambia en la v1.2
+
+- **Grosor de las dos placas:** de 1,6 a 1,0 mm. Pesan 7,0 g menos.
+- **Letras por las dos caras:** «CanSat PCB-A v1.2 1.0 mm» y lo mismo en la B. Los gerbers no dicen el grosor: **se elige a mano en el pedido**. Con las letras y un calibre se ve si han mandado otra cosa.
+- **Núcleo:** ranura de 1,4 mm en vez de 1,8, y más hacia fuera. Pesa 0,1 g más.
+- **Los componentes no se mueven:** la cara de los componentes está en el mismo sitio que en la v1.1. Lo que se ha comprobado que cabía sigue cabiendo igual.
+- **Onshape:** [`mecanica/cansat_piezas_v4.fs`](../../cansat_piezas_v4.fs) ya lleva la tapa superior y el núcleo nuevos, y las dos PCB con sus agujeros y sus componentes de verdad. [PENDIENTE: compilarlo en Onshape y comparar con [los valores esperados](../../onshape-v4-esperado.csv)]
 
 ## 3. Las dos placas
 
@@ -118,26 +125,81 @@ Todas las redes están en [`anchos-de-pista.csv`](../../../hardware/pcb/anchos-d
 - **Alta tensión.** El generador, el hilo y sus resistencias **no** tocan la placa. Solo entran las dos señales que ya entraban:
   - **ANILLO** (medida de corriente): D7 no la deja pasar de unos 25 V. Es la que recibiría una chispa, de 8 mA como mucho. Separación: **0,60 mm**, que en IPC-2221 vale hasta 100 V.
   - **VDIV** (medida de tensión): por 2 GΩ solo pasan 4 µA, y D8 y D9 la sujetan entre −0,4 y 3,7 V. Separación: **0,25 mm**, que vale hasta 30 V.
-- **Serigrafía.** Cada pieza lleva su nombre en al menos una cara. Once de la placa B solo lo llevan por detrás, porque delante no cabe: Q1, R5, R10, R11, R14, R17, R18, R20, R21, R23 y R25. También están el +, la banda de los diodos, la patilla 1, el número de cada cable y «v1.1».
+- **Serigrafía.** Cada pieza lleva su nombre en al menos una cara. Once de la placa B solo lo llevan por detrás, porque delante no cabe: Q1, R5, R10, R11, R14, R17, R18, R20, R21, R23 y R25. También están el +, la banda de los diodos, la patilla 1, el número de cada cable y «v1.2 1.0 mm».
 
 Esto no autoriza a encender nada: **la alta tensión solo se prueba con el mentor delante, y en vuelo solo con permiso escrito de la organización.**
 
-## 4. ¿Por qué 1,6 mm?
+## 4. La placa de 1,0 mm: ranura, rigidez y vibración
 
-| Grosor | Masa de las dos | Tensión a 20 g | FS | Se dobla | Frecuencia propia | Piezas impresas que cambian |
-|---|---:|---:|---:|---:|---:|---:|
-| 0,8 mm | 12,6 g | 6,4 MPa | 47 | 0,167 mm | 194 Hz | 1 (núcleo) |
-| 1,0 mm | 14,9 g | 4,1 MPa | 73 | 0,085 mm | 272 Hz | 1 (núcleo) |
-| **1,6 mm** | **21,9 g** | **1,6 MPa** | **188** | **0,021 mm** | **550 Hz** | **0** |
+### La ranura del núcleo
 
-Todo **calculado**, como una viga apoyada en los dos carriles. **Supuesto:** el material aguanta 300 MPa y tiene un módulo de 22 GPa. Al doblar el grosor, la tensión baja 4 veces y lo que se dobla baja 8.
+| | v1.1 | **v1.2** |
+|---|---:|---:|
+| Placa | 1,6 mm (de 1,44 a 1,76) | **1,0 mm (de 0,9 a 1,1)** |
+| Ranura dibujada, desde el eje del CanSat | de 15,95 a 17,75 mm | **de 16,30 a 17,70 mm** |
+| Ancho de la ranura | 1,8 mm | **1,4 mm** |
+| Juego total con la placa normal | 0,2 mm | **0,4 mm** |
+| Juego con la placa más gruesa | 0,04 mm | **0,3 mm** |
+| Y si además la ranura sale 0,2 mm más estrecha | **no entra** | **0,1 mm: entra** |
 
-- **Resistir, resisten las tres.** La rigidez no decide.
-- **El precio casi tampoco.** En JLCPCB las tres cuestan lo mismo. En Aisler, 0,8 mm sube de 24,07 a 129,48 € por diseño. En PCBWay, 0,8 cuesta como 1,6. [PENDIENTE: 1,0 mm en PCBWay]
-- **La razón principal ya no vale.** Elegimos 1,6 para que las placas perforadas cupieran en el mismo núcleo. Como las perforadas no caben, esa ventaja ha desaparecido.
-- **Mantenemos 1,6 porque es lo que está comprobado.** Pero 1,0 mm quita 7 g, cuesta lo mismo y el núcleo aún no está impreso. **Hay que decidirlo antes de pedir las placas y de imprimir el núcleo** (apartado 7).
+**¿Por qué 0,4 mm de juego?** Hay que sumar dos errores:
 
-El fabricante admite ±10 %: una placa de 1,6 puede medir 1,76 mm. El carril mide 1,8 mm, así que entra con solo 0,02 mm por lado. Hay que medirla con el calibre al llegar y, si roza, lijar el carril.
+- **El fabricante.** El grosor puede variar un [±10 %](https://jlcpcb.com/capabilities/Capabilities) (leído): la placa puede llegar de 1,1 mm. Son 0,1 mm.
+- **La impresora.** Las ranuras suelen salir más estrechas que en el dibujo, porque el plástico se ensancha al salir. Contamos 0,2 mm en total (**supuesto**: lo mide la prueba de carril del apartado 9).
+
+1,0 + 0,1 + 0,2 = 1,3 mm. Dejamos 1,4 para que aun así sobre 0,1.
+
+**¿Hacia qué cara se apoya? Hacia fuera,** contra el labio del lado de los componentes. Por tres razones:
+
+1. **Los componentes se quedan donde estaban.** Las holguras más justas están en ese lado: con las varillas y con la ventana del USB.
+2. **Lo que se gana queda dentro,** en el lado de las soldaduras: 0,6 mm más de sitio hasta la caja de alta tensión.
+3. **Si se apoyara dentro,** el conector USB quedaría 0,35 mm más adentro y la clavija rozaría la tapa. Habría que cambiar también la tapa superior y la funda.
+
+Como hay juego, **la placa hay que fijarla**: se empuja hacia fuera y se ponen **cuatro puntos de silicona neutra** en el rincón entre la placa y el labio de fuera, a 1 cm de cada esquina. Se llega bien antes de poner la funda. Esa silicona ya está en la cuenta de la masa.
+
+**Hemos probado los extremos.** El programa [`carril.py`](../v4-pcb/carril.py) mueve las placas con todo lo que llevan soldado. Prueba 18 casos: placa de 0,9, 1,0 y 1,1 mm; ranura de 1,2, 1,4 y 1,6; apoyada fuera y apoyada dentro.
+
+| Qué se mira | Placa y ranura normales, apoyada fuera | El peor de los 18 casos |
+|---|---:|---:|
+| Componentes con lo que tienen alrededor | 0,41 mm (FB1 con la varilla) | **0,31 mm** |
+| Patillas y soldaduras con lo que tienen alrededor | 0,62 mm (con el separador, por abajo) | **0,62 mm** |
+| Clavija USB en su ventana (clavija de 8 mm de alto, **supuesta**) | 0,35 mm | **0,25 mm** apoyada fuera; **roza 0,25 mm** apoyada dentro |
+
+- **Nada toca, por ninguno de los dos lados.** Los cables no están en esta cuenta: son blandos y ceden.
+- **Una placa de 1,6 mm no entra.** El programa lo detecta, y también si los componentes estuvieran 1 mm más afuera.
+- **Recorta las patillas a 1 mm como mucho** por detrás. Con una placa más fina asoman 0,6 mm más que antes.
+
+Tabla completa: [`solucion-pcb-carril.csv`](solucion-pcb-carril.csv).
+
+### Rigidez y vibración
+
+**Cómo está calculado.** Dividimos cada placa en 480 rectángulos (elementos finitos). Va sujeta por los dos carriles y lleva el peso máximo de cada componente en su sitio: 26 g la A y 27 g la B. El método se ha probado antes con dos placas de libro: el error es menor que un 0,1 %. **Supuestos:** el material aguanta 300 MPa y tiene un módulo de 22 GPa, menos lo que quitan los agujeros (de un 6 a un 9 %). No contamos la ayuda del cobre ni la de los módulos.
+
+| La peor de las dos placas | 0,8 mm | **1,0 mm** | 1,6 mm |
+|---|---:|---:|---:|
+| Masa de las dos | 12,6 g | **14,9 g** | 21,9 g |
+| Tensión a 20 g | 5,8 MPa | **3,9 MPa** | 1,7 MPa |
+| Factor de seguridad (pedimos 4) | 52 | **78** | 179 |
+| Se dobla a 20 g | 0,19 mm | **0,10 mm** | 0,03 mm |
+| Frecuencia propia | 189 Hz | **259 Hz** | 497 Hz |
+| Alabeo debajo de la Ra-02 a 20 g | 0,020 mm | **0,011 mm** | 0,003 mm |
+| Vibración de la placa que aguantan las soldaduras de la Ra-02 | 20 g | **31 g** | 71 g |
+
+**¿Qué empeora de verdad?**
+
+- **Romperse, no.** Hay margen de sobra. Sujeta solo por los cuatro puntos de silicona, el factor de seguridad es 46.
+- **Tocar algo al doblarse, tampoco:** 0,1 mm es menos que cualquier holgura.
+- **La vibración, sí.** La placa se dobla casi 4 veces más, vibra a la mitad de frecuencia y sus soldaduras aguantan **menos de la mitad** de vibración que con 1,6 mm.
+
+**¿Es un problema para la Ra-02?** Es la pieza más delicada: no tiene patas que cedan, y sus 16 soldaduras se llevan todo lo que se dobla la placa. Usamos la [regla de Steinberg](https://www.vibrationdata.com/tutorials2/electronic_rd_n.pdf), que da cuánto puede doblarse una placa al vibrar sin que se cansen las soldaduras. Hemos puesto el valor más duro de su tabla y la pieza en el centro.
+
+- **A 20 g quietos:** se dobla 0,10 mm y la regla permite 0,15. Bien.
+- **Un golpe:** la regla permite 6 veces más, 0,92 mm. Un golpe de 20 g de repente dobla la placa el doble que una carga lenta, 0,20 mm. Bien.
+- **Vibración larga justo a 259 Hz:** es lo peor. La placa se mueve entonces de 10 a 20 veces más que el cohete (**supuesto**): bastarían de 1,5 a 3 g del cohete para llegar al límite. Pero ese límite es para 20 millones de vaivenes: a 259 Hz son **21 horas seguidas**, y el vuelo dura minutos.
+
+**Conclusión:** 1,0 mm vale, con dos condiciones: los cuatro puntos de silicona y mirar con lupa las 16 soldaduras de la Ra-02 después del ensayo de 20 g. [PENDIENTE: preguntar a la organización qué vibración da el cohete; nuestro requisito R9 solo habla de 20 g]
+
+Tablas: [rigidez](solucion-pcb-rigidez.csv) y [resumen por grosor](solucion-pcb-grosor.csv).
 
 ## 5. Comprobaciones
 
@@ -175,6 +237,7 @@ El fabricante admite ±10 %: una placa de 1,6 puede medir 1,76 mm. El carril mid
 | Esquema contra el circuito v4 | 250 patillas, 0 diferencias; ERC sin avisos |
 | DRC de KiCad con las reglas del fabricante | 0 errores y 0 avisos en las dos |
 | Redes sin unir | 0 y 0 |
+| Grosor en KiCad y en el zip, y letras «v1.2 1.0 mm» | Bien en las dos placas y en las cuatro caras |
 | Fallos a propósito en la placa | 5 de 5 detectados, y 1 de 1 en el esquema |
 
 **Cómo se comparan.** El programa no se fía del nombre que KiCad da a cada red. Mira la forma del cobre, ve qué patillas quedan unidas y lo compara con el circuito. Así también se vería un corto. Los cinco fallos son: borrar un trozo de VBAT, quitar una vía, añadir una pista de más, cambiar dos patillas de Q1 y quitar el plano de masa.
@@ -183,18 +246,20 @@ Tablas: [placas y piezas reales](../../../hardware/pcb/comprobacion-pcb.csv) y [
 
 ### Del CanSat, las mismas de la v4
 
-| Comprobación | v1.1, con las medidas reales |
+| Comprobación | v1.2 |
 |---|---|
-| Choques | **0** en 525 sólidos (2.434 parejas) |
+| Choques | **0** en 525 sólidos (2.423 parejas) |
 | Fuera de Ø66 × 115 mm | **0** |
 | Redes de punta a punta | **60 de 60** |
-| Rutas de los cables | 50 cables, 1.107 mm, sin puentes; ninguna curva por debajo de 1 diámetro |
-| Alta tensión | 201 parejas a menos de 20 mm; mínimo, **3,0 mm de PLA**; 0 no cumplen |
+| Rutas de los cables | 50 cables, 1.122 mm, sin puentes; ninguna curva por debajo de 1 diámetro |
+| Alta tensión | 196 parejas a menos de 20 mm; mínimo, **3,0 mm de PLA**; 0 no cumplen |
 | Montaje | **32 de 32** pasos entran; el soldador llega a **93 de 93** |
 | Resistencia: FS más bajo (pedimos 4) | **4,1** |
 | Aire del propulsor frente al diseño de 14 piezas | **+21 %** y **+34 %** |
 | Holguras | **18 de 18** bien |
-| Fallos a propósito | **14 de 14** detectados |
+| Ranura y placa en sus extremos | **18 de 18** casos bien |
+| Archivo de Onshape contra el modelo | 8 de 8 piezas iguales; 0 choques entre 120 cuerpos |
+| Fallos a propósito | **21 de 21** detectados: 14 en el modelo y el montaje, 2 en la ranura y 5 en el archivo de Onshape |
 
 La v1.0 también pasaba esta lista, pero con contornos equivocados: por eso **sus resultados no valían**.
 
@@ -215,7 +280,7 @@ Las demás tienen más sitio que duda; la siguiente es C3, un electrolítico (0,
 
 ## 6. Precio y plazo
 
-Precios **leídos el 24-12-2026** en calculadoras públicas, dando solo medidas, capas, grosor y cantidad. Son para **los dos diseños**, con la cantidad mínima, 1,6 mm y estaño sin plomo. Totales con envío a Madrid, IVA del 21 % y aduana.
+Precios **leídos el 24-12-2026** en calculadoras públicas, dando solo medidas, capas, grosor y cantidad. Son para **los dos diseños**, con la cantidad mínima y estaño sin plomo. Totales con envío a Madrid, IVA del 21 % y aduana.
 
 | Fabricante | Placas | Placas (€) | Envío (€) | Aduana (€) | IVA (€) | **Total (€)** | Fabricar | Enviar |
 |---|---|---:|---:|---:|---:|---:|---|---|
@@ -228,6 +293,8 @@ Precios **leídos el 24-12-2026** en calculadoras públicas, dando solo medidas,
 | [Multi-CB](https://portal.multi-circuit-boards.eu/) (Alemania) | 3 + 3 | 31,44 | [5,50](https://www.multi-circuit-boards.eu/en/pricing/delivery-costs/dhl-delivery-costs.html) | – | 7,76 | **44,70** | 8 laborables | 3-5 laborables |
 
 Los totales son **calculados** con lo leído. Cambio: 1 € = 1,0678 $ (BCE, 23-12-2026).
+
+**¿Cambia con 1,0 mm? En JLCPCB, no.** Lo hemos vuelto a leer: 2,00 $ más 1,20 $ del estaño sin plomo, **3,20 $ por diseño**, tanto con 1,0 como con 1,6 mm. El envío por DHL sigue en 22,23 $. Los precios de los otros fabricantes son los de 1,6 mm. [PENDIENTE: leerlos con 1,0 mm si se pide a otro]
 
 - **JLCPCB:** no se ve si la oferta de 2 $ vale para los dos diseños a la vez. Si no vale, y el envío no tiene descuento, el económico sale por 24,19 €. [PENDIENTE: verlo en el carrito]
 - **Aisler** no abre hasta el 4 de enero. **Multi-CB** solo vende a empresas y centros públicos: tendría que pedir el instituto.
@@ -261,58 +328,55 @@ La [lista de tareas](../../../documentos/lista-de-tareas.md) pone soldar la elec
 - **Con Aisler** no hay fiesta, pero su envío va de 4 a 14 días: la segunda tanda podría llegar el 15 de febrero.
 - **El problema real son los módulos.** Hay que tenerlos en la mano antes del 11 de enero. **U2, U3, U4, U5 y U7 se piden como muy tarde el 27 de diciembre** ([primera compra](../../../docs/primera-compra.md)). Si no llegan, mejor soldar más tarde que pedir a ciegas. **Ya no hay plan B con placas perforadas** (apartado 8).
 
-**Lo más razonable:** JLCPCB, 1,6 mm, con envío DHL, 38,07 €. Si se repite, otros 38,07 €.
+**Lo más razonable:** JLCPCB, 1,0 mm, con envío DHL, 38,07 €. Si se repite, otros 38,07 €.
 
 <a id="7-coste-de-lo-que-vuela"></a>
 
 ## 7. Coste y masa
 
-### Coste de lo que vuela: 380,98 €
+### Coste de lo que vuela: 392,39 €
 
-Ahora hay **una sola cifra**. Es la suma de las líneas que vuelan de [`hardware/lista-de-materiales.csv`](../../../hardware/lista-de-materiales.csv): el programa la lee de ahí y ya no lleva precios propios. El límite de las [bases](https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf) es de 500 €: sobran 119,02 €.
+Hay **una sola cifra**. Es la suma de las líneas que vuelan de [`hardware/lista-de-materiales.csv`](../../../hardware/lista-de-materiales.csv): el programa la lee de ahí y no lleva precios propios. El límite de las [bases](https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf) es de 500 €: sobran 107,61 €.
 
 | Grupo | € |
 |---|---:|
 | Energía | 18,80 |
 | Módulos de vuelo | 107,60 |
-| Alta tensión y propulsor | 82,18 |
+| Alta tensión y propulsor | 85,34 |
 | Semiconductores y protección | 8,77 |
 | Resistencias y condensadores | 6,59 |
-| Montaje y cables, con el pedido entero de PCB (7,25 €) | 74,27 |
-| Estructura | 36,86 |
+| Montaje y cables, con el pedido entero de PCB (7,25 €) | 73,92 |
+| Estructura | 45,46 |
 | Paracaídas | 45,91 |
-| **Total** | **380,98** |
+| **Total** | **392,39** |
 
-**¿Por qué sube 22,13 €?** Casi todo son los elevadores de Pololu (+13,35 €), que estaban a precio de Estados Unidos, sin IVA. El resto, los transistores (+3,46 €) y la radio con su latiguillo (+4,38 €). El detalle está en la [lista de materiales](../../../hardware/lista-de-materiales.md).
+**¿Por qué sube de 380,98 a 392,39 €?** No es por el grosor. Se han corregido dos precios (el cable de 30 AWG y las tuercas de ojo) y se han añadido tres cosas que faltaban: el fijador de roscas (10,99 €), la cinta Kapton (3,16 €) y dos terminales M3 (0,30 €). El detalle está en la [lista de materiales](../../../hardware/lista-de-materiales.md).
 
-**Dos precios de la lista son dudosos.** El cable de 30 AWG (5,45 €) son dólares con IVA, sin pasar a euros. Las 2 tuercas de ojo (5,55 €) no cuadran con las 1,19 libras de cada una. En los dos casos el precio real debería ser menor. [PENDIENTE: corregirlos en la lista cuando se compren]
-
-Las bases no aclaran si cuentan las placas que sobran del pedido mínimo ni los envíos. Contamos el pedido entero, sin envío. Con el envío rápido y la aduana serían 411,80 €. [PENDIENTE: preguntar a la organización]
+Las bases no aclaran si cuentan las placas que sobran del pedido mínimo ni los envíos. Contamos el pedido entero, sin envío. Con el envío rápido y la aduana serían 423,21 €. [PENDIENTE: preguntar a la organización]
 
 ### Masa
 
-| | v1.0 | **v1.1** |
-|---|---:|---:|
-| Todo en su mínimo | 296 g | **294 g** |
-| Nominal | 332 g | **329 g** |
-| Lo peor razonable | 342 g | **339 g** |
-| Todo en su máximo | 381 g | **376 g** |
+| | v1.0 | v1.1 | **v1.2** |
+|---|---:|---:|---:|
+| Todo en su mínimo | 296 g | 294 g | **288 g** |
+| Nominal | 332 g | 329 g | **322 g** |
+| Lo peor razonable | 342 g | 339 g | **332 g** |
+| Todo en su máximo | 381 g | 376 g | **369 g** |
 
-La radio sin adaptador quita 3,5 g. El latiguillo suma 0,3 g y la tapa superior, otros 0,3. El fijador de roscas y los terminales M3 de W50 y W51 están contados: van en las filas «Silicona neutra, barniz, fijador y pegamento» y «Cuatro tuercas M3, dos terminales…». Desglose: [`solucion-pcb-masa.csv`](solucion-pcb-masa.csv).
+Las dos PCB pasan de 21,9 a **14,9 g** (de 13,2 a 16,7). Las ocho piezas impresas pesan 121,5 g. Desglose: [`solucion-pcb-masa.csv`](solucion-pcb-masa.csv).
 
-**La condición de Ricardo (D18) son 348 g en el peor caso, y estamos en 376: sobran 28 g.** Esto es lo que se puede hacer. **No hemos cambiado nada: lo tiene que decidir Ricardo.**
+**La condición de Ricardo (D18) son 348 g en el peor caso, y estamos en 369: sobran 21 g.** Antes sobraban 28. Esto es lo que se puede hacer todavía. **No hemos cambiado nada: lo tiene que decidir Ricardo.**
 
 | Cambio | Quita | Qué se pierde |
 |---|---:|---|
-| **Pesar cada pieza al llegar** | Hasta 48 g **de duda**, no de masa | Nada. El máximo supone que todas las piezas salen a la vez lo más pesadas posible. Pesadas, el peor caso es lo que marque la balanza |
-| **PCB de 1,0 mm** | 7 g | Casi nada: FS 73 en vez de 188. Cambia la ranura del núcleo, que aún no está impreso |
-| PCB de 0,8 mm | 9,3 g | Lo mismo, con FS 47. Se dobla más: las soldaduras sufren más con las vibraciones |
+| **Pesar cada pieza al llegar** | Hasta 47 g **de duda**, no de masa | Nada. El máximo supone que todas las piezas salen a la vez lo más pesadas posible. Pesadas, el peor caso es lo que marque la balanza |
+| PCB de 0,8 mm | 2,3 g más | Se dobla el doble que la de 1,0. **No compensa** |
 | Celda 18500 en vez de 18650 | Unos 13 g | Un tercio de la batería, más o menos: de unas 13 h a unas 8-9 (**supuesto:** celda de 2.000 mAh; piden 4 h). Hay que rehacer la cuna y repetir las comprobaciones |
 | Paredes de la caja a 1,2 mm por encima de z = 71 | Unos 2 g | Hay que repetir la comprobación de alta tensión |
 
-- Los tres recortes juntos (PCB de 0,8, celda 18500 y paredes) quitan unos 24 g: el máximo bajaría a 352. **No llegan a 348 sin pesar.**
-- El nominal (329 g) y lo peor razonable (339 g) **sí cumplen** los 348.
-- **Nuestra propuesta:** pesar las piezas al recibirlas y pasar a PCB de 1,0 mm. Dejar la celda 18500 solo por si la balanza da malas noticias.
+- La celda 18500 y las paredes quitan juntas unos 15 g: el máximo bajaría a 354. **No llegan a 348 sin pesar.**
+- El nominal (322 g) y lo peor razonable (332 g) **sí cumplen** los 348.
+- **Nuestra propuesta:** pesar las piezas al recibirlas. Dejar la celda 18500 solo por si la balanza da malas noticias.
 
 ## 8. ¿Y las placas perforadas?
 
@@ -350,7 +414,23 @@ Usa la [hoja de medidas](../../../documentos/imprimir/hoja-de-medidas-pcb.pdf), 
 
 **La prueba de papel.** Imprime cada placa **a escala 1:1** desde KiCad y mide el borde: 50,8 mm. Pégala en un cartón y pincha los módulos. Cuesta cinco minutos y evita la mayoría de los errores. Ojo: `cansat_A.pdf` y `cansat_B.pdf` están a escala 3:1 y no sirven para esto.
 
-**La prueba del carril.** Imprime un trozo de núcleo y prueba una placa de 1,6 mm.
+### La prueba de carril: antes de imprimir el núcleo
+
+El archivo [`prueba-de-carril.stl`](../v4-pcb/prueba-de-carril.stl) es una **rebanada de 6 mm del núcleo de verdad**, con sus cuatro ranuras. Mide 60 × 39 × 6 mm y gasta unos 5 g de PLA.
+
+- **Tarda de 26 a 32 minutos,** más lo que tarde en calentarse. Está calculado con el programa CuraEngine 5.14: capas de 0,2 mm, boquilla de 0,4 y 100 % de relleno. No hemos impreso nada.
+- **Cómo se imprime:** tumbada, como viene, sin soportes y con los **mismos ajustes** que llevará el núcleo. Si no, no vale.
+
+| Qué se prueba | Cómo | Está bien si |
+|---|---|---|
+| **Ancho de la ranura** (se puede hacer sin tener las placas) | Con el mango liso de dos brocas | Entra el de 1,2 mm y no entra el de 1,6 |
+| **La placa de verdad,** cuando llegue | Se mete desnuda por arriba en las dos ranuras de un lado, y luego en las del otro | Baja con la mano, sin forzar ni lijar, y se mueve menos de 0,7 mm |
+| **Distancia entre carriles** | Calibre, de fondo a fondo de las ranuras | 51,3 mm; nunca menos de 51,0 |
+| **Cuna de la celda,** de paso | Se mete la celda 18650 | Entra sin forzar |
+
+- **Ojo con la primera capa:** suele salir más ancha y cierra la ranura por abajo. Se repasa con un cúter y se prueba otra vez.
+- **Si no entra la broca de 1,2,** no imprimas el núcleo. Hay que corregir la impresora (en Cura, «expansión horizontal» de −0,05 mm) o ensanchar la ranura: es el número `JUEGO` de `cambios.py`.
+- **Lo que no prueba:** que una ranura de 68 mm salga recta. Al acabar el núcleo entero, mete la placa desnuda antes de soldar nada.
 
 Lo demás que pide medir la v4 ([apartado 10](solucion.md#10-qué-hay-que-medir-antes-de-imprimir)) sigue haciendo falta.
 
@@ -358,14 +438,14 @@ Lo demás que pide medir la v4 ([apartado 10](solucion.md#10-qué-hay-que-medir-
 
 Lo hace una persona del equipo, con permiso del mentor. Nosotros **no** hemos creado cuentas ni subido archivos.
 
-1. **Decidir el grosor:** 1,6 mm, como está, o 1,0 mm. Con 1,0 hay que cambiar antes el núcleo.
+1. El grosor ya está decidido: **1,0 mm**.
 2. Medir los módulos. Si algo cambia, corregir `datos-reales.csv` y el diseño, y repetir `hacer_pcb.py`. Tiene que acabar en «BIEN».
 3. Hacer la prueba de papel.
-4. Subir [`cansat_A_v1.1.zip`](../../../hardware/pcb/fabricacion/cansat_A_v1.1.zip) y, como otro diseño, [`cansat_B_v1.1.zip`](../../../hardware/pcb/fabricacion/cansat_B_v1.1.zip). **Los que empiezan por `NO-PEDIR` no.**
-5. Elegir: **2 capas, 50,8 × 60,96 mm, 5 unidades, 1,6 mm, cobre de 1 oz, estaño sin plomo (lead-free HASL), verde con letras blancas**. Lo demás, como viene.
-6. Mirar la vista previa: contorno, agujeros y letras por las dos caras. Tiene que poner «v1.1». La zona sin cobre bajo la antena está bien así.
+4. Subir [`cansat_A_v1.2.zip`](../../../hardware/pcb/fabricacion/cansat_A_v1.2.zip) y, como otro diseño, [`cansat_B_v1.2.zip`](../../../hardware/pcb/fabricacion/cansat_B_v1.2.zip). **Los que empiezan por `NO-PEDIR` no.**
+5. Elegir: **2 capas, 50,8 × 60,96 mm, 5 unidades, 1,0 mm, cobre de 1 oz, estaño sin plomo (lead-free HASL), verde con letras blancas**. Lo demás, como viene. **Ojo con el grosor (*PCB Thickness*): la web trae marcado 1,6 mm. Hay que cambiarlo a 1.0mm en los dos diseños** y mirarlo otra vez en el carrito.
+6. Mirar la vista previa: contorno, agujeros y letras por las dos caras. Tiene que poner «v1.2 1.0 mm». La zona sin cobre bajo la antena está bien así.
 7. Comprobar en el carrito el precio de los dos diseños, el envío con aduana incluida (DDP) y la fecha de entrega.
-8. Al llegar: medir el grosor, pesarlas y comprobar con el polímetro, **antes de soldar**, que no hay corto entre GND y batería, 5 V, 3,3 V y 12 V.
+8. Al llegar: medir el grosor con el calibre (**entre 0,9 y 1,1 mm**; si son de 1,6 no entran), pesarlas, probarlas en la prueba de carril y comprobar con el polímetro, **antes de soldar**, que no hay corto entre GND y batería, 5 V, 3,3 V y 12 V.
 
 ## 11. Otras cosas que hay que saber
 
@@ -392,7 +472,7 @@ Llevan el mismo número y encuadre que en la v4.
 | [09](../imagenes-v4-pcb/09-placa-B-componentes.png) y [10](../imagenes-v4-pcb/10-placa-B-soldaduras.png) | PCB B por sus dos caras |
 | [11](../imagenes-v4-pcb/11-despiece.png) | Despiece |
 
-El exterior es como el de la [v4](../imagenes-v4/01-exterior.png); solo cambian los huecos de los dos interruptores, que ahora son más estrechos.
+El exterior es como el de la [v4](../imagenes-v4/01-exterior.png); solo cambian los huecos de los dos interruptores, que ahora son más estrechos. La ranura de 1,4 mm no se distingue a simple vista.
 
 ## 13. Repetirlo
 
@@ -400,6 +480,10 @@ El exterior es como el de la [v4](../imagenes-v4/01-exterior.png); solo cambian 
 python hardware/pcb/programas/hacer_pcb.py              las placas, con sus comprobaciones (unos 3 minutos)
 python hardware/pcb/programas/comparar_modulos.py       solo la comparación con las piezas reales, y con la v1.0
 python mecanica/render/v4-pcb/hacer_v4_pcb.py           la mecánica y las imágenes
+python mecanica/render/v4-pcb/carril.py                 solo la ranura en sus extremos y el STL de la prueba
+python mecanica/render/v4-pcb/grosores.py               solo la rigidez
+python mecanica/render/v4/fs_v4.py                      pone al día el archivo de Onshape y lo comprueba
+python mecanica/render/v4/fs_v4.py esperado             los valores que tienen que salir en Onshape (unos 3 minutos)
 python mecanica/render/v4/no_cabe.py                    por qué no caben las placas perforadas
 ```
 
@@ -419,8 +503,8 @@ Las posiciones salen de un solo archivo, que leen el modelo mecánico y KiCad. A
 
 No lo hemos tocado:
 
-- **Onshape:** los cuatro parámetros de la tapa superior (apartado 2).
-- **El plan B:** la especificación (D8), la lista de tareas, la lista de materiales y la primera compra dicen que son las placas perforadas. Ya no lo son (apartado 8).
-- **Masa:** la especificación da 331,5 y 380,9 g. Ahora son 328,6 y 376,5.
-- **Guía de montaje y tabla de cables:** posiciones, largos, orden de soldadura (U5 antes que U4) y C5 y C6 en la placa A.
-- **Regulación del hilo:** de 8 a 12 mm, no a 14.
+- **Onshape:** compilar [`mecanica/cansat_piezas_v4.fs`](../../cansat_piezas_v4.fs) y compararlo con [los volúmenes](../../onshape-v4-esperado.csv), [los contactos](../../onshape-v4-contactos.csv) y [las variantes](../../onshape-v4-variantes.csv). Después, poner al día el [README de mecánica](../../README.md), que todavía cuenta la versión perforada.
+- **Masa:** ahora son 321,7 g (nominal) y 368,9 (máximo). Los 328,6 y 376,5 son de la v1.1.
+- **Guía de montaje:** los cuatro puntos de silicona de las placas, apoyadas hacia fuera, y recortar las patillas a 1 mm.
+- **Tabla de cables:** W09 a W17 miden de 31,7 a 32,3 mm. Los demás largos, en [`solucion-pcb-cables.csv`](solucion-pcb-cables.csv).
+- **Lista de tareas:** la prueba de carril, antes de imprimir el núcleo.

@@ -264,6 +264,7 @@ def placa(k, D, T, grosor):
     tb = b.GetTitleBlock()
     tb.SetTitle(f"CanSat v4 con PCB, placa {k}"), tb.SetDate(rg.FECHA), tb.SetRevision(rg.VERSION)
     tb.SetComment(0, "Antes de pedir: medir los modulos marcados [PENDIENTE]")
+    tb.SetComment(1, f"Grosor de la placa: {grosor:.1f} mm. Hay que elegirlo a mano en el pedido")
     redes = {}
     for r in sorted({p["red"] for h in D["huellas"] for p in h["pads"] if p["red"]}):
         redes[r] = pn.NETINFO_ITEM(b, r)
@@ -355,7 +356,7 @@ def placa(k, D, T, grosor):
     # título y versión
     def titulo(R, capa):
         cara = "componentes" if capa == F else "soldadura"
-        for n in (f"CanSat PCB-{k} {rg.VERSION}", f"cara de {cara}", "10 = cable W10"):
+        for n in (f"CanSat PCB-{k} {rg.VERSION} {rg.GROSOR:.1f} mm", f"cara de {cara}", "10 = cable W10"):
             q = R.busca(ancho_texto(b, n) + .4, 1.5, (4, 5.9, D["ancho"] - 4, D["alto"]), lejos=0.)
             texto(b, n, q[0], q[1], capa, q[2]) if q else malos.append((capa == F, n))
     P = [h for h in D["huellas"] if not h["tipo"].startswith("W")]

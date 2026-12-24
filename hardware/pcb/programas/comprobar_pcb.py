@@ -9,6 +9,7 @@ import copy
 import csv
 import json
 import math
+import re
 import sys
 import zipfile
 
@@ -218,6 +219,11 @@ def main():
         ap("plano de masa en la cara de componentes, % de la placa", k, round(100 * a[0] / (50.8 * 60.96)), "", True)
         ap("plano de masa en la cara de soldadura, % de la placa", k, round(100 * a[1] / (50.8 * 60.96)), "", True)
         nz = [sum(z["c"] == c for z in C[k]["zonas"]) for c in (0, 1)]
+        t = (rg.PCB / f"cansat_{k}.kicad_pcb").read_text(encoding="utf-8")
+        g = float(re.search(r"\(general\s+\(thickness ([\d.]+)\)", t)[1])
+        ap("grosor de la placa en KiCad, mm", k, g, rg.GROSOR, abs(g - rg.GROSOR) < 1e-6 and abs(D[k]["grosor"] - rg.GROSOR) < 1e-6)
+        n = t.count(f'"CanSat PCB-{k} {rg.VERSION} {rg.GROSOR:.1f} mm"')
+        ap(f"caras con el texto «{rg.VERSION} {rg.GROSOR:.1f} mm» en la serigrafía", k, n, 2, n == 2)
         ap("vías", k, len(C[k]["vias"]), "", True)
         f = rg.PCB / f"fabricacion/cansat_{k}_{rg.VERSION}.zip"
         if f.exists():
@@ -225,6 +231,8 @@ def main():
             dr = sum(sum(1 for l in z.read(n).decode().splitlines() if l.startswith("X") and "Y" in l) for n in z.namelist() if n.endswith(".drl"))
             esp = sum(p["t"] > 0 for p in C[k]["pads"]) + len(C[k]["vias"])
             ap("taladros en el zip de fabricación", k, dr, esp, dr == esp)
+            job = json.loads(z.read(f"cansat_{k}-job.gbrjob"))["GeneralSpecs"]["BoardThickness"]
+            ap("grosor escrito en el archivo .gbrjob del zip, mm", k, job, rg.GROSOR, abs(job - rg.GROSOR) < 1e-6)
             ap("archivos en el zip de fabricación", k, len(z.namelist()), 9, len(z.namelist()) >= 9)
         v = json.loads((dp.SAL / f"drc-{k}.json").read_text(encoding="utf-8"))
         ap("errores y avisos del DRC de KiCad", k, len(v["violations"]), 0, not v["violations"])

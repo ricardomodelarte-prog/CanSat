@@ -8,7 +8,7 @@ for a, b in (("Propuesta v4 dibujada con los mismos sólidos que se han comproba
              ('titulo="Despiece de la v4"', 'titulo="Despiece de la versión con PCB"'),
              ("cara de las soldaduras y los puentes", "cara de las soldaduras"),
              ('titulo=f"Placa {k}: {cara}"', 'titulo=f"PCB {k}: {cara}"'),
-             ("20 × 24 agujeros (50,8 × 61 mm), paso de 2,54 mm. Columnas de 0 a 19 y filas de 0 a 23, como en solucion-puentes.csv. ", "PCB de 2 caras, 50,8 × 61 mm y 1,6 mm de grueso. Verde claro: cobre bajo el barniz (pistas y plano de masa). "),
+             ("20 × 24 agujeros (50,8 × 61 mm), paso de 2,54 mm. Columnas de 0 a 19 y filas de 0 a 23, como en solucion-puentes.csv. ", "PCB de 2 caras, 50,8 × 61 mm y 1,0 mm de grueso. Verde claro: cobre bajo el barniz (pistas y plano de masa). "),
              ("Vista por detrás: las columnas van al revés. Azul: puentes de 0,5 mm. Negro: GND.", "Plateado: soldaduras. No hay ningún puente hecho a mano."),
              ("for c in range(20):", "for c in ():"), ("for f_ in range(24):", "for f_ in ():")):
     assert q.count(a) == 1, a

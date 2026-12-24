@@ -90,7 +90,7 @@ def laminas(k):
                     mod = h["ref"][0] == "U"
                     ax.text((x0 + x1) / 2, (y0 + y1) / 2, h["ref"] + ("\n" + h["valor"].split(" (")[0] if mod else ""), fontsize=9 if mod else 7.5, weight="bold", ha="center", va="center", rotation=90 if alto and not mod else 0, zorder=9,
                             bbox=dict(fc="white", ec="none", alpha=.75, pad=.4))
-            fig.text(.5, .965, f"PCB {k} del CanSat, {rg.VERSION}: {titulo}", ha="center", fontsize=14, weight="bold")
+            fig.text(.5, .965, f"PCB {k} del CanSat, {rg.VERSION}, {rg.GROSOR:.1f} mm".replace(".0 mm", ",0 mm") + f": {titulo}", ha="center", fontsize=12, weight="bold")
             fig.text(.5, .945, f"Escala 3:1. Medida real: {W} x {H} mm.".replace(".8", ",8").replace("0.9", "0,9"), ha="center", fontsize=10)
             pie = {0: "Naranja: pistas. Verde: plano de masa (GND). Negro: serigrafía. El número de cada agujero de arriba es su cable: 10 = W10.",
                    1: "Es la cara por la que se suelda. Está dibujada como se ve al darle la vuelta a la placa.",

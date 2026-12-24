@@ -6,11 +6,11 @@
 >
 > | De este informe | ¿Sigue valiendo? |
 > |---|---|
-> | Piezas impresas, varillas, enganche, caja de alta tensión, aire y orden de montaje | **Sí.** Solo cambia la tapa superior: hueco de la microSD girado e interruptores de 2,5 mm de ancho |
+> | Piezas impresas, varillas, enganche, caja de alta tensión, aire y orden de montaje | **Sí.** Cambian dos piezas: la tapa superior (hueco de la microSD girado e interruptores de 2,5 mm de ancho) y el núcleo (ranura de 1,4 mm para las PCB de 1,0 mm) |
 > | Placas perforadas, puentes, posiciones, largos de los cables, masa, coste y número de choques | **No.** Los buenos están en el informe de la PCB |
 > | [`posiciones-v4.csv`](../v4/posiciones-v4.csv), los `solucion-*.csv` sin «pcb» y las imágenes de `imagenes-v4` | **No**, si se mira la electrónica o la tapa superior. Se guardan como historia: no se han vuelto a hacer, porque el programa se para al ver que no cabe |
 
-**Estado: la mecánica se usa; las placas perforadas, no.** Ricardo ha elegido la versión con PCB. No hay nada comprado, impreso ni ensayado. Las piezas nuevas están en [`cansat_piezas_v4.fs`](../../cansat_piezas_v4.fs), la versión con **placas perforadas**. Compila en Onshape sin errores ni avisos y da las piezas esperadas ([resultados](../../README.md#qué-se-ha-comprobado-en-onshape)). En ese archivo falta cambiar la tapa superior: `sdX` = −9,57, `sdL` = 22,86, `sdW` = 25,4 y `swA` = 2,5.
+**Estado: la mecánica se usa; las placas perforadas, no.** Ricardo ha elegido la versión con PCB. No hay nada comprado, impreso ni ensayado. Las piezas están en [`cansat_piezas_v4.fs`](../../cansat_piezas_v4.fs), que ya es la versión con las **PCB de 1,0 mm**. [PENDIENTE: compilarla en Onshape]. La anterior, con placas perforadas, compiló sin errores ni avisos ([resultados](../../README.md#qué-se-ha-comprobado-en-onshape)).
 
 Etiquetas: **calculado** (sale de un programa o de una cuenta), **supuesto** (lo hemos puesto nosotros), **[PENDIENTE: …]** (falta medirlo o decidirlo). No hay ningún dato medido.
 
@@ -338,7 +338,7 @@ python mecanica/render/v4/hacer_v4.py --solo-comprobar
 | `fs_v4.py` | Escribe los parámetros del `.fs`, lo ejecuta aquí y lo compara con el modelo |
 | `escena_v4.py`, `render_v4.py`, `vistas_v4.py`, `rotular_v4.py` | Las imágenes |
 
-**Sobre el archivo de Onshape.** Lo hemos ejecutado en el ordenador con una imitación de Onshape: las 8 piezas salen iguales que las del modelo, con menos de 0,2 mm³ de diferencia. Después lo hemos compilado en Onshape (24-12-2026): sin errores ni avisos, 8 piezas de un solo sólido, ningún choque y los 9 contactos previstos. La mayor diferencia de volumen es de 0,05 mm³. Solo hubo que quitar una función que no se usaba. Está en el [Feature Studio «CanSat piezas v4 (perforada)»](https://cad.onshape.com/documents/6d1e92f70ba0df8f1b39c078/w/e435904da991fb2ff7f6d9b0/e/684da21c4a01fab02cc77170). La tabla y los pasos para verlo están en el [README de mecánica](../../README.md#propuesta-v4-con-placas-perforadas).
+**Sobre el archivo de Onshape.** Lo hemos ejecutado en el ordenador con una imitación de Onshape: las 8 piezas salen iguales que las del modelo, con menos de 0,2 mm³ de diferencia. La versión de las placas perforadas la hemos compilado en Onshape (24-12-2026): sin errores ni avisos, 8 piezas de un solo sólido, ningún choque y los 9 contactos previstos. La mayor diferencia de volumen es de 0,05 mm³. Solo hubo que quitar una función que no se usaba. Está en el [Feature Studio «CanSat piezas v4 (perforada)»](https://cad.onshape.com/documents/6d1e92f70ba0df8f1b39c078/w/e435904da991fb2ff7f6d9b0/e/684da21c4a01fab02cc77170). **La versión con las PCB está sin compilar todavía** ([PENDIENTE]); lo que tiene que salir está en [`onshape-v4-esperado.csv`](../../onshape-v4-esperado.csv). La tabla y los pasos para ver la anterior están en el [README de mecánica](../../README.md#propuesta-v4-con-placas-perforadas).
 
 ## 15. Qué habría que actualizar si se aprueba
 

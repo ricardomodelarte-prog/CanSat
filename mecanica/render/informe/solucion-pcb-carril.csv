@@ -1,0 +1,19 @@
+grosor_de_la_placa_mm;ranura_impresa_mm;juego_total_mm;posicion;componentes_corridos_hacia_fuera_mm;soldaduras_corridas_hacia_fuera_mm;hueco_de_los_componentes_mm;entre;hueco_de_las_soldaduras_mm;entre_;margen_de_la_clavija_USB_mm;bien
+0,9;1,2;0,3;apoyada en el labio de fuera;-0,05;0,05;0,51;FB1 / Varilla M3 -y;0,62;Soldaduras A / Separador;0,25;sí
+0,9;1,2;0,3;apoyada en el labio de dentro;-0,35;-0,25;0,61;U4 / Núcleo;0,62;Soldaduras A / Separador;-0,05;sí
+0,9;1,4;0,5;apoyada en el labio de fuera;0,05;0,15;0,41;FB1 / Varilla M3 -y;0,62;Soldaduras A / Separador;0,35;sí
+0,9;1,4;0,5;apoyada en el labio de dentro;-0,45;-0,35;0,61;U4 / Núcleo;0,62;Soldaduras A / Separador;-0,15;sí
+0,9;1,6;0,7;apoyada en el labio de fuera;0,15;0,25;0,31;FB1 / Varilla M3 -y;0,62;Soldaduras A / Separador;0,45;sí
+0,9;1,6;0,7;apoyada en el labio de dentro;-0,55;-0,45;0,61;U4 / Núcleo;0,62;Soldaduras A / Separador;-0,25;sí
+1,0;1,2;0,2;apoyada en el labio de fuera;-0,05;-0,05;0,51;FB1 / Varilla M3 -y;0,62;Soldaduras A / Separador;0,25;sí
+1,0;1,2;0,2;apoyada en el labio de dentro;-0,25;-0,25;0,61;U4 / Núcleo;0,62;Soldaduras A / Separador;0,05;sí
+1,0;1,4;0,4;apoyada en el labio de fuera;0,05;0,05;0,41;FB1 / Varilla M3 -y;0,62;Soldaduras A / Separador;0,35;sí
+1,0;1,4;0,4;apoyada en el labio de dentro;-0,35;-0,35;0,61;U4 / Núcleo;0,62;Soldaduras A / Separador;-0,05;sí
+1,0;1,6;0,6;apoyada en el labio de fuera;0,15;0,15;0,31;FB1 / Varilla M3 -y;0,62;Soldaduras A / Separador;0,45;sí
+1,0;1,6;0,6;apoyada en el labio de dentro;-0,45;-0,45;0,61;U4 / Núcleo;0,62;Soldaduras A / Separador;-0,15;sí
+1,1;1,2;0,1;apoyada en el labio de fuera;-0,05;-0,15;0,51;FB1 / Varilla M3 -y;0,62;Soldaduras A / Separador;0,25;sí
+1,1;1,2;0,1;apoyada en el labio de dentro;-0,15;-0,25;0,61;FB1 / Varilla M3 -y;0,62;Soldaduras A / Separador;0,15;sí
+1,1;1,4;0,3;apoyada en el labio de fuera;0,05;-0,05;0,41;FB1 / Varilla M3 -y;0,62;Soldaduras A / Separador;0,35;sí
+1,1;1,4;0,3;apoyada en el labio de dentro;-0,25;-0,35;0,61;U4 / Núcleo;0,62;Soldaduras A / Separador;0,05;sí
+1,1;1,6;0,5;apoyada en el labio de fuera;0,15;0,05;0,31;FB1 / Varilla M3 -y;0,62;Soldaduras A / Separador;0,45;sí
+1,1;1,6;0,5;apoyada en el labio de dentro;-0,35;-0,45;0,61;U4 / Núcleo;0,62;Soldaduras A / Separador;-0,05;sí

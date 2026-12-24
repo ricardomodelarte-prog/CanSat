@@ -1,4 +1,4 @@
-"""Escribe y comprueba ../../cansat_piezas_v4.fs (las piezas de la v4 en FeatureScript).
+"""Escribe y comprueba ../../cansat_piezas_v4.fs (las piezas de la v4, con las dos PCB, en FeatureScript).
 
     python fs_v4.py            pone al día los parámetros del .fs con los números de piezas_v4.py y después lo comprueba
     python fs_v4.py comprobar  solo lo comprueba
@@ -6,8 +6,8 @@
                                cadquery-ocp, que no está en requisitos.txt: es un programa de CAD con curvas exactas (OpenCASCADE)
 
 NO es una compilación en Onshape. La comprobación traduce el .fs a JavaScript, lo ejecuta con Node (con unas pocas
-funciones de Onshape imitadas), rehace las piezas con manifold3d y las compara con las de piezas_v4.py, que son las que
-han pasado las pruebas de choques, montaje y resistencia. También mira que no se repita ningún identificador, que los
+funciones de Onshape imitadas), rehace las piezas con manifold3d y las compara con las de la versión con PCB (piezas_v4.py con
+los cambios de ../v4-pcb), que son las que han pasado las pruebas de choques, montaje y resistencia. También mira que no se repita ningún identificador, que los
 de un mismo grupo vayan seguidos (Onshape lo exige) y que los tipos de los argumentos sean los declarados.
 """
 import json
@@ -19,6 +19,8 @@ from pathlib import Path
 
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "v4-pcb"))
+import variante  # noqa: E402, F401  (desde aquí, los programas de la v4 llevan los cambios de la versión con PCB)
 import piezas_v4 as pz
 from piezas_v4 import AQUI, G, Cotas, m3
 
@@ -57,8 +59,8 @@ def tabla():
       ("genL", 42.0, "mm", "Generador: largo (solo referencia)", M), ("genA", 25.0, "mm", "Generador: ancho (solo referencia)", M), ("genF", 21.0, "mm", "Generador: fondo (solo referencia)", M))
     A("Celda y placas",
       ("cx", P.cx, "mm", "Celda: posicion x", S), ("rCelda", P.rCelda, "mm", "Celda: radio con su funda", M), ("hCelda", P.hCelda, "mm", "Celda: holgura", S), ("pCuna", P.pCuna, "mm", "Celda: pared de la cuna", S), ("zCelda0", P.zCelda0, "mm", "Celda: altura de abajo (solo referencia)", S),
-      ("zCelda1", P.zCelda1, "mm", "Celda: altura de arriba", M), ("xPlaca0", P.xPlaca0, "mm", "Pared de U1 y BME280: x menor", S), ("xPlaca1", P.xPlaca1, "mm", "Pared de U1 y BME280: x mayor", S), ("yIn", P.yIn, "mm", "Placas: cara interior (y)", S),
-      ("gPl", P.gPl, "mm", "Placas: grosor", M), ("wPl", P.wPl, "mm", "Placas: ancho", S), ("altoPl", P.filas * G, "mm", "Placas: alto", S), ("zPl0", P.zPl0, "mm", "Placas: borde de abajo", S))
+      ("zCelda1", P.zCelda1, "mm", "Celda: altura de arriba", M), ("xPlaca0", P.xPlaca0, "mm", "Pared de U1 y BME280: x menor", S), ("xPlaca1", P.xPlaca1, "mm", "Pared de U1 y BME280: x mayor", S), ("yIn", P.yIn, "mm", "Placas: cara de las soldaduras (y)", S),
+      ("gPl", P.gPl, "mm", "Placas: grosor", M), ("yRan0", P.yRan0, "mm", "Ranura de los carriles: cara de dentro (y)", S), ("yRan1", P.yRan1, "mm", "Ranura de los carriles: cara de fuera (y)", S), ("wPl", P.wPl, "mm", "Placas: ancho", S), ("altoPl", P.filas * G, "mm", "Placas: alto", S), ("zPl0", P.zPl0, "mm", "Placas: borde de abajo", S))
     A("Modulos",
       *[(f"gps{k}", v, "mm", f"GPS: {t}", e) for k, v, t, e in zip("XYLWH", P.gps, ("posicion x", "posicion y", "largo", "ancho", "alto"), (S, S, "", "", "")) if k != "Y"],
       ("sdX", P.sd[0], "mm", "microSD: posicion x", S), ("sdL", P.sd[2], "mm", "microSD: largo", M), ("sdW", P.sd[3], "mm", "microSD: ancho", M), ("zSd", P.zSd, "mm", "microSD: altura", S),
@@ -77,24 +79,35 @@ def num(v):
 
 
 def componentes():
-    """Cada componente de las placas, como la caja que lo encierra (sin patillas), en los ejes de su placa.
-    U4 y U5 llevan una caja por cada parte: con una sola, las esquinas vacías se meterían en la pared del cuerpo."""
+    """Cada componente de las placas, como la caja que lo encierra (sin patillas), en los ejes de su placa. Las medidas son las de las
+    piezas reales: hardware/pcb/programas/comparar_modulos.py las compara con hardware/pcb/datos-reales.csv.
+    Los módulos (U2 a U7) llevan una caja por cada parte: con una sola, las esquinas vacías se meterían en la pared del cuerpo."""
     import csv
     import componentes_v4 as cp
     o = []
-    for q in csv.DictReader((AQUI / "posiciones-v4.csv").open(encoding="utf-8"), delimiter=";"):
+    for q in csv.DictReader((variante.AQUI / "posiciones-pcb.csv").open(encoding="utf-8"), delimiter=";"):
         l = [s for mat, s in cp.cuerpo(q["pieza"], int(q["forma"])) if mat not in ("estano", "oro")]
-        l = [x for s in l for x in s.decompose()] if q["pieza"] in ("U4", "U5") else [pz.une(l)]
+        l = [x for s in l for x in s.decompose()] if q["pieza"][0] == "U" else [pz.une(l)]
         cajas = []
         for s in l:
-            b = s.rotate((0, 0, -90 * int(q["giro"]))).translate((pz.u_col(int(q["columna"]), P), pz.z_fila(int(q["fila"]), P) - P.zPl1, 0)).bounding_box()
+            b = s.rotate((0, 0, -90 * int(q["giro"]))).translate((pz.u_col(float(q["columna"]), P), pz.z_fila(float(q["fila"]), P) - P.zPl1, 0)).bounding_box()
             cajas.append("[" + ", ".join(num(round(b[i], 3)) for i in (0, 3, 1, 4, 2, 5)) + "]")
         o.append(f'    ["{q["pieza"]}", "{q["placa"]}", [' + ", ".join(cajas) + "]]")
     return ",\n".join(o)
 
 
+def taladros():
+    """Los agujeros de las patillas y los cables de cada PCB (sin las vías), leídos de los .kicad_pcb."""
+    import placas_pcb
+    o = []
+    for k in "AB":
+        q = [(*placas_pcb.uv(p["p"], P), p["t"]) for p in placas_pcb.cobre(k)["pads"] if p["t"]]
+        o.append(f'    "{k}" : [' + ", ".join(f"[{num(round(u, 3))}, {num(round(v - P.zPl1, 3))}, {num(t)}]" for u, v, t in q) + "]")
+    return ",\n".join(o)
+
+
 def bloques():
-    """Los tres trozos del .fs que salen de la tabla."""
+    """Los trozos del .fs que salen de la tabla, de la colocación de los componentes y de las PCB."""
     T = tabla()
     todo = [f for _, fs in T for f in fs]
     U = {"mm": "millimeter", "gr": "degree"}
@@ -119,7 +132,7 @@ def bloques():
                 pos = v < 0 or re.search(r"[XY]$|^x", k)
                 o.append(f"            isLength(definition.{k}, {{ (millimeter) : [{-100 if pos else 0}, {num(v)}, {100 if pos else 200}] }} as LengthBoundSpec);")
         o.append("        }")
-    return dict(DEFECTOS=d + ",\n" + '    "mostrarReferencias" : false,\n    "conComponentes" : true,\n    "conAgujeros" : false', BLOQUES=componentes(), NUMEROS=",\n".join(n), INTERFAZ="\n".join(o))
+    return dict(DEFECTOS=d + ",\n" + '    "mostrarReferencias" : false,\n    "conComponentes" : true,\n    "conAgujeros" : false', BLOQUES=componentes(), TALADROS=taladros(), NUMEROS=",\n".join(n), INTERFAZ="\n".join(o))
 
 
 def escribe():
@@ -178,7 +191,8 @@ function skPolyline(s, n, d) { s.p = d.points; const a = d.points[0], b = d.poin
 function skSolve(s) { croquis[s.id] = s; vivos.push({id: s.id, e: ['croquis']}); }
 const qSketchRegion = id => ({region: id});
 function opExtrude(c, id, d) { const s = croquis[d.entities.region];
-  if (s.r) { if (!d.entities.mayor || s.pl.x[0] !== -1 || d.direction[1] !== 1) throw Error('placa ' + id); crea(id, ['placa', ...s.r, s.pl.o[1], d.endDepth, s.c.map(q => [-q[0], q[1], q[2]])]); return; } crea(id, ['prisma', s.z, d.endDepth, s.p.slice(0, -1).map(q => [q[0], q[1]])]); }
+  if (s.r) { const sg = d.direction[1]; if (!d.entities.mayor || s.pl.x[0] !== -sg || s.pl.n[1] !== sg || Math.abs(sg) !== 1) throw Error('placa ' + id);
+    crea(id, ['placa', ...s.r, sg > 0 ? s.pl.o[1] : s.pl.o[1] - d.endDepth, d.endDepth, s.c.map(q => [-sg * q[0], q[1], q[2]])]); return; } crea(id, ['prisma', s.z, d.endDepth, s.p.slice(0, -1).map(q => [q[0], q[1]])]); }
 function opDeleteBodies(c, id, d) { usa(id); const l = d.entities.f(); if (!l.length) throw Error('nada que borrar ' + id); quita(l); }
 function opTransform(c, id, d) { usa(id); const l = d.bodies.f(); if (!l.length) throw Error('nada que girar ' + id); for (const b of l) b.e = ['giro', d.transform.cx, d.transform.cy, d.transform.a, b.e]; }
 function opBoolean(c, id, d) {
@@ -287,7 +301,7 @@ def comprueba(texto=None, habla=True):
     b = bloques()
     for k in b:
         if not re.search(rf"// <{k}>[^\n]*\n{re.escape(b[k])}\n", t):
-            fallos.append(f"el bloque {k} no coincide con piezas_v4.py")
+            fallos.append(f"el bloque {k} no coincide con el modelo")
     r = ejecuta(t)
     ref = pz.crear(P)
     hechas = []
@@ -327,7 +341,10 @@ def exacto(e):
     from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeEdge, BRepBuilderAPI_MakeFace, BRepBuilderAPI_MakePolygon, BRepBuilderAPI_MakeWire, BRepBuilderAPI_Transform
     from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox, BRepPrimAPI_MakeCone, BRepPrimAPI_MakeCylinder, BRepPrimAPI_MakePrism, BRepPrimAPI_MakeTorus
     from OCP.gp import gp_Ax1, gp_Ax2, gp_Circ, gp_Dir, gp_Pnt, gp_Trsf, gp_Vec
-    from OCP.collections import List_TopoDS_Shape
+    try:
+        from OCP.collections import List_TopoDS_Shape                       # así se llama en unas versiones de cadquery-ocp
+    except ModuleNotFoundError:
+        from OCP.TopTools import TopTools_ListOfShape as List_TopoDS_Shape  # y así en otras (la 7.9.3.1.1)
     k = e[0]
     if k == "caja":
         return BRepPrimAPI_MakeBox(gp_Pnt(*e[1:4]), gp_Pnt(*e[4:7])).Shape()
@@ -405,12 +422,14 @@ def medidas(s):
 VARIANTES = (      # nombre, parámetros cambiados, si tiene que haber choques
     ("por defecto", {}, False),
     ("U1 un milimetro mas ancha", dict(u1W=9), False),
-    ("placas de 1,6 mm", dict(gPl=1.6), False),
+    ("placas de 1,1 mm contra el labio de fuera", dict(gPl=1.1, yIn=16.6), False),
+    ("placas de 0,9 mm contra el labio de fuera", dict(gPl=.9, yIn=16.8), False),
     ("generador mas pequeno", dict(genL=41, genA=24, genF=20), False),
-    ("CHOQUE A PROPOSITO: generador de 22 mm de fondo", dict(genF=22), True))
+    ("CHOQUE A PROPOSITO: generador de 22 mm de fondo", dict(genF=22), True),
+    ("CHOQUE A PROPOSITO: placas de 1,6 mm en la ranura de 1,4", dict(gPl=1.6, yIn=16.1), True))
 
 
-def variante(k):
+def prueba_variante(k):
     """Hace todos los sólidos de una variante y busca choques y contactos entre todas las parejas."""
     from OCP.BRepAlgoAPI import BRepAlgoAPI_Common
     from OCP.BRepExtrema import BRepExtrema_DistShapeShape
@@ -440,8 +459,8 @@ def variante(k):
 def esperado():
     import csv
     from concurrent.futures import ProcessPoolExecutor
-    with ProcessPoolExecutor(5) as ej:
-        R = list(ej.map(variante, range(len(VARIANTES))))
+    with ProcessPoolExecutor(6) as ej:
+        R = list(ej.map(prueba_variante, range(len(VARIANTES))))
     mal = []
     d2 = lambda x, n=2: f"{x:.{n}f}".replace(".", ",")
 
