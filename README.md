@@ -140,6 +140,7 @@ Honestidad: no inventes resultados. Recuerda que en este proyecto nada se ha pro
 | [Consumo](docs/consumo.md) | Consumo eléctrico y autonomía (estimados) |
 | [Tabla de pines](docs/tabla-de-pines.md) | Qué va a cada pin del ESP32 (se genera con `python tools/tablas.py`) |
 | [Lista de materiales](hardware/lista-de-materiales.md) | Piezas, precios y enlaces |
+| **[Primera compra](docs/primera-compra.md)** | **Lo urgente:** qué módulos pedir ya y qué medir en ellos antes de encargar las PCB, con [hoja para imprimir](documentos/imprimir/hoja-de-medidas-pcb.pdf) |
 | [Lista de la compra](hardware/lista-de-compra.md) | Lo que hay que comprar, por tiendas y con casillas para marcar |
 | [Tabla de cables](hardware/tabla-de-cables.csv) | Qué cable va de dónde a dónde |
 | [Dibujo de cableado](docs/guia-de-montaje.md#dibujo-de-cableado) | Cada cable dibujado de patilla a patilla, con colores por red: [todo el CanSat](docs/img/cableado-cansat.png) (A3), hojas de [alimentación](docs/img/cableado-cansat-alimentacion.png), [control y sensores](docs/img/cableado-cansat-control.png), [radio](docs/img/cableado-cansat-radio.png) y [alta tensión](docs/img/cableado-cansat-alta-tension.png) (A4), y [estación de tierra](docs/img/cableado-tierra.png). Se genera con `python tools/cableado.py` |

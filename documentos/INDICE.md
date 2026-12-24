@@ -11,6 +11,10 @@ Copias locales de los documentos del proyecto CanSat 2026-2027 que están en Goo
 | Manual completo | `manual-completo.pdf`, `manual-completo.md` (fuentes en `docs/manual/`) | [Abrir](https://docs.google.com/document/d/11s0HAza6t_-NftCf5Z0vsZjogqej7YR6yAxLIXJuGRA/edit) | 2026-12-18 | 2026-12-18 12:07 UTC |
 | Borrador de la CDR (para que el equipo lo revise y lo reescriba) | `borrador-cdr.pdf`, `borrador-cdr.md` | [Abrir](https://docs.google.com/document/d/174Wwzv0425vRVuX2iOu5LVszZ7z8aNeTJ87Ry-0YKDA/edit) | 2026-12-23 | 2026-12-23 |
 
+## Para imprimir
+
+- [Hoja de medidas antes de pedir las PCB](imprimir/hoja-de-medidas-pcb.pdf) (4 páginas A4, con las piezas a tamaño real). Se explica en la [primera compra](../docs/primera-compra.md).
+
 ## Notas
 
 - **El original de Drive es el que manda.** Estas copias son una instantánea de la fecha indicada. Si hay diferencias, vale lo que dice Drive.
