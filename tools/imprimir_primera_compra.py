@@ -237,7 +237,7 @@ def hojas():
     y = bloque(ax, y + 21, por["U5"])
     rotulo(ax, X0, y + 5, "Prueba con la placa de papel (solo con la PCB v1.1)", pt=11, negrita=True)
     y += 9
-    for t in ("Impresas las dos placas al 100 %. El borde mide lo que pone el plano (±0,3 mm).   A: ______ × ______   B: ______ × ______",
+    for t in ("Impresas al 100 %. El borde mide lo del plano (±0,3 mm).   A: ______ × ______   B: ______ × ______",
               "Pegadas en cartón, con los agujeros hechos con una aguja.",
               "U2, U3, U4 y U7 entran sin forzar. Q1, Q2, F1 y F2, también. Los 16 contactos de U5 caen sobre los suyos.",
               "La aleta de Q1 y Q2 mira hacia donde dice el plano.",
