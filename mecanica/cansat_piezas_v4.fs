@@ -5,10 +5,11 @@ import(path : "onshape/std/common.fs", version : "3149.0");
 //  CanSatPiezasV4: PROPUESTA de piezas impresas del CanSat del equipo Newton_CanSat
 //  («esqueleto y funda», con dos varillas de acero M3 de arriba a abajo).
 //
-//  *** ESTE ARCHIVO NO SE HA COMPILADO EN ONSHAPE. ***
 //  Es una propuesta: no sustituye a cansat_piezas.fs hasta que Ricardo la apruebe.
-//  Lo que se ha hecho: ejecutarlo en el ordenador con una imitación de Onshape
-//  (render/v4/fs_v4.py) y ver que da las mismas piezas que el modelo comprobado.
+//  No se imprime nada hasta medir las piezas reales.
+//  Compila en Onshape sin errores ni avisos (24-12-2026) y da las mismas piezas que el
+//  modelo comprobado. Copia sin comentarios: Feature Studio «CanSat piezas v4 (perforada)».
+//  Si cambias este archivo, pasa render/v4/fs_v4.py comprobar y vuelve a compilarlo allí.
 //
 //  Los cuerpos «REF ...» no se imprimen: placas, componentes, varillas, tuercas, celda, generador y módulos. Se ven con
 //  «Mostrar componentes de referencia». No están las patillas, las soldaduras, los puentes, los cables finos,
@@ -397,12 +398,6 @@ function V(x is number, y is number, z is number) returns Vector
 function captura(context is Context, id is Id) returns Query
 {
     return qUnion(evaluateQuery(context, qCreatedBy(id, EntityType.BODY)));
-}
-
-// Los cuerpos que existen ahora de una consulta (los consumidos por una operación desaparecen).
-function capturaQ(context is Context, q is Query) returns Query
-{
-    return qUnion(evaluateQuery(context, q));
 }
 
 function caja(context is Context, id is Id, x0 is number, x1 is number, y0 is number, y1 is number, z0 is number, z1 is number) returns Query

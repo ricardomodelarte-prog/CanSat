@@ -115,17 +115,18 @@ Los parámetros **[supuesto]** (posiciones de módulos, ventanas, rejilla, laber
 
 - **Explicación completa:** [`solucion.md`](render/informe/solucion.md)
 - **Operación:** [`cansat_piezas_v4.fs`](cansat_piezas_v4.fs), llamada «CanSatPiezasV4»
-- **Feature Studio «CanSat piezas v4 (perforada)»:** [PENDIENTE: enlace]
-- **Compilación y comprobaciones dentro de Onshape:** [PENDIENTE: resultado de Onshape]
+- **En Onshape:** [Feature Studio «CanSat piezas v4 (perforada)»](https://cad.onshape.com/documents/6d1e92f70ba0df8f1b39c078/w/e435904da991fb2ff7f6d9b0/e/684da21c4a01fab02cc77170), en el documento «cansat». Es el mismo código, sin los comentarios
+- **Para verla ya montada:** [Part Studio temporal con las 8 piezas y las 112 REF](https://cad.onshape.com/documents/7533e7ed91ecb02439078e6d/w/24183cc10144d17f998d14eb/e/ad67b21d9bd4b0452356d7f3). Está en el documento de pruebas de la herramienta, no en «cansat», y hay que iniciar sesión. Puede desaparecer: la copia buena es el Feature Studio
+- **Compilación:** sin errores ni avisos (24-12-2026). [Resultados](#qué-se-ha-comprobado-en-onshape)
 
 ### Cómo verla
 
 1. En el documento «cansat», crea una Part Studio nueva.
-2. Pulsa **Insertar operación personalizada** y elige «CanSat piezas v4 (perforada)» → «CanSatPiezasV4». [PENDIENTE: confirmar los nombres del menú]
+2. Pulsa **Insertar operación personalizada** y elige «CanSat piezas v4 (perforada)» → «CanSatPiezasV4». Son los nombres que tienen el Feature Studio y la operación; [PENDIENTE: ver en pantalla cómo los muestra el menú].
 3. Salen las 8 piezas impresas, cada una con su nombre y su color.
 4. Marca **«Mostrar componentes de referencia y comprobar interferencias»** para ver lo demás. Aparecen dos casillas más:
    - **«Con los componentes de las placas»**, encendida: 74 componentes, como cajas sencillas.
-   - **«Con los 960 agujeros de las placas (mas lento)»**, apagada: 20 × 24 agujeros de Ø1 mm (diámetro **supuesto**) en cada placa. [PENDIENTE: cuánto tarda en Onshape]
+   - **«Con los 960 agujeros de las placas (mas lento)»**, apagada: 20 × 24 agujeros de Ø1 mm (diámetro **supuesto**) en cada placa. Funciona, pero no se ha medido aparte cuánto tarda: siete casos seguidos, uno de ellos con los agujeros, tardaron 74 s en total.
 
 Los cuerpos «REF …» **no se imprimen**. No están las patillas, las soldaduras, los puentes, los cables (salvo el de alta tensión W44), los contactos de la celda ni el hilo caliente. Por eso los componentes parecen flotar un poco sobre la placa.
 
@@ -136,7 +137,32 @@ Los cuerpos «REF …» **no se imprimen**. No están las patillas, las soldadur
 - Hay 9 contactos previstos: piezas que se apoyan una en otra, y las tuercas de ojo sobre el cuerpo.
 - Cambiar el ancho de U1, el grosor de la placa o el tamaño del generador no rompe nada. Con un generador de 22 mm de fondo, puesto a propósito, la comprobación encuentra el choque con el núcleo.
 
-**Nada de esto demuestra que compile en Onshape.** Para compararlo allí están estos archivos, que escribe `python mecanica/render/v4/fs_v4.py esperado`:
+### Qué se ha comprobado en Onshape
+
+Son medidas del modelo dentro de Onshape, no de piezas reales.
+
+| Pieza | Volumen esperado (mm³) | Volumen en Onshape (mm³) |
+|---|---|---|
+| Cuerpo (funda) | 27264,33 | 27264,28 |
+| Tapa superior | 6220,74 | 6220,74 |
+| Tapita de la celda | 1251,82 | 1251,82 |
+| Base del conducto | 17442,03 | 17442,03 |
+| Soporte del hilo | 2775,45 | 2775,45 |
+| Separador | 9796,24 | 9796,24 |
+| Núcleo | 31219,09 | 31219,09 |
+| Tapa de la caja de alta tensión | 1752,42 | 1752,42 |
+| **Total** | **97722,12** | **97722,08** |
+
+- **Piezas:** salen 8 y cada una es un solo sólido. En total, 97,72 cm³ y 121,18 g de PLA macizo.
+- **Referencias:** salen las 112. Los 120 cuerpos coinciden con lo esperado, con menos de 0,05 mm³ y 0,005 mm de diferencia.
+- **Tamaño:** las piezas impresas caben en Ø66 × 115 mm. Por arriba solo sobresalen las varillas de acero (119 mm) y las tuercas de ojo (130,7 mm). La antena también saldrá, pero no está dibujada.
+- **Choques:** ninguno, ni con las REF ni entre ellas. Los contactos son los 9 previstos.
+- **Con los 960 agujeros:** ningún choque, y cada placa mide 4079,67 mm³, lo esperado.
+- **Al cambiar parámetros** (U1 de 9 mm, placas de 1,6 mm o generador de 41 × 24 × 20 mm): ningún choque y los volúmenes esperados.
+- **Choque a propósito** (generador de 22 mm de fondo): Onshape lo encuentra, en el núcleo y con 420 mm³, lo esperado.
+- **Corregido:** una función que no se usaba y daba el único aviso. No ha cambiado ninguna medida ni forma.
+
+**Esto no demuestra que las piezas encajen de verdad:** faltan las medidas reales y una pieza de prueba. Los valores esperados los escribe `python mecanica/render/v4/fs_v4.py esperado`:
 
 | Archivo | Qué contiene |
 |---|---|
