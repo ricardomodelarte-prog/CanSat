@@ -1,0 +1,172 @@
+{
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.2,
+        "min_track_width": 0.25,
+        "min_via_diameter": 0.7,
+        "min_via_annular_width": 0.17,
+        "min_through_hole_diameter": 0.3,
+        "min_hole_to_hole": 0.45,
+        "min_hole_clearance": 0.28,
+        "min_copper_edge_clearance": 0.3,
+        "min_silk_clearance": 0.0,
+        "min_text_height": 1.0,
+        "min_text_thickness": 0.15,
+        "min_resolved_spokes": 1,
+        "min_connection": 0.2
+      },
+      "rule_severities": {
+        "silk_over_copper": "error",
+        "silk_overlap": "error",
+        "silk_edge_clearance": "error",
+        "text_height": "error",
+        "text_thickness": "error",
+        "courtyards_overlap": "ignore",
+        "missing_courtyard": "ignore",
+        "lib_footprint_issues": "error",
+        "lib_footprint_mismatch": "error",
+        "starved_thermal": "error",
+        "isolated_copper": "error",
+        "track_dangling": "error",
+        "via_dangling": "error",
+        "solder_mask_bridge": "error"
+      },
+      "track_widths": [
+        0.0
+      ],
+      "via_dimensions": [
+        {
+          "diameter": 0.0,
+          "drill": 0.0
+        }
+      ],
+      "zones_allow_external_fillets": false
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.2,
+        "track_width": 0.25,
+        "via_diameter": 0.7,
+        "via_drill": 0.35,
+        "priority": 2147483647
+      },
+      {
+        "name": "Pista 1,2 mm",
+        "clearance": 0.2,
+        "track_width": 1.2,
+        "via_diameter": 0.7,
+        "via_drill": 0.35,
+        "priority": 0
+      },
+      {
+        "name": "Pista 0,6 mm",
+        "clearance": 0.2,
+        "track_width": 0.6,
+        "via_diameter": 0.7,
+        "via_drill": 0.35,
+        "priority": 1
+      },
+      {
+        "name": "Pista 0,5 mm",
+        "clearance": 0.2,
+        "track_width": 0.5,
+        "via_diameter": 0.7,
+        "via_drill": 0.35,
+        "priority": 2
+      },
+      {
+        "name": "Pista 0,4 mm",
+        "clearance": 0.2,
+        "track_width": 0.4,
+        "via_diameter": 0.7,
+        "via_drill": 0.35,
+        "priority": 3
+      },
+      {
+        "name": "Pista 0,3 mm",
+        "clearance": 0.2,
+        "track_width": 0.3,
+        "via_diameter": 0.7,
+        "via_drill": 0.35,
+        "priority": 4
+      }
+    ],
+    "netclass_patterns": [
+      {
+        "netclass": "Pista 1,2 mm",
+        "pattern": "BAT_PROT"
+      },
+      {
+        "netclass": "Pista 1,2 mm",
+        "pattern": "BAT_FUS"
+      },
+      {
+        "netclass": "Pista 1,2 mm",
+        "pattern": "VBAT"
+      },
+      {
+        "netclass": "Pista 0,6 mm",
+        "pattern": "BAT_HV"
+      },
+      {
+        "netclass": "Pista 0,6 mm",
+        "pattern": "BAT_HV_F"
+      },
+      {
+        "netclass": "Pista 0,6 mm",
+        "pattern": "BAT_HV_L"
+      },
+      {
+        "netclass": "Pista 0,6 mm",
+        "pattern": "5V_ELEV"
+      },
+      {
+        "netclass": "Pista 0,6 mm",
+        "pattern": "+5V"
+      },
+      {
+        "netclass": "Pista 0,4 mm",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "Pista 0,5 mm",
+        "pattern": "+12V_HV"
+      },
+      {
+        "netclass": "Pista 0,5 mm",
+        "pattern": "HV_MEDIO"
+      },
+      {
+        "netclass": "Pista 0,5 mm",
+        "pattern": "HV_IN"
+      },
+      {
+        "netclass": "Pista 0,5 mm",
+        "pattern": "HV_IN_F"
+      },
+      {
+        "netclass": "Pista 0,3 mm",
+        "pattern": "VBIAS"
+      },
+      {
+        "netclass": "Pista 0,3 mm",
+        "pattern": "ANILLO"
+      },
+      {
+        "netclass": "Pista 0,3 mm",
+        "pattern": "VDIV"
+      }
+    ],
+    "meta": {
+      "version": 5
+    }
+  },
+  "meta": {
+    "filename": "cansat_A.kicad_pro",
+    "version": 3
+  }
+}

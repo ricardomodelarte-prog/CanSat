@@ -1,0 +1,6 @@
+comprobacion;resultado;limite;bien
+avisos y errores del ERC de KiCad;0;0;sí
+patillas del esquema comparadas con el circuito v4;250;;sí
+diferencias de conexión entre el esquema y el circuito v4;0;0;sí
+piezas de las placas con su huella puesta en el esquema;74;74;sí
+sabotaje detectado: R4 con sus dos redes cambiadas;6;más de 0;sí

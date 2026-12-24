@@ -1,0 +1,62 @@
+(footprint "Cable_22AWG"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Taladro 1.1 mm, corona 2.0 mm. cable de 22 AWG.")
+	(property "Reference" ""
+		(at 0 -1.9 0)
+		(layer "F.SilkS")
+		(uuid "ec42291a-9d36-4d63-ae31-91f4b9d9bd73")
+		(effects
+			(font
+				(size 1 0.85)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" ""
+		(at 0 1.9 0)
+		(layer "F.Fab")
+		(uuid "7d0e2780-4d7f-466b-8a25-484729939327")
+		(effects
+			(font
+				(size 1 0.85)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b6be9f9b-8cea-422a-b83c-3fa14cc60b47")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "31fe68ae-9c27-4ca5-926f-fb17308fdde3")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 2 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "69c16c91-e34d-4857-916c-4fb016dfd8d4")
+	)
+	(embedded_fonts no)
+)

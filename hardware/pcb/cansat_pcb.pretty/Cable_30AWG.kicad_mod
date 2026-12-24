@@ -1,0 +1,62 @@
+(footprint "Cable_30AWG"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Taladro 0.8 mm, corona 1.5 mm. cable de 30 AWG.")
+	(property "Reference" ""
+		(at 0 -1.65 0)
+		(layer "F.SilkS")
+		(uuid "4aaa97b2-24ea-4b95-b438-0f1b18333944")
+		(effects
+			(font
+				(size 1 0.85)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" ""
+		(at 0 1.65 0)
+		(layer "F.Fab")
+		(uuid "5d8fe8c0-2135-41ee-a277-f4d266520217")
+		(effects
+			(font
+				(size 1 0.85)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e50539a0-8a6d-4c0f-bbbf-72e489d81fa7")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "23007f73-d4ee-447c-b617-a640553e261b")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 1.5 1.5)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "9f08fcac-c365-4124-9d45-0dd96f0f9e82")
+	)
+	(embedded_fonts no)
+)

@@ -1,0 +1,8 @@
+fabricante;opcion;placas_de_cada_diseno;placas_eur;envio_eur;arancel_y_tasa_eur;iva_eur;total_eur;las_dos_que_vuelan_eur;fabricacion;envio;enlace;nota
+JLCPCB (China);envío económico;5;5,99;1,4;5,0;2,18;14,58;2,92;2;10-12 laborables;https://cart.jlcpcb.com/quote;3,20 $ cada diseño (oferta de 2 $ más 1,20 $ de estaño sin plomo). Si la oferta vale para un solo diseño y el envío no tiene descuento, 24,2 €
+JLCPCB (China);DHL Express con aduana gestionada (DDP);5;5,99;20,82;5,0;6,26;38,07;7,61;2;2-4 laborables;https://cart.jlcpcb.com/quote;El mismo pedido, con envío rápido
+PCBWay (China);envío económico;5;9,37;4,66;5,0;3,58;22,6;4,52;1;6-10 laborables;https://www.pcbway.com/orderonline.aspx;5 $ cada diseño
+PCBWay (China);FedEx con IVA cobrado al pagar (IOSS);5;9,37;20,17;5,0;6,83;41,37;8,27;1;4-6 laborables;https://www.pcbway.com/orderonline.aspx;
+Aisler (Alemania);Budget;3;40,45;0,0;0,0;8,5;48,95;16,32;10 laborables;4-14 días;https://aisler.net/en;"24,07 € cada diseño con el IVA alemán (19 %); envío gratis; cierran hasta el 4 de enero"
+Aisler (Alemania);Blitz;3;68,0;0,0;0,0;14,28;82,28;27,43;2 laborables;4-14 días;https://aisler.net/en;40,46 € cada diseño con el IVA alemán
+Multi-CB (Alemania);Saving;3;31,44;5,5;0,0;7,76;44,7;14,9;8 laborables;3-5 laborables;https://portal.multi-circuit-boards.eu/;"15,72 € cada diseño sin IVA; solo vende a empresas y centros públicos: pediría el instituto"

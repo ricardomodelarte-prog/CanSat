@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "cansat")(type "KiCad")(uri "${KIPRJMOD}/cansat.kicad_sym")(options "")(descr "Modulos del CanSat"))
+)

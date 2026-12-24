@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "filename": "cansat_pcb.kicad_pro",
+    "version": 3
+  },
+  "sheets": [
+    [
+      "73c64bea-8dbf-5b18-b51c-fa96af39225d",
+      "CanSat con propulsor ionico, version con PCB: indice"
+    ],
+    [
+      "365b1c97-5220-5cf8-bd79-5112c6c1a35b",
+      "1. Alimentacion y armado"
+    ],
+    [
+      "38b0d881-dd65-544e-95f2-b955f8e77bb3",
+      "2. Control, sensores y radio"
+    ],
+    [
+      "68f0386a-4c77-57f2-ad02-4bd46959c014",
+      "3. Mando del generador"
+    ],
+    [
+      "9ee84072-26a6-58bf-9cd1-8919c0ac1b95",
+      "4. Alta tension y medida"
+    ]
+  ]
+}

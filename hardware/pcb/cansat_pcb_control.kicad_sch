@@ -1,0 +1,5701 @@
+(kicad_sch
+	(version 20260306)
+	(generator "cansat_gen")
+	(generator_version "10.0")
+	(uuid "c9ffe3c7-3fd3-5484-a77c-b22298465ff9")
+	(paper "A3")
+	(title_block
+		(title "2. Control, sensores y radio")
+		(date "2026-12-24")
+		(rev "1")
+		(company "CanSat con propulsor ionico, version con PCB")
+		(comment 1 "Generado con hardware/pcb/programas/esquema_pcb.py - los pines coinciden con config.h")
+	)
+	(lib_symbols
+		(symbol "cansat:+3V3"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+3V3"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+3V3\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+3V3_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27)
+						(xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54)
+						(xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+3V3_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "cansat:+5V"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+5V"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+5V\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+5V_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27)
+						(xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54)
+						(xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+5V_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "cansat:Antenna"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "AE"
+				(at -1.905 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify right)
+				)
+			)
+			(property "Value" "Antenna"
+				(at -1.905 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify right)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Antenna"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "antenna"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Antenna_0_1"
+				(polyline
+					(pts
+						(xy 0 2.54)
+						(xy 0 -3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 2.54)
+						(xy 0 -2.54)
+						(xy -1.27 2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Antenna_1_1"
+				(pin input line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "cansat:BC547_CBE"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at 5.08 1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "Q_NPN_CBE"
+				(at 5.08 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "NPN transistor, collector/base/emitter"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Device" "NPN"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=C 2=B 3=E"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "BJT"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "BC547_CBE_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0)
+						(xy 0.635 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 1.905)
+						(xy 0.635 -1.905)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.27 0)
+					(radius 2.8194)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "BC547_CBE_1_1"
+				(polyline
+					(pts
+						(xy 0.635 0.635)
+						(xy 2.54 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 -0.635)
+						(xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.778)
+						(xy 1.778 -1.27)
+						(xy 2.286 -2.286)
+						(xy 1.27 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "E"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "cansat:BME280_Modulo"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 8.89 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "BME280_Modulo"
+				(at 0 -8.89 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "BME280_Modulo_0_1"
+				(rectangle
+					(start -12.7 6.35)
+					(end 12.7 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "BME280_Modulo_1_1"
+				(pin power_in line
+					(at -15.24 3.81 0)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -15.24 1.27 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -1.27 0)
+					(length 2.54)
+					(name "SCL"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -15.24 -3.81 0)
+					(length 2.54)
+					(name "SDA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 15.24 3.81 180)
+					(length 2.54)
+					(name "CSB"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 15.24 1.27 180)
+					(length 2.54)
+					(name "SDO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "cansat:Buzzer"
+			(pin_names
+				(offset 0.0254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "BZ"
+				(at 3.81 1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "Buzzer"
+				(at 3.81 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at -0.635 2.54 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at -0.635 2.54 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Buzzer, polarized"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "quartz resonator ceramic"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*Buzzer*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Buzzer_0_1"
+				(polyline
+					(pts
+						(xy -1.651 1.905)
+						(xy -1.143 1.905)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.397 2.159)
+						(xy -1.397 1.651)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 3.175)
+					(mid 3.1612 0)
+					(end 0 -3.175)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 3.175)
+						(xy 0 -3.175)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Buzzer_1_1"
+				(pin passive line
+					(at -2.54 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "cansat:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762)
+						(xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762)
+						(xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "cansat:C_Polarized"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C_Polarized"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Polarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "CP_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_Polarized_0_1"
+				(rectangle
+					(start -2.286 0.508)
+					(end 2.286 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 2.286)
+						(xy -0.762 2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 2.794)
+						(xy -1.27 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 2.286 -0.508)
+					(end -2.286 -1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "C_Polarized_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "cansat:ESP32_DevKit_30"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 24.13 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "ESP32_DevKit_30"
+				(at 0 -21.59 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "ESP32_DevKit_30_0_1"
+				(rectangle
+					(start -16.51 21.59)
+					(end 16.51 -19.05)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "ESP32_DevKit_30_1_1"
+				(pin input line
+					(at -19.05 19.05 0)
+					(length 2.54)
+					(name "EN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -19.05 16.51 0)
+					(length 2.54)
+					(name "GPIO36"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -19.05 13.97 0)
+					(length 2.54)
+					(name "GPIO39"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -19.05 11.43 0)
+					(length 2.54)
+					(name "GPIO34"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -19.05 8.89 0)
+					(length 2.54)
+					(name "GPIO35"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -19.05 6.35 0)
+					(length 2.54)
+					(name "GPIO32"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -19.05 3.81 0)
+					(length 2.54)
+					(name "GPIO33"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -19.05 1.27 0)
+					(length 2.54)
+					(name "GPIO25"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -19.05 -1.27 0)
+					(length 2.54)
+					(name "GPIO26"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -19.05 -3.81 0)
+					(length 2.54)
+					(name "GPIO27"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -19.05 -6.35 0)
+					(length 2.54)
+					(name "GPIO14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -19.05 -8.89 0)
+					(length 2.54)
+					(name "GPIO12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -19.05 -11.43 0)
+					(length 2.54)
+					(name "GPIO13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -19.05 -13.97 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -19.05 -16.51 0)
+					(length 2.54)
+					(name "VIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 19.05 19.05 180)
+					(length 2.54)
+					(name "GPIO23"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 19.05 16.51 180)
+					(length 2.54)
+					(name "GPIO22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 19.05 13.97 180)
+					(length 2.54)
+					(name "GPIO1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 19.05 11.43 180)
+					(length 2.54)
+					(name "GPIO3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 19.05 8.89 180)
+					(length 2.54)
+					(name "GPIO21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 19.05 6.35 180)
+					(length 2.54)
+					(name "GPIO19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 19.05 3.81 180)
+					(length 2.54)
+					(name "GPIO18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 19.05 1.27 180)
+					(length 2.54)
+					(name "GPIO5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "23"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 19.05 -1.27 180)
+					(length 2.54)
+					(name "GPIO17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "24"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 19.05 -3.81 180)
+					(length 2.54)
+					(name "GPIO16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "25"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 19.05 -6.35 180)
+					(length 2.54)
+					(name "GPIO4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "26"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 19.05 -8.89 180)
+					(length 2.54)
+					(name "GPIO2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "27"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 19.05 -11.43 180)
+					(length 2.54)
+					(name "GPIO15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "28"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 19.05 -13.97 180)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "29"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 19.05 -16.51 180)
+					(length 2.54)
+					(name "3V3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "30"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "cansat:GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 -1.27)
+						(xy 1.27 -1.27)
+						(xy 0 -2.54)
+						(xy -1.27 -1.27)
+						(xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "cansat:GPS_BN-220"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 8.89 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GPS_BN-220"
+				(at 0 -8.89 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GPS_BN-220_0_1"
+				(rectangle
+					(start -12.7 6.35)
+					(end 12.7 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "GPS_BN-220_1_1"
+				(pin power_in line
+					(at -15.24 3.81 0)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -15.24 1.27 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -15.24 -1.27 0)
+					(length 2.54)
+					(name "TX"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -3.81 0)
+					(length 2.54)
+					(name "RX"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "cansat:LED"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "LED"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Light emitting diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=K 2=A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "LED diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LED_0_1"
+				(polyline
+					(pts
+						(xy -3.048 -0.762)
+						(xy -4.572 -2.286)
+						(xy -3.81 -2.286)
+						(xy -4.572 -2.286)
+						(xy -4.572 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 -0.762)
+						(xy -3.302 -2.286)
+						(xy -2.54 -2.286)
+						(xy -3.302 -2.286)
+						(xy -3.302 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 0)
+						(xy 1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -1.27)
+						(xy -1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27)
+						(xy 1.27 1.27)
+						(xy -1.27 0)
+						(xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "LED_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "cansat:MicroSD_3V3"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MicroSD_3V3"
+				(at 0 -11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MicroSD_3V3_0_1"
+				(rectangle
+					(start -12.7 8.89)
+					(end 12.7 -8.89)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "MicroSD_3V3_1_1"
+				(pin power_in line
+					(at -15.24 6.35 0)
+					(length 2.54)
+					(name "3V3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -15.24 3.81 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 1.27 0)
+					(length 2.54)
+					(name "SCK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at -15.24 -1.27 0)
+					(length 2.54)
+					(name "MISO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -3.81 0)
+					(length 2.54)
+					(name "MOSI"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -6.35 0)
+					(length 2.54)
+					(name "CS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "cansat:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "cansat:Ra-02_Adaptador"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 13.97 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Ra-02_Adaptador"
+				(at 0 -13.97 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Ra-02_Adaptador_0_1"
+				(rectangle
+					(start -12.7 11.43)
+					(end 12.7 -11.43)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Ra-02_Adaptador_1_1"
+				(pin power_in line
+					(at -15.24 8.89 0)
+					(length 2.54)
+					(name "3V3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -15.24 6.35 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 3.81 0)
+					(length 2.54)
+					(name "SCK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at -15.24 1.27 0)
+					(length 2.54)
+					(name "MISO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -1.27 0)
+					(length 2.54)
+					(name "MOSI"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -3.81 0)
+					(length 2.54)
+					(name "NSS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -6.35 0)
+					(length 2.54)
+					(name "RST"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -15.24 -8.89 0)
+					(length 2.54)
+					(name "DIO0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 8.89 180)
+					(length 2.54)
+					(name "ANT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "cansat:SW_SPST"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "SW"
+				(at 0 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SW_SPST"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Single Pole Single Throw (SPST) switch"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "switch lever"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SW_SPST_0_0"
+				(circle
+					(center -2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 0.254)
+						(xy 1.524 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SW_SPST_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(junction (at 38.1 165.1) (diameter 0) (color 0 0 0 0) (uuid "975ab4bd-ccfa-5c81-bf16-b7bee46dd760"))
+	(wire (pts (xy 33.02 46.99) (xy 40.64 46.99)) (stroke (width 0) (type default)) (uuid "16c9dbc6-d993-5d2f-9a76-649e0c3d4b4f"))
+	(wire (pts (xy 33.02 49.53) (xy 40.64 49.53)) (stroke (width 0) (type default)) (uuid "be7ad55a-4bfc-5be7-ba87-8c21e925ac95"))
+	(wire (pts (xy 33.02 52.07) (xy 40.64 52.07)) (stroke (width 0) (type default)) (uuid "bb544906-3e13-59d6-bf9e-3dcfb883ae78"))
+	(wire (pts (xy 33.02 54.61) (xy 40.64 54.61)) (stroke (width 0) (type default)) (uuid "8fbe5f7a-5cc6-5d19-9a6b-c52eb26a4c9b"))
+	(wire (pts (xy 33.02 97.79) (xy 40.64 97.79)) (stroke (width 0) (type default)) (uuid "9d19f6ce-358e-55b1-98cf-3cd0a5ff0e24"))
+	(wire (pts (xy 33.02 100.33) (xy 40.64 100.33)) (stroke (width 0) (type default)) (uuid "a739108b-a840-531b-aa06-145c3aaf5731"))
+	(wire (pts (xy 33.02 102.87) (xy 40.64 102.87)) (stroke (width 0) (type default)) (uuid "a86daf42-7c12-5aac-ac72-9a17c385fb73"))
+	(wire (pts (xy 33.02 105.41) (xy 40.64 105.41)) (stroke (width 0) (type default)) (uuid "a386ef0d-79c8-578b-9a5b-cfe2e248c9db"))
+	(wire (pts (xy 33.02 165.1) (xy 38.1 165.1)) (stroke (width 0) (type default)) (uuid "e53c2fbe-8b3c-5dc4-becc-1346f37543bd"))
+	(wire (pts (xy 38.1 148.59) (xy 38.1 151.13)) (stroke (width 0) (type default)) (uuid "404ac2fd-0117-5b3b-af47-ecd1629c4cd7"))
+	(wire (pts (xy 38.1 158.75) (xy 38.1 165.1)) (stroke (width 0) (type default)) (uuid "171d74fd-dab2-59f3-8b53-0e73aa01b17e"))
+	(wire (pts (xy 38.1 165.1) (xy 50.8 165.1)) (stroke (width 0) (type default)) (uuid "f03a6859-1f27-5f68-b263-c6f62b7fc2d3"))
+	(wire (pts (xy 60.96 165.1) (xy 63.5 165.1)) (stroke (width 0) (type default)) (uuid "fef0a441-c9c3-5b77-b165-65252ae8faa0"))
+	(wire (pts (xy 71.12 46.99) (xy 78.74 46.99)) (stroke (width 0) (type default)) (uuid "047ff333-86b7-5222-a26c-d592dd6bb592"))
+	(wire (pts (xy 71.12 49.53) (xy 78.74 49.53)) (stroke (width 0) (type default)) (uuid "e9f1ded0-3a2b-5586-80df-055b24252dcc"))
+	(wire (pts (xy 96.52 44.45) (xy 96.52 46.99)) (stroke (width 0) (type default)) (uuid "3626ab9f-2de0-5f81-8c80-f95be3a74692"))
+	(wire (pts (xy 96.52 54.61) (xy 96.52 57.15)) (stroke (width 0) (type default)) (uuid "04832f32-0130-521d-9c27-60ecbfb4588f"))
+	(wire (pts (xy 96.52 95.25) (xy 96.52 97.79)) (stroke (width 0) (type default)) (uuid "e98f5bc7-c2c8-5665-9da7-60dd00e25229"))
+	(wire (pts (xy 96.52 105.41) (xy 96.52 107.95)) (stroke (width 0) (type default)) (uuid "8046e547-49b2-5d8f-b2eb-e45b9bd3b351"))
+	(wire (pts (xy 116.84 44.45) (xy 116.84 46.99)) (stroke (width 0) (type default)) (uuid "3e7a14cd-f414-52d4-931a-90e6b2103a93"))
+	(wire (pts (xy 116.84 54.61) (xy 116.84 57.15)) (stroke (width 0) (type default)) (uuid "15ea328f-1b69-5153-8595-6e92c1e72c0f"))
+	(wire (pts (xy 116.84 95.25) (xy 116.84 97.79)) (stroke (width 0) (type default)) (uuid "13a8c507-a250-5932-b475-ccffc86dc52d"))
+	(wire (pts (xy 116.84 105.41) (xy 116.84 107.95)) (stroke (width 0) (type default)) (uuid "f6478062-fd37-5b2d-b322-bf3a1368a526"))
+	(wire (pts (xy 134.62 44.45) (xy 134.62 46.99)) (stroke (width 0) (type default)) (uuid "e8c2bc74-4722-59a9-9cb9-94266a8d5d1c"))
+	(wire (pts (xy 134.62 54.61) (xy 134.62 57.15)) (stroke (width 0) (type default)) (uuid "f1cf6c51-98cb-5538-848e-a9e1d117f516"))
+	(wire (pts (xy 173.99 72.39) (xy 184.15 72.39)) (stroke (width 0) (type default)) (uuid "84c82817-ee7c-54ae-8bb2-9514c3d5c107"))
+	(wire (pts (xy 173.99 74.93) (xy 184.15 74.93)) (stroke (width 0) (type default)) (uuid "775d56d7-c2d0-5ba0-9c3d-577411ae800e"))
+	(wire (pts (xy 173.99 77.47) (xy 184.15 77.47)) (stroke (width 0) (type default)) (uuid "53dae51d-0667-508d-bdea-275ec0e461c9"))
+	(wire (pts (xy 173.99 80.01) (xy 184.15 80.01)) (stroke (width 0) (type default)) (uuid "5c4c6b82-778b-5e29-8df0-1f970855b7f6"))
+	(wire (pts (xy 173.99 82.55) (xy 184.15 82.55)) (stroke (width 0) (type default)) (uuid "e3feef1b-e076-579b-892b-fbfb6ba808a1"))
+	(wire (pts (xy 173.99 85.09) (xy 184.15 85.09)) (stroke (width 0) (type default)) (uuid "57392010-a406-52e9-ae34-f24518438ca2"))
+	(wire (pts (xy 173.99 87.63) (xy 184.15 87.63)) (stroke (width 0) (type default)) (uuid "21ce300d-4fb2-5efa-8cfd-41a7e74d4c42"))
+	(wire (pts (xy 173.99 90.17) (xy 184.15 90.17)) (stroke (width 0) (type default)) (uuid "0e16fa75-4669-50be-bf7d-b769c1cae012"))
+	(wire (pts (xy 173.99 92.71) (xy 184.15 92.71)) (stroke (width 0) (type default)) (uuid "b179301a-2c62-5527-a35b-6d53f6544999"))
+	(wire (pts (xy 173.99 95.25) (xy 184.15 95.25)) (stroke (width 0) (type default)) (uuid "9f607b18-dccb-55e3-8f1e-086605034732"))
+	(wire (pts (xy 173.99 100.33) (xy 184.15 100.33)) (stroke (width 0) (type default)) (uuid "3d2982cc-c7c0-5dcd-8f73-7b8af77be79c"))
+	(wire (pts (xy 173.99 102.87) (xy 184.15 102.87)) (stroke (width 0) (type default)) (uuid "4086afb4-6a08-5b51-a615-fcbe3ac65003"))
+	(wire (pts (xy 173.99 105.41) (xy 184.15 105.41)) (stroke (width 0) (type default)) (uuid "63660c90-ca8e-5f4c-9708-dfff5317666e"))
+	(wire (pts (xy 222.25 69.85) (xy 232.41 69.85)) (stroke (width 0) (type default)) (uuid "7d6f4a0d-ccf7-5f9f-b8a4-ffdaa62ee977"))
+	(wire (pts (xy 222.25 72.39) (xy 232.41 72.39)) (stroke (width 0) (type default)) (uuid "290e24c3-5033-5b77-b6e3-4b0845d3e8eb"))
+	(wire (pts (xy 222.25 80.01) (xy 232.41 80.01)) (stroke (width 0) (type default)) (uuid "c4bae033-d954-53d2-8071-0194cfe950d1"))
+	(wire (pts (xy 222.25 82.55) (xy 232.41 82.55)) (stroke (width 0) (type default)) (uuid "5520982f-5c36-5f1f-a7fa-fd46c290c320"))
+	(wire (pts (xy 222.25 85.09) (xy 232.41 85.09)) (stroke (width 0) (type default)) (uuid "0fe0111b-4ea6-5238-9b6a-fb2a1478f062"))
+	(wire (pts (xy 222.25 87.63) (xy 232.41 87.63)) (stroke (width 0) (type default)) (uuid "273d5959-85c4-5fc2-b062-68fe1b6e4caf"))
+	(wire (pts (xy 222.25 90.17) (xy 232.41 90.17)) (stroke (width 0) (type default)) (uuid "d79c05e0-192e-5924-8900-b792e2354453"))
+	(wire (pts (xy 222.25 92.71) (xy 232.41 92.71)) (stroke (width 0) (type default)) (uuid "86376a4f-11e6-5ce7-b45d-40bc040dc5a6"))
+	(wire (pts (xy 222.25 95.25) (xy 232.41 95.25)) (stroke (width 0) (type default)) (uuid "13c3c4bf-d3be-57fd-8c72-572d5f3625f7"))
+	(wire (pts (xy 222.25 100.33) (xy 232.41 100.33)) (stroke (width 0) (type default)) (uuid "a856c8f4-2d43-534b-9dc3-ed509826d9bc"))
+	(wire (pts (xy 222.25 102.87) (xy 232.41 102.87)) (stroke (width 0) (type default)) (uuid "6964dfff-f41c-5449-b038-eb5fb85a083a"))
+	(wire (pts (xy 222.25 105.41) (xy 232.41 105.41)) (stroke (width 0) (type default)) (uuid "f8e13d5b-05ee-5e1b-a8bd-8047c40d0fba"))
+	(wire (pts (xy 295.91 154.94) (xy 298.45 154.94)) (stroke (width 0) (type default)) (uuid "5ac58f83-16bc-5aea-b97d-6cf556e4a94b"))
+	(wire (pts (xy 302.26 44.45) (xy 309.88 44.45)) (stroke (width 0) (type default)) (uuid "1da1475b-9a76-5239-b4f8-848446e05b76"))
+	(wire (pts (xy 302.26 46.99) (xy 309.88 46.99)) (stroke (width 0) (type default)) (uuid "2bdbebde-497d-5bbd-9549-ae5b01c5638e"))
+	(wire (pts (xy 302.26 49.53) (xy 309.88 49.53)) (stroke (width 0) (type default)) (uuid "be29dd84-0155-5e50-a3b2-fd718a126003"))
+	(wire (pts (xy 302.26 52.07) (xy 309.88 52.07)) (stroke (width 0) (type default)) (uuid "9004aa09-9faf-556c-b15c-90f01c021b26"))
+	(wire (pts (xy 302.26 54.61) (xy 309.88 54.61)) (stroke (width 0) (type default)) (uuid "2656aad5-423d-578a-bfd5-3a28c403c36e"))
+	(wire (pts (xy 302.26 57.15) (xy 309.88 57.15)) (stroke (width 0) (type default)) (uuid "669ef78a-9028-56d6-af03-2bebb506e7ac"))
+	(wire (pts (xy 302.26 59.69) (xy 309.88 59.69)) (stroke (width 0) (type default)) (uuid "af386482-907b-52ba-b6e5-afa8ec6421a1"))
+	(wire (pts (xy 302.26 62.23) (xy 309.88 62.23)) (stroke (width 0) (type default)) (uuid "979bb16e-f378-5cd8-959b-e5c80223bb6b"))
+	(wire (pts (xy 302.26 97.79) (xy 309.88 97.79)) (stroke (width 0) (type default)) (uuid "1b98900c-fce9-5db7-8e8d-ab4084bea046"))
+	(wire (pts (xy 302.26 100.33) (xy 309.88 100.33)) (stroke (width 0) (type default)) (uuid "623c753b-aa76-58a1-801a-3d0f4534f497"))
+	(wire (pts (xy 302.26 102.87) (xy 309.88 102.87)) (stroke (width 0) (type default)) (uuid "984534e7-07d3-57a2-b4f7-a01d7a548d32"))
+	(wire (pts (xy 302.26 105.41) (xy 309.88 105.41)) (stroke (width 0) (type default)) (uuid "2319010d-9f1f-5558-89d8-fc6065b78b81"))
+	(wire (pts (xy 302.26 107.95) (xy 309.88 107.95)) (stroke (width 0) (type default)) (uuid "52ef2a94-21bd-5f9e-909b-c7f3f774ab3d"))
+	(wire (pts (xy 302.26 110.49) (xy 309.88 110.49)) (stroke (width 0) (type default)) (uuid "a56f7672-0040-5d5d-b8cd-55b2354dfb81"))
+	(wire (pts (xy 306.07 154.94) (xy 314.96 154.94)) (stroke (width 0) (type default)) (uuid "4ec2fe70-5aaa-532b-99e3-6af7cfa7ac54"))
+	(wire (pts (xy 322.58 137.16) (xy 322.58 139.7)) (stroke (width 0) (type default)) (uuid "a1e2c6e7-7c61-557a-9917-cf48c91aee10"))
+	(wire (pts (xy 322.58 139.7) (xy 330.2 139.7)) (stroke (width 0) (type default)) (uuid "23354700-1b9c-5e8c-bb98-4ce6e7c7c6d9"))
+	(wire (pts (xy 322.58 144.78) (xy 322.58 149.86)) (stroke (width 0) (type default)) (uuid "cbff7ab7-05a2-50b3-9bcf-1265b98aef67"))
+	(wire (pts (xy 322.58 144.78) (xy 330.2 144.78)) (stroke (width 0) (type default)) (uuid "578f4390-69b7-5412-b812-c0692eb5c920"))
+	(wire (pts (xy 322.58 160.02) (xy 322.58 162.56)) (stroke (width 0) (type default)) (uuid "19d6b0df-db46-57d5-9a8c-6b6334fa5a86"))
+	(wire (pts (xy 340.36 44.45) (xy 355.6 44.45)) (stroke (width 0) (type default)) (uuid "a1dfae2b-d455-5410-8383-c23a6629fa2e"))
+	(wire (pts (xy 355.6 40.64) (xy 355.6 44.45)) (stroke (width 0) (type default)) (uuid "12d3a1cb-f933-588d-8db9-562156c93cc0"))
+	(wire (pts (xy 358.14 52.07) (xy 358.14 54.61)) (stroke (width 0) (type default)) (uuid "89b9601e-9e90-5826-81c9-a887f74d765e"))
+	(wire (pts (xy 358.14 62.23) (xy 358.14 64.77)) (stroke (width 0) (type default)) (uuid "c22a388f-f27d-5769-ba8d-4d81ebfa1507"))
+	(wire (pts (xy 358.14 95.25) (xy 358.14 97.79)) (stroke (width 0) (type default)) (uuid "2f05a86a-198d-550d-8547-f225177679c1"))
+	(wire (pts (xy 358.14 105.41) (xy 358.14 107.95)) (stroke (width 0) (type default)) (uuid "87f6acff-75a9-5015-8fe6-b986bf7701a4"))
+	(wire (pts (xy 361.95 142.24) (xy 364.49 142.24)) (stroke (width 0) (type default)) (uuid "068f664a-cf7c-5835-a554-e0bab0518146"))
+	(wire (pts (xy 372.11 142.24) (xy 382.27 142.24)) (stroke (width 0) (type default)) (uuid "42840856-fd94-5595-99f8-3abc2226f03f"))
+	(wire (pts (xy 378.46 52.07) (xy 378.46 54.61)) (stroke (width 0) (type default)) (uuid "ab436f56-8611-5110-8e0e-aceb030db6c6"))
+	(wire (pts (xy 378.46 62.23) (xy 378.46 64.77)) (stroke (width 0) (type default)) (uuid "bf22e6af-8c87-56ae-abaf-9c9b5dc921d6"))
+	(wire (pts (xy 378.46 95.25) (xy 378.46 97.79)) (stroke (width 0) (type default)) (uuid "2317a6d3-05c4-5bd5-9a82-4dd8432e5f1d"))
+	(wire (pts (xy 378.46 105.41) (xy 378.46 107.95)) (stroke (width 0) (type default)) (uuid "e591cfa1-550c-5b9c-9f67-a346bd6cadd4"))
+	(wire (pts (xy 389.89 142.24) (xy 392.43 142.24)) (stroke (width 0) (type default)) (uuid "2d2436d7-ee84-59fe-a8e4-b626da85d59d"))
+	(wire (pts (xy 394.97 95.25) (xy 394.97 97.79)) (stroke (width 0) (type default)) (uuid "7d1222a0-983d-58dd-9099-a428526c9415"))
+	(wire (pts (xy 394.97 105.41) (xy 394.97 107.95)) (stroke (width 0) (type default)) (uuid "900e5f24-c3df-58ea-b9c0-2af9d8076ba0"))
+	(text "PLACA ESP32 DevKit de 30 pines (antena arriba, USB abajo)"
+		(exclude_from_sim no)
+		(at 149.86 27.94 0)
+		(effects (font (size 2.5 2.5) (bold yes)) (justify left top))
+		(uuid "c0a1247d-e2fe-5246-bf0f-bef96347e72e")
+	)
+	(symbol
+		(lib_id "cansat:ESP32_DevKit_30")
+		(at 203.2 88.9 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4b0bcbfb-87bd-551c-9b39-2a9c4f87bce4")
+		(property "Reference" "U4"
+			(at 203.2 64.77 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "ESP32 DevKit 30 pines"
+			(at 203.2 110.49 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "cansat_pcb:ESP32_DevKit_30p_Joy-it"
+			(at 203.2 88.9 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 203.2 88.9 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 203.2 88.9 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "edbe7642-841a-58e4-9dd8-a7da3633bc36"))
+		(pin "2" (uuid "01bab6dc-318e-527f-93a6-c363382b48d4"))
+		(pin "3" (uuid "25c5de6a-f65c-533e-acb4-bd829e9fa44d"))
+		(pin "4" (uuid "d57c292d-a95e-5bc3-9013-a42e92bdbf24"))
+		(pin "5" (uuid "2b778703-df45-5d17-8145-879b4301d91d"))
+		(pin "6" (uuid "0ff48b4b-ba7d-5f34-b260-2e32da4371ab"))
+		(pin "7" (uuid "3dc24cda-567f-51cc-b881-27e32ce243f3"))
+		(pin "8" (uuid "38b579e5-6b94-569d-83b1-5244fbaa9c2e"))
+		(pin "9" (uuid "d434323b-5244-5c5a-8ac6-d790bab09c76"))
+		(pin "10" (uuid "cbb07dc5-649f-564e-a82b-d70ccd590c8d"))
+		(pin "11" (uuid "0ce00ccd-7c9b-5cc0-8b38-76c56e281ba2"))
+		(pin "12" (uuid "c455feb3-4f19-51e9-b04f-e46536aa19e8"))
+		(pin "13" (uuid "984c574f-04e1-5fef-92dd-aef09c566278"))
+		(pin "14" (uuid "62b84af9-3e43-5be9-9eeb-ef56f5759498"))
+		(pin "15" (uuid "bb72f5b9-4860-5406-ad6c-3cbd7102e6a9"))
+		(pin "16" (uuid "5b6cf909-7eb1-5fc3-9304-213fb3421c6a"))
+		(pin "17" (uuid "2467b464-66d2-56eb-bca9-ea0ed5edd797"))
+		(pin "18" (uuid "7b9d0a06-5870-5fcb-b284-4590eee7ff5e"))
+		(pin "19" (uuid "233e067c-9f9f-50f7-8d86-762cc99a24b2"))
+		(pin "20" (uuid "29877286-2205-552d-b0ee-5227489ccd90"))
+		(pin "21" (uuid "0dfb506f-67eb-58b0-ae7f-971260e178ce"))
+		(pin "22" (uuid "fcec3f14-dd31-51dd-9351-5538748b998e"))
+		(pin "23" (uuid "9b896bf6-2352-5ee8-bd91-36d197fbb139"))
+		(pin "24" (uuid "42156439-9f92-5144-8f5d-49538d78a28b"))
+		(pin "25" (uuid "4388af6b-f96a-55ec-841b-4d02fe5a6b40"))
+		(pin "26" (uuid "7e5a9389-5433-5a51-bfb8-7e4c5f7f9718"))
+		(pin "27" (uuid "fbf472d0-2eff-575a-a04e-daa0fbf51f5f"))
+		(pin "28" (uuid "9d7bd454-1dc9-5d2c-a82f-6164a4dbc0a9"))
+		(pin "29" (uuid "971635cc-41b8-5525-8061-fb1283709f3b"))
+		(pin "30" (uuid "e6024978-8f96-5593-ba7e-c3d5af34701b"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "U4") (unit 1))))
+	)
+	(no_connect (at 184.15 69.85) (uuid "3d4dd065-f7f2-5593-8244-affd594c6ffb"))
+	(global_label "BAT_MED"
+		(shape passive)
+		(at 173.99 72.39 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "c37c2c57-faad-5239-b888-8c68bc0b2116")
+	)
+	(global_label "TAPON_MED"
+		(shape passive)
+		(at 173.99 74.93 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "a1b352b1-90d0-54be-b3ab-c1b47e549248")
+	)
+	(global_label "LORA_DIO0"
+		(shape passive)
+		(at 173.99 77.47 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "736ab9a8-9557-5b57-bd33-11edfb3a1069")
+	)
+	(global_label "SD_MISO"
+		(shape passive)
+		(at 173.99 80.01 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "2eedd24b-1e67-52fd-825b-f4f0ed7ce66a")
+	)
+	(global_label "ZUMBADOR"
+		(shape passive)
+		(at 173.99 82.55 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "f3b051cd-797c-52bb-b48e-cebf086959bd")
+	)
+	(global_label "LED_ESTADO"
+		(shape passive)
+		(at 173.99 85.09 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "d21adf12-6a44-5bcc-8b48-c1efa825def8")
+	)
+	(global_label "HV_ARMAR"
+		(shape passive)
+		(at 173.99 87.63 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "b4e5eee0-37e6-5be2-b438-b7ab84cccaf1")
+	)
+	(global_label "HV_DISPARO"
+		(shape passive)
+		(at 173.99 90.17 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "b466859e-849b-5f64-8dd2-044a54b4d3d6")
+	)
+	(global_label "RADIO_ACTIVA"
+		(shape passive)
+		(at 173.99 92.71 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "fea9f8c2-bcd1-5fc4-86ad-bc23269b4f4e")
+	)
+	(global_label "SD_SCK"
+		(shape passive)
+		(at 173.99 95.25 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "6a5239ee-7132-56fb-b5b4-324d634c699f")
+	)
+	(no_connect (at 184.15 97.79) (uuid "b0beb0df-c7a7-57f7-97ab-28bafa3bc1aa"))
+	(global_label "SD_MOSI"
+		(shape passive)
+		(at 173.99 100.33 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "ef273556-7453-556b-9e0b-7f8f608c9b80")
+	)
+	(symbol
+		(lib_id "cansat:GND")
+		(at 173.99 102.87 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "51cdf6a5-d04e-5431-a55e-88f5b3a46dc9")
+		(property "Reference" "#PWR023"
+			(at 173.99 102.87 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 168.656 102.87 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 173.99 102.87 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 173.99 102.87 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 173.99 102.87 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "ba561d7a-bc5a-5b35-b19f-36bb8d2d7f45"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR023") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:+5V")
+		(at 173.99 105.41 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "c24fcd99-62c5-5631-adfe-14f95d753860")
+		(property "Reference" "#PWR024"
+			(at 173.99 105.41 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+5V"
+			(at 168.656 105.41 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 173.99 105.41 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 173.99 105.41 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 173.99 105.41 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "2b228165-5d6d-5979-84e8-517c5418ea30"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR024") (unit 1))))
+	)
+	(global_label "LORA_MOSI"
+		(shape passive)
+		(at 232.41 69.85 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "06d0201a-a90c-5302-a9f4-ad333f360f4f")
+	)
+	(global_label "SCL"
+		(shape passive)
+		(at 232.41 72.39 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "10822cd8-ae48-524b-b7b7-bceec92f0231")
+	)
+	(no_connect (at 222.25 74.93) (uuid "1b6b8bbf-185a-5b46-9ff8-306024015e78"))
+	(no_connect (at 222.25 77.47) (uuid "2a452c52-4f19-5649-a051-a73399bbd449"))
+	(global_label "SDA"
+		(shape passive)
+		(at 232.41 80.01 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "590f87f4-efd4-5f58-9a3c-c603552ce96b")
+	)
+	(global_label "LORA_MISO"
+		(shape passive)
+		(at 232.41 82.55 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "85ea4a43-6336-554c-81e3-147d304f1339")
+	)
+	(global_label "LORA_SCK"
+		(shape passive)
+		(at 232.41 85.09 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "be41f19f-9ab2-5a64-bef0-e655779567e5")
+	)
+	(global_label "LORA_NSS"
+		(shape passive)
+		(at 232.41 87.63 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "e83a5cdd-0a5e-5251-8d94-1f48a4435f6b")
+	)
+	(global_label "GPS_RX"
+		(shape passive)
+		(at 232.41 90.17 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "3a2f3414-ebde-5887-8b99-a0949dbe5709")
+	)
+	(global_label "GPS_TX"
+		(shape passive)
+		(at 232.41 92.71 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "41d414b3-3e52-50a0-92fd-ff0aea09e9e2")
+	)
+	(global_label "LORA_RST"
+		(shape passive)
+		(at 232.41 95.25 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "461ee82c-ca20-51f6-a910-495b19d54990")
+	)
+	(no_connect (at 222.25 97.79) (uuid "4e1555de-015c-52f6-9063-88318ba5b276"))
+	(global_label "SD_CS"
+		(shape passive)
+		(at 232.41 100.33 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "5a60ddbf-b4c6-5ae2-b063-c594d7b7a983")
+	)
+	(symbol
+		(lib_id "cansat:GND")
+		(at 232.41 102.87 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "92196683-fdb4-53db-a52c-ca09d12b97e2")
+		(property "Reference" "#PWR025"
+			(at 232.41 102.87 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 237.744 102.87 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 232.41 102.87 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 232.41 102.87 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 232.41 102.87 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "a92e6af1-63a9-53df-8660-e06e7af22f2d"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR025") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:+3V3")
+		(at 232.41 105.41 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "b6645093-031c-533b-a801-1db5b7616fdf")
+		(property "Reference" "#PWR026"
+			(at 232.41 105.41 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+3V3"
+			(at 237.744 105.41 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 232.41 105.41 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 232.41 105.41 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 232.41 105.41 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "1fe034b9-241c-5e4b-bdee-75c44a237f1b"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR026") (unit 1))))
+	)
+	(text "GPIO34, 35, 36 y 39 solo sirven de entrada.\nGPIO12 se deja libre: si recibe tension al arrancar, la placa no arranca."
+		(exclude_from_sim no)
+		(at 162.56 137.16 0)
+		(effects (font (size 1.4 1.4) (color 90 90 90 1)) (justify left top))
+		(uuid "860040eb-5ee7-52a2-8a5e-3bec06572dda")
+	)
+	(text "RADIO LoRa 433 MHz"
+		(exclude_from_sim no)
+		(at 281.94 27.94 0)
+		(effects (font (size 2.0 2.0) (bold yes)) (justify left top))
+		(uuid "a884f715-2f4f-5673-bb1b-e6f5a60cb0ca")
+	)
+	(symbol
+		(lib_id "cansat:Ra-02_Adaptador")
+		(at 325.12 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "eb7a2b64-0464-5d6d-a30e-3433b2b747e3")
+		(property "Reference" "U5"
+			(at 325.12 39.37 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "Ra-02 (SX1278)"
+			(at 325.12 67.31 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "cansat_pcb:Ra-02_adaptador_1x8"
+			(at 325.12 53.34 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 325.12 53.34 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 325.12 53.34 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "83603745-f935-5e5b-af3e-584c007e41ae"))
+		(pin "2" (uuid "97145872-bd6e-50fd-b123-83cf7fb48666"))
+		(pin "3" (uuid "d02d71d7-3bc0-5e2e-a180-4892c0686fcb"))
+		(pin "4" (uuid "deb8c490-ab18-5e21-a499-19c4f97c7236"))
+		(pin "5" (uuid "0d954072-2e5c-516b-9b7d-c480bfe17713"))
+		(pin "6" (uuid "c2c93612-aaad-5fae-9cdf-b7509d63dd92"))
+		(pin "7" (uuid "0d875b8d-c329-529b-bec0-c7c7942f37cb"))
+		(pin "8" (uuid "7e0b07dc-8c4e-570b-a76a-fd4144b155b7"))
+		(pin "9" (uuid "e0c19dd3-d90e-585d-90ed-50386e33d516"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "U5") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:+3V3")
+		(at 302.26 44.45 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "e3426fbd-20a0-599f-b66a-2a3f71f513ba")
+		(property "Reference" "#PWR027"
+			(at 302.26 44.45 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+3V3"
+			(at 296.926 44.45 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 302.26 44.45 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 302.26 44.45 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 302.26 44.45 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "3fd02d44-1ff8-5cfe-aa80-37e85a358a96"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR027") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:GND")
+		(at 302.26 46.99 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "9fc8f793-06e9-5da9-bdc9-63ad05546af7")
+		(property "Reference" "#PWR028"
+			(at 302.26 46.99 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 296.926 46.99 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 302.26 46.99 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 302.26 46.99 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 302.26 46.99 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "1df73dd1-2561-505c-bacc-6dea38e6c5d8"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR028") (unit 1))))
+	)
+	(global_label "LORA_SCK"
+		(shape passive)
+		(at 302.26 49.53 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "13de3a34-57e7-57e3-8c38-fd1ccb1fbc40")
+	)
+	(global_label "LORA_MISO"
+		(shape passive)
+		(at 302.26 52.07 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "be4d44ca-6dec-5be4-8144-d0c62f44bd21")
+	)
+	(global_label "LORA_MOSI"
+		(shape passive)
+		(at 302.26 54.61 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "59d1528b-b835-5f7f-b894-e705737ec209")
+	)
+	(global_label "LORA_NSS"
+		(shape passive)
+		(at 302.26 57.15 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "21e4db11-85a5-5bd6-82fd-94b9e91f19f4")
+	)
+	(global_label "LORA_RST"
+		(shape passive)
+		(at 302.26 59.69 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "60e0ca2c-ee7a-53e6-b252-0915b6e6c6f6")
+	)
+	(global_label "LORA_DIO0"
+		(shape passive)
+		(at 302.26 62.23 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "0f85d5c8-2c37-56e7-b722-9497c03e6244")
+	)
+	(symbol
+		(lib_id "cansat:Antenna")
+		(at 355.6 35.56 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "af6f011e-3ed9-5205-b2f9-dae701895afc")
+		(property "Reference" "AE1"
+			(at 365.76 33.02 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "Hilo 165 mm"
+			(at 365.76 35.56 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 355.6 35.56 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 355.6 35.56 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 355.6 35.56 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "150f10d3-9785-5a0a-84b5-a955e268aea5"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "AE1") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:C_Polarized")
+		(at 358.14 58.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "dd1e6efb-a152-5639-be0b-5bb15182bdac")
+		(property "Reference" "C7"
+			(at 366.649 57.15 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "47 uF 16 V"
+			(at 366.649 59.69 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "cansat_pcb:Electrolitico_D5.0_de_pie"
+			(at 358.14 58.42 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 358.14 58.42 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 358.14 58.42 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "b9d62a80-4550-5b8b-b885-3ecfbdbcb422"))
+		(pin "2" (uuid "d1486864-a9c1-57d6-aae7-2643aea36e78"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "C7") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:+3V3")
+		(at 358.14 52.07 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "57f112a9-5891-5e17-99aa-451559d2eb8b")
+		(property "Reference" "#PWR029"
+			(at 358.14 52.07 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+3V3"
+			(at 358.14 48.006 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 358.14 52.07 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 358.14 52.07 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 358.14 52.07 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "79f017b0-5657-55bf-9c46-deef56e25dec"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR029") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:GND")
+		(at 358.14 64.77 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "a2783e05-d0a6-5552-9f24-a6f9cafe2649")
+		(property "Reference" "#PWR030"
+			(at 358.14 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 358.14 68.834 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 358.14 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 358.14 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 358.14 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "9d6c30c2-08e4-5b44-a257-62648873482c"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR030") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:C")
+		(at 378.46 58.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a6cdee60-e94e-5dcc-90d3-100b3e6878ec")
+		(property "Reference" "C8"
+			(at 384.683 57.15 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "100 nF"
+			(at 384.683 59.69 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "cansat_pcb:Ceramico_P5.08_de_pie"
+			(at 378.46 58.42 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 378.46 58.42 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 378.46 58.42 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "dcb706fd-cfec-55f9-9de8-0a298674e3fc"))
+		(pin "2" (uuid "a433e971-0dc5-50de-a561-9884a35f5580"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "C8") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:+3V3")
+		(at 378.46 52.07 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "327d324b-700e-5ea3-b0e0-fb96b3ce9909")
+		(property "Reference" "#PWR031"
+			(at 378.46 52.07 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+3V3"
+			(at 378.46 48.006 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 378.46 52.07 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 378.46 52.07 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 378.46 52.07 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "d410cafa-f252-597e-9421-437b7e2eb903"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR031") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:GND")
+		(at 378.46 64.77 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "e2a554ab-43b6-5a1a-a895-ab5e21bef9f3")
+		(property "Reference" "#PWR032"
+			(at 378.46 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 378.46 68.834 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 378.46 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 378.46 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 378.46 64.77 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "db576184-9c5d-5c0b-beb7-df9ffbf7efcf"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR032") (unit 1))))
+	)
+	(text "No encender nunca la radio sin antena."
+		(exclude_from_sim no)
+		(at 304.8 71.12 0)
+		(effects (font (size 1.4 1.4) (color 190 30 30 1)) (justify left top))
+		(uuid "1b27a0ab-105a-5459-98cd-ec83d2660978")
+	)
+	(text "TARJETA microSD"
+		(exclude_from_sim no)
+		(at 281.94 81.28 0)
+		(effects (font (size 2.0 2.0) (bold yes)) (justify left top))
+		(uuid "5dad1167-35b3-57ff-9442-50614164df48")
+	)
+	(symbol
+		(lib_id "cansat:MicroSD_3V3")
+		(at 325.12 104.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c2658d7d-765c-592a-ba00-e478e25310cb")
+		(property "Reference" "U8"
+			(at 325.12 92.71 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "Lector microSD 3,3 V"
+			(at 325.12 115.57 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 325.12 104.14 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 325.12 104.14 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 325.12 104.14 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "a049bb49-6b4a-58cf-9953-94ce7a978b1e"))
+		(pin "2" (uuid "2ca86535-c688-51f6-b51e-5f4494244800"))
+		(pin "3" (uuid "726dcdc2-e71a-5c7f-83a3-079dc77cd150"))
+		(pin "4" (uuid "403a1250-204c-5e5b-b3c2-5d6009a84be5"))
+		(pin "5" (uuid "bfe64f8a-e50b-5aff-ba6c-e8aebf85603d"))
+		(pin "6" (uuid "c30f4ee7-3fbe-533a-91fe-dd0bfc313485"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "U8") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:+3V3")
+		(at 302.26 97.79 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "3d7dd165-c332-5d8a-a3e7-b525552f2e52")
+		(property "Reference" "#PWR033"
+			(at 302.26 97.79 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+3V3"
+			(at 296.926 97.79 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 302.26 97.79 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 302.26 97.79 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 302.26 97.79 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "2b7226cb-175d-506d-a569-aae37d12df29"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR033") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:GND")
+		(at 302.26 100.33 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "08751336-1c30-59bb-8631-87c76d7b6846")
+		(property "Reference" "#PWR034"
+			(at 302.26 100.33 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 296.926 100.33 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 302.26 100.33 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 302.26 100.33 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 302.26 100.33 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "cfcb89c8-b7d1-5a6f-95e7-20b928751f00"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR034") (unit 1))))
+	)
+	(global_label "SD_SCK"
+		(shape passive)
+		(at 302.26 102.87 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "2ed6847c-641c-5bcc-801e-23d04a490fc0")
+	)
+	(global_label "SD_MISO"
+		(shape passive)
+		(at 302.26 105.41 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "2f9bc642-758b-5aad-a9b8-64c7d98239ac")
+	)
+	(global_label "SD_MOSI"
+		(shape passive)
+		(at 302.26 107.95 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "4d511800-f4d6-5f01-884b-1d04bbd7cde5")
+	)
+	(global_label "SD_CS"
+		(shape passive)
+		(at 302.26 110.49 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "b97a71c3-4df9-5a40-ae81-1325f6a10185")
+	)
+	(symbol
+		(lib_id "cansat:C_Polarized")
+		(at 358.14 101.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "db93e1cf-13cd-5c5e-83da-76922b839054")
+		(property "Reference" "C9"
+			(at 366.649 100.33 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "47 uF 16 V"
+			(at 366.649 102.87 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "cansat_pcb:Electrolitico_D5.0_tumbado"
+			(at 358.14 101.6 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 358.14 101.6 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 358.14 101.6 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "367d0d7e-0474-500e-986e-686628e604d8"))
+		(pin "2" (uuid "2161e2b4-18d6-5ce3-9abf-aa3bcca5b217"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "C9") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:+3V3")
+		(at 358.14 95.25 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "c66ba4e1-bd25-5fe1-aa28-52a23137b9a3")
+		(property "Reference" "#PWR035"
+			(at 358.14 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+3V3"
+			(at 358.14 91.186 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 358.14 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 358.14 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 358.14 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "4efdd1de-4efd-554e-bc06-ed19d08060d1"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR035") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:GND")
+		(at 358.14 107.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "06605ae6-2b81-55b1-aae7-021148778f71")
+		(property "Reference" "#PWR036"
+			(at 358.14 107.95 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 358.14 112.014 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 358.14 107.95 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 358.14 107.95 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 358.14 107.95 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "57147af9-7aaa-59a2-80ab-aeb58a6935d1"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR036") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:C")
+		(at 378.46 101.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9473a34f-d742-5e59-88ca-dd4d8801b578")
+		(property "Reference" "C10"
+			(at 384.683 100.33 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "100 nF"
+			(at 384.683 102.87 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "cansat_pcb:Ceramico_P5.08_de_pie"
+			(at 378.46 101.6 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 378.46 101.6 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 378.46 101.6 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "002007ae-8814-5f94-a2c8-7aa94814c0e2"))
+		(pin "2" (uuid "c8b16b10-ab2d-54f3-9f8c-2cdd5886d15e"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "C10") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:+3V3")
+		(at 378.46 95.25 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "e9c86ae3-840a-5301-ae38-e59755265ce5")
+		(property "Reference" "#PWR037"
+			(at 378.46 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+3V3"
+			(at 378.46 91.186 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 378.46 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 378.46 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 378.46 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "ca3576e6-93fa-5578-a92f-503441a699fc"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR037") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:GND")
+		(at 378.46 107.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "24e1c555-a20b-5486-b91d-f9f66c0f1e84")
+		(property "Reference" "#PWR038"
+			(at 378.46 107.95 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 378.46 112.014 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 378.46 107.95 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 378.46 107.95 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 378.46 107.95 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "5b6fa21f-eccc-5b3b-a6d8-af7039b29603"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR038") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:R")
+		(at 394.97 101.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ec6e89b6-48f7-5385-95eb-81c5c9674c04")
+		(property "Reference" "R9"
+			(at 400.05 100.33 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "10 k"
+			(at 400.05 102.87 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "cansat_pcb:Resistencia_0207_de_pie"
+			(at 394.97 101.6 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 394.97 101.6 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 394.97 101.6 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "e14664b6-438c-573e-bc23-6bacba2d756d"))
+		(pin "2" (uuid "d45f01c9-cfe0-58ab-8790-5a4344e92194"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "R9") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:+3V3")
+		(at 394.97 95.25 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "7f5eb277-4684-5b1c-baad-1065e972c431")
+		(property "Reference" "#PWR039"
+			(at 394.97 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+3V3"
+			(at 394.97 91.186 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 394.97 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 394.97 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 394.97 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "eb4dbf37-4911-5a11-9b8c-5e54e0062637"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR039") (unit 1))))
+	)
+	(global_label "SD_MISO"
+		(shape passive)
+		(at 394.97 107.95 270)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "45ea241e-ae58-5030-b2b3-d1c6e6491898")
+	)
+	(text "SENSOR DE PRESION, TEMPERATURA Y HUMEDAD"
+		(exclude_from_sim no)
+		(at 15.24 27.94 0)
+		(effects (font (size 2.0 2.0) (bold yes)) (justify left top))
+		(uuid "95ba9508-02d4-56f8-8796-84ba3adc7b73")
+	)
+	(symbol
+		(lib_id "cansat:BME280_Modulo")
+		(at 55.88 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "617a7f13-35c1-54b9-a3db-23c6a59944da")
+		(property "Reference" "U6"
+			(at 55.88 41.91 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GY-BME280 3,3 V"
+			(at 55.88 59.69 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 55.88 50.8 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 55.88 50.8 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 55.88 50.8 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "efb5d21c-4ee4-5b04-8cd1-c3c2a23f13c7"))
+		(pin "2" (uuid "5e724ea5-9419-5947-8111-c419dd13a67c"))
+		(pin "3" (uuid "81c41f16-b7b1-5797-980e-5a84583999a6"))
+		(pin "4" (uuid "bc5108a4-ff66-5d87-b7f3-d437a6f80de5"))
+		(pin "5" (uuid "869f6f3c-fa81-54e0-8188-a46d9b5c4d55"))
+		(pin "6" (uuid "7bad395d-3dbf-53ca-bd36-d8b2dd96ba3f"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "U6") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:+3V3")
+		(at 33.02 46.99 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "32620587-84cd-520f-80b2-ba800cb10cfd")
+		(property "Reference" "#PWR040"
+			(at 33.02 46.99 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+3V3"
+			(at 27.686 46.99 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 33.02 46.99 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 33.02 46.99 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 33.02 46.99 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "20a9327d-794b-525c-863b-f87a83b6be57"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR040") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:GND")
+		(at 33.02 49.53 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "0bfa58cb-03d3-56a5-9613-67027a633e53")
+		(property "Reference" "#PWR041"
+			(at 33.02 49.53 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 27.686 49.53 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 33.02 49.53 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 33.02 49.53 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 33.02 49.53 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "84a765c5-033e-5809-88ec-d30295b6ee9e"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR041") (unit 1))))
+	)
+	(global_label "SCL"
+		(shape passive)
+		(at 33.02 52.07 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "f508400c-b04d-5f4a-9252-fbfed43ff4b6")
+	)
+	(global_label "SDA"
+		(shape passive)
+		(at 33.02 54.61 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "2380e485-1a9b-5a2c-a0d0-c33c1e45314f")
+	)
+	(symbol
+		(lib_id "cansat:+3V3")
+		(at 78.74 46.99 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "ddec887d-6318-5462-9289-793c27f8d6a8")
+		(property "Reference" "#PWR042"
+			(at 78.74 46.99 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+3V3"
+			(at 84.074 46.99 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 78.74 46.99 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 78.74 46.99 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 78.74 46.99 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "cf9346b4-0117-5fba-a731-e8fc2829d4f8"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR042") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:GND")
+		(at 78.74 49.53 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "22e8e6ec-ff4b-5493-a129-f9705074bc0e")
+		(property "Reference" "#PWR043"
+			(at 78.74 49.53 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 84.074 49.53 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 78.74 49.53 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 78.74 49.53 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 78.74 49.53 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "e17a4b5a-e9e8-5aa9-bfb5-c19b7747f6ba"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR043") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:C")
+		(at 96.52 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2fb92238-9173-5f1e-85a5-ceed8113039d")
+		(property "Reference" "C11"
+			(at 102.743 49.53 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "100 nF"
+			(at 102.743 52.07 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "cansat_pcb:Ceramico_P5.08_de_pie"
+			(at 96.52 50.8 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 96.52 50.8 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 96.52 50.8 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "78874a32-0c42-53b4-b41d-eeb25d9a562f"))
+		(pin "2" (uuid "2d014c49-607a-5614-9331-bd2c0b2419db"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "C11") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:+3V3")
+		(at 96.52 44.45 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "57abf38e-1473-5241-8521-43d813491050")
+		(property "Reference" "#PWR044"
+			(at 96.52 44.45 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+3V3"
+			(at 96.52 40.386 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 96.52 44.45 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 96.52 44.45 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 96.52 44.45 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "17dae8f2-a834-5a29-bbc4-832c07f25afc"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR044") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:GND")
+		(at 96.52 57.15 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "9b025e19-c2df-554f-bb2c-e5f3301217a1")
+		(property "Reference" "#PWR045"
+			(at 96.52 57.15 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 96.52 61.214 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 96.52 57.15 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 96.52 57.15 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 96.52 57.15 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "8179db1f-b8d1-5ac6-88f2-b4dfc584bdd1"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR045") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:R")
+		(at 116.84 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d87cfac2-95a6-5a92-95cb-3d6b5f2f81ba")
+		(property "Reference" "R7"
+			(at 122.4915 49.53 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "4,7 k"
+			(at 122.4915 52.07 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "cansat_pcb:Resistencia_0207_de_pie"
+			(at 116.84 50.8 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 116.84 50.8 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 116.84 50.8 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "f3c85e4a-9a69-51ee-97ca-657b8b3c0d20"))
+		(pin "2" (uuid "dd58384f-69cb-5082-8a23-bfa142fba2ce"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "R7") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:+3V3")
+		(at 116.84 44.45 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "20fc1638-c979-53be-a199-008a9759aee2")
+		(property "Reference" "#PWR046"
+			(at 116.84 44.45 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+3V3"
+			(at 116.84 40.386 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 116.84 44.45 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 116.84 44.45 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 116.84 44.45 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "46428145-5636-5e25-9d1c-4aaada8e1623"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR046") (unit 1))))
+	)
+	(global_label "SDA"
+		(shape passive)
+		(at 116.84 57.15 270)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "3f42abc8-9cd5-5d2a-a39c-f5dc1d481a65")
+	)
+	(symbol
+		(lib_id "cansat:R")
+		(at 134.62 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1f0f6467-593c-5ca7-b305-01d997474649")
+		(property "Reference" "R8"
+			(at 140.2715 49.53 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "4,7 k"
+			(at 140.2715 52.07 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "cansat_pcb:Resistencia_0207_tumbada"
+			(at 134.62 50.8 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 134.62 50.8 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 134.62 50.8 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "e9bb281e-82c1-5d54-a27a-8693bfcbd76e"))
+		(pin "2" (uuid "24d72a85-afb9-5113-965f-d3d04c83f84b"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "R8") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:+3V3")
+		(at 134.62 44.45 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "5cd0cd2d-8b65-5e80-b1b3-a3ac42912518")
+		(property "Reference" "#PWR047"
+			(at 134.62 44.45 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+3V3"
+			(at 134.62 40.386 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 134.62 44.45 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 134.62 44.45 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 134.62 44.45 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "5b4cf203-d90c-5a82-9117-7487a6889e98"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR047") (unit 1))))
+	)
+	(global_label "SCL"
+		(shape passive)
+		(at 134.62 57.15 270)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "b2578b9d-74a9-5a57-86be-90e26fbd0c1e")
+	)
+	(text "SDO a masa: direccion 0x76"
+		(exclude_from_sim no)
+		(at 43.18 66.04 0)
+		(effects (font (size 1.3 1.3) (color 90 90 90 1)) (justify left top))
+		(uuid "96bc29e5-f998-5c48-b2aa-11c620b8f99a")
+	)
+	(text "GPS"
+		(exclude_from_sim no)
+		(at 15.24 81.28 0)
+		(effects (font (size 2.0 2.0) (bold yes)) (justify left top))
+		(uuid "59133d5d-52fd-5306-9987-5e161d7250bf")
+	)
+	(symbol
+		(lib_id "cansat:GPS_BN-220")
+		(at 55.88 101.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "29cebae2-f584-565f-a189-37e6b1539c43")
+		(property "Reference" "U9"
+			(at 55.88 92.71 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "BN-220"
+			(at 55.88 110.49 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 55.88 101.6 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 55.88 101.6 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 55.88 101.6 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "3a4cf96d-2e7f-5c4d-a8e5-80f9a50810a1"))
+		(pin "2" (uuid "ed187661-32aa-5f51-a683-d55eb1d707c8"))
+		(pin "3" (uuid "4438d7e8-f968-5aab-b742-c2cb5674064f"))
+		(pin "4" (uuid "d85dfe63-70ea-529f-bd11-41cfbeb8a3d6"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "U9") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:+5V")
+		(at 33.02 97.79 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "9a6532d9-f71e-5684-b5d0-239a69b84edc")
+		(property "Reference" "#PWR048"
+			(at 33.02 97.79 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+5V"
+			(at 27.686 97.79 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 33.02 97.79 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 33.02 97.79 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 33.02 97.79 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "ce39ad50-119e-5bd2-9088-8323a1a9347e"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR048") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:GND")
+		(at 33.02 100.33 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "bda352b4-5f49-593e-8d73-deb060eced4c")
+		(property "Reference" "#PWR049"
+			(at 33.02 100.33 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 27.686 100.33 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 33.02 100.33 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 33.02 100.33 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 33.02 100.33 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "3225aa97-cbb7-5218-a182-db8cfffcb38b"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR049") (unit 1))))
+	)
+	(global_label "GPS_TX"
+		(shape passive)
+		(at 33.02 102.87 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "ed3967c9-bb06-528a-a8d3-8ae5bc57db1e")
+	)
+	(global_label "GPS_RX"
+		(shape passive)
+		(at 33.02 105.41 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "a7a8ff5c-70ef-53c5-a427-74776e5ab94c")
+	)
+	(symbol
+		(lib_id "cansat:C_Polarized")
+		(at 96.52 101.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "158f3cc1-a56c-5a1f-90a2-59bfa657eb68")
+		(property "Reference" "C13"
+			(at 105.029 100.33 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "47 uF 16 V"
+			(at 105.029 102.87 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "cansat_pcb:Electrolitico_D5.0_de_pie"
+			(at 96.52 101.6 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 96.52 101.6 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 96.52 101.6 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "c3b466ec-19dc-528b-801a-f7df3433ecf4"))
+		(pin "2" (uuid "e4e51868-2776-595f-ab06-07ffee99e1e2"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "C13") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:+5V")
+		(at 96.52 95.25 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "c2eafb1e-7cd7-5f99-8a6d-aa58dd4fbb70")
+		(property "Reference" "#PWR050"
+			(at 96.52 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+5V"
+			(at 96.52 91.186 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 96.52 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 96.52 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 96.52 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "018710c5-8331-5950-81b1-0fd97347b2cc"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR050") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:GND")
+		(at 96.52 107.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "047a5b6a-5762-55f0-9d97-4faafa739157")
+		(property "Reference" "#PWR051"
+			(at 96.52 107.95 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 96.52 112.014 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 96.52 107.95 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 96.52 107.95 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 96.52 107.95 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "9da8e941-0df9-5a64-a920-284303c6e848"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR051") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:C")
+		(at 116.84 101.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6cd471f8-3902-5afb-88b6-6904c3817fd3")
+		(property "Reference" "C14"
+			(at 123.063 100.33 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "100 nF"
+			(at 123.063 102.87 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "cansat_pcb:Ceramico_P5.08_de_pie"
+			(at 116.84 101.6 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 116.84 101.6 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 116.84 101.6 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "2e55f203-5d8e-5e96-a5a8-cbf30d9c0992"))
+		(pin "2" (uuid "81f5b578-435a-55fe-83a2-79f1bc572a2b"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "C14") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:+5V")
+		(at 116.84 95.25 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "a0565169-8423-5615-861c-680ff6b0b6c8")
+		(property "Reference" "#PWR052"
+			(at 116.84 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+5V"
+			(at 116.84 91.186 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 116.84 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 116.84 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 116.84 95.25 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "10af93c0-6e5f-58e8-a4d6-6a0df3f0a756"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR052") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:GND")
+		(at 116.84 107.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "934c061c-829a-52c8-a62c-66da4102f669")
+		(property "Reference" "#PWR053"
+			(at 116.84 107.95 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 116.84 112.014 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 116.84 107.95 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 116.84 107.95 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 116.84 107.95 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "970ab821-5fcb-5d61-899c-8e4e4b51f8b5"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR053") (unit 1))))
+	)
+	(text "INTERRUPTOR DE LA RADIO (requisito R11)"
+		(exclude_from_sim no)
+		(at 15.24 137.16 0)
+		(effects (font (size 2.0 2.0) (bold yes)) (justify left top))
+		(uuid "50e9d25d-0ee1-5c1c-8265-76291c5b1f1b")
+	)
+	(symbol
+		(lib_id "cansat:R")
+		(at 38.1 154.94 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "adac4783-720f-5bd2-b4e3-ec9ad77153e2")
+		(property "Reference" "R4"
+			(at 43.18 153.67 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "10 k"
+			(at 43.18 156.21 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "cansat_pcb:Resistencia_0207_tumbada"
+			(at 38.1 154.94 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 38.1 154.94 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 38.1 154.94 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "a6f4a847-40e5-5f26-b425-83c3fa59f0eb"))
+		(pin "2" (uuid "31242572-bd7f-5532-bc2a-e94a08fece9b"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "R4") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:+3V3")
+		(at 38.1 148.59 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "bc30b6a0-9a59-5024-9e5f-949956c4f82a")
+		(property "Reference" "#PWR054"
+			(at 38.1 148.59 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+3V3"
+			(at 38.1 144.526 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 38.1 148.59 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 38.1 148.59 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 38.1 148.59 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "1ef87b7b-9290-5c2e-887b-89766f74437e"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR054") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:SW_SPST")
+		(at 55.88 165.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7cddd3e5-f0e5-570c-b156-79f28e5aba08")
+		(property "Reference" "S2"
+			(at 55.88 160.02 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "Radio ON/OFF"
+			(at 55.88 168.91 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 55.88 165.1 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 55.88 165.1 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 55.88 165.1 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "29c0fb45-3c9f-5682-ae64-30247ea93cd2"))
+		(pin "2" (uuid "36a0e7f8-d7a9-5f3c-9000-bf1bb3f3ee0d"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "S2") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:GND")
+		(at 63.5 165.1 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "ed74be6e-fdb1-5f4a-986b-98961c9a54d1")
+		(property "Reference" "#PWR055"
+			(at 63.5 165.1 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 68.834 165.1 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 63.5 165.1 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 63.5 165.1 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 63.5 165.1 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "bec7c575-f773-5124-b0e6-345ee7410d7f"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR055") (unit 1))))
+	)
+	(global_label "RADIO_ACTIVA"
+		(shape passive)
+		(at 33.02 165.1 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "8fad6b9b-f9be-5edb-878c-dee6df55ca8b")
+	)
+	(text "Cerrado = puede emitir. Si se suelta un cable, no emite."
+		(exclude_from_sim no)
+		(at 17.78 175.26 0)
+		(effects (font (size 1.3 1.3) (color 90 90 90 1)) (justify left top))
+		(uuid "bde43f1e-1027-5d8e-86fa-df8a16e5136d")
+	)
+	(text "ZUMBADOR Y LED DE ESTADO"
+		(exclude_from_sim no)
+		(at 281.94 127 0)
+		(effects (font (size 2.0 2.0) (bold yes)) (justify left top))
+		(uuid "72fc1d4a-1f74-5a01-b7e2-e00ebc48efdf")
+	)
+	(symbol
+		(lib_id "cansat:Buzzer")
+		(at 332.74 142.24 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "64cd7483-373b-5f88-9d22-1fffa7f08c69")
+		(property "Reference" "BZ1"
+			(at 342.9 140.97 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "Activo 5 V"
+			(at 342.9 143.51 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 332.74 142.24 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 332.74 142.24 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 332.74 142.24 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "961efcaa-58ea-5ef4-b5fc-acf81f04067c"))
+		(pin "2" (uuid "ee0d3e1d-cdb5-533f-b2b6-850debaf438b"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "BZ1") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:+5V")
+		(at 322.58 137.16 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "6be71c1a-70ee-520a-85b5-5a6efee93626")
+		(property "Reference" "#PWR056"
+			(at 322.58 137.16 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+5V"
+			(at 322.58 133.096 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 322.58 137.16 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 322.58 137.16 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 322.58 137.16 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "b1a11762-42d2-585b-8d85-ab5f2756bfaa"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR056") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:BC547_CBE")
+		(at 320.04 154.94 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3d83b010-ab31-596a-8ce0-8cc25a1fa5c5")
+		(property "Reference" "Q5"
+			(at 328.93 153.67 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "BC547B"
+			(at 328.93 156.21 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "cansat_pcb:TO-92_abierto_de_pie"
+			(at 320.04 154.94 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 320.04 154.94 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 320.04 154.94 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "165479d4-334c-5b60-93da-dd07c68ca77d"))
+		(pin "2" (uuid "bebdc6b2-e23a-5d8a-aee4-0a9857c64506"))
+		(pin "3" (uuid "e6ae5bc5-bed9-5a5c-ac04-75c87e66a8fc"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "Q5") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:GND")
+		(at 322.58 162.56 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "7e2a2e42-7d6e-524e-b4bb-16493a4bd012")
+		(property "Reference" "#PWR057"
+			(at 322.58 162.56 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 322.58 166.624 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 322.58 162.56 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 322.58 162.56 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 322.58 162.56 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "d714dfae-3201-53f9-9617-58ce5ba7c4a3"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR057") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:R")
+		(at 302.26 154.94 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2c01da7b-53d2-5c00-ae7e-11fde489b972")
+		(property "Reference" "R29"
+			(at 302.26 150.876 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "4,7 k"
+			(at 302.26 159.004 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "cansat_pcb:Resistencia_0207_de_pie"
+			(at 302.26 154.94 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 302.26 154.94 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 302.26 154.94 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "807ebd83-856d-5cf7-a71e-761ef0538b0e"))
+		(pin "2" (uuid "c6155701-7d27-50cb-b15f-36b50f9473cd"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "R29") (unit 1))))
+	)
+	(global_label "ZUMBADOR"
+		(shape passive)
+		(at 295.91 154.94 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "933313f1-5820-539f-9fe5-a6f1b8c47beb")
+	)
+	(symbol
+		(lib_id "cansat:R")
+		(at 368.3 142.24 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "101d2a3b-c72b-565b-ba99-d31680db4afe")
+		(property "Reference" "R28"
+			(at 368.3 138.176 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "330"
+			(at 368.3 146.304 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "cansat_pcb:Resistencia_0207_de_pie"
+			(at 368.3 142.24 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 368.3 142.24 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 368.3 142.24 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "6ca37460-52b2-50f5-a1b4-1f13fbedda46"))
+		(pin "2" (uuid "cfed48bc-c810-5948-a404-9bb692fbb672"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "R28") (unit 1))))
+	)
+	(global_label "LED_ESTADO"
+		(shape passive)
+		(at 361.95 142.24 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "f80858a0-7911-5996-a897-c239790d9f82")
+	)
+	(symbol
+		(lib_id "cansat:LED")
+		(at 386.08 142.24 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f8b3f0d0-5bc0-5abf-ac9c-702f0e822711")
+		(property "Reference" "D10"
+			(at 386.08 138.176 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "Verde estado"
+			(at 386.08 146.304 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 386.08 142.24 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 386.08 142.24 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 386.08 142.24 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "21969333-f66e-57b7-ad29-275974743c21"))
+		(pin "2" (uuid "3c519b77-1366-50ac-8bb7-ef2b2618b875"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "D10") (unit 1))))
+	)
+	(symbol
+		(lib_id "cansat:GND")
+		(at 392.43 142.24 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "41732fec-a082-5d4d-807d-a0df73d9c644")
+		(property "Reference" "#PWR058"
+			(at 392.43 142.24 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 397.764 142.24 90)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 392.43 142.24 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 392.43 142.24 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" ""
+			(at 392.43 142.24 90)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "9b8f2c69-e618-519f-8ee0-7acaab1d1bd9"))
+		(instances (project "cansat_pcb" (path "/73c64bea-8dbf-5b18-b51c-fa96af39225d/38b0d881-dd65-544e-95f2-b955f8e77bb3" (reference "#PWR058") (unit 1))))
+	)
+	(embedded_fonts no)
+)

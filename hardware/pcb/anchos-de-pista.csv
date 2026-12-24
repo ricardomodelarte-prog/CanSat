@@ -1,0 +1,19 @@
+red;corriente_A;de_donde_sale;ancho_minimo_IPC2221_mm;ancho_elegido_mm;resistencia_de_50_mm_mohm;caida_en_50_mm_mV
+BAT_PROT;1,85;F1 sostiene 1,85 A;0,702;1,2;20,5;37,88
+BAT_FUS;1,85;F1 sostiene 1,85 A;0,702;1,2;20,5;37,88
+VBAT;1,85;F1 sostiene 1,85 A;0,702;1,2;20,5;37,88
+BAT_HV;0,5;F2 sostiene 0,5 A;0,115;0,6;41,0;20,48
+BAT_HV_F;0,5;F2 sostiene 0,5 A;0,115;0,6;41,0;20,48
+BAT_HV_L;0,5;F2 sostiene 0,5 A;0,115;0,6;41,0;20,48
+5V_ELEV;0,5;supuesto: 4 veces los 0,113 A medios, por los picos del ESP32 y la microSD;0,115;0,6;41,0;20,48
++5V;0,5;igual que 5V_ELEV;0,115;0,6;41,0;20,48
++3V3;0,3;supuesto: 0,113 A de media y picos de la microSD y la radio;0,057;0,4;61,4;18,43
++12V_HV;0,13;consumo.md: 3,7 V x 0,5 A x 0,85 / 12 V;0,018;0,5;49,1;6,39
+HV_MEDIO;0,13;consumo.md: 3,7 V x 0,5 A x 0,85 / 12 V;0,018;0,5;49,1;6,39
+HV_IN;0,13;consumo.md: 3,7 V x 0,5 A x 0,85 / 12 V;0,018;0,5;49,1;6,39
+HV_IN_F;0,13;consumo.md: 3,7 V x 0,5 A x 0,85 / 12 V;0,018;0,5;49,1;6,39
+VBIAS;0,002;3,3 V / 2 kohm;0,000;0,3;81,9;0,16
+ANILLO;0,008;chispa: 8 kV / 990 kohm;0,000;0,3;81,9;0,66
+VDIV;0,001;"8 kV / 2 Gohm = 4 uA; se pone 1 mA";0,000;0,3;81,9;0,08
+las demás;0,02;señal: 20 mA como mucho en un pin del ESP32;0,001;0,25;98,3;1,97
+GND;1,85;vuelve toda la corriente de la batería;0,70;plano en las dos caras;;

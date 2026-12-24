@@ -1,0 +1,170 @@
+(footprint "Ceramico_P5.08_1uF_de_pie"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Taladro 0.8 mm, corona 1.6 mm. cerámico de paso 5,08: 0,5 mm.")
+	(property "Reference" ""
+		(at 2.54 -2.15 0)
+		(layer "F.SilkS")
+		(uuid "8d0f2cac-52e4-4b57-a268-b95f031c9437")
+		(effects
+			(font
+				(size 1 0.85)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" ""
+		(at 2.54 2.15 0)
+		(layer "F.Fab")
+		(uuid "8a54a4bc-43b0-4e0c-b95b-0f6035bbc63a")
+		(effects
+			(font
+				(size 1 0.85)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ab9193db-7e22-41e6-bf94-9e55f3dfc65a")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "db5daa98-6ec3-47e8-8ca4-ae8bca46642a")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.83 -1.13)
+		(end 5.91 -1.13)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "1147723e-1fb2-4af5-84eb-ab489b7fe0a1")
+	)
+	(fp_line
+		(start -0.83 -0.728222)
+		(end -0.83 -1.13)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "4e27d61c-04a5-4e56-b6fb-c3f6c92f4445")
+	)
+	(fp_line
+		(start -0.83 1.13)
+		(end -0.83 0.728222)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "889f30f8-19e7-4f37-9fff-5dca012aefad")
+	)
+	(fp_line
+		(start 5.91 -1.13)
+		(end 5.91 -0.728222)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "47076f3b-222a-43d3-b160-386dcb0794a1")
+	)
+	(fp_line
+		(start 5.91 0.728222)
+		(end 5.91 1.13)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "0612c16f-fd6d-4a53-b7ba-572bf90428eb")
+	)
+	(fp_line
+		(start 5.91 1.13)
+		(end -0.83 1.13)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "02b2f537-21b9-46ad-9276-c4311468fd75")
+	)
+	(fp_line
+		(start -0.95 -1.25)
+		(end 6.03 -1.25)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "d0c89f18-b3dc-4e8f-a8d8-82794e63bd8d")
+	)
+	(fp_line
+		(start -0.95 1.25)
+		(end -0.95 -1.25)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "5ac70e31-67f1-45d4-a4be-0bf0d9afb7ed")
+	)
+	(fp_line
+		(start 6.03 -1.25)
+		(end 6.03 1.25)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "a336ab23-cfe9-4c53-9ee2-961e576e1ff5")
+	)
+	(fp_line
+		(start 6.03 1.25)
+		(end -0.95 1.25)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "427e8f01-3e3c-4e60-b269-38c75544651c")
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "75c832ff-66bf-426d-b109-96bd214896ee")
+	)
+	(pad "2" thru_hole circle
+		(at 5.08 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "8dcd385c-3529-40ef-bd41-6a9856270675")
+	)
+	(embedded_fonts no)
+)

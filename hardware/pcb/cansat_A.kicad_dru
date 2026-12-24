@@ -1,0 +1,10 @@
+(version 1)
+(rule "ANILLO: viene de la zona de alta tension"
+  (condition "A.NetName == 'ANILLO'")
+  (constraint clearance (min 0.6mm)))
+(rule "VDIV: viene de la zona de alta tension"
+  (condition "A.NetName == 'VDIV'")
+  (constraint clearance (min 0.25mm)))
+(rule "corona de las patillas"
+  (condition "A.Type == 'Pad'")
+  (constraint annular_width (min 0.25mm)))

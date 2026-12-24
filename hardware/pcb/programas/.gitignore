@@ -1,0 +1,4 @@
+# Archivos intermedios: los rehace hacer_pcb.py. Se guardan las pistas para poder repetir la placa exacta sin volver a trazarla.
+salida/*
+!salida/pistas-A.json
+!salida/pistas-B.json

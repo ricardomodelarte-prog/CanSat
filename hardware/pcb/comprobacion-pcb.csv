@@ -1,0 +1,37 @@
+comprobacion;placa;resultado;limite;bien
+patillas y cables comparados con el circuito v4;A;97;;sí
+diferencias de conexión con el circuito v4;A;0;0;sí
+nombres de red distintos de los del circuito;A;0;0;sí
+redes de potencia que pasan por una pista más fina que su cuello;A;0;0;sí
+corona mínima de las patillas, mm;A;0,35;0,25;sí
+cobres dentro de la zona de la antena del ESP32;A;0;0;sí
+cobres dentro de la zona de la antena de la Ra-02;A;0;0;sí
+separación mínima entre la serigrafía y las coronas, mm;A;0,16;0,15;sí
+plano de masa en la cara de componentes, % de la placa;A;49;;sí
+plano de masa en la cara de soldadura, % de la placa;A;70;;sí
+vías;A;90;;sí
+taladros en el zip de fabricación;A;187;187;sí
+archivos en el zip de fabricación;A;10;9;sí
+errores y avisos del DRC de KiCad;A;0;0;sí
+redes sin unir según KiCad;A;0;0;sí
+patillas y cables comparados con el circuito v4;B;155;;sí
+diferencias de conexión con el circuito v4;B;0;0;sí
+nombres de red distintos de los del circuito;B;0;0;sí
+redes de potencia que pasan por una pista más fina que su cuello;B;0;0;sí
+corona mínima de las patillas, mm;B;0,275;0,25;sí
+separación de la red ANILLO con cualquier otra, mm;B;0,6;0,6;sí
+separación de la red VDIV con cualquier otra, mm;B;0,25;0,25;sí
+separación mínima entre la serigrafía y las coronas, mm;B;0,159;0,15;sí
+plano de masa en la cara de componentes, % de la placa;B;45;;sí
+plano de masa en la cara de soldadura, % de la placa;B;74;;sí
+vías;B;63;;sí
+taladros en el zip de fabricación;B;218;218;sí
+archivos en el zip de fabricación;B;10;9;sí
+errores y avisos del DRC de KiCad;B;0;0;sí
+redes sin unir según KiCad;B;0;0;sí
+condensador más lejos de la patilla que alimenta, mm;A y B;14,2;15;sí
+sabotaje detectado: Se borra el tramo más largo de la pista VBAT;B;1;más de 0;sí
+sabotaje detectado: Falta una vía de HV_ARMAR;B;1;más de 0;sí
+sabotaje detectado: Pista de más entre las patillas 1 y 2 de U2;B;1;más de 0;sí
+sabotaje detectado: Q1 con la puerta y la fuente cambiadas en su huella;B;4;más de 0;sí
+sabotaje detectado: Sin el plano de masa;B;1;más de 0;sí
