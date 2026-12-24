@@ -57,7 +57,7 @@ PROPIOS = [
     modulo("GPS_BN-220", [("1", "VCC", PI), ("2", "GND", PI), ("3", "TX", O), ("4", "RX", I)], []),
     modulo("Proteccion_1S", [("1", "B+", P), None, None, ("2", "B-", P)], [("3", "P+", P), None, None, ("4", "P-", P)], ancho=14),
     modulo("Elevador_5V_U3V16F5", [("1", "VIN", PI), None, ("2", "GND", PI)], [("3", "VOUT", PO)], ancho=14),
-    modulo("Elevador_12V_MT3608", [("1", "VIN+", PI), None, ("2", "VIN-", PI)], [("3", "VOUT+", PO), None, ("4", "VOUT-", P)], ancho=14),
+    modulo("Elevador_12V_U3V16F12", [("1", "VIN", PI), None, ("2", "GND", PI)], [("3", "VOUT", PO)], ancho=14),
     modulo("Ionizador_12V", [("1", "+12V", PI), None, ("2", "GND", PI)], [("3", "-HV", P)], ancho=16),
     modulo("Propulsor_EHD", [("1", "HILO", P)], [("2", "ANILLO", P)], ancho=16, ref="X"),
     modulo("Tapon_de_armado", [("1", "BAT", P)], [("2", "GEN", P)], ancho=12, ref="J"),
@@ -139,7 +139,7 @@ def hoja_alimentacion(pr):
     h.w("FB1.2", (94, y))
     par(h, "C15", CP, "100 uF 16 V", 94, y + 8, "BAT_HV_L*", "GND")
     h.w((94, y), sup(h, "C15"))
-    h.c("U3", "cansat:Elevador_12V_MT3608", "MT3608 a 12,0 V", 120, y + 2, redes={"1": "BAT_HV_L*", "2": "GND", "3": "+12V_HV*", "4": "GND"}, largo=2)
+    h.c("U3", "cansat:Elevador_12V_U3V16F12", "U3V16F12", 120, y + 2, redes={"1": "BAT_HV_L*", "2": "GND", "3": "+12V_HV*"}, largo=2)
     h.w((94, y), "U3.1")
     h.flag((104, y))
     h.w("U3.3", (138, y))
@@ -152,7 +152,7 @@ def hoja_alimentacion(pr):
     h.w((170, y), (178, y))
     h.e("+12V_HV", (178, y), 1, 0)
     h.t("D2 luce siempre que el tapon esta puesto, aunque el programa falle.", 58, y + 24, 1.3, color=GRIS)
-    h.t("Ajustar U3 a 12,0 V con el generador desconectado y fijar el tornillo con barniz.", 100, y + 30, 1.3, color=GRIS)
+    h.t("U3 da 12 V fijos: no tiene tornillo de ajuste.", 100, y + 30, 1.3, color=GRIS)
 
     h.t("VIGILANCIA", 32, 122, 2.0, True)
     for x, r1, r2, c, entrada, sal, v in ((22, "R1", "R2", "C5", "VBAT", "BAT_MED", "Bateria / 2"), (80, "R5", "R6", "C6", "BAT_HV", "TAPON_MED", "Tapon puesto / 2")):
@@ -239,7 +239,7 @@ def hoja_mando(pr):
               (86, "Q2", "R13", "R19", "Q4", "R14", "R15", "HV_DISPARO", "HV_MEDIO", "HV_IN")]
     for y, q, rgs, rg, qn, rb, rpd, orden, entra, sale in piezas:
         g, col, base = f"{q}_G", f"{qn}_C", f"{qn}_B"
-        h.c(q, "Transistor_FET:IRF9540N", "IRF9540N", x, y, 180, redes={"1": g + "*", "2": sale + "*", "3": entra + "*"}, pos_ref=(-12, -1), pos_val=(-12, 1))
+        h.c(q, "Transistor_FET:IRF9540N", "IRFU9024N", x, y, 180, redes={"1": g + "*", "2": sale + "*", "3": entra + "*"}, pos_ref=(-12, -1), pos_val=(-12, 1))
         h.c(rgs, R, "10 k", x + 14, y - 5, redes={"1": entra + "*", "2": g + "*"})
         s = h.pin[f"{q}.3"]
         h.w((x - 2, y - 14) if q == "Q1" else (x - 2, y - 8), s[:2])

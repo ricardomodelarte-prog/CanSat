@@ -1,7 +1,7 @@
 """Escribe el esquema de KiCad de la versión con PCB, con los cambios de la v4 y la huella de cada pieza, y lo comprueba.
 
 No copia ni toca tools/esquemas.py: lo lee, le cambia las líneas de CAMBIOS y lo ejecuta para escribir en hardware/pcb/.
-Si una línea ya no está igual, se para. Las conexiones son las mismas: solo desaparece U3.4, porque el elevador nuevo tiene tres patillas.
+Si una línea ya no está igual, se para. Las conexiones son las mismas que en hardware/cansat.kicad_sch.
 
     python esquema_pcb.py       escribe ../cansat_pcb*.kicad_sch y ../comprobacion-esquema.csv
 """
@@ -21,12 +21,7 @@ import kicad   # noqa: E402
 
 CAMBIOS = [
     ('HW = RAIZ / "hardware"', 'HW = RAIZ / "hardware/pcb"'),
-    ('modulo("Elevador_12V_MT3608", [("1", "VIN+", PI), None, ("2", "VIN-", PI)], [("3", "VOUT+", PO), None, ("4", "VOUT-", P)], ancho=14)',
-     'modulo("Elevador_12V_U3V16F12", [("1", "VIN", PI), None, ("2", "GND", PI)], [("3", "VOUT", PO)], ancho=14)'),
-    ('h.c("U3", "cansat:Elevador_12V_MT3608", "MT3608 a 12,0 V", 120, y + 2, redes={"1": "BAT_HV_L*", "2": "GND", "3": "+12V_HV*", "4": "GND"}, largo=2)',
-     'h.c("U3", "cansat:Elevador_12V_U3V16F12", "U3V16F12", 120, y + 2, redes={"1": "BAT_HV_L*", "2": "GND", "3": "+12V_HV*"}, largo=2)'),
-    ('"Ajustar U3 a 12,0 V con el generador desconectado y fijar el tornillo con barniz."', '"U3 da 12 V fijos: no tiene tornillo de ajuste. W50 y W51 unen las dos varillas de acero a GND."'),
-    ('"Transistor_FET:IRF9540N", "IRF9540N"', '"Transistor_FET:IRF9540N", "IRFU9024N"'),
+    ('"U3 da 12 V fijos: no tiene tornillo de ajuste."', '"U3 da 12 V fijos: no tiene tornillo de ajuste. W50 y W51 unen las dos varillas de acero a GND."'),
     ('Proyecto("cansat", "CanSat con propulsor ionico"', 'Proyecto("cansat_pcb", "CanSat con propulsor ionico, version con PCB"'),
     ('r = Hoja(pr, "cansat", "CanSat con propulsor ionico: indice")', 'r = Hoja(pr, "cansat_pcb", "CanSat con propulsor ionico, version con PCB: indice")'),
     ('"CANSAT CON PROPULSOR IONICO (EHD)"', '"CANSAT CON PROPULSOR IONICO (EHD), VERSION CON PCB"'),

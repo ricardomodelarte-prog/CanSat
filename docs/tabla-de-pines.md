@@ -65,7 +65,7 @@ Cada fila es un mismo punto eléctrico. `R1.2` significa patilla 2 de R1.
 | `BAT_PROT` | F1.1, U1.3 |
 | `BZ_B` | Q5.2, R29.2 |
 | `BZ_C` | BZ1.2, Q5.1 |
-| `GND` | C1.2, C2.2, C3.2, C4.2, C5.2, C6.2, C7.2, C8.2, C9.2, C10.2, C11.2, C12.2, C13.2, C14.2, C15.2, C16.2, C17.2, C18.2, C19.2, C20.2, C24.2, D2.1, D3.1, D4.2, D7.2, D9.2, D10.1, Q3.3, Q4.3, Q5.3, R2.2, R6.2, R12.2, R15.2, R17.2, R22.2, R24.2, S2.2, U1.4, U2.2, U3.2, U3.4, U4.14, U4.29, U5.2, U6.2, U6.6, U7.2, U7.5, U8.2, U9.2, U10.2 |
+| `GND` | C1.2, C2.2, C3.2, C4.2, C5.2, C6.2, C7.2, C8.2, C9.2, C10.2, C11.2, C12.2, C13.2, C14.2, C15.2, C16.2, C17.2, C18.2, C19.2, C20.2, C24.2, D2.1, D3.1, D4.2, D7.2, D9.2, D10.1, Q3.3, Q4.3, Q5.3, R2.2, R6.2, R12.2, R15.2, R17.2, R22.2, R24.2, S2.2, U1.4, U2.2, U3.2, U4.14, U4.29, U5.2, U6.2, U6.6, U7.2, U7.5, U8.2, U9.2, U10.2 |
 | `GPS_RX` | U4.24, U9.4 |
 | `GPS_TX` | U4.25, U9.3 |
 | `HILO` | R30.1, R35.2, X1.1 |
@@ -154,8 +154,8 @@ Cada fila es un mismo punto eléctrico. `R1.2` significa patilla 2 de R1.
 | FB1 | Ferrita |
 | FB2 | Ferrita |
 | J1 | Tapon de armado |
-| Q1 | IRF9540N |
-| Q2 | IRF9540N |
+| Q1 | IRFU9024N |
+| Q2 | IRFU9024N |
 | Q3 | BC547B |
 | Q4 | BC547B |
 | Q5 | BC547B |
@@ -197,7 +197,7 @@ Cada fila es un mismo punto eléctrico. `R1.2` significa patilla 2 de R1.
 | S2 | Radio ON/OFF |
 | U1 | Proteccion 1S 3 A |
 | U2 | U3V16F5 |
-| U3 | MT3608 a 12,0 V |
+| U3 | U3V16F12 |
 | U4 | ESP32 DevKit 30 pines |
 | U5 | Ra-02 (SX1278) |
 | U6 | GY-BME280 3,3 V |

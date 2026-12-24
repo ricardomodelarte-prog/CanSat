@@ -1746,8 +1746,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "2d5457fc-30de-5301-8087-8d4799e3c075")
-		(property "Reference" "#PWR070"
+		(uuid "7bff35ba-48cb-5df0-98f8-90631f8fbf83")
+		(property "Reference" "#PWR069"
 			(at 29.21 62.23 90)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -1771,8 +1771,8 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(pin "1" (uuid "728b4173-0d33-5ea5-a251-51036d07ee1f"))
-		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR070") (unit 1))))
+		(pin "1" (uuid "cc83d770-e64a-59b3-a295-b4f69148a10c"))
+		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR069") (unit 1))))
 	)
 	(symbol
 		(lib_id "cansat:R")
@@ -2058,8 +2058,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "e013deae-1f79-5aa2-b298-3286da6ede72")
-		(property "Reference" "#PWR071"
+		(uuid "2d5457fc-30de-5301-8087-8d4799e3c075")
+		(property "Reference" "#PWR070"
 			(at 205.74 74.93 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -2083,8 +2083,8 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(pin "1" (uuid "bb90736e-1eda-5f45-8990-cfc16393d6a8"))
-		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR071") (unit 1))))
+		(pin "1" (uuid "728b4173-0d33-5ea5-a251-51036d07ee1f"))
+		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR070") (unit 1))))
 	)
 	(symbol
 		(lib_id "cansat:R")
@@ -2370,8 +2370,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "85d235b4-2fe8-5e7b-9e4c-5dd36ff3cc90")
-		(property "Reference" "#PWR072"
+		(uuid "e013deae-1f79-5aa2-b298-3286da6ede72")
+		(property "Reference" "#PWR071"
 			(at 231.14 104.14 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -2395,8 +2395,8 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(pin "1" (uuid "e409ea64-5f0d-5a48-986a-0c2798c4a548"))
-		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR072") (unit 1))))
+		(pin "1" (uuid "bb90736e-1eda-5f45-8990-cfc16393d6a8"))
+		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR071") (unit 1))))
 	)
 	(symbol
 		(lib_id "cansat:D")
@@ -2442,8 +2442,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "5fab6398-54f0-56b3-ac61-d298cba0e118")
-		(property "Reference" "#PWR073"
+		(uuid "85d235b4-2fe8-5e7b-9e4c-5dd36ff3cc90")
+		(property "Reference" "#PWR072"
 			(at 231.14 133.35 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -2467,8 +2467,8 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(pin "1" (uuid "6543c84e-ae89-54e4-9f8e-b61d100e2561"))
-		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR073") (unit 1))))
+		(pin "1" (uuid "e409ea64-5f0d-5a48-986a-0c2798c4a548"))
+		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR072") (unit 1))))
 	)
 	(symbol
 		(lib_id "cansat:C")
@@ -2652,8 +2652,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "a5b55d15-2d6e-5d5e-bd66-0a224ff04d0a")
-		(property "Reference" "#PWR074"
+		(uuid "5fab6398-54f0-56b3-ac61-d298cba0e118")
+		(property "Reference" "#PWR073"
 			(at 43.18 163.83 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -2677,8 +2677,8 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(pin "1" (uuid "270ba2e6-00a4-5d82-8325-9a1650ee26bf"))
-		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR074") (unit 1))))
+		(pin "1" (uuid "6543c84e-ae89-54e4-9f8e-b61d100e2561"))
+		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR073") (unit 1))))
 	)
 	(symbol
 		(lib_id "cansat:R")
@@ -2724,8 +2724,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "627022cb-6bd4-5c3b-8e14-2f5381aff864")
-		(property "Reference" "#PWR075"
+		(uuid "a5b55d15-2d6e-5d5e-bd66-0a224ff04d0a")
+		(property "Reference" "#PWR074"
 			(at 43.18 194.31 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -2749,8 +2749,8 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(pin "1" (uuid "bcdecfe6-30a4-587a-a1c0-39c9f2f39fb1"))
-		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR075") (unit 1))))
+		(pin "1" (uuid "270ba2e6-00a4-5d82-8325-9a1650ee26bf"))
+		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR074") (unit 1))))
 	)
 	(symbol
 		(lib_id "cansat:C_Polarized")
@@ -2796,8 +2796,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "70bfead1-a0b3-525a-9c68-3f33488541ee")
-		(property "Reference" "#PWR076"
+		(uuid "627022cb-6bd4-5c3b-8e14-2f5381aff864")
+		(property "Reference" "#PWR075"
 			(at 63.5 194.31 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -2821,8 +2821,8 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(pin "1" (uuid "6b8a55bd-f323-536e-ab62-d2dddab78be8"))
-		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR076") (unit 1))))
+		(pin "1" (uuid "bcdecfe6-30a4-587a-a1c0-39c9f2f39fb1"))
+		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR075") (unit 1))))
 	)
 	(symbol
 		(lib_id "cansat:C")
@@ -2868,8 +2868,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "4f9ac35d-4ee4-5acb-8652-8eb5e194ba32")
-		(property "Reference" "#PWR077"
+		(uuid "70bfead1-a0b3-525a-9c68-3f33488541ee")
+		(property "Reference" "#PWR076"
 			(at 86.36 194.31 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -2893,8 +2893,8 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(pin "1" (uuid "90087b0f-e8cd-50c9-adef-3d12d013ee6c"))
-		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR077") (unit 1))))
+		(pin "1" (uuid "6b8a55bd-f323-536e-ab62-d2dddab78be8"))
+		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR076") (unit 1))))
 	)
 	(global_label "VBIAS"
 		(shape passive)
@@ -2960,8 +2960,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "60879078-2af9-55be-9e83-dfb73a1f2fa2")
-		(property "Reference" "#PWR078"
+		(uuid "4f9ac35d-4ee4-5acb-8652-8eb5e194ba32")
+		(property "Reference" "#PWR077"
 			(at 218.44 171.45 90)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -2985,8 +2985,8 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(pin "1" (uuid "5b3938d2-e8fe-5db0-a94a-be95f371d604"))
-		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR078") (unit 1))))
+		(pin "1" (uuid "90087b0f-e8cd-50c9-adef-3d12d013ee6c"))
+		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR077") (unit 1))))
 	)
 	(symbol
 		(lib_id "cansat:GND")
@@ -2996,8 +2996,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "64a07935-eb9f-532d-ab0d-9727e8dcfab1")
-		(property "Reference" "#PWR079"
+		(uuid "60879078-2af9-55be-9e83-dfb73a1f2fa2")
+		(property "Reference" "#PWR078"
 			(at 218.44 173.99 90)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -3021,8 +3021,8 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(pin "1" (uuid "b3f1b76b-8e3e-52e3-b684-cbd7d16639ac"))
-		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR079") (unit 1))))
+		(pin "1" (uuid "5b3938d2-e8fe-5db0-a94a-be95f371d604"))
+		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR078") (unit 1))))
 	)
 	(global_label "SCL"
 		(shape passive)
@@ -3044,8 +3044,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "d9e479a2-c437-5be9-9fcd-bc777f13626d")
-		(property "Reference" "#PWR080"
+		(uuid "64a07935-eb9f-532d-ab0d-9727e8dcfab1")
+		(property "Reference" "#PWR079"
 			(at 218.44 181.61 90)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -3069,8 +3069,8 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(pin "1" (uuid "eaf94d65-7a1d-5333-8ba9-4d75a0886c33"))
-		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR080") (unit 1))))
+		(pin "1" (uuid "b3f1b76b-8e3e-52e3-b684-cbd7d16639ac"))
+		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR079") (unit 1))))
 	)
 	(no_connect (at 226.06 184.15) (uuid "d327cf36-d7e3-5ca0-8a85-0a1ab3886129"))
 	(global_label "AIN0"
@@ -3141,8 +3141,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "42225d61-17cf-5e04-bc2f-67a9aa3d161c")
-		(property "Reference" "#PWR081"
+		(uuid "d9e479a2-c437-5be9-9fcd-bc777f13626d")
+		(property "Reference" "#PWR080"
 			(at 304.8 171.45 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -3166,8 +3166,8 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(pin "1" (uuid "74f75b3e-c872-5603-b8d8-119ea2d34dc3"))
-		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR081") (unit 1))))
+		(pin "1" (uuid "eaf94d65-7a1d-5333-8ba9-4d75a0886c33"))
+		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR080") (unit 1))))
 	)
 	(symbol
 		(lib_id "cansat:GND")
@@ -3177,8 +3177,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "eff217aa-0e27-503c-aa5d-de611204a176")
-		(property "Reference" "#PWR082"
+		(uuid "42225d61-17cf-5e04-bc2f-67a9aa3d161c")
+		(property "Reference" "#PWR081"
 			(at 304.8 184.15 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -3202,8 +3202,8 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(pin "1" (uuid "b959a201-ca9c-5e50-8677-fce4a46779cb"))
-		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR082") (unit 1))))
+		(pin "1" (uuid "74f75b3e-c872-5603-b8d8-119ea2d34dc3"))
+		(instances (project "cansat" (path "/619b5d29-eb7a-556e-b9d0-f8b79f442779/cab26f10-79b7-556a-9c06-a705bf74b235" (reference "#PWR081") (unit 1))))
 	)
 	(embedded_fonts no)
 )
