@@ -99,7 +99,7 @@ Ejemplo (calc.): si *p*0 \= 1.013 hPa y *p* \= 954 hPa, *h* ≈ 500 m. La veloci
 
 **Hipótesis.** En aire menos denso hay menos choques y *μ* aumenta. Por tanto, *T*/*I* debe bajar **en la misma proporción que la densidad**. Calculamos la densidad del aire seco con *ρ* \= *p* / (287 · *T*aire), con *p* en Pa y la temperatura en K.
 
-**Dónde se comprueba.** En vuelo el empuje sería unas 1.700 veces menor que el peso y no se puede medir. Por eso el experimento tiene dos partes:
+**Dónde se comprueba.** En vuelo el empuje sería unas 1.800 veces menor que el peso y no se puede medir. Por eso el experimento tiene dos partes:
 
 |  | En vuelo | En tierra, en campana de vacío |
 | :---- | :---- | :---- |
