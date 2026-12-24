@@ -61,7 +61,7 @@ D = [
          p=[("=", "Cabe, pero muy justo. El límite es sesenta y seis milímetros de ancho y ciento quince de alto."),
             ("=", "Abajo va el propulsor, dentro de un conducto para que el viento de la caída le moleste menos. Encima va la electrónica: la batería de pie, la caja de alta tensión y dos placas de circuitos."),
             ("x", "La radio va en una placa y el convertidor de doce voltios en la otra, para que no le meta ruido."),
-            ("x", "En masa también vamos justos: calculamos entre trescientos trece y trescientos veintisiete gramos. El máximo son trescientos cincuenta.")],
+            ("x", "En masa también vamos justos: calculamos unos trescientos veintidós gramos, y cambiará cuando pesemos. El máximo son trescientos cincuenta.")],
          f=None),
     dict(t="El problema: las placas no cabían", q="Ricardo",
          ve="El CanSat por fuera, con piezas que atraviesan la pared. A la derecha, 57 mm frente a 55 mm.",
@@ -69,28 +69,28 @@ D = [
          p=[("=", "Y aquí viene nuestro mayor problema: las placas no cabían."),
             ("=", "Medían cincuenta y siete milímetros y en su sitio solo hay cincuenta y cinco. Probamos a acercarlas al centro. Entonces chocaban con la caja de alta tensión."),
             ("x", "Lo que veis atravesando la pared no es un fallo del dibujo. Es que no cabía. Lo vimos en el modelo, antes de imprimir y de soldar."),
-            ("=", "Así que cambiamos de idea: placas más estrechas y las piezas recolocadas."),
-            ("x", [(SI, "Con las piezas reales, la nueva colocación cabe. Las placas miden [PENDIENTE: ancho final] milímetros."),
+            ("=", "Así que cambiamos de idea: dos placas de circuito hechas a medida, de cincuenta coma ocho milímetros."),
+            ("x", [(SI, "Con las piezas reales, la nueva colocación cabe."),
                    (NO, "Con las piezas reales aún choca [PENDIENTE: qué pieza], y lo hemos arreglado con [PENDIENTE: qué cambio]."),
-                   (AUN, "Tenemos una propuesta sin choques en el modelo. Falta medir las piezas reales.")])],
+                   (AUN, "En el modelo ya no choca nada. Falta fabricar las placas y medir las piezas reales.")])],
          f="Jorge se encarga de que llegue entero al suelo."),
     dict(t="El paracaídas: que baje a 9 m/s", q="Jorge",
          ve="Un paracaídas con dos flechas iguales: el freno del aire y el peso.",
          s="Las dos flechas, una con cada mano. Después, el diámetro.",
          p=[("=", "Cuanto más rápido cae, más lo frena el aire. Llega un momento en que el freno iguala al peso, y la velocidad ya no cambia."),
-            ("=", "Queremos que sea de unos nueve metros por segundo. Nos sale un paracaídas de unos treinta y cuatro centímetros."),
+            ("=", "Queremos que sea de unos nueve metros por segundo. Nos sale un paracaídas de treinta y dos coma seis centímetros, ya cosido."),
             ("x", "¿Por qué nueve? Porque las bases recomiendan entre ocho y doce."),
             ("x", "En la cuenta hay un número supuesto: cuánto frena esa tela. Por eso planeamos diez caídas grabadas en vídeo."),
             ("x", [(SI, "En las pruebas bajó a [PENDIENTE: velocidad] metros por segundo. Está en el margen, así que el cálculo servía."),
                    (NO, "En las pruebas bajó a [PENDIENTE: velocidad] metros por segundo, fuera del margen. El supuesto no era bueno y corregimos el tamaño."),
                    (AUN, "Esas caídas aún no están hechas, así que los nueve metros por segundo son un cálculo.")])],
          f=None),
-    dict(t="El punto débil es la tapa", q="Jorge",
-         ve="Barras: cuánto aguanta la tapa hoy, con el refuerzo y nuestro objetivo.",
-         s="La barra naranja de 1,5 y después la de 3,3.",
+    dict(t="El punto débil era la tapa", q="Jorge",
+         ve="Barras: cuánto aguantaba la tapa, cuánto aguantan las varillas y nuestro objetivo.",
+         s="La barra naranja de 1,5 y después la de 5,4.",
          p=[("=", "La unión del paracaídas tiene que aguantar cincuenta newtons, como colgarle cinco kilos."),
-            ("=", "Calculamos pieza por pieza y el punto débil es la tapa de arriba: se dobla junto al enganche. Aguanta una vez y media lo que le pedimos. Nosotros queremos cuatro."),
-            ("x", "Proponemos un nervio, como una viga pequeña encima de la tapa. Así subimos a tres coma tres. Aún falta, y también hay que alargar las pestañas."),
+            ("=", "Calculamos pieza por pieza y el punto débil era la tapa de arriba: se doblaba junto al enganche. Solo aguantaba una vez y media lo que le pedimos, y queríamos cuatro."),
+            ("x", "Por eso el tirón ya no pasa por el plástico: va a dos tuercas de ojo y a dos varillas de acero. El cálculo da cinco coma cuatro."),
             ("x", [(SI, "Después colgamos cinco coma un kilos durante un minuto, tres veces, y aguantó."),
                    (NO, "Colgamos cinco coma un kilos y se rompió por [PENDIENTE: dónde]. Reforzamos esa zona y repetimos la prueba."),
                    (AUN, "Falta la prueba de verdad: colgarle cinco coma un kilos.")])],
@@ -120,10 +120,10 @@ D = [
                    (NO, "En la campana, la densidad bajó un [PENDIENTE: dato] por ciento y el empuje por corriente cambió un [PENDIENTE: dato]. Los puntos no siguen la recta, ni contando el error. Nuestra hipótesis no se cumple. Pensamos que puede ser por [PENDIENTE: causa]."),
                    (AUN, "Este ensayo aún no está hecho. Si los puntos siguen la recta, la hipótesis aguanta. Si no, la descartamos y buscamos por qué. Lo decidimos antes de medir, para no hacernos trampas.")])],
          f="Pablo, ¿y cuánto cuesta responder a esto?"),
-    dict(t="Lo que vuela cuesta 332,48 €", q="Pablo",
+    dict(t="Lo que vuela cuesta 392,39 €", q="Pablo",
          ve="El precio y una barra hasta el límite de 500 €.",
          s="La parte naranja de la barra y el hueco que queda hasta 500.",
-         p=[("=", "Lo que vuela cuesta trescientos treinta y dos euros con cuarenta y ocho. El límite son quinientos."),
+         p=[("=", "Lo que vuela cuesta trescientos noventa y dos euros con treinta y nueve. El límite son quinientos."),
             ("x", "En el primer informe pusimos ciento cincuenta y cinco. Nos quedamos cortos: faltaban piezas, y muchas se venden en paquetes. Usamos un puñado de tornillos y la caja trae doscientos ochenta."),
             ("x", "Lo más caro ni siquiera vuela. Es la balanza para medir el empuje: trescientos noventa euros. Así que lo primero es pedirla prestada."),
             ("x", "Para organizarnos, cada tarea tiene un responsable y una forma clara de saber si está terminada."),
@@ -200,7 +200,7 @@ def md():
     a = L.append
     pt, pc = por_persona(), por_persona(True)
     a("# CanSat: guion de la presentación\n")
-    a("Equipo Newton_CanSat · IES Isaac Newton (Madrid) · CanSat Spain 2026-2027 · Borrador del 23 de diciembre de 2026\n")
+    a("Equipo Newton_CanSat · IES Isaac Newton (Madrid) · CanSat Spain 2026-2027 · Borrador del 24 de diciembre de 2026\n")
     a(f"> **Esto es un borrador hecho con ayuda de una IA.** Cada uno tiene que pasar su parte a sus palabras: el jurado valora que lo hayáis hecho y lo entendáis vosotros. Si una frase cuenta algo que no habéis hecho, cambiadla. Va con [`presentacion-cansat.pptx`]({REPO}documentos/presentacion-cansat.pptx), que lleva este guion en las notas.\n")
     a("## 1. Qué piden las bases\n")
     a(f"Leído en las [bases 2026-2027]({BASES}), apartados 5.3, 5.4, 8 y 9.\n")
@@ -266,16 +266,16 @@ def md():
     a("| ¿Quién ha hecho qué y qué ayuda habéis tenido? | Pablo empieza; cada uno dice lo suyo | Jaime | COM-14 |\n")
     a("En la última, decid también que habéis usado herramientas de IA y para qué. [PENDIENTE: qué ha hecho cada uno y para qué se ha usado la IA; los seis; con el diario de trabajo]\n")
     a("## 7. De dónde sale cada número\n")
-    a("Hoy (23-12-2026) no hay nada medido.\n")
+    a("Hoy (24-12-2026) no hay nada medido. La masa es calculada y cambiará al pesar.\n")
     a("| Dato | Valor | Tipo | Fuente |\n|---|---|---|---|")
     f = lambda t, r: f"[{t}]({REPO}{r})"
-    a(f"| Velocidad y paracaídas | 9 m/s; 34 cm (con 350 g y Cd = 0,8) | Calculado; Cd supuesto | {f('CDR, 3.8', 'documentos/borrador-cdr.md')} |")
+    a(f"| Velocidad y paracaídas | 9 m/s; 34 cm (con 350 g y Cd = 0,8). El patrón, para 325 g: 32,6 cm acabado | Calculado; Cd supuesto | {f('CDR, 3.8', 'documentos/borrador-cdr.md')} |")
     a(f"| Empuje | 1,2-1,8 mN, según se suponga una corriente de 20 o 30 µA | Calculado | {f('CDR, 2.2', 'documentos/borrador-cdr.md')} y simulacro, COM-03 |")
     a(f"| Bajada de densidad | 1 % (100 m), 5 % (500 m), 9-10 % (1.000 m), 14-16 % (campana) | Calculado | {f('Especificación', 'docs/especificacion.md')} y CDR, 2.3 y 6.5 |")
-    a(f"| Masa | 313 g en la tabla; 325-327 g con las piezas de Onshape | Calculado | CDR, 3.3, y {f('resistencia', 'mecanica/resistencia.md')} |")
-    a(f"| Placas | 57 mm; hueco de 55,2 mm | Medida del diseño | {f('Mecánica', 'mecanica/README.md')} |")
-    a(f"| Tapa superior a 50 N | Factor 1,5; con nervio, 3,3; objetivo, 4 | Calculado | {f('Resistencia', 'mecanica/resistencia.md')} |")
-    a(f"| Coste de lo que vuela | 332,48 €, sin envíos | Precio de tienda; una parte, estimada | {f('Lista de la compra', 'hardware/lista-de-compra.md')} |\n")
+    a(f"| Masa | 322 g; 369 g si todo sale en su máximo | Calculado | CDR, 3.3, y {f('especificación', 'docs/especificacion.md')} |")
+    a(f"| Placas | Antes, 57 mm en un hueco de 55,2 mm; ahora, PCB de 50,8 mm | Medida del diseño | {f('Mecánica', 'mecanica/README.md')} y {f('PCB', 'mecanica/render/informe/solucion-pcb.md')} |")
+    a(f"| Unión a 50 N | Factor 5,4; objetivo, 4 (el tirón va a las varillas; la tapa sola daba 1,5) | Calculado | {f('Especificación', 'docs/especificacion.md')} y {f('resistencia', 'mecanica/resistencia.md')} |")
+    a(f"| Coste de lo que vuela | 392,39 €, sin envíos | Precio de tienda; una parte, estimada | {f('Lista de la compra', 'hardware/lista-de-compra.md')} |\n")
     a("**Antes de presentar, comprobad:** que hay campana de vacío y balanza, que la colocación interior ya es definitiva, y que las imágenes 3D son las del CanSat que lleváis.")
     return "\n".join(L) + "\n"
 

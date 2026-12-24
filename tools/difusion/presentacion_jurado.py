@@ -136,6 +136,16 @@ def barras(sl, x, y, w, h, cats, vals, colores, formato, maximo, tam=20):
         f = pl.series[0].points[i].format.fill
         f.solid()
         f.fore_color.rgb = rgb(c)
+    if formato == "0.0":
+        # Etiquetas escritas a mano para que los decimales salgan con coma en cualquier ordenador
+        for i, v in enumerate(vals):
+            e = pl.series[0].points[i].data_label
+            e.position = XL_LABEL_POSITION.OUTSIDE_END
+            p = e.text_frame.paragraphs[0]
+            r = p.add_run()
+            r.text = ("%.1f" % v).replace(".", ",")
+            r.font.size, r.font.bold, r.font.name = Pt(28), True, S.FUENTE
+            r.font.color.rgb = rgb(S.TEXTO)
 
 
 def paracaidas(sl, x, y, k=1.0):
@@ -189,7 +199,7 @@ texto(sl, 8.8, 5.2, 4.0, 1.2, "Cálculo, no resultado", 26, S.NARANJA, True)
 # 5. Dentro
 sl = nueva()
 hueco(sl, 0.8, 1.6, 9.0, 5.06, "02b-corte.png", "Corte del CanSat en 3D: propulsor abajo, batería y placas arriba. Diseño en revisión")
-for y, a, b in ((1.7, "66 × 115 mm", "tamaño máximo"), (3.2, "313-327 g", "masa calculada"), (4.7, "350 g", "masa máxima")):
+for y, a, b in ((1.7, "66 × 115 mm", "tamaño máximo"), (3.2, "322 g", "masa calculada, sin pesar"), (4.7, "350 g", "masa máxima")):
     texto(sl, 10.0, y, 2.95, 1.2, [(a, dict(size=30, bold=True, color=S.AZUL)), b], 20)
 texto(sl, 10.0, 6.15, 2.95, 0.5, "Diseño en revisión", 18, S.NARANJA, True)
 
@@ -199,8 +209,8 @@ hueco(sl, 0.8, 1.6, 6.4, 5.15, "01-exterior.png", "El CanSat por fuera, en 3D: u
 for x, a, b, col in ((7.6, "57 mm", "medía la placa", S.NARANJA), (10.3, "55 mm", "había de hueco", S.AZUL)):
     forma(sl, x, 1.75, 2.45, 2.0, S.BLANCO, S.LINEA)
     texto(sl, x + 0.05, 1.95, 2.35, 1.6, [(a, dict(size=40, bold=True, color=col)), b], 20, align=C)
-texto(sl, 7.6, 4.1, 5.2, 1.6, [("Solución: recolocar", dict(size=30, bold=True, color=S.MARINO)), "Placas más estrechas y piezas en otro sitio"], 24)
-texto(sl, 7.6, 5.85, 5.2, 0.9, "[PENDIENTE: medida final y foto del montaje]", 20, S.NARANJA, True)
+texto(sl, 7.6, 4.1, 5.2, 1.6, [("Solución: dos PCB", dict(size=30, bold=True, color=S.MARINO)), "Placas a medida de 50,8 mm. En el modelo ya no choca nada"], 24)
+texto(sl, 7.6, 5.85, 5.2, 0.9, "[PENDIENTE: medir las piezas y foto del montaje]", 20, S.NARANJA, True)
 
 # 7. Paracaidas
 sl = nueva()
@@ -209,13 +219,13 @@ f = forma(sl, 6.0, 1.8, 0.7, 2.1, S.VERDE, shape=MSO_SHAPE.UP_ARROW)
 f = forma(sl, 6.0, 4.3, 0.7, 2.1, S.AZUL, shape=MSO_SHAPE.DOWN_ARROW)
 texto(sl, 6.8, 2.3, 1.9, 1.0, "Freno del aire", 24, S.VERDE, True)
 texto(sl, 6.8, 5.1, 1.9, 0.6, "Peso", 24, S.AZUL, True)
-for y, a, b in ((1.8, "9 m/s", "velocidad buscada"), (4.35, "34 cm", "diámetro calculado")):
+for y, a, b in ((1.8, "9 m/s", "velocidad buscada"), (4.35, "32,6 cm", "paracaídas acabado (34,6 al cortar)")):
     forma(sl, 9.0, y, 3.7, 2.2, S.BLANCO, S.LINEA)
     texto(sl, 9.1, y + 0.25, 3.5, 1.8, [(a, dict(size=48, bold=True, color=S.NARANJA)), b], 22, align=C)
 
 # 8. Enganche
 sl = nueva()
-barras(sl, 0.8, 1.6, 7.6, 5.2, ["Tapa hoy", "Con un nervio", "Objetivo"], (1.5, 3.3, 4.0), [S.NARANJA, S.VERDE, "A9B4BF"], "0.0", 4.8)
+barras(sl, 0.8, 1.6, 7.6, 5.2, ["Solo la tapa", "Con varillas", "Objetivo"], (1.5, 5.4, 4.0), [S.NARANJA, S.VERDE, "A9B4BF"], "0.0", 6.2)
 texto(sl, 8.8, 1.8, 4.0, 1.5, [("50 N", dict(size=48, bold=True, color=S.AZUL)), "como colgarle 5 kg"], 24)
 texto(sl, 8.8, 3.8, 4.0, 1.3, "Cuántas veces aguanta lo que le pedimos", 24, S.MARINO, True)
 texto(sl, 8.8, 5.4, 4.0, 1.2, ["Es un cálculo", ("[PENDIENTE: ensayo con 5,1 kg]", dict(size=20))], 26, S.NARANJA, True)
@@ -247,9 +257,9 @@ for y, a, b, col in ((1.7, "Se cumple", "si los puntos siguen la recta, dentro d
 sl = nueva()
 ANCHO = 11.9
 forma(sl, 0.8, 2.2, ANCHO, 1.3, S.BLANCO, S.GRIS)
-s = forma(sl, 0.8, 2.2, ANCHO * 332.48 / 500, 1.3, S.NARANJA)
-escribir(s.text_frame, "332,48 €", 36, S.MARINO, True, C, MSO_ANCHOR.MIDDLE)
-texto(sl, 0.8 + ANCHO * 0.665, 2.2, ANCHO * 0.335, 1.3, "quedan 167,52 €", 24, S.GRIS, True, C, MSO_ANCHOR.MIDDLE)
+s = forma(sl, 0.8, 2.2, ANCHO * 392.39 / 500, 1.3, S.NARANJA)
+escribir(s.text_frame, "392,39 €", 36, S.MARINO, True, C, MSO_ANCHOR.MIDDLE)
+texto(sl, 0.8 + ANCHO * 0.785, 2.2, ANCHO * 0.215, 1.3, "quedan 107,61 €", 24, S.GRIS, True, C, MSO_ANCHOR.MIDDLE)
 texto(sl, 8.7, 3.6, 4.0, 0.5, "Límite: 500 €", 22, S.MARINO, True, DER)
 for x, a, b in ((0.8, "Balanza: 390 €", "No vuela. Primero, pedirla prestada"), (6.95, "Plan B", "Sin permiso, volar con el propulsor desconectado")):
     forma(sl, x, 4.5, 5.75, 2.1, S.BLANCO, S.LINEA)

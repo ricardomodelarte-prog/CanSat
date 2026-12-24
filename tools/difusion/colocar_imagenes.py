@@ -15,6 +15,8 @@ from pptx import Presentation
 RAIZ = Path(__file__).resolve().parents[2]
 CARPETA = RAIZ / "mecanica" / "render" / "imagenes"
 # Parte de la imagen que se usa: izquierda, arriba, derecha, abajo (de 0 a 1)
+# Imagenes que ya no salen de CARPETA: el interior es el de la version con PCB.
+OTRA_RUTA = {"02b-corte.png": RAIZ / "mecanica" / "render" / "imagenes-v4-pcb" / "02-interior-transparente.png"}
 RECORTE = {"01-exterior.png": (0.0, 0.485, 1.0, 0.955), "05-propulsor.png": (0.0, 0.0, 1.0, 1.0), "02b-corte.png": (0.0, 0.0, 1.0, 1.0)}
 
 
@@ -26,7 +28,7 @@ def colocar(prs):
                 continue
             nombre = sh.name[7:]
             try:
-                im = Image.open(CARPETA / nombre).convert("RGB")
+                im = Image.open(OTRA_RUTA.get(nombre, CARPETA / nombre)).convert("RGB")
             except (OSError, SyntaxError) as e:
                 avisos.append(f"diapositiva {n}: {nombre} no se puede usar ({type(e).__name__}); se deja como estaba")
                 continue

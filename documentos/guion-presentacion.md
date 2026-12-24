@@ -1,6 +1,6 @@
 # CanSat: guion de la presentación
 
-Equipo Newton_CanSat · IES Isaac Newton (Madrid) · CanSat Spain 2026-2027 · Borrador del 23 de diciembre de 2026
+Equipo Newton_CanSat · IES Isaac Newton (Madrid) · CanSat Spain 2026-2027 · Borrador del 24 de diciembre de 2026
 
 > **Esto es un borrador hecho con ayuda de una IA.** Cada uno tiene que pasar su parte a sus palabras: el jurado valora que lo hayáis hecho y lo entendáis vosotros. Si una frase cuenta algo que no habéis hecho, cambiadla. Va con [`presentacion-cansat.pptx`](https://github.com/ricardomodelarte-prog/CanSat/blob/master/documentos/presentacion-cansat.pptx), que lleva este guion en las notas.
 
@@ -28,22 +28,22 @@ Contamos 2,3 palabras por segundo, 4 s para cambiar de persona y 2 s para cambia
 | 2 | Una caída, dos misiones | Pablo | 44 s | 27 s |
 | 3 | Empuja el aire sin piezas móviles | Agustín | 37 s | 20 s |
 | 4 | Hipótesis: T/I baja igual que la densidad | Agustín | 41 s | 22 s |
-| 5 | Todo dentro de una lata | Ricardo | 40 s | 23 s |
-| 6 | El problema: las placas no cabían | Ricardo | 43 s | 25 s |
-| 7 | El paracaídas: que baje a 9 m/s | Jorge | 42 s | 19 s |
-| 8 | El punto débil es la tapa | Jorge | 41 s | 22 s |
+| 5 | Todo dentro de una lata | Ricardo | 41 s | 23 s |
+| 6 | El problema: las placas no cabían | Ricardo | 46 s | 27 s |
+| 7 | El paracaídas: que baje a 9 m/s | Jorge | 43 s | 20 s |
+| 8 | El punto débil era la tapa | Jorge | 43 s | 23 s |
 | 9 | El programa sabe en qué fase está | Mikel | 63 s | 18 s |
 | 10 | Resultados del vuelo | Mikel | 17 s | 17 s |
 | 11 | ¿Se cumple la hipótesis? | Agustín | 21 s | 21 s |
-| 12 | Lo que vuela cuesta 332,48 € | Pablo | 48 s | 9 s |
+| 12 | Lo que vuela cuesta 392,39 € | Pablo | 48 s | 9 s |
 | 13 | Un cálculo no es un resultado hasta que se mide | Jaime | 53 s | 13 s |
 | | Cambios de persona y de diapositiva | | 40 s | 40 s |
-| | **Total** | | **9:24** | **4:52** |
+| | **Total** | | **9:31** | **4:56** |
 
 | Persona | Jaime | Pablo | Agustín | Ricardo | Jorge | Mikel |
 |---|---:|---:|---:|---:|---:|---:|
-| Versión de 10 min | 87 s | 92 s | 99 s | 83 s | 83 s | 80 s |
-| Versión de 5 min | 29 s | 36 s | 63 s | 48 s | 41 s | 35 s |
+| Versión de 10 min | 87 s | 92 s | 99 s | 87 s | 86 s | 80 s |
+| Versión de 5 min | 29 s | 36 s | 63 s | 50 s | 43 s | 35 s |
 
 **Para quedarse en 5 minutos:** quitad todos los párrafos marcados con ✂. No se quita ninguna diapositiva y siguen hablando los seis. Es un tiempo calculado: cronometradlo en voz alta.
 
@@ -127,7 +127,7 @@ La hipótesis se comprueba en tierra, con una balanza y una campana de vacío.
 
 ### 5. Todo dentro de una lata
 
-**Ricardo · 40 s** (5 min: 23 s)
+**Ricardo · 41 s** (5 min: 23 s)
 
 *En pantalla:* El corte del CanSat en 3D, con el nombre de las piezas.
 
@@ -139,13 +139,13 @@ Abajo va el propulsor, dentro de un conducto para que el viento de la caída le 
 
 ✂ La radio va en una placa y el convertidor de doce voltios en la otra, para que no le meta ruido.
 
-✂ En masa también vamos justos: calculamos entre trescientos trece y trescientos veintisiete gramos. El máximo son trescientos cincuenta.
+✂ En masa también vamos justos: calculamos unos trescientos veintidós gramos, y cambiará cuando pesemos. El máximo son trescientos cincuenta.
 
 **Sigue Ricardo** con la diapositiva 6.
 
 ### 6. El problema: las placas no cabían
 
-**Ricardo · 43 s** (5 min: 25 s)
+**Ricardo · 46 s** (5 min: 27 s)
 
 *En pantalla:* El CanSat por fuera, con piezas que atraviesan la pared. A la derecha, 57 mm frente a 55 mm.
 
@@ -157,19 +157,19 @@ Medían cincuenta y siete milímetros y en su sitio solo hay cincuenta y cinco. 
 
 ✂ Lo que veis atravesando la pared no es un fallo del dibujo. Es que no cabía. Lo vimos en el modelo, antes de imprimir y de soldar.
 
-Así que cambiamos de idea: placas más estrechas y las piezas recolocadas.
+Así que cambiamos de idea: dos placas de circuito hechas a medida, de cincuenta coma ocho milímetros.
 
 ✂ **Elegid una versión:**
 
-- **Si sale bien:** Con las piezas reales, la nueva colocación cabe. Las placas miden [PENDIENTE: ancho final] milímetros.
+- **Si sale bien:** Con las piezas reales, la nueva colocación cabe.
 - **Si sale mal:** Con las piezas reales aún choca [PENDIENTE: qué pieza], y lo hemos arreglado con [PENDIENTE: qué cambio].
-- **Si aún no está hecho:** Tenemos una propuesta sin choques en el modelo. Falta medir las piezas reales.
+- **Si aún no está hecho:** En el modelo ya no choca nada. Falta fabricar las placas y medir las piezas reales.
 
 **Paso:** «Jorge se encarga de que llegue entero al suelo.»
 
 ### 7. El paracaídas: que baje a 9 m/s
 
-**Jorge · 42 s** (5 min: 19 s)
+**Jorge · 43 s** (5 min: 20 s)
 
 *En pantalla:* Un paracaídas con dos flechas iguales: el freno del aire y el peso.
 
@@ -177,7 +177,7 @@ Así que cambiamos de idea: placas más estrechas y las piezas recolocadas.
 
 Cuanto más rápido cae, más lo frena el aire. Llega un momento en que el freno iguala al peso, y la velocidad ya no cambia.
 
-Queremos que sea de unos nueve metros por segundo. Nos sale un paracaídas de unos treinta y cuatro centímetros.
+Queremos que sea de unos nueve metros por segundo. Nos sale un paracaídas de treinta y dos coma seis centímetros, ya cosido.
 
 ✂ ¿Por qué nueve? Porque las bases recomiendan entre ocho y doce.
 
@@ -191,19 +191,19 @@ Queremos que sea de unos nueve metros por segundo. Nos sale un paracaídas de un
 
 **Sigue Jorge** con la diapositiva 8.
 
-### 8. El punto débil es la tapa
+### 8. El punto débil era la tapa
 
-**Jorge · 41 s** (5 min: 22 s)
+**Jorge · 43 s** (5 min: 23 s)
 
-*En pantalla:* Barras: cuánto aguanta la tapa hoy, con el refuerzo y nuestro objetivo.
+*En pantalla:* Barras: cuánto aguantaba la tapa, cuánto aguantan las varillas y nuestro objetivo.
 
-*Señala:* La barra naranja de 1,5 y después la de 3,3.
+*Señala:* La barra naranja de 1,5 y después la de 5,4.
 
 La unión del paracaídas tiene que aguantar cincuenta newtons, como colgarle cinco kilos.
 
-Calculamos pieza por pieza y el punto débil es la tapa de arriba: se dobla junto al enganche. Aguanta una vez y media lo que le pedimos. Nosotros queremos cuatro.
+Calculamos pieza por pieza y el punto débil era la tapa de arriba: se doblaba junto al enganche. Solo aguantaba una vez y media lo que le pedimos, y queríamos cuatro.
 
-✂ Proponemos un nervio, como una viga pequeña encima de la tapa. Así subimos a tres coma tres. Aún falta, y también hay que alargar las pestañas.
+✂ Por eso el tirón ya no pasa por el plástico: va a dos tuercas de ojo y a dos varillas de acero. El cálculo da cinco coma cuatro.
 
 ✂ **Elegid una versión:**
 
@@ -269,7 +269,7 @@ Los datos van por dos caminos: un resumen por radio cada segundo y cincuenta med
 
 **Paso:** «Pablo, ¿y cuánto cuesta responder a esto?»
 
-### 12. Lo que vuela cuesta 332,48 €
+### 12. Lo que vuela cuesta 392,39 €
 
 **Pablo · 48 s** (5 min: 9 s)
 
@@ -277,7 +277,7 @@ Los datos van por dos caminos: un resumen por radio cada segundo y cincuenta med
 
 *Señala:* La parte naranja de la barra y el hueco que queda hasta 500.
 
-Lo que vuela cuesta trescientos treinta y dos euros con cuarenta y ocho. El límite son quinientos.
+Lo que vuela cuesta trescientos noventa y dos euros con treinta y nueve. El límite son quinientos.
 
 ✂ En el primer informe pusimos ciento cincuenta y cinco. Nos quedamos cortos: faltaban piezas, y muchas se venden en paquetes. Usamos un puñado de tornillos y la caja trae doscientos ochenta.
 
@@ -350,16 +350,16 @@ En la última, decid también que habéis usado herramientas de IA y para qué. 
 
 ## 7. De dónde sale cada número
 
-Hoy (23-12-2026) no hay nada medido.
+Hoy (24-12-2026) no hay nada medido. La masa es calculada y cambiará al pesar.
 
 | Dato | Valor | Tipo | Fuente |
 |---|---|---|---|
-| Velocidad y paracaídas | 9 m/s; 34 cm (con 350 g y Cd = 0,8) | Calculado; Cd supuesto | [CDR, 3.8](https://github.com/ricardomodelarte-prog/CanSat/blob/master/documentos/borrador-cdr.md) |
+| Velocidad y paracaídas | 9 m/s; 34 cm (con 350 g y Cd = 0,8). El patrón, para 325 g: 32,6 cm acabado | Calculado; Cd supuesto | [CDR, 3.8](https://github.com/ricardomodelarte-prog/CanSat/blob/master/documentos/borrador-cdr.md) |
 | Empuje | 1,2-1,8 mN, según se suponga una corriente de 20 o 30 µA | Calculado | [CDR, 2.2](https://github.com/ricardomodelarte-prog/CanSat/blob/master/documentos/borrador-cdr.md) y simulacro, COM-03 |
 | Bajada de densidad | 1 % (100 m), 5 % (500 m), 9-10 % (1.000 m), 14-16 % (campana) | Calculado | [Especificación](https://github.com/ricardomodelarte-prog/CanSat/blob/master/docs/especificacion.md) y CDR, 2.3 y 6.5 |
-| Masa | 313 g en la tabla; 325-327 g con las piezas de Onshape | Calculado | CDR, 3.3, y [resistencia](https://github.com/ricardomodelarte-prog/CanSat/blob/master/mecanica/resistencia.md) |
-| Placas | 57 mm; hueco de 55,2 mm | Medida del diseño | [Mecánica](https://github.com/ricardomodelarte-prog/CanSat/blob/master/mecanica/README.md) |
-| Tapa superior a 50 N | Factor 1,5; con nervio, 3,3; objetivo, 4 | Calculado | [Resistencia](https://github.com/ricardomodelarte-prog/CanSat/blob/master/mecanica/resistencia.md) |
-| Coste de lo que vuela | 332,48 €, sin envíos | Precio de tienda; una parte, estimada | [Lista de la compra](https://github.com/ricardomodelarte-prog/CanSat/blob/master/hardware/lista-de-compra.md) |
+| Masa | 322 g; 369 g si todo sale en su máximo | Calculado | CDR, 3.3, y [especificación](https://github.com/ricardomodelarte-prog/CanSat/blob/master/docs/especificacion.md) |
+| Placas | Antes, 57 mm en un hueco de 55,2 mm; ahora, PCB de 50,8 mm | Medida del diseño | [Mecánica](https://github.com/ricardomodelarte-prog/CanSat/blob/master/mecanica/README.md) y [PCB](https://github.com/ricardomodelarte-prog/CanSat/blob/master/mecanica/render/informe/solucion-pcb.md) |
+| Unión a 50 N | Factor 5,4; objetivo, 4 (el tirón va a las varillas; la tapa sola daba 1,5) | Calculado | [Especificación](https://github.com/ricardomodelarte-prog/CanSat/blob/master/docs/especificacion.md) y [resistencia](https://github.com/ricardomodelarte-prog/CanSat/blob/master/mecanica/resistencia.md) |
+| Coste de lo que vuela | 392,39 €, sin envíos | Precio de tienda; una parte, estimada | [Lista de la compra](https://github.com/ricardomodelarte-prog/CanSat/blob/master/hardware/lista-de-compra.md) |
 
 **Antes de presentar, comprobad:** que hay campana de vacío y balanza, que la colocación interior ya es definitiva, y que las imágenes 3D son las del CanSat que lleváis.
