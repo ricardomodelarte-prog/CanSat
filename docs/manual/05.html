@@ -1,5 +1,5 @@
 <h1 id=a5>5. El diseño completo</h1>
-<p>Es el diseño aprobado en la especificación. Su versión 3 corrige detalles sin cambiar lo aprobado. Los esquemas eléctricos están dibujados en KiCad (<code>hardware/cansat.pdf</code> y <code>hardware/tierra.pdf</code>) y pasan sin errores la comprobación eléctrica, pero todavía nadie los ha montado. Dónde va cada pieza en las placas, el orden de soldadura y la tabla de cables están en la <a href="https://docs.google.com/document/d/12dXXRpoJmgWVBdLTncR_B8_fUwuxU8_hQXnVXbVaIic/edit">guía de montaje</a>.
+<p>Es el diseño aprobado en la especificación. Su versión 4 cambia el montaje: la electrónica va en dos PCB a medida. Los esquemas eléctricos están dibujados en KiCad (<code>hardware/cansat.pdf</code> y <code>hardware/tierra.pdf</code>) y pasan sin errores la comprobación eléctrica, pero todavía nadie los ha montado. Dónde va cada pieza en las placas, el orden de soldadura y la tabla de cables están en la <a href="https://docs.google.com/document/d/12dXXRpoJmgWVBdLTncR_B8_fUwuxU8_hQXnVXbVaIic/edit">guía de montaje</a>.
 <h2>Diagrama de bloques</h2>
 <p>La energía baja de arriba abajo. A la izquierda, la rama que hace funcionar el CanSat; a la derecha, la del propulsor, que se puede cortar entera.
 <table><tr><td colspan=2 class=d style="width:468pt"><b>Batería 18650</b> → placa de protección → fusible rearmable F1 (1,85 A) → <b>interruptor general</b><tr><td class=k style="width:234pt"><b>Rama de la electrónica</b><br>↓ Elevador a 5 V<br>↓ Regulador de la placa ESP32: 3,3 V<br>↓ <b>ESP32</b> y módulos<td class=n style="width:234pt"><b>Rama del propulsor</b><br>↓ <b>Tapón de armado</b><br>↓ Fusible rearmable F2 (0,5 A) y elevador a 12 V<br>↓ <b>Transistor 1 y transistor 2</b>, en serie<tr><td class=k>Sensores: BME280 y GPS<br>Datos: microSD<br>Radio LoRa e interruptor de radio<br>Avisos: zumbador y LED<td class=r><b>Ionizador: −6 a −8 kV</b><br>↓ Tres resistencias de 330 kΩ (990 kΩ)<br>↓ Hilo emisor → aire → anillo a masa<br>↓ Medida: ADS1115 → ESP32<tr><td colspan=2 class=d><b>En tierra:</b> antena Yagi → radio LoRa → ESP32 → USB → portátil. Única orden que puede enviar: apagar el propulsor</table>
@@ -7,10 +7,10 @@
 <table><thead><tr><th style="width:110pt">De arriba abajo<th style="width:90pt">Altura<th style="width:268pt">Qué hay</thead>
 <tr><td>Fuera del cuerpo<td>Hasta 45 mm<td>Paracaídas plegado, anclaje, mosquetón y antena de hilo. Nada sobresale por los lados
 <tr><td>Tapa superior<td>2 mm<td>Interruptor general, interruptor de radio y anclaje
-<tr><td>Zona de electrónica<td>73 mm<td>Batería de pie, dos placas perforadas y módulos. El sensor BME280, en contacto con el aire exterior
-<tr><td>Placa separadora<td>2,4-3 mm, dentro de los 73<td>Aísla la electrónica de la alta tensión. El esquema pide 3 mm de PLA macizo y el cálculo de masas supone 2,4 mm: está por decidir
+<tr><td>Zona de electrónica<td>68 mm<td>Batería de pie, dos PCB y módulos. El sensor BME280, en contacto con el aire exterior
+<tr><td>Placa separadora<td>3 mm, aparte de los 68<td>Aísla la electrónica de la alta tensión. Es de PLA macizo, como pide el esquema. Ya está decidido
 <tr><td>Zona del propulsor<td>40 mm, con la tapa inferior<td>20 mm libres como mínimo, hilo, 12 mm de separación, anillo y tapa con rejilla. Salidas laterales en laberinto</table>
-<p>Total: 115 mm. El reparto exacto entre tapas y zonas se confirma en el montaje virtual de Onshape (P8).
+<p>Total: 115 mm. El reparto está dibujado en el diseño 3D (Onshape); falta comprobarlo con las piezas reales (P8).
 <h2>Cerebro: ESP32</h2>
 <p><b>Qué hace.</b> Ejecuta el programa: lee sensores, guarda, transmite y decide si el propulsor puede encenderse.
 <p><b>Cómo funciona.</b> Es un <b>microcontrolador</b>: procesador, memoria y conexiones en un solo chip. Trabaja a 3,3 V y tiene dos núcleos, así que uno puede medir mientras el otro espera a la tarjeta. Cada pin numerado se llama <b>GPIO</b> y puede leer o dar una señal.
@@ -55,12 +55,12 @@
 <p>La <b>placa de protección</b> corta si la celda se descarga demasiado, se sobrecarga o hay un cortocircuito. Los <b>fusibles rearmables</b> son la última defensa: cortan si pasa demasiada corriente y vuelven a conducir al enfriarse. F1, de 1,85 A, protege todo; F2, de 0,5 A, la rama del propulsor. F2 deja al generador unos 0,13 A a 12 V como mucho (est., apartado 4): si en P2 gasta más de 0,1 A, hay que revisar F2 y el elevador. El <b>interruptor general</b> apaga todo y está en la tapa superior (R5).
 <h3>Elevadores y regulador</h3>
 <p><b>Cómo funciona un elevador.</b> Un interruptor electrónico carga y descarga una bobina miles de veces por segundo. La bobina devuelve esa energía con más tensión y menos corriente.
-<ul><li><b>Elevador a 5 V</b> (Pololu U3V16F5): alimenta la placa ESP32, aunque la batería baje.<li><b>Regulador de 3,3 V:</b> está en la propia placa. Baja de 5 a 3,3 V y pierde el resto como calor.<li><b>Elevador a 12 V</b> (MT3608): alimenta el ionizador. Si este colgase de la batería, su tensión bajaría con la carga y taparía el efecto del aire.</ul>
-<p><b>Errores típicos.</b> Conectar el MT3608 sin ajustarlo antes: se gira su tornillo con un polímetro en la salida, sin el ionizador, hasta 12,0 V. No fijar el tornillo después. Olvidar los condensadores junto a la radio.
+<ul><li><b>Elevador a 5 V</b> (Pololu U3V16F5): alimenta la placa ESP32, aunque la batería baje.<li><b>Regulador de 3,3 V:</b> está en la propia placa. Baja de 5 a 3,3 V y pierde el resto como calor.<li><b>Elevador a 12 V</b> (Pololu U3V16F12, fijo): alimenta el ionizador. Si este colgase de la batería, su tensión bajaría con la carga y taparía el efecto del aire.</ul>
+<p><b>Errores típicos.</b> Confundir los dos Pololu: por fuera son iguales. Se marcan «5 V» y «12 V». Olvidar los condensadores junto a la radio.
 <h2>Propulsor iónico</h2>
 <h3>Tapón de armado</h3>
 <p>Conector que cierra el circuito de la rama de 12 V. <b>Sin él, el generador no recibe corriente aunque el programa falle.</b> Es el seguro principal y también el plan B: si no autorizan la alta tensión, se vuela sin tapón y no hay que rediseñar nada. <b>Descartados:</b> un sensor en el paracaídas y un interruptor deslizante, menos visibles o más fáciles de accionar sin querer.
-<h3>Dos transistores IRF9540N</h3>
+<h3>Dos transistores IRFU9024N</h3>
 <p><b>Cómo funcionan.</b> Un <b>MOSFET</b> es un interruptor sin piezas móviles: la tensión en una patilla, la puerta, deja pasar la corriente o la corta. Van en serie, así que los dos deben conducir. Cada uno recibe su propia orden.
 <p><b>Por qué cortan el positivo.</b> Si cortasen la masa, un contacto accidental entre el retorno y masa se saltaría los dos seguros. Cortando el positivo, ese contacto no enciende nada y un cortocircuito a masa hace saltar el fusible rearmable F2. Una resistencia en cada puerta los mantiene apagados mientras el ESP32 arranca.
 <p><b>Errores típicos.</b> Conectar la puerta directamente al ESP32: son transistores de canal P a 12 V y necesitan un circuito que adapte los niveles (en el esquema, un transistor pequeño para cada uno). Confundir patillas. Tocar la puerta sin descargar la electricidad estática.
@@ -72,7 +72,7 @@
 <table><thead><tr><th style="width:90pt">Pieza<th style="width:178pt">Cómo es<th style="width:200pt">Por qué</thead>
 <tr><td>Hilo emisor<td>Nicrom de 0,05 mm, en hexágono de unos 126 mm de perímetro<td>Cuanto más fino, más campo. Con 0,1 mm quizá no arrancase
 <tr><td>Anillo colector<td>45 mm de diámetro, tubo de aluminio de 4 mm, sin aristas<td>Una arista concentra el campo y atrae chispas
-<tr><td>Separación<td>12 mm, regulable de 8 a 14 mm con varillas de nailon<td>Se fija en P3 con un 25 % de margen. Con más de 14 mm no quedarían 20 mm libres sobre el hilo dentro de los 40 mm del conducto
+<tr><td>Separación<td>12 mm, regulable de 8 a 12 mm con varillas de nailon<td>Se fija en P3 con un 25 % de margen. Con más de 12 mm no quedarían 20 mm libres sobre el hilo dentro de los 40 mm del conducto
 <tr><td>Espacio sobre el hilo<td>20 mm como mínimo hasta la placa separadora<td>La corriente debe ir al anillo y no a la electrónica
 <tr><td>Posición<td>Hilo dentro y anillo, a masa, junto a la tapa inferior<td>Lo más cercano a los dedos no tiene alta tensión</table>
 <p><b>Errores típicos.</b> Hilo flojo o con un pico. Huellas de grasa. Rebabas en el anillo. Un cable de alta tensión pegado a la placa.
@@ -106,32 +106,33 @@
 <p>Nailon ripstop: una tela con hilos de refuerzo que evitan que un roto crezca. Forma circular, color vivo y <b>abertura central</b>, que deja salir aire y reduce el balanceo. Un <b>mosquetón giratorio</b> evita que las cuerdas se retuerzan. Debe abrirse a la primera, ser reutilizable y caber plegado en 45 mm de alto.
 <p><b>Errores típicos.</b> Cuerdas de distinta longitud. Nudos sin comprobar. Plegarlo con la antena enrollada dentro. Costuras solo en el borde de la tela.
 <h3>Cuerpo</h3>
-<p>PLA impreso con pared de 1,2 mm. Dos varillas de acero M3 llevan la carga entre las tapas. El PLA es más débil entre capas, así que se imprime pensando en la dirección del tirón. El anclaje del paracaídas debe tirar de las varillas, no solo de una tapa de plástico. <b>Montaje:</b> solo placa perforada. Se descartó una placa de circuito impreso propia para gastar menos y no esperar.
+<p>PLA impreso con pared de 1,2 mm. Dos varillas de acero M3 llevan la carga entre las tapas. El PLA es más débil entre capas, así que se imprime pensando en la dirección del tirón. El anclaje del paracaídas debe tirar de las varillas, no solo de una tapa de plástico. <b>Montaje:</b> dos PCB a medida de 1,0 mm. Las placas perforadas no caben con las medidas reales: el ESP32 y la radio necesitan 48,6 mm de ancho y solo hay 46,8.
 <p><b>Error típico.</b> Dejar el PLA en un coche al sol: se ablanda hacia los 55-60 °C (est.).
 <h2>Masa</h2>
-<p>Suma del archivo <code>hardware/masa.csv</code> con <code>tools/masa.py</code>. Ninguna cifra es una medida: son cálculos, datos de vendedores o estimaciones. Incluye las dos placas perforadas de la guía de montaje (76 cm²) y la caja del generador.
+<p>Suma del archivo <code>hardware/masa.csv</code> con <code>tools/masa.py</code>. Ninguna cifra es una medida: son cálculos, datos de vendedores o estimaciones. Incluye las dos PCB (14,9 g) y la caja del generador. Cambiará al pesar las piezas reales.
 <table><thead><tr><th style="width:318pt">Parte<th style="width:150pt">Masa nominal (est.)</thead>
-<tr><td>Batería, protección y fusible<td>50,0 g
-<tr><td>Electrónica, placas perforadas y cables<td>85,3 g
-<tr><td>Alta tensión, con la caja del generador<td>65,5 g
-<tr><td>Propulsor<td>6,0 g
-<tr><td>Estructura de PLA y tornillería<td>90,0 g
+<tr><td>Batería, protección, contactos y fusible<td>48,8 g
+<tr><td>Electrónica, PCB, soldaduras y cables<td>60,7 g
+<tr><td>Alta tensión, sin la caja<td>47,4 g
+<tr><td>Propulsor<td>5,0 g
+<tr><td>Las 8 piezas de PLA, con la caja del generador<td>121,5 g
+<tr><td>Varillas, tuercas, silicona, barniz y pegamento<td>23,3 g
 <tr><td>Paracaídas y enganche<td>15,0 g
-<tr><td><b>Total</b><td><b>311,8 g</b></table>
-<p>Todas las piezas en su mínimo: 262,7 g. Intervalo probable: 300-326 g. Todas en su máximo: <b>375,9 g</b>. <b>Conclusión:</b> lo más probable es que pese entre 300 y 326 g, dentro de los 300-350 g y sin lastre. Pero si todo saliese en su máximo a la vez, se pasaría de 350 g. Por eso:
-<ol><li>Pesad cada pieza al recibirla (P9) y anotadla en <code>masa.csv</code>, con el mismo número en mínimo, nominal y máximo.<li>Si el conjunto pasa de 340 g, recortad antes de seguir: caja del generador con paredes de 3 mm solo donde falten 20 mm de aire (unos 7 g menos), quitar una varilla de acero (6 g), adelgazar los soportes (4-6 g) o usar una celda 18500 (unos 13 g menos). Con los dos primeros, el peor caso baja a unos 363 g; añadiendo la 18500, a unos 350 g (est.).<li>Si no llega a 300 g, lastre fijo hasta unos 310 g, cerca del eje y lejos de la alta tensión.</ol>
+<tr><td><b>Total</b><td><b>321,7 g</b></table>
+<p>Todas las piezas en su mínimo: 287,9 g. Intervalo probable: 314-332 g. Todas en su máximo: <b>368,9 g</b>. <b>Conclusión:</b> lo más probable es que pese entre 314 y 332 g, dentro de los 300-350 g y sin lastre. Pero si todo saliese en su máximo a la vez, se pasaría de 350 g. Por eso:
+<ol><li>Pesad cada pieza al recibirla (P9) y anotadla en <code>masa.csv</code>, con el mismo número en mínimo, nominal y máximo.<li>Si el conjunto pasa de 340 g, recortad antes de seguir: usar una celda 18500 (unos 13 g menos) y hacer más finas las paredes altas de la caja del generador (unos 2 g; hay que repetir la comprobación de alta tensión). Con los dos, el peor caso baja a unos 354 g (est.): todavía por encima. Las varillas de acero ya no se pueden quitar: sujetan el paracaídas.<li>Si no llega a 300 g, lastre fijo hasta unos 310 g, cerca del eje y lejos de la alta tensión.</ol>
 <h2>Presupuesto de lo que vuela</h2>
-<p>Datos de <code>hardware/lista-de-materiales.md</code>, con precios consultados el 17 y el 18 de diciembre de 2026. El límite es 500 € (R14). La versión 2 de la especificación estimaba 110-130 €; la versión 3 ya usa la cifra de la lista, que incluye todas las piezas del esquema y lo que pide la guía de montaje.
+<p>Datos de <code>hardware/lista-de-materiales.md</code>, con precios consultados entre el 17 y el 24 de diciembre de 2026. El límite es 500 € (R14). La versión 2 de la especificación estimaba 110-130 €; ahora se usa la cifra de la lista, que incluye todas las piezas del esquema y lo que pide la guía de montaje.
 <table><thead><tr><th style="width:320pt">Grupo (solo lo que vuela)<th style="width:148pt">Subtotal</thead>
-<tr><td>Energía<td>4,79 €
-<tr><td>Módulos de vuelo<td>67,18 €
-<tr><td>Alta tensión y propulsor<td>48,74 €
-<tr><td>Semiconductores y protección<td>7,07 €
-<tr><td>Resistencias y condensadores<td>5,43 €
-<tr><td>Montaje y cables<td>24,70 €
-<tr><td>Estructura<td>25,95 €
-<tr><td>Paracaídas<td>16,00 €
-<tr><td><b>Total</b><td><b>199,86 €</b></table>
-<p><b>Cuidado con esta cifra.</b> 123,10 € (el 62 %) son precios <b>estimados</b>, no ofertas de una tienda. Los envíos no están incluidos. Algunas piezas venían en dólares y se pasaron a euros con un cambio supuesto. El precio real se sabrá al comprar. Aun así, queda mucho margen hasta los 500 €. En el peor caso conocido, si el hilo de nicrom solo se encontrase en bobina de 25 m, lo que vuela subiría a 308,86 €.
-<p>No cuentan en los 500 € porque no vuelan: la estación de tierra (35,15 €) y el taller y los repuestos (463,29 €): generador de repuesto, balanzas, cargador y herramientas. Todo el proyecto suma 698,30 €. Lo regalado o prestado que vuela sí cuenta, a precio de mercado. Por ejemplo, el ESP32 que ya tenéis está contado a 8,50 €.
+<tr><td>Energía<td>18,80 €
+<tr><td>Módulos de vuelo<td>107,60 €
+<tr><td>Alta tensión y propulsor<td>85,34 €
+<tr><td>Semiconductores y protección<td>8,77 €
+<tr><td>Resistencias y condensadores<td>6,59 €
+<tr><td>Montaje y cables<td>73,92 €
+<tr><td>Estructura<td>45,46 €
+<tr><td>Paracaídas<td>45,91 €
+<tr><td><b>Total</b><td><b>392,39 €</b></table>
+<p><b>Cuidado con esta cifra.</b> 16,00 € (el 4 %) son precios <b>estimados</b>, no ofertas de una tienda. Los envíos no están incluidos. Algunos precios venían en libras o en dólares y se pasaron a euros. El precio real se sabrá al comprar. Quedan 107,61 € hasta los 500 €.
+<p>No cuentan en los 500 € porque no vuelan: la estación de tierra (48,49 €) y el taller y los repuestos (497,90 €): generador de repuesto, balanzas, cargador y herramientas. Todo el proyecto suma 938,78 €. Lo regalado o prestado que vuela sí cuenta, a precio de mercado. Por ejemplo, el ESP32 que ya tenéis está contado a 7,42 €.
 <p>Antes de comprar, leed el apartado «Qué mirar antes de comprar» de la lista de materiales. Allí se explican los errores típicos, como comprar un BMP280 en vez de un BME280 o un generador de 3,7 V que da pulsos.

@@ -3,7 +3,7 @@
 <table><thead><tr><th style="width:30pt">ID<th style="width:150pt">Qué falta<th style="width:200pt">Cómo se resuelve<th style="width:88pt">Límite</thead>
 <tr><td>P1<td>Permiso para volar con alta tensión<td>Consulta por escrito del mentor. Plan B: volar sin tapón<td><b>15-01-2027</b>
 <tr><td>P2<td>Tensión real y estabilidad del ionizador<td>Ensayo 1, a 9, 10, 11 y 12 V. Sirve si llega a 6 kV con carga y varía menos del 2 %. Medir también su corriente de entrada: si pasa de 0,1 A, revisar F2 y el elevador<td>20-01-2027
-<tr><td>P3<td>Separación definitiva del hilo<td>Ensayo 2: chispa más un 25 %, entre 8 y 14 mm. Si sale más, alargar el conducto<td>31-01-2027
+<tr><td>P3<td>Separación definitiva del hilo<td>Ensayo 2: chispa más un 25 %, entre 8 y 12 mm. Si sale más, otra base con el anillo a 6 mm<td>31-01-2027
 <tr><td>P4<td>Polaridad y masa del ionizador<td>Comprobar si el negativo de entrada es también el retorno de alta tensión<td>20-01-2027
 <tr><td>P5<td>Influencia del viento y del conducto<td>Ensayo 5, con un ventilador a 9 m/s<td>28-02-2027
 <tr><td>P6<td>Empuje frente a densidad<td>Ensayo 4, en la campana, desde la presión del día (930-950 hPa en Madrid) hasta unos 800 hPa. <b>El intervalo exacto lo decide el equipo.</b> Antes, confirmar que la campana existe y que cabe todo<td>28-02-2027
@@ -22,13 +22,12 @@
 <tr><td>Programas de prueba 01 a 09<td>Escritos y compilan<td>Usarlos con las piezas reales
 <tr><td>Programas del portátil<td>Escritos, con tests y simulador<td>Probarlos con el receptor real
 <tr><td>Guía de montaje<td>Hecha (<a href="https://docs.google.com/document/d/12dXXRpoJmgWVBdLTncR_B8_fUwuxU8_hQXnVXbVaIic/edit">enlace</a>)<td>Su apéndice B lista lo que falta: ver abajo
-<tr><td>Lista de materiales<td>Hecha: 199,86 € lo que vuela<td>Precios reales: 123,10 € (62 %) son estimados
-<tr><td>Masa<td>Calculada: 311,8 g<td>Pesar cada pieza (P9)</table>
+<tr><td>Lista de materiales<td>Hecha: 392,39 € lo que vuela<td>Precios reales: 16,00 € (4 %) son estimados
+<tr><td>Masa<td>Calculada: 321,7 g; cambiará al pesar<td>Pesar cada pieza (P9)</table>
 <h2>Lo que sigue pendiente</h2>
 <table><thead><tr><th style="width:200pt">Pendiente<th style="width:268pt">Por qué importa</thead>
-<tr><td>Todas las piezas impresas en 3D<td>Están por diseñar. La guía da la lista y los pasos «cuando estén las piezas»
-<tr><td>Medidas reales de los módulos y del ESP32 con zócalos<td>La distribución de las placas es una propuesta hecha con medidas estimadas
-<tr><td>Grosor de la placa separadora<td>El esquema pide 3 mm de PLA macizo y el cálculo de masas supone 2,4 mm
+<tr><td>Las 8 piezas impresas en 3D<td>Diseñadas; ninguna impresa todavía
+<tr><td>Medidas reales de los módulos (P13)<td>Las PCB se han dibujado con medidas de fabricantes; hay que medir antes de pedirlas
 <tr><td>Ficha del generador<td>El vendedor no da tamaño, corriente ni si la tensión es continua. Pedidla antes de comprar
 <tr><td>Hojas de datos del fabricante del GPS BN-220 (Beitian) y de la celda 30Q (Samsung SDI)<td>Solo hay fichas de vendedores o de terceros. Pedidlas al comprar
 <tr><td>Piezas que no se han encontrado<td>Tubo de aluminio de 4 mm, varilla M3 de nailon y cable de 15 kV de venta suelta. Si cambian, cambia el diseño del propulsor
@@ -37,4 +36,4 @@
 <tr><td>Ajuste de la Yagi<td>Las medidas son de partida (est.)
 <tr><td>Protocolo de alta tensión firmado<td>Base en el apartado 9 y en <code>docs/montaje-y-pruebas.md</code></table>
 <h2>Decisiones que debe tomar el equipo</h2>
-<ul><li>Intervalo de presiones de la campana. La especificación propone ir de la presión del día a unos 800 hPa.<li>Qué recortar si el peso pasa de 340 g: caja del generador, una varilla, soportes o celda 18500.<li>Grosor de la placa separadora.<li>Método del ensayo de 20 g.<li>Suplentes de cada papel.<li>Fecha interna de cierre del CDR, cuando se sepa la oficial.</ul>
+<ul><li>Intervalo de presiones de la campana. La especificación propone ir de la presión del día a unos 800 hPa.<li>Qué recortar si el peso pasa de 340 g: celda 18500 o paredes altas de la caja. Las varillas ya no se pueden quitar: sujetan el paracaídas.<li>Fecha de pedido de las PCB, después de medir (como muy tarde, el 14 de enero).<li>Método del ensayo de 20 g.<li>Suplentes de cada papel.<li>Fecha interna de cierre del CDR, cuando se sepa la oficial.</ul>
