@@ -14,7 +14,7 @@ Etiquetas: **calculado** (sale de un programa o de una cuenta), **leído** (vist
 
 - **La placa es la misma que en la v1.1.** Mismo circuito, mismos sitios, mismas pistas y mismos agujeros. Solo cambian el grosor y las letras, que ahora dicen «v1.2 1.0 mm».
 - **Todo cabe con las medidas reales.** 0 choques, 0 errores del DRC (el revisor de placas de KiCad), 0 redes sin unir y 0 diferencias en 250 patillas del esquema.
-- **Cambia una pieza impresa respecto a la v1.1: el núcleo,** por la ranura. Respecto a lo que hay en Onshape son dos: el núcleo y la tapa superior. Aún no se ha impreso ninguna.
+- **Cambia una pieza impresa respecto a la v1.1: el núcleo,** por la ranura. Respecto a la versión de las placas perforadas son dos: el núcleo y la tapa superior. Aún no se ha impreso ninguna.
 - **La placa entra con más juego:** 0,4 mm en vez de 0,2. Se apoya en el labio de **fuera** (apartado 4).
 - **Aguantar 20 g, aguanta de sobra** (factor de seguridad 78). **Lo que empeora es la vibración:** se dobla casi 4 veces más que la de 1,6 (apartado 4).
 - **Masa: 322 g** (antes, 329). Si todo saliera en su máximo, **369 g** (antes, 376). **Sigue sin cumplir los 348 g del peor caso** que pidió Ricardo (apartado 7).
@@ -62,7 +62,7 @@ Exterior, varillas, propulsor y caja de alta tensión son iguales que en la v4.
 - **Letras por las dos caras:** «CanSat PCB-A v1.2 1.0 mm» y lo mismo en la B. Los gerbers no dicen el grosor: **se elige a mano en el pedido**. Con las letras y un calibre se ve si han mandado otra cosa.
 - **Núcleo:** ranura de 1,4 mm en vez de 1,8, y más hacia fuera. Pesa 0,1 g más.
 - **Los componentes no se mueven:** la cara de los componentes está en el mismo sitio que en la v1.1. Lo que se ha comprobado que cabía sigue cabiendo igual.
-- **Onshape:** [`mecanica/cansat_piezas_v4.fs`](../../cansat_piezas_v4.fs) ya lleva la tapa superior y el núcleo nuevos, y las dos PCB con sus agujeros y sus componentes de verdad. [PENDIENTE: compilarlo en Onshape y comparar con [los valores esperados](../../onshape-v4-esperado.csv)]
+- **Onshape:** [`mecanica/cansat_piezas_v4.fs`](../../cansat_piezas_v4.fs) ya lleva la tapa superior y el núcleo nuevos, y las dos PCB con sus agujeros y sus componentes de verdad. Compila en Onshape sin errores ni avisos (24-12-2026): [Feature Studio «CanSat piezas v4 (PCB 1,0 mm)»](https://cad.onshape.com/documents/6d1e92f70ba0df8f1b39c078/w/e435904da991fb2ff7f6d9b0/e/f05ecd68f04b21cedfcc986d). Salen las 8 piezas con [los volúmenes esperados](../../onshape-v4-esperado.csv) y 0 choques ([resultados](../../README.md#qué-se-ha-comprobado-en-onshape)). **Esta es la versión buena**; la «(perforada)» ya no vale, porque no cabe con las medidas reales.
 
 ## 3. Las dos placas
 
@@ -258,7 +258,7 @@ Tablas: [placas y piezas reales](../../../hardware/pcb/comprobacion-pcb.csv) y [
 | Aire del propulsor frente al diseño de 14 piezas | **+21 %** y **+34 %** |
 | Holguras | **18 de 18** bien |
 | Ranura y placa en sus extremos | **18 de 18** casos bien |
-| Archivo de Onshape contra el modelo | 8 de 8 piezas iguales; 0 choques entre 120 cuerpos |
+| Archivo de Onshape contra el modelo | 8 de 8 piezas iguales; 0 choques entre 120 cuerpos. Dentro de Onshape sale lo mismo ([tabla](../../README.md#qué-se-ha-comprobado-en-onshape)) |
 | Fallos a propósito | **21 de 21** detectados: 14 en el modelo y el montaje, 2 en la ranura y 5 en el archivo de Onshape |
 
 La v1.0 también pasaba esta lista, pero con contornos equivocados: por eso **sus resultados no valían**.
@@ -503,7 +503,7 @@ Las posiciones salen de un solo archivo, que leen el modelo mecánico y KiCad. A
 
 No lo hemos tocado:
 
-- **Onshape:** compilar [`mecanica/cansat_piezas_v4.fs`](../../cansat_piezas_v4.fs) y compararlo con [los volúmenes](../../onshape-v4-esperado.csv), [los contactos](../../onshape-v4-contactos.csv) y [las variantes](../../onshape-v4-variantes.csv). Después, poner al día el [README de mecánica](../../README.md), que todavía cuenta la versión perforada.
+- **Onshape:** insertar la operación en una Part Studio de «cansat» ([pasos](../../README.md#cómo-verla)). El código ya está compilado y comprobado.
 - **Masa:** ahora son 321,7 g (nominal) y 368,9 (máximo). Los 328,6 y 376,5 son de la v1.1.
 - **Guía de montaje:** los cuatro puntos de silicona de las placas, apoyadas hacia fuera, y recortar las patillas a 1 mm.
 - **Tabla de cables:** W09 a W17 miden de 31,7 a 32,3 mm. Los demás largos, en [`solucion-pcb-cables.csv`](solucion-pcb-cables.csv).

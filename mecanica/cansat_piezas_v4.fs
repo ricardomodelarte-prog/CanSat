@@ -8,8 +8,8 @@ import(path : "onshape/std/common.fs", version : "3149.0");
 //  Es una propuesta: no sustituye a cansat_piezas.fs hasta que Ricardo la apruebe.
 //  No se imprime nada hasta medir las piezas reales.
 //  Versión con las dos PCB v1.2 de 1,0 mm. Da las mismas piezas que el modelo comprobado (fs_v4.py),
-//  pero esta versión [PENDIENTE: compilarla en Onshape y comparar con onshape-v4-esperado.csv].
-//  La que está en el Feature Studio «CanSat piezas v4 (perforada)» es la anterior y ya no vale.
+//  y en Onshape sale lo mismo (24-12-2026): Feature Studio «CanSat piezas v4 (PCB 1,0 mm)», sin comentarios.
+//  El Feature Studio «CanSat piezas v4 (perforada)» es la versión anterior y ya no vale.
 //  Si cambias este archivo, pasa render/v4/fs_v4.py comprobar y vuelve a compilarlo allí.
 //
 //  Los cuerpos «REF ...» no se imprimen: placas, componentes, varillas, tuercas, celda, generador y módulos. Se ven con

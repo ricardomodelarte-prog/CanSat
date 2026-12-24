@@ -113,33 +113,31 @@ Los parámetros **[supuesto]** (posiciones de módulos, ventanas, rejilla, laber
 
 ## Mecánica v4
 
-> **Las placas perforadas no caben con las medidas reales** ([cuentas](render/informe/solucion-pcb.md#8-y-las-placas-perforadas)). El CanSat lleva dos PCB a medida de 1,0 mm ([D8](../docs/especificacion.md#decisions-log)), sobre esta misma mecánica. Cambian la tapa superior y la ranura del núcleo; las medidas nuevas llegarán con la PCB v1.2. **No se imprimen esas dos piezas con este archivo.** Lo que sigue describe la versión perforada, que se guarda como referencia.
+> **La versión buena es «CanSat piezas v4 (PCB 1,0 mm)»**, con las dos PCB a medida v1.2 ([D8](../docs/especificacion.md#decisions-log)). La «(perforada)» **ya no vale**: con las medidas reales, las placas perforadas no caben ([cuentas](render/informe/solucion-pcb.md#8-y-las-placas-perforadas)). Sigue en Onshape solo como historia.
 
-**No se imprime nada hasta medir las piezas reales** ([lista de medidas](render/informe/solucion.md#10-qué-hay-que-medir-antes-de-imprimir)).
+**No se imprime nada hasta medir las piezas reales** ([lista de medidas](render/informe/solucion.md#10-qué-hay-que-medir-antes-de-imprimir)). Lo primero que se imprime es la [prueba de carril](render/informe/solucion-pcb.md#la-prueba-de-carril-antes-de-imprimir-el-núcleo), no el núcleo.
 
-- **Explicación completa:** [`solucion.md`](render/informe/solucion.md)
+- **Explicación completa:** [`solucion-pcb.md`](render/informe/solucion-pcb.md) (placas y ranura) y [`solucion.md`](render/informe/solucion.md) (piezas, varillas y montaje)
 - **Operación:** [`cansat_piezas_v4.fs`](cansat_piezas_v4.fs), llamada «CanSatPiezasV4»
-- **En Onshape:** [Feature Studio «CanSat piezas v4 (perforada)»](https://cad.onshape.com/documents/6d1e92f70ba0df8f1b39c078/w/e435904da991fb2ff7f6d9b0/e/684da21c4a01fab02cc77170), en el documento «cansat». Es el mismo código, sin los comentarios
-- **Para verla ya montada:** [Part Studio temporal con las 8 piezas y las 112 REF](https://cad.onshape.com/documents/7533e7ed91ecb02439078e6d/w/24183cc10144d17f998d14eb/e/ad67b21d9bd4b0452356d7f3). Está en el documento de pruebas de la herramienta, no en «cansat», y hay que iniciar sesión. Puede desaparecer: la copia buena es el Feature Studio
+- **En Onshape:** [Feature Studio «CanSat piezas v4 (PCB 1,0 mm)»](https://cad.onshape.com/documents/6d1e92f70ba0df8f1b39c078/w/e435904da991fb2ff7f6d9b0/e/f05ecd68f04b21cedfcc986d), en el documento «cansat». Es el mismo código, sin los comentarios
+- **Para verla ya montada:** [Part Studio temporal con las 8 piezas y las 112 REF](https://cad.onshape.com/documents/7533e7ed91ecb02439078e6d/w/a71560acf1264085e717da27/e/ad67b21d9bd4b0452356d7f3). Es solo para mirar: ahí no se cambian los parámetros. Está en el documento de pruebas de la herramienta, no en «cansat», y hay que iniciar sesión. Puede desaparecer: la copia buena es el Feature Studio
 - **Compilación:** sin errores ni avisos (24-12-2026). [Resultados](#qué-se-ha-comprobado-en-onshape)
 
 ### Cómo verla
 
 1. En el documento «cansat», crea una Part Studio nueva.
-2. Pulsa **Insertar operación personalizada** y elige «CanSat piezas v4 (perforada)» → «CanSatPiezasV4». Son los nombres que tienen el Feature Studio y la operación; [PENDIENTE: ver en pantalla cómo los muestra el menú].
-3. Salen las 8 piezas impresas, cada una con su nombre y su color.
+2. Pulsa **Insertar operación personalizada** y elige «CanSat piezas v4 (PCB 1,0 mm)» → «CanSatPiezasV4». **No elijas la «(perforada)».** Son los nombres que tienen el Feature Studio y la operación; [PENDIENTE: ver en pantalla cómo los muestra el menú].
+3. Acepta con los valores que trae. Salen las 8 piezas impresas, cada una con su nombre y su color.
 4. Marca **«Mostrar componentes de referencia y comprobar interferencias»** para ver lo demás. Aparecen dos casillas más:
-   - **«Con los componentes de las placas»**, encendida: 74 componentes, como cajas sencillas.
-   - **«Con los 960 agujeros de las placas (mas lento)»**, apagada: 20 × 24 agujeros de Ø1 mm (diámetro **supuesto**) en cada placa. Funciona, pero no se ha medido aparte cuánto tarda: siete casos seguidos, uno de ellos con los agujeros, tardaron 74 s en total.
+   - **«Con los componentes de las placas»**, encendida: los componentes, con formas sencillas.
+   - **«Con los agujeros de las PCB (mas lento)»**, apagada: los agujeros de cada placa, en su sitio.
 
-Los cuerpos «REF …» **no se imprimen**. No están las patillas, las soldaduras, los puentes, los cables (salvo el de alta tensión W44), los contactos de la celda ni el hilo caliente. Por eso los componentes parecen flotar un poco sobre la placa.
+Los cuerpos «REF …» **no se imprimen**. No están las patillas, las soldaduras, las vías, los cables (salvo el de alta tensión W44), los contactos de la celda ni el hilo caliente. Por eso los componentes parecen flotar un poco sobre la placa.
 
 ### Qué se ha comprobado en el ordenador (calculado)
 
 - Con una imitación de Onshape, las 8 piezas salen iguales que las del modelo: menos de 0,2 mm³ de diferencia.
-- Con OpenCASCADE, un programa de CAD con curvas exactas, cada pieza es un solo sólido y no hay **ningún choque** entre los 120 cuerpos (8 piezas y 112 REF).
-- Hay 9 contactos previstos: piezas que se apoyan una en otra, y las tuercas de ojo sobre el cuerpo.
-- Cambiar el ancho de U1, el grosor de la placa o el tamaño del generador no rompe nada. Con un generador de 22 mm de fondo, puesto a propósito, la comprobación encuentra el choque con el núcleo.
+- No hay **ningún choque** entre los 120 cuerpos (8 piezas y 112 REF), y los contactos son los 9 previstos.
 
 ### Qué se ha comprobado en Onshape
 
@@ -148,23 +146,24 @@ Son medidas del modelo dentro de Onshape, no de piezas reales.
 | Pieza | Volumen esperado (mm³) | Volumen en Onshape (mm³) |
 |---|---|---|
 | Cuerpo (funda) | 27264,33 | 27264,28 |
-| Tapa superior | 6220,74 | 6220,74 |
+| Tapa superior | 6438,03 | 6438,03 |
 | Tapita de la celda | 1251,82 | 1251,82 |
 | Base del conducto | 17442,03 | 17442,03 |
 | Soporte del hilo | 2775,45 | 2775,45 |
 | Separador | 9796,24 | 9796,24 |
-| Núcleo | 31219,09 | 31219,09 |
+| Núcleo | 31299,44 | 31299,44 |
 | Tapa de la caja de alta tensión | 1752,42 | 1752,42 |
-| **Total** | **97722,12** | **97722,08** |
+| **Total** | **98019,76** | **98019,72** |
 
-- **Piezas:** salen 8 y cada una es un solo sólido. En total, 97,72 cm³ y 121,18 g de PLA macizo.
-- **Referencias:** salen las 112. Los 120 cuerpos coinciden con lo esperado, con menos de 0,05 mm³ y 0,005 mm de diferencia.
+- **Piezas:** salen 8 y cada una es un solo sólido. En total, 98,02 cm³ y 121,54 g de PLA macizo.
+- **Referencias:** salen las 112. Los 120 cuerpos coinciden con lo esperado, con menos de 0,05 mm³ de diferencia en volumen y unos 0,005 mm en tamaño.
 - **Tamaño:** las piezas impresas caben en Ø66 × 115 mm. Por arriba solo sobresalen las varillas de acero (119 mm) y las tuercas de ojo (130,7 mm). La antena también saldrá, pero no está dibujada.
 - **Choques:** ninguno, ni con las REF ni entre ellas. Los contactos son los 9 previstos.
-- **Con los 960 agujeros:** ningún choque, y cada placa mide 4079,67 mm³, lo esperado.
-- **Al cambiar parámetros** (U1 de 9 mm, placas de 1,6 mm o generador de 41 × 24 × 20 mm): ningún choque y los volúmenes esperados.
-- **Choque a propósito** (generador de 22 mm de fondo): Onshape lo encuentra, en el núcleo y con 420 mm³, lo esperado.
-- **Corregido:** una función que no se usaba y daba el único aviso. No ha cambiado ninguna medida ni forma.
+- **Con los agujeros de las PCB:** ningún choque. La placa A mide 3036,59 mm³ y la B 3005,95, lo esperado.
+- **Al cambiar parámetros** (U1 de 9 mm, placas de 0,9 o 1,1 mm, o generador de 41 × 24 × 20 mm): ningún choque y los volúmenes esperados. Con las placas de 0,9 y 1,1 mm salen 11 contactos en vez de 9, porque se han puesto apoyadas en el núcleo.
+- **Choques a propósito:** Onshape los encuentra. Con un generador de 22 mm de fondo sale 1, en el núcleo y con 420 mm³. Con placas de 1,6 mm en la ranura de 1,4 salen 2, uno por placa.
+- **Correcciones:** ninguna. El código ha compilado tal como estaba.
+- **Sin comprobar:** los parámetros se han cambiado desde el código, no desde la ventana de Onshape. Tampoco se ha insertado aún la operación en «cansat».
 
 **Esto no demuestra que las piezas encajen de verdad:** faltan las medidas reales y una pieza de prueba. Los valores esperados los escribe `python mecanica/render/v4/fs_v4.py esperado`:
 
