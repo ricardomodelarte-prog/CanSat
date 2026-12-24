@@ -1,10 +1,34 @@
 # **CanSat 2026-2027: lista de tareas**
 
-Actualizada el 17 de diciembre de 2026\. El PDR ya está entregado. El diseño está aprobado. Lo siguiente es resolver las dudas que podrían cambiarlo y probar el generador de alta tensión antes de construir nada más.
+Actualizada el 24 de diciembre de 2026\. El PDR ya está entregado. El diseño está aprobado. Ricardo ha decidido que el CanSat lleve **dos placas a medida (PCB)**. Lo siguiente es comprar y medir las piezas que hacen falta para encargarlas, resolver las dudas que podrían cambiar el diseño y probar el generador de alta tensión.
+
+**Esta copia del repositorio va por delante** del documento de Drive y del PDF, que son del 18 de diciembre y no tienen las tareas de las placas.
 
 Los responsables salen del reparto del PDR. Las fechas son una propuesta, salvo las que se indican como oficiales. Cuando terminéis una tarea, cambiad ☐ por ☑.
 
-## **Lo primero: cinco tareas antes de Navidad**
+## **Lo urgente: las dos placas a medida**
+
+Una placa a medida es barata, pero si un agujero está mal hay que encargarla otra vez: unos 38 € y una semana. Por eso **primero se miden las piezas y después se pide**. La versión 1.0 de las placas **no se puede pedir**; se prepara la 1.1. Los modelos, precios y pasos están en la [primera compra](../docs/primera-compra.md).
+
+|  | Tarea | Quién | Fecha buena | Como muy tarde | Está terminada cuando |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| ☐ | Hacer la primera compra, con todo lo de DigiKey en un solo pedido | Pablo la prepara, Ricardo la revisa y paga un adulto | 24 dic | **27 dic** | Los cuatro pedidos están hechos y la fecha de llegada, apuntada |
+| ☐ | Mirar qué placa ESP32 hay en casa: marca, modelo y conector USB | Ricardo | 27 dic | 8 ene | Sabemos si es la Joy-it de 30 pines |
+| ☐ | Recibir las piezas: comprobar el modelo, marcar U2 y U3 y pesar cada una | Pablo | 8 ene | 11 ene | Están todas y su masa está apuntada |
+| ☐ | Medir las piezas con la [hoja de medidas](imprimir/hoja-de-medidas-pcb.pdf), tres veces cada una | Ricardo y Mikel | 8 ene | **12 ene** | La hoja está rellena y firmada por los dos |
+| ☐ | Corregir la versión 1.1 si algo no cuadra y repetir las comprobaciones | Ricardo | 9 ene | 13 ene | El programa acaba en «BIEN» |
+| ☐ | Hacer la prueba de papel a escala 1:1: pinchar las piezas en las placas impresas | Ricardo y Jorge | 10 ene | **13 ene** | Todas las piezas entran sin forzar y coinciden los nombres de los pines. Hay fotos |
+| ☐ | Decidir si se piden las placas o se pasa al plan B, las placas perforadas | Ricardo y mentor | 11 ene | **14 ene** | La decisión está escrita. Si falta una medida, no se pide |
+| ☐ | Pedir las placas con envío rápido (unos 38 €) | Ricardo prepara el pedido y Pablo lo apunta en el presupuesto; paga un adulto, con permiso del mentor | 11 ene | **14 ene** | Hay número de pedido y fecha de entrega |
+| ☐ | Revisar las placas al llegar, **antes de soldar**: grosor, masa, que entren en el carril y que no haya cortos | Ricardo y Mikel | 20 ene | 22 ene | El polímetro no pita entre GND y la batería, 5 V, 3,3 V y 12 V. El grosor está entre 1,44 y 1,76 mm |
+| ☐ | Soldar una placa de prueba y encender los módulos **sin el generador de alta tensión** | Ricardo y Mikel | 25 ene | 27 ene | Salen 5 V, 3,3 V y 12 V, y cada módulo responde |
+| ☐ | Si algo está mal, pedir la segunda tanda o pasar al plan B | Ricardo y mentor | 27 ene | **28 ene** | Está decidido y, si hace falta, pedido. Después, en China es fiesta por el Año Nuevo |
+
+**Si una fecha límite no se cumple,** no se piden las placas a ciegas: el equipo y el mentor miran el plan B.
+
+## **También pendiente: las cinco tareas de antes de Navidad**
+
+No nos consta si están hechas. Si alguna lo está, marcadla.
 
 |  | Tarea | Quién | Fecha | Está terminada cuando |
 | :---- | :---- | :---- | :---- | :---- |
@@ -21,7 +45,10 @@ Los responsables salen del reparto del PDR. Las fechas son una propuesta, salvo 
 | Fecha | Qué ocurre | Tipo |
 | :---- | :---- | :---- |
 | 18 de diciembre de 2026 | Límite del PDR (ya entregado) | Oficial |
+| 14 de enero de 2027 | Último día para pedir las placas a medida | Propuesta |
 | 20 de enero de 2027 | Sabemos si el ionizador sirve | Propuesta |
+| 22 de enero de 2027 | Llegan las placas (con envío rápido) | Propuesta |
+| 28 de enero de 2027 | Último día para pedir una segunda tanda | Propuesta |
 | 31 de enero de 2027 | Todos los módulos funcionan por separado | Propuesta |
 | 28 de febrero de 2027 | CanSat completo montado y empuje medido en tierra | Propuesta |
 | Marzo-abril de 2027 | CDR y lanzamiento autonómico; falta la fecha exacta de Madrid | Oficial |
@@ -31,12 +58,12 @@ Los responsables salen del reparto del PDR. Las fechas son una propuesta, salvo 
 
 |  | Tarea | Quién | Fecha | Está terminada cuando |
 | :---- | :---- | :---- | :---- | :---- |
-| ☐ | Revisar la lista de materiales que salga con los esquemas | Pablo y Ricardo | Al recibirla | Cada pieza tiene modelo, precio, enlace y medidas |
-| ☐ | Pedir primero 2 ionizadores de 12 V, el elevador a 12 V, el ADS1115 y las resistencias de alta tensión | Pablo | 21 dic | Están pedidos. Son las piezas que pueden obligar a cambiar el diseño |
-| ☐ | Pedir el resto: BME280, 2 radios Ra-02, segundo ESP32, GPS BN-220, microSD, batería, protección, conectores y placa perforada | Pablo | 8 ene | Están en el presupuesto y, al llegar, se ha pesado cada pieza |
+| ☐ | Revisar la [lista de materiales](../hardware/lista-de-materiales.md) nueva, la de las placas a medida | Pablo y Ricardo | 5 ene | Cada pieza tiene modelo, precio y enlace. Está decidido qué se hace con las que no tienen tienda |
+| ☐ | Pedir los 2 ionizadores de 12 V y el elevador ajustable MT3608, que solo se usa en el taller | Pablo | 4 ene (era el 21 dic) | Están pedidos. El ionizador puede obligar a cambiar el diseño. El ADS1115 y las resistencias de alta tensión van en la primera compra |
+| ☐ | Pedir el resto con la [lista de la compra](../hardware/lista-de-compra.md): BME280, radios con adaptador para tierra, GPS BN-220, tarjeta microSD, batería, protección, contactos, cable de 30 AWG, tuercas de ojo y silicona neutra | Pablo | 8 ene | Están en el presupuesto y, al llegar, se ha pesado cada pieza |
 | ☐ | Conseguir una balanza de 0,001 g, comprada o prestada | Agustín | 8 ene | Está disponible. El empuje previsto es de solo 0,1-0,2 g |
 | ☐ | Comprar la tela ripstop, el cordino y el mosquetón giratorio | Jorge | 8 ene | El material está en el taller |
-| ☐ | Diseñar en Onshape el cuerpo, el hueco del propulsor y los soportes, usando las medidas reales de las piezas | Ricardo y Jorge | 15 ene | Todo cabe en 115 × 66 mm dentro del montaje virtual |
+| ☐ | Repasar el modelo de Onshape con las medidas reales de las piezas. El primero, el generador: si es mayor de lo previsto, hay que rehacer el núcleo | Ricardo y Jorge | Según lleguen; todas, el 31 ene (era el 15) | Todo cabe en 115 × 66 mm dentro del montaje virtual |
 | ☐ | Estudiar la guía de componentes y contestar a sus preguntas | Todos | 8 ene | Cada uno sabe explicar su parte y la de otro compañero |
 
 ## **Enero: cada módulo por separado**
@@ -58,14 +85,14 @@ Los responsables salen del reparto del PDR. Las fechas son una propuesta, salvo 
 
 |  | Tarea | Quién | Fecha | Está terminada cuando |
 | :---- | :---- | :---- | :---- | :---- |
-| ☐ | Soldar la electrónica en placa perforada siguiendo el esquema | Ricardo y Mikel | 10 feb | Se han revisado todas las conexiones con el polímetro antes de poner la batería |
+| ☐ | Soldar la electrónica en las dos placas a medida, siguiendo la guía de montaje. Antes, [PENDIENTE: actualizar la guía con las placas 1.1] | Ricardo y Mikel | 10 feb | Se han revisado las conexiones y los cortos con el polímetro antes de poner la batería |
 | ☐ | Cargar el programa de vuelo y ensayar cada estado | Mikel | 14 feb | Espera, ascenso, descenso y aterrizaje cambian cuando deben |
 | ☐ | Comprobar los seguros del propulsor sin conectar el generador, con una bombilla o un LED en su lugar | Agustín y Mikel | 14 feb | Cada seguro, por separado, impide el encendido |
 | ☐ | Imprimir la estructura y montar todo | Ricardo y Jorge | 17 feb | Cabe y pesa entre 300 y 350 g con paracaídas |
 | ☐ | Probar la caída desde un lugar alto y seguro, con un peso igual al CanSat | Jorge y mentor | 20 feb | La velocidad medida está entre 8 y 12 m/s |
 | ☐ | Colgar 5,1 kg de la unión del paracaídas | Jorge | 20 feb | Aguanta los 50 N que piden las bases y hay foto o vídeo |
 | ☐ | Medir empuje, corriente y tensión a presión normal, siempre con el mentor | Agustín y mentor | 20 feb | Hay al menos 10 repeticiones y una gráfica con su error |
-| ☐ | Repetir la medida en la campana de vacío entre 1.013 y 860 hPa, siempre con el mentor | Agustín y mentor | 28 feb | Tenemos empuje frente a densidad para comparar con la teoría |
+| ☐ | Repetir la medida en la campana de vacío, desde la presión del día (930-950 hPa en Madrid) hasta unos 800 hPa, siempre con el mentor | Agustín y mentor | 28 feb | Tenemos empuje frente a densidad para comparar con la teoría |
 | ☐ | Medir el efecto del viento con un ventilador a 9 m/s, con y sin conducto | Agustín y Ricardo | 28 feb | Sabemos cuánto cambia la corriente por el viento |
 | ☐ | Comparar la radio y los sensores con el propulsor encendido y apagado | Mikel | 28 feb | No hay reinicios y las tramas perdidas están contadas |
 
@@ -129,6 +156,7 @@ La organización puede pedir evidencias de los requisitos. Guardad la foto, el v
 | El ionizador no llega a 6 kV o su tensión varía demasiado | Probamos otro módulo comercial de tensión continua antes de seguir con la estructura |
 | La suelta es a unos 100 m | Usamos ciclos de 1 segundo. El vuelo demuestra que el propulsor funciona y la campana de vacío comprueba la hipótesis |
 | No hay campana de vacío | Preguntamos a una universidad o a otro instituto |
-| El CanSat pesa más de 350 g | Aligeramos primero la estructura impresa |
+| El CanSat pesa más de 350 g (calculamos 332 g, pero 381 si todo sale en su máximo) | Batería 18500, que quita unos 13 g, o placas de 1,0 mm, que quitan 7. Con las dos cosas no basta para el peor caso: por eso se pesa cada pieza al llegar |
+| Las piezas no están medidas el 12 de enero, o las placas llegan mal y no hay tiempo de repetirlas | Usamos las placas perforadas: caben en el mismo sitio, pero hay que hacer 185 puentes a mano y comprar el hilo (unos 38 €) |
 
-Fuentes: [bases oficiales de CanSat Spain 2026-2027](https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf), el PDR del equipo y la especificación del diseño (versión 3, aprobada el 17 de diciembre y corregida el 18).
+Fuentes: [bases oficiales de CanSat Spain 2026-2027](https://esero.es/wp-content/uploads/2026/09/bases-del-desafio-cansat-2026-2027.pdf), el PDR del equipo y la especificación del diseño (versión 4, del 24 de diciembre: aprobada el 17 y cambiada para llevar placas a medida).

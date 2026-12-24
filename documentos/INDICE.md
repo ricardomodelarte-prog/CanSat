@@ -18,4 +18,5 @@ Copias locales de los documentos del proyecto CanSat 2026-2027 que están en Goo
 ## Notas
 
 - **El original de Drive es el que manda.** Estas copias son una instantánea de la fecha indicada. Si hay diferencias, vale lo que dice Drive.
+- **Excepción: `lista-de-tareas.md`.** Desde el 24 de diciembre de 2026 va por delante de Drive: lleva las tareas de las dos placas a medida. El original de Drive, el PDF y el calendario (`calendario-cansat.ics` y `.pdf`) todavía no las tienen.
 - **`privado/`** contiene el PDR completo, tal como se entregó.
