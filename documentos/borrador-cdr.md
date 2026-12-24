@@ -10,7 +10,7 @@ Ricardo, Jorge, Mikel, Agustín, Pablo y Jaime · 1.º de Bachillerato
 
 Mentor: Andrés Cidoncha · IES Isaac Newton, Madrid · Comunidad de Madrid
 
-Borrador de trabajo del 23 de diciembre de 2026
+Borrador de trabajo del 24 de diciembre de 2026
 
 | NOTA PARA EL EQUIPO: QUITAR ESTE CUADRO ANTES DE ENTREGAR |
 | :---- |
@@ -66,7 +66,7 @@ El mentor, profesor de Tecnología e Ingeniería, orienta al equipo y está pres
 | Balanza de 0,01 g | Balanza de 0,001 g | Esperamos 0,1-0,2 g (calc.): con 0,01 g el error sería del 5-10 % |
 | Arduino Nano o ESP32 | ESP32 | Trabaja a 3,3 V como los módulos y tiene más memoria y dos núcleos |
 | Encendido solo por programa | Tapón de armado, dos transistores y programa | Un fallo del programa no debe poder encender el propulsor |
-| 155 € en total | 308,61 € lo que vuela | El PDR era una estimación; ahora hay precios de tienda y paquetes completos |
+| 155 € en total | 392,39 € lo que vuela | El PDR era una estimación; ahora hay precios de tienda y paquetes completos |
 
 ## **1.4 Recomendaciones recibidas sobre el PDR**
 
@@ -137,15 +137,17 @@ Por debajo de unos 250 m usaremos el «perfil bajo»: 0,5 s encendido y 0,5 s ap
 
 ## **3.2 Diseño mecánico**
 
-El cuerpo es un cilindro de PLA impreso, de 66 mm de diámetro exterior, 63,6 mm interior y 113 mm de alto con las tapas. Los 40 mm de abajo forman el conducto del propulsor. Encima, separados por una placa de PLA, van 73 mm de electrónica: la batería de pie, el generador en su caja aislante y dos placas perforadas. Dos varillas M3 de acero llevan los esfuerzos de una tapa a la otra. El paracaídas plegado y la antena van arriba, dentro de los 45 mm extra que permite R1.
+El cuerpo es un cilindro de PLA impreso, de 66 mm de diámetro exterior, 63,6 mm interior y 115 mm de alto con las tapas. Los 40 mm de abajo forman el conducto del propulsor. Encima, separados por una placa de PLA, van 68 mm de electrónica (de 43 a 111 mm): la batería de pie, el generador en su caja aislante y dos placas a medida (PCB) de 50,8 × 61 mm y 1,0 mm de grueso. El paracaídas tira de dos varillas M3 de acero, que llevan el esfuerzo de una tapa a la otra. El paracaídas plegado y la antena van arriba, dentro de los 45 mm extra que permite R1.
 
 ![Corte lateral](../docs/img/corte-lateral.png)
 
 ![Planta](../docs/img/planta.png)
 
-Figura 1\. Corte lateral y planta (propuesta de diseño; las medidas de los módulos están sin confirmar).
+![Interior en 3D](../mecanica/render/imagenes-v4-pcb/02-interior-transparente.png)
 
-En Onshape hay 14 piezas impresas con sus medidas como parámetros. Entre ellas no se tocan (comprobado en el modelo, no en piezas reales). \[PENDIENTE: imagen «02-interior-transparente.png» del modelo 3D con todos los componentes; Ricardo; al terminar los renders\]
+Figura 1\. Corte lateral, planta e interior en 3D (diseño, no son fotos; las medidas son de fabricantes y vendedores, sin comprobar con las piezas).
+
+El diseño tiene 8 piezas impresas con sus medidas como parámetros. En el modelo 3D, con las medidas de los fabricantes, no choca nada (comprobado en el ordenador, no con piezas reales).
 
 \[PENDIENTE: foto del CanSat montado y medidas con calibre; Ricardo y Jorge; montaje, P8\]
 
@@ -153,15 +155,16 @@ En Onshape hay 14 piezas impresas con sus medidas como parámetros. Entre ellas 
 
 | Parte | Prevista (calc., ficha o sup.) | Pesada (med.) |
 | :---- | :---- | :---- |
-| Batería, protección y contactos | 50,0 g |  |
-| Electrónica, placas y cables | 85,3 g |  |
-| Alta tensión, con la caja del generador | 65,5 g |  |
-| Propulsor | 7,5 g |  |
-| Estructura de PLA y tornillería | 90,0 g |  |
+| Batería, protección, contactos y fusible | 48,8 g |  |
+| Electrónica, dos PCB, soldaduras y cables | 60,7 g |  |
+| Alta tensión, sin la caja (va con el PLA) | 47,4 g |  |
+| Propulsor | 5,0 g |  |
+| Las 8 piezas de PLA | 121,5 g |  |
+| Varillas, tuercas, silicona, barniz y pegamento | 23,3 g |  |
 | Paracaídas y enganche | 15,0 g |  |
-| **Total** | **313,3 g** (probable: 302-327 g) | \[PENDIENTE: masas; Ricardo; báscula, P9\] |
+| **Total** | **321,7 g (probable: 314-332 g)** | \[PENDIENTE: masas; Ricardo; báscula, P9\] |
 
-El modelo 3D da 103,4 g de piezas de PLA macizo y en la tabla hay 89 g para esas piezas. Con el dato del modelo, el CanSat pesaría unos **328 g** (calc.) y quedarían 22 g hasta el máximo. Si todas las piezas de la tabla saliesen en su valor más alto a la vez, serían 377 g y **no cumpliríamos R2**. Pesaremos cada pieza al recibirla. Si el conjunto pasa de 340 g recortaremos en este orden: caja del generador (unos 7 g), una varilla de acero (6 g), soportes (4-6 g) y celda 18500 en lugar de 18650 (unos 13 g).
+Todas estas masas son calculadas: cambiarán cuando pesemos las piezas. Con 322 g quedarían 28 g hasta el máximo. Si todas las piezas de la tabla saliesen en su valor más alto a la vez, serían 369 g y **no cumpliríamos R2**. Pesaremos cada pieza al recibirla. Si el conjunto pasa de 340 g recortaremos en este orden: celda 18500 en lugar de 18650 (unos 13 g) y paredes altas de la caja del generador más finas (unos 2 g). Con los dos, el peor caso quedaría en unos 354 g, todavía por encima. La varilla ya no se puede quitar: sujeta el paracaídas.
 
 ## **3.4 Diseño eléctrico y consumo**
 
@@ -174,9 +177,9 @@ El modelo 3D da 103,4 g de piezas de PLA macizo y en la tabla hay 89 g para esas
 | Radio LoRa Ra-02 (SX1278) | Envía datos y recibe la orden de apagado |
 | ADS1115, conversor de 16 bits | Mide la corriente y la tensión del propulsor |
 | Celda Samsung 30Q, 18650 de ion-litio, 3 Ah | Alimenta todo. Cuerpo metálico; no es una LiPo |
-| Elevadores U3V16F5 (5 V) y MT3608 (12 V) | Dan tensiones estables aunque la batería se gaste |
+| Elevadores U3V16F5 (5 V) y U3V16F12 (12 V) | Dan tensiones estables aunque la batería se gaste |
 
-Los circuitos van en dos placas perforadas. En la A están el ESP32 y la radio. En la B, la alimentación y la medida, para alejar la radio del elevador de 12 V. Los esquemas completos y la tabla de cables están en el [repositorio del proyecto](https://github.com/ricardomodelarte-prog/CanSat/tree/master/hardware).
+Los circuitos van en dos placas a medida (PCB) de 1,0 mm, así que no hay puentes que hacer a mano. En la A están el ESP32 y la radio. En la B, la alimentación y la medida, para alejar la radio del elevador de 12 V. Los esquemas completos y la tabla de cables están en el [repositorio del proyecto](https://github.com/ricardomodelarte-prog/CanSat/tree/master/hardware).
 
 **Autonomía (calc.).** La electrónica gasta 113 mA a 5 V, es decir, 0,57 W. Con un elevador del 85 % (sup.) y 3,7 V de batería: 0,57 / 0,85 / 3,7 \= 0,18 A. Diseñamos con 0,21 A para tener margen: 3 Ah / 0,21 A \= 14 h, que dejamos en **12-13 h** porque no se aprovecha toda la carga. Las bases piden 4 h. El propulsor apenas influye, porque solo funciona en la caída (unos 12 mAh, calc.).
 
@@ -190,7 +193,7 @@ Figura 2\. Hilo, anillo y conducto (medidas de diseño).
 | :---- | :---- | :---- |
 | Hilo emisor | Nicrom de 0,05 mm, hexágono de 126 mm | La corona empezaría a 4,3 kV; con hilo de 0,1 mm, a 6 kV (calc., ley de Peek) |
 | Anillo colector | 45 mm de diámetro, tubo de aluminio de 4 mm | Sin aristas, que favorecen las chispas |
-| Separación | 12 mm, regulable de 8 a 14 mm | Se fijará con la distancia de chispa más un 25 % |
+| Separación | 12 mm, regulable de 8 a 12 mm | Se fijará con la distancia de chispa más un 25 % |
 | Hueco sobre el hilo | 20 mm como mínimo | La corriente debe ir al anillo y no a la electrónica |
 | Corriente esperada | 10-50 µA (calc.) | Leyes de Peek y Townsend |
 
@@ -229,9 +232,9 @@ Paracaídas circular de nailon ripstop de color vivo, con abertura central para 
 
 *A* \= 2 · *m* · *g* / (*ρ* · *C*d · *v*²) \= 2 · 0,35 · 9,81 / (1,2 · 0,8 · 9²) \= 0,088 m²
 
-Son unos **34 cm de diámetro** (calc.), sin contar la tela que quita la abertura. Con ese paracaídas y 328 g bajaría a 8,6 m/s (calc.), dentro de los 8-12 m/s recomendados. El valor *C*d \= 0,8 es supuesto y lo corregirá la prueba de caída. A 9 m/s, desde 1.000 m tardaría 111 s, menos de los 120 s recomendados.
+Son unos **34 cm de diámetro** (calc.), sin contar la tela que quita la abertura. Con ese paracaídas y 322 g (masa calculada, aún sin pesar) bajaría a 8,5 m/s (calc.), dentro de los 8-12 m/s recomendados. El valor *C*d \= 0,8 es supuesto y lo corregirá la prueba de caída. A 9 m/s, desde 1.000 m tardaría 111 s, menos de los 120 s recomendados. El patrón de corte que vamos a coser está calculado para 325 g: 32,6 cm de diámetro acabado (se corta a 34,6 cm), con una abertura de 4 cm. Con 322 g bajaría a unos 9 m/s (calc.).
 
-La unión debe aguantar 50 N, que es el peso de 50 / 9,81 \= 5,1 kg. \[PENDIENTE: diseño final del enganche, cálculo de su resistencia y foto del paracaídas; Jorge; pruebas 6.7 y 6.8\]
+La unión debe aguantar 50 N, que es el peso de 50 / 9,81 \= 5,1 kg. En el diseño, el paracaídas tira de dos tuercas de ojo y de las dos varillas de acero, con un factor de seguridad de 5,4 (calc.). \[PENDIENTE: foto del paracaídas y ensayo del enganche; Jorge; pruebas 6.7 y 6.8\]
 
 # **4\. Estación de tierra y comunicaciones**
 
@@ -261,20 +264,20 @@ La evidencia que hay es de diseño: cálculos, esquemas, programa o modelo 3D. N
 
 | Requisito | Cómo se cumple | Evidencia que hay | Evidencia que falta |
 | :---- | :---- | :---- | :---- |
-| **R1.** 115 × 66 mm; hasta 45 mm más de alto, nada por los lados | Cuerpo de 113 × 66 mm; antena y paracaídas arriba | Modelo 3D. **Problema abierto:** las placas de 57 mm no caben y varios componentes se salen (apartado 9.2) | \[PENDIENTE: foto con calibre; Ricardo; 6.9\] |
-| **R2.** 300-350 g con paracaídas | 313-328 g previstos; recortes preparados | Cálculo pieza a pieza | \[PENDIENTE: foto en báscula; Ricardo; 6.9\] |
+| **R1.** 115 × 66 mm; hasta 45 mm más de alto, nada por los lados | Cuerpo de 115 × 66 mm; antena y paracaídas arriba: 159,5 mm en total (calc.), con un límite de 160 | Modelo 3D. **En el modelo:** 0 choques. Falta medir las piezas y el CanSat montado | \[PENDIENTE: foto con calibre; Ricardo; 6.9\] |
+| **R2.** 300-350 g con paracaídas | 322 g calculados (cambiarán al pesar); 369 g si todo sale en su máximo; recortes preparados | Cálculo pieza a pieza | \[PENDIENTE: foto en báscula; Ricardo; 6.9\] |
 | **R3.** Sin LiPo, explosivos ni materiales peligrosos | 18650 de ion-litio con cuerpo metálico, protección y dos fusibles | Hoja de datos de la celda | \[PENDIENTE: respuesta sobre la alta tensión y ficha de seguridad; mentor y Agustín; P1\] |
 | **R4.** 4 h encendido; batería accesible | 12-13 h previstas; la celda sale por la tapa superior | Cálculo de consumo | \[PENDIENTE: registro de 4 h y vídeo del cambio; Mikel y Pablo; 6.9\] |
 | **R5.** Interruptor general accesible | Interruptor deslizante en la tapa superior | Esquema y modelo 3D | \[PENDIENTE: vídeo; Ricardo; montaje\] |
 | **R6.** Recuperación segura y reutilizable | Paracaídas de ripstop de color vivo | Cálculo | \[PENDIENTE: vídeo de 10 caídas; Jorge; 6.7\] |
-| **R7.** La unión aguanta 50 N | El enganche tirará de las varillas de acero, no solo de la tapa | Ninguna: falta también el cálculo | \[PENDIENTE: vídeo con 5,1 kg; Jorge; 6.8\] |
-| **R8.** 8-12 m/s y 120 s como máximo (recomendado) | 34 cm de diámetro para unos 9 m/s; 111 s desde 1.000 m | Cálculo | \[PENDIENTE: velocidad medida; Jorge; 6.7\] |
-| **R9.** Aguanta 20 g | Placas atornilladas, cables sujetos y tornillos con barniz | Cálculo de la carga: 0,328 kg · 20 · 9,81 \= 64 N | \[PENDIENTE: ensayo; Ricardo y mentor; 6.8\] |
+| **R7.** La unión aguanta 50 N | El paracaídas tira de dos tuercas de ojo y de dos varillas de acero, no del plástico | Calculado: factor de seguridad de 5,4. Falta el ensayo | \[PENDIENTE: vídeo con 5,1 kg; Jorge; 6.8\] |
+| **R8.** 8-12 m/s y 120 s como máximo (recomendado) | 32,6 cm de diámetro acabado para unos 9 m/s; 111 s desde 1.000 m | Cálculo | \[PENDIENTE: velocidad medida; Jorge; 6.7\] |
+| **R9.** Aguanta 20 g | Placas en carriles con silicona, cables sujetos y tuercas de ojo con fijador | Cálculo de la carga: 0,322 kg (masa calculada) · 20 · 9,81 \= 63 N | \[PENDIENTE: ensayo; Ricardo y mentor; 6.8\] |
 | **R10.** Frecuencia modificable | Orden por USB dentro de 433 MHz | Programa escrito | \[PENDIENTE: captura con dos frecuencias; Mikel; 6.10\] |
 | **R11.** Activar y desactivar la radio | Segundo interruptor en la tapa superior | Esquema y programa | \[PENDIENTE: vídeo; Mikel; 6.2\] |
 | **R12.** Datos identificables | Identificador del equipo y código de control | Pruebas del programa en el ordenador | \[PENDIENTE: tramas reales y ajenas; Mikel; 6.10\] |
 | **R13.** Localización (recomendado) | GPS y zumbador que pita cada 2 s al aterrizar | Esquema y programa | \[PENDIENTE: posición real y alcance del pitido; Mikel; 6.2\] |
-| **R14.** 500 € como máximo en lo que vuela | 308,61 € | Lista de precios del 23-12-2026 | \[PENDIENTE: facturas; Pablo; al comprar\] |
+| **R14.** 500 € como máximo en lo que vuela | 392,39 € | Lista de precios del 23 y el 24-12-2026 | \[PENDIENTE: facturas; Pablo; al comprar\] |
 | **R15.** Preparación rápida y segura | Dos interruptores, avisos de luz y sonido y lista de comprobación | Procedimiento del apartado 8 | \[PENDIENTE: tiempo de preparación cronometrado; todos; ensayo general\] |
 
 # **6\. Pruebas y resultados**
@@ -310,13 +313,13 @@ Con 12 V debe llegar a 6 kV o más con el hilo puesto, variar menos del 2 % en 5
 
 ## **6.4 Separación entre hilo y anillo (P3, antes del 31 de enero)**
 
-Empezamos en 14 mm y acercamos 1 mm cada vez hasta que salte la chispa. Usaremos esa distancia más un 25 %. Si salen más de 14 mm, habrá que alargar el conducto. \[PENDIENTE: tabla y separación final; Ricardo, Agustín y mentor; ensayo P3\]
+Empezamos en 12 mm y acercamos 1 mm cada vez hasta que salte la chispa. Usaremos esa distancia más un 25 %. Si salen más de 12 mm, habrá que imprimir otra base, con el anillo a 6 mm. \[PENDIENTE: tabla y separación final; Ricardo, Agustín y mentor; ensayo P3\]
 
-| Separación (mm) | 14 | 13 | 12 | 11 | 10 | 9 | 8 |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Corriente (µA) |  |  |  |  |  |  |  |
-| Tensión (kV) |  |  |  |  |  |  |  |
-| ¿Chispa? |  |  |  |  |  |  |  |
+| Separación (mm) | 12 | 11 | 10 | 9 | 8 |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| Corriente (µA) |  |  |  |  |  |
+| Tensión (kV) |  |  |  |  |  |
+| ¿Chispa? |  |  |  |  |  |
 
 ## **6.5 Empuje y densidad en la campana de vacío (P6, antes del 28 de febrero)**
 
@@ -410,13 +413,13 @@ Diremos que los datos son compatibles con la hipótesis si la pendiente se separ
 
 ## **9.1 Calendario**
 
-| Fecha | Hito | Responsable | Estado el 23-12-2026 |
+| Fecha | Hito | Responsable | Estado el 24-12-2026 |
 | :---- | :---- | :---- | :---- |
 | 18 dic 2026 | PDR (fecha oficial) | Pablo | Entregado |
 | 21-22 dic | Consultas a la organización y comprobar la campana de vacío | Mentor, Agustín y Pablo | \[PENDIENTE: confirmar si está hecho; Pablo; lista de tareas\] |
-| 8 ene 2027 | Todo pedido | Pablo | Lista de compra hecha; nada comprado |
+| 8 ene 2027 | Todo pedido | Pablo | Lista de compra hecha; nada comprado. Las PCB se piden después de medir las piezas, como muy tarde el 14 de enero |
 | 20 ene | Saber si el generador sirve (P2, P4) | Agustín | Sin empezar |
-| 31 ene | Módulos probados, separación fijada y encaje en 3D | Mikel, Agustín y Ricardo | Modelo 3D en marcha |
+| 31 ene | Módulos probados, separación fijada y encaje en 3D | Mikel, Agustín y Ricardo | Modelo 3D sin choques; faltan las piezas reales |
 | 28 feb | CanSat montado; caída, 50 N y campana de vacío | Todos | Sin empezar |
 | 5-10 mar | 4 h de autonomía, alcance y 20 g | Mikel y Ricardo | Sin empezar |
 | Marzo-abril | Entrega de la CDR y fase autonómica | Todos | \[PENDIENTE: fechas de Madrid; mentor y Pablo; respuesta de la organización\] |
@@ -430,29 +433,28 @@ Las fechas que no son oficiales son objetivos nuestros. Cada semana revisamos la
 | **Permiso para la alta tensión** (P1) | R3 prohíbe elementos peligrosos y las bases no hablan de generadores de 6-8 kV | Pedirlo por escrito antes del 15 de enero. Sin permiso, volamos sin tapón y la hipótesis se estudia en tierra |
 | **Altura de suelta sin confirmar** (P12) | Con 100 m la densidad solo cambia un 1 % | Perfil bajo y campana de vacío |
 | **Generador sin medir** (P2, P4) | No tiene hoja de datos del fabricante: tensión, estabilidad, consumo y tamaño son datos del vendedor | Comprarlo primero y medirlo. Si no sirve, probar otra unidad u otro modelo antes de imprimir |
-| **Las placas de 57 mm no caben** (P8) | A 15 mm del centro solo hay 55,2 mm entre paredes. Más juntas, chocan con la caja del generador | Decidido: dejarlas a 15 mm y recortarlas a unos **54,8 mm**, después de medir el generador real. Habrá que recolocar las piezas del borde |
-| **El interior va muy lleno** (P8) | Calculado en un modelo 3D provisional, con varias medidas aún supuestas (23-12-2026): hay unos 100 choques entre piezas, más de 10 de los 49 cables atraviesan alguna pieza y varias se salen de los 66 mm de diámetro (el fusible F1, unos 7 mm; los transistores Q1 y Q2, unos 4 mm). Con esta colocación no se cumple R1. Hay que medir las piezas reales, recortar las placas y recolocar los componentes antes de soldar. | Recolocar componentes con medidas reales y repetir la comprobación antes de soldar |
-| **Margen de masa** (P9) | 328 g previstos y 377 g en el peor caso | Pesar cada pieza y recortar si pasa de 340 g |
+| **Piezas sin medir** (P13) | En el modelo 3D hay 0 choques y las dos PCB caben, pero ninguna pieza se ha medido. Si una mide distinto, su sitio en la placa puede no valer, y repetir el pedido cuesta unos 38 € y una semana. | Medir las piezas y hacer la prueba de papel a escala 1:1 antes de pedir las PCB (13 de enero; pedido, como muy tarde el 14\) |
+| **Margen de masa** (P9) | 322 g calculados y 369 g en el peor caso; cambiarán al pesar | Pesar cada pieza y recortar si pasa de 340 g |
 
 # **10\. Presupuesto**
 
-Precios con IVA consultados el 23 de diciembre de 2026, sin envíos. Contamos el paquete completo cuando no se vende suelto. El ESP32 ya lo tenemos, pero cuenta a precio de mercado, como piden las bases.
+Precios con IVA consultados el 23 y el 24 de diciembre de 2026, sin envíos. Contamos el paquete completo cuando no se vende suelto. El ESP32 ya lo tenemos, pero cuenta a precio de mercado, como piden las bases.
 
 | Grupo | Piezas principales (€) | Subtotal |
 | :---- | :---- | :---- |
 | Energía | Celda 18650: 8,44 · Placas de protección, paquete de 5: 10,36 | 18,80 € |
-| Módulos de vuelo | ESP32: 7,42 · Radio: 10,69 · BME280: 6,00 · ADS1115: 5,27 · Lector microSD: 3,00 · Tarjeta: 8,08 · GPS: 13,18 (est.) · Elevadores: 6,85 y 2,00 · Zumbador: 1,37 | 63,86 € |
-| Alta tensión y propulsor | Generador: 12,89 · Resistencias de alta tensión: 12,02 y 1,92 · Nicrom: 8,00 · Tubo de aluminio: 11,99 · Cable: 13,77 · Cinta de cobre: 8,59 · Varilla de nailon y funda: 6,00 (est.) | 75,18 € |
-| Componentes electrónicos | Transistores, diodos, LED, fusibles y ferritas: 5,41 · Resistencias y condensadores: 6,59 | 12,00 € |
-| Montaje y cables | Interruptores: 3,00 · Placa perforada: 8,03 · Cable: 15,45 · Contactos: 10,89 · Pines y tapón: 2,64 · Tornillería: 24,99 | 65,00 € |
-| Estructura | PLA, 1 kg: 13,99 · Varilla de acero: 3,00 (est.) · Pegamento, barniz y bridas: 10,87 | 27,86 € |
+| Módulos de vuelo | ESP32: 7,42 · Radio y latiguillo: 10,13 y 4,94 · BME280: 6,00 · ADS1115: 5,27 · Lector microSD: 3,90 · Tarjeta: 8,08 · GPS: 31,99 · Elevadores: 14,25 y 14,25 · Zumbador: 1,37 | 107,60 € |
+| Alta tensión y propulsor | Generador: 12,89 · Resistencias de alta tensión: 12,02 y 1,92 · Nicrom: 8,00 · Tubo de aluminio: 11,99 · Cable: 13,77 · Cinta de cobre: 8,59 · Varilla de nailon y funda: 13,00 (est.) · Kapton: 3,16 | 85,34 € |
+| Componentes electrónicos | Transistores, diodos, LED, fusibles y ferritas: 8,77 · Resistencias y condensadores: 6,59 | 15,36 € |
+| Montaje y cables | Interruptores: 3,00 · Dos PCB: 7,25 · Cables: 15,45 y 5,10 · Contactos: 0,39 y 12,10 · Pines, tapón y enchufe: 5,64 · Tornillería: 24,99 | 73,92 € |
+| Estructura | PLA, 1 kg: 13,99 · Varilla de acero: 1,06 · Tuercas de ojo y terminales: 3,16 · Pegamento, barniz y bridas: 10,87 · Silicona: 5,39 · Fijador: 10,99 | 45,46 € |
 | Paracaídas | Tela: 13,99 · Cuerda: 7,99 · Giratorios: 11,99 · Mosquetón: 11,94 | 45,91 € |
-| **Total que cuenta para R14** | 22,18 € (7 %) son precios estimados (est.). Quedan 191,39 € hasta el límite | **308,61 €** |
-| Estación de tierra (no vuela) | ESP32, radio y antena Yagi | 37,80 € |
-| Taller y repuestos (no vuela) | Balanza de 0,001 g: 390,00 · Cargador, repuestos, báscula y consumibles: 87,22 | 477,22 € |
-| **Todo el proyecto** | Sin la balanza serían 433,63 € | **823,63 €** |
+| **Total que cuenta para R14** | 16,00 € (4 %) son precios estimados (est.). Quedan 107,61 € hasta el límite | **392,39 €** |
+| Estación de tierra (no vuela) | ESP32, radio y antena Yagi | 48,49 € |
+| Taller y repuestos (no vuela) | Balanza de 0,001 g: 390,00 · Cargador, repuestos, báscula y consumibles: 107,90 | 497,90 € |
+| **Todo el proyecto** | Sin la balanza serían 548,78 € | **938,78 €** |
 
-El mayor gasto es la balanza. Antes de comprarla intentaremos que nos la presten. No hay tienda confirmada para el GPS BN-220. \[PENDIENTE: precios pagados, envíos y facturas; Pablo; hoja de gastos\] \[PENDIENTE: balanza prestada o comprada; Agustín; consulta a institutos o universidades\]
+El mayor gasto es la balanza. Antes de comprarla intentaremos que nos la presten. El GPS BN-220 está en UpgradeRC (31,99 €). \[PENDIENTE: precios pagados, envíos y facturas; Pablo; hoja de gastos\] \[PENDIENTE: balanza prestada o comprada; Agustín; consulta a institutos o universidades\]
 
 # **11\. Difusión y patrocinio**
 
