@@ -19,6 +19,10 @@ Copias locales de los documentos del proyecto CanSat 2026-2027 que están en Goo
 - [Etiquetas de los cables](imprimir/etiquetas-cables.pdf) (3 páginas) y [paracaídas](imprimir/paracaidas.pdf) (7 páginas).
 - [Lista de tareas](lista-de-tareas.pdf) (6 páginas) y [calendario](calendario-cansat.pdf) (1 página).
 
+## Para la presentación
+
+- [Vídeo del CanSat](video-cansat.mp4) (60 segundos, 1920 × 1080, sin sonido). Es el modelo 3D del diseño actual, con rótulos. Se hace con [`hacer_video.py`](../mecanica/render/video/hacer_video.py).
+
 ## Notas
 
 - **El original de Drive es el que manda.** Estas copias son una instantánea de la fecha indicada. Si hay diferencias, vale lo que dice Drive.

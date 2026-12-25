@@ -33,6 +33,17 @@ Hace la geometría, los cables, la comprobación, las 9 imágenes y `cansat.blen
 
 Hace falta [Blender](https://www.blender.org/) 5.3 (`winget install BlenderFoundation.Blender`). Los paquetes de Python se instalan solos en `%LOCALAPPDATA%\cansat-venv`. Enchufad el portátil antes: con la tarjeta gráfica limitada para ahorrar energía, cada imagen en 4K tardó unos 8 minutos.
 
+## El vídeo de la presentación
+
+[`documentos/video-cansat.mp4`](../../documentos/video-cansat.mp4): 60 segundos, sin sonido, para que alguien del equipo hable encima. Sale de la escena de `v4-pcb`, la del diseño actual, no de la de las imágenes de arriba.
+
+```
+python mecanica/render/video/hacer_video.py --borrador
+python mecanica/render/video/hacer_video.py
+```
+
+Se puede parar y seguir: los fotogramas hechos se guardan en `video/salida/`, que git ignora. Los tiempos, los rótulos y la cámara están en [`guion_video.py`](video/guion_video.py). Si cambias cómo se mueve una pieza, ejecuta `comprobar_video.py`: avisa si alguna atraviesa a otra.
+
 ## De dónde sale cada dato
 
 | Dato | Archivo |
