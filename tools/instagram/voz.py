@@ -147,6 +147,7 @@ def sonoridad(f):
 
 def normalizar(x, total, destino):
     x = np.pad(x, (0, max(0, round(total * HZ) - len(x))))[:round(total * HZ)]
+    x = x / max(1, np.abs(x).max())       # un audio de WhatsApp puede pasar de 1: se baja entero, sin cortar los picos
     crudo = destino.with_name("voz-cruda.wav")
     with wave.open(str(crudo), "wb") as w:
         w.setnchannels(1)
